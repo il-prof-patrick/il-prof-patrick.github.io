@@ -155,8 +155,8 @@ window.MODULI = {
     {
       titolo: 'Machine Learning',
       descr: 'Come le macchine imparano dai dati: addestramento, modelli e previsioni, con esempi pratici e uno sguardo critico a limiti e rischi.',
-      link: '#',
-      stato: 'in arrivo',
+      link: 'liceo/terza/machine-learning/index.html',
+      stato: 'disponibile',
       immagine: 'assets/immagini/modulo-machine-learning.jpg'
     }
   ],

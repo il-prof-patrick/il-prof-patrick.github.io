@@ -87,7 +87,11 @@ window.AULA = {
   {
    "tipo": "codice",
    "titolo": "Gli attributi",
-   "html": "<span class=\"k\">&lt;img</span> <span class=\"a\">src</span>=<span class=\"s\">\"gatto.jpg\"</span> <span class=\"a\">alt</span>=<span class=\"s\">\"Gatto rosso che dorme sul divano\"</span> <span class=\"a\">width</span>=<span class=\"s\">\"400\"</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;a</span> <span class=\"a\">href</span>=<span class=\"s\">\"contatti.html\"</span> <span class=\"a\">title</span>=<span class=\"s\">\"Scrivici\"</span><span class=\"k\">&gt;</span>Contatti<span class=\"k\">&lt;/a</span><span class=\"k\">&gt;</span>",
+   "html": "<span class=\"k\">&lt;img</span> <span class=\"a\">src</span>=<span class=\"s\">\"gatto.jpg\"</span>\n     <span class=\"a\">alt</span>=<span class=\"s\">\"Gatto rosso che dorme sul divano\"</span>\n     <span class=\"a\">width</span>=<span class=\"s\">\"400\"</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;a</span> <span class=\"a\">href</span>=<span class=\"s\">\"contatti.html\"</span> <span class=\"a\">title</span>=<span class=\"s\">\"Scrivici\"</span><span class=\"k\">&gt;</span>Contatti<span class=\"k\">&lt;/a</span><span class=\"k\">&gt;</span>",
+   "ris": {
+    "lingua": "html",
+    "codice": "<img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/5/51/Sleeping_cat_on_the_sofa.jpg/500px-Sleeping_cat_on_the_sofa.jpg\"\n     alt=\"Gatto rosso che dorme sul divano\"\n     width=\"400\">\n<a href=\"contatti.html\" title=\"Scrivici\">Contatti</a>"
+   },
    "note": [
     [
      "tag",
@@ -147,6 +151,10 @@ window.AULA = {
    "tipo": "codice",
    "titolo": "Annidare gli elementi",
    "html": "<span class=\"c\">&lt;!-- corretto --&gt;</span>\n<span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>Questo è <span class=\"k\">&lt;strong</span><span class=\"k\">&gt;</span>molto <span class=\"k\">&lt;em</span><span class=\"k\">&gt;</span>importante<span class=\"k\">&lt;/em</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/strong</span><span class=\"k\">&gt;</span>.<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"c\">&lt;!-- sbagliato: strong si chiude prima di em --&gt;</span>\n<span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>Questo è <span class=\"k\">&lt;strong</span><span class=\"k\">&gt;</span>molto <span class=\"k\">&lt;em</span><span class=\"k\">&gt;</span>importante<span class=\"k\">&lt;/strong</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/em</span><span class=\"k\">&gt;</span>.<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>",
+   "ris": {
+    "lingua": "html",
+    "codice": "<!-- corretto -->\n<p>Questo è <strong>molto <em>importante</em></strong>.</p>\n<!-- sbagliato: strong si chiude prima di em -->\n<p>Questo è <strong>molto <em>importante</strong></em>.</p>"
+   },
    "note": [
     [
      "layers",
@@ -358,7 +366,11 @@ window.AULA = {
   {
    "tipo": "codice",
    "titolo": "Lo scheletro di una pagina",
-   "html": "<span class=\"k\">&lt;!DOCTYPE html&gt;</span>\n<span class=\"k\">&lt;html</span> <span class=\"a\">lang</span>=<span class=\"s\">\"it\"</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;head</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;meta</span> <span class=\"a\">charset</span>=<span class=\"s\">\"UTF-8\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;meta</span> <span class=\"a\">name</span>=<span class=\"s\">\"viewport\"</span> <span class=\"a\">content</span>=<span class=\"s\">\"width=device-width, initial-scale=1.0\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;title</span><span class=\"k\">&gt;</span>Le mie ricette<span class=\"k\">&lt;/title</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;link</span> <span class=\"a\">rel</span>=<span class=\"s\">\"stylesheet\"</span> <span class=\"a\">href</span>=<span class=\"s\">\"style.css\"</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/head</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;body</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;h1</span><span class=\"k\">&gt;</span>Le mie ricette<span class=\"k\">&lt;/h1</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>Benvenuti nel mio ricettario.<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;script</span> <span class=\"a\">src</span>=<span class=\"s\">\"script.js\"</span> <span class=\"a\">defer</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/script</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/body</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/html</span><span class=\"k\">&gt;</span>"
+   "html": "<span class=\"k\">&lt;!DOCTYPE html&gt;</span>\n<span class=\"k\">&lt;html</span> <span class=\"a\">lang</span>=<span class=\"s\">\"it\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;head</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;meta</span> <span class=\"a\">charset</span>=<span class=\"s\">\"UTF-8\"</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;meta</span> <span class=\"a\">name</span>=<span class=\"s\">\"viewport\"</span>\n          <span class=\"a\">content</span>=<span class=\"s\">\"width=device-width, initial-scale=1.0\"</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;title</span><span class=\"k\">&gt;</span>Le mie ricette<span class=\"k\">&lt;/title</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;link</span> <span class=\"a\">rel</span>=<span class=\"s\">\"stylesheet\"</span> <span class=\"a\">href</span>=<span class=\"s\">\"style.css\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;/head</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;body</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;h1</span><span class=\"k\">&gt;</span>Le mie ricette<span class=\"k\">&lt;/h1</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>Benvenuti nel mio ricettario.<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;script</span> <span class=\"a\">src</span>=<span class=\"s\">\"script.js\"</span> <span class=\"a\">defer</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/script</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;/body</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/html</span><span class=\"k\">&gt;</span>",
+   "ris": {
+    "lingua": "html",
+    "codice": "<!DOCTYPE html>\n<html lang=\"it\">\n  <head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\"\n          content=\"width=device-width, initial-scale=1.0\">\n    <title>Le mie ricette</title>\n    <link rel=\"stylesheet\" href=\"style.css\">\n  </head>\n  <body>\n    <h1>Le mie ricette</h1>\n    <p>Benvenuti nel mio ricettario.</p>\n    <script src=\"script.js\" defer></script>\n  </body>\n</html>"
+   }
   },
   {
    "tipo": "punti",
@@ -575,6 +587,10 @@ window.AULA = {
    "tipo": "codice",
    "titolo": "div e span: contenitori generici",
    "html": "<span class=\"k\">&lt;div</span> <span class=\"a\">class</span>=<span class=\"s\">\"card\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;h3</span><span class=\"k\">&gt;</span>Tiramisù<span class=\"k\">&lt;/h3</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>Difficoltà: <span class=\"k\">&lt;span</span> <span class=\"a\">class</span>=<span class=\"s\">\"facile\"</span><span class=\"k\">&gt;</span>facile<span class=\"k\">&lt;/span</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span>",
+   "ris": {
+    "lingua": "html",
+    "codice": "<div class=\"card\">\n  <h3>Tiramisù</h3>\n  <p>Difficoltà: <span class=\"facile\">facile</span></p>\n</div>"
+   },
    "note": [
     [
      "package",

@@ -252,6 +252,145 @@ def evidenzia(codice):
 
 
 def codice(righe, nome=''):
-    """Blocco di codice (elenco di righe o testo) con i colori."""
+    """Blocco di codice (elenco di righe o testo) con i colori, rientrato bene."""
     t = righe if isinstance(righe, str) else '\n'.join(righe)
-    return f'  <pre class="codice"><code>{evidenzia(t)}</code></pre>\n'
+    return f'  <pre class="codice"><code>{evidenzia(rientra(t))}</code></pre>\n'
+
+
+# ---------------------------------------------------------------- rientri del codice (2 spazi per livello)
+_VUOTI = set('area base br col embed hr img input link meta source track wbr'.split())
+_TOK = re.compile(r'<!--.*?-->|<(/?)([a-zA-Z][\w-]*)[^<>]*?(/?)>', re.S)
+
+
+def lingua(t):
+    if re.search(r'<[a-zA-Z!/]', t): return 'html'
+    return 'css' if re.search(r'\{[^}]*:', t) else 'testo'
+
+
+def _allinea_commenti(righe, apre):
+    """I commenti in fondo a righe consecutive partono tutti dalla stessa colonna."""
+    def parti(r):
+        i = r.find(apre)
+        return (r[:i].rstrip(), r[i:]) if i > 0 and r[:i].strip() else None
+    out, k = list(righe), 0
+    while k < len(out):
+        j = k
+        while j < len(out) and parti(out[j]): j += 1
+        if j - k >= 2:
+            pp = [parti(r) for r in out[k:j]]
+            col = max(len(a) for a, _ in pp) + 2
+            out[k:j] = [a.ljust(col) + b for a, b in pp]
+        k = j + 1
+    return out
+
+
+LARGO = 72   # oltre questa larghezza un tag da solo sulla riga va a capo, un gruppo di attributi per riga
+
+
+def _a_capo(ind, s, LARGO=LARGO):
+    m = re.fullmatch(r'<([a-zA-Z][\w-]*)((?:\s+[\w:-]+(?:="[^"]*")?)+)\s*(/?>)(</\1>)?', s)
+    if len(ind) + len(s) <= LARGO or not m: return [ind + s]
+    attr = re.findall(r'[\w:-]+(?:="[^"]*")?', m.group(2))
+    col = ' ' * (len(ind) + len(m.group(1)) + 2)
+    def impacca(largo):
+        righe = [ind + '<' + m.group(1) + ' ' + attr[0]]
+        for a in attr[1:]:
+            if len(righe[-1]) + 1 + len(a) <= largo: righe[-1] += ' ' + a
+            else: righe.append(col + a)
+        righe[-1] += m.group(3) + (m.group(4) or '')
+        return righe
+    # righe equilibrate: la larghezza più stretta che non aggiunge righe (niente «required>» da solo in fondo)
+    n, largo = len(impacca(LARGO)), LARGO
+    while largo > 30 and len(impacca(largo - 1)) == n: largo -= 1
+    return impacca(largo)
+
+
+def _rientra_html(t, largo=LARGO):
+    righe = t.split('\n')
+    tt = '\n'.join(r.strip() for r in righe)
+    # contano solo i tag aperti che hanno la loro chiusura (<option> e <li> senza </…> non aprono un livello)
+    pila, conta = {}, []
+    for m in _TOK.finditer(tt):
+        if not m.group(2): continue
+        n, riga = m.group(2).lower(), tt.count('\n', 0, m.start())
+        if m.group(1):
+            if pila.get(n): conta[pila[n].pop()][1] = True; conta.append([riga, True, -1, m.start()])
+        elif not m.group(3) and n not in _VUOTI:
+            pila.setdefault(n, []).append(len(conta)); conta.append([riga, False, 1, m.start()])
+    inizio = [0]
+    for r in righe: inizio.append(inizio[-1] + len(r.strip()) + 1)
+    out, d, i = [], 0, 0
+    while i < len(righe):
+        s = righe[i].strip()
+        if not s: out.append(''); i += 1; continue
+        # un tag aperto su più righe (attributi a capo): le righe dopo si allineano al primo attributo
+        gruppo = [righe[i]]
+        while re.search(r'<[a-zA-Z][^>]*$', re.sub(r'<!--.*?-->|<[^<>]*>', '', '\n'.join(g.strip() for g in gruppo))) and i + len(gruppo) < len(righe):
+            gruppo.append(righe[i + len(gruppo)])
+        tok = [(v, pos) for riga, ok, v, pos in conta if ok and i <= riga < i + len(gruppo)]
+        # le chiusure all'inizio della riga la riportano indietro
+        fine = inizio[i] + re.match(r'(?:\s*</[a-zA-Z][\w-]*\s*>)*', tt[inizio[i]:]).end()
+        lead = sum(1 for v, pos in tok if v < 0 and pos < fine)
+        ind = ' ' * (2 * max(0, d - lead))
+        out += _a_capo(ind, s, largo) if len(gruppo) == 1 else [ind + s]
+        if len(gruppo) > 1:
+            m = re.match(r'<[a-zA-Z][\w-]*\s+', s)
+            col = len(ind) + (len(m.group(0)) if m else 2)
+            base = len(gruppo[0]) - len(gruppo[0].lstrip())
+            for g in gruppo[1:]:
+                rel = len(g) - len(g.lstrip()) - base   # rientro scritto a mano più profondo (es. valori di srcset): resta
+                out.append(' ' * max(col, len(ind) + rel) + g.strip())
+        d = max(0, d + sum(v for v, _ in tok)); i += len(gruppo)
+    return '\n'.join(_allinea_commenti(out, '<!--'))
+
+
+def _rientra_css(t):
+    out, d, commento, dentro = [], 0, False, False
+    for r in t.split('\n'):
+        s = r.strip()
+        if commento:                        # dentro un commento su più righe: com'è
+            out.append(r); commento = '*/' not in r; continue
+        if not s: out.append(''); continue
+        nudo = re.sub(r'/\*.*?\*/|"[^"]*"|\'[^\']*\'', '', s).strip()
+        if '/*' in nudo: commento = True; nudo = nudo.split('/*')[0].strip()
+        ind = 2 * max(0, d - (1 if nudo.startswith('}') else 0))
+        if dentro and nudo and not nudo.startswith('}'):   # una dichiarazione che continua a capo
+            ind = max(ind + 2, len(r) - len(r.lstrip()))
+        out.append(' ' * ind + s)
+        d = max(0, d + nudo.count('{') - nudo.count('}'))
+        dentro = d > 0 and bool(nudo) and nudo[-1] not in ';{}'
+    return '\n'.join(_allinea_commenti(out, '/*'))
+
+
+def rientra(t, ling=None, largo=LARGO):
+    """Rientra il codice per livelli (2 spazi) e allinea i commenti in fondo alle righe; il testo semplice resta com'è."""
+    ling = ling or lingua(t)
+    t = t.strip('\n')
+    if ling == 'html': return _rientra_html(t, largo)
+    if ling == 'css': return _rientra_css(t)
+    return t
+
+
+# ---------------------------------------------------------------- codice con il suo risultato (kit.js, widget «vivo»)
+_VISIBILI = re.compile(r'<(?!/|!|(?:html|head|meta|link|title|script|style|base)\b)[a-zA-Z]', re.I)
+
+
+def si_vede(html):
+    """Il codice HTML disegna qualcosa nella pagina? (solo head, meta, link… no)"""
+    return bool(_VISIBILI.search(re.sub(r'<!--.*?-->', '', html, flags=re.S)))
+
+
+def vivo(codice, ling='html', html=None, css='', nome=None, resa=None):
+    """Codice e, accanto o sotto, il risultato vero nel browser (anteprima isolata dal sito, kit.js).
+    ling='html': si mostra l'HTML e si disegna quello (resa = HTML da disegnare al posto del codice, es. foto vere);
+    ling='css': si mostra il CSS applicato all'HTML `html` (che non si vede)."""
+    c = rientra(codice, ling)
+    a = lambda x: _html.escape(x, quote=True)
+    d = f' data-lingua="{ling}" data-codice="{a(c)}"'
+    if nome: d += f' data-nome="{a(nome)}"'
+    if resa: d += f' data-resa="{a(resa)}"'
+    if html: d += f' data-html="{a(html)}"'
+    if css: d += f' data-css="{a(css)}"'
+    id_ = 'v-' + hashlib.md5(c.encode()).hexdigest()[:8]
+    piano = evidenzia(c) if ling == 'html' else _html.escape(c, quote=False)
+    return f'  <div class="vivo" id="{id_}" data-widget="vivo"{d}><pre class="codice"><code>{piano}</code></pre></div>\n'

@@ -115,11 +115,13 @@
     frasi([['Tutti i pesci sanno volare', 0], ['Bolla è un pesce', 1], ['Bolla sa volare', 0]], { p: 2, f: 2 });
     frasi([['Tutti i gatti hanno quattro zampe', 1], ['Fido ha quattro zampe', 1], ['Fido è un gatto', 0]], { p: 4 });
     // il verdetto in basso
-    A.box(20, 232, 680, 46, 'nodo evid', { p: 1, f: 2 });
-    A.txt(360, 261, 'valido', 't-b', { p: 1, f: 1 });
-    A.txt(360, 261, 'valido (ma una premessa è falsa)', 't-b', { p: 2, f: 2 });
-    A.box(20, 232, 680, 46, 'nodo guasto', { p: 4 });
-    A.txt(360, 261, 'non valido', 't-e', { p: 4 });
+    // il verdetto in basso: «valido» e sotto se è anche corretto (premesse vere) o no
+    A.box(20, 228, 680, 62, 'nodo evid', { p: 1, f: 2 });
+    A.txt(360, 252, 'valido', 't-b', { p: 1, f: 2 });
+    A.txt(360, 276, 'le premesse sono vere: quindi è anche corretto', 't-n', { p: 1, f: 1 });
+    A.txt(360, 276, 'una premessa è falsa: quindi è valido ma non corretto', 't-n', { p: 2, f: 2 });
+    A.box(20, 228, 680, 62, 'nodo guasto', { p: 4 });
+    A.txt(360, 265, 'non valido', 't-e', { p: 4 });
   });
 
   /* ===================== 1.2 · una regola, due significati ===================== */

@@ -57,7 +57,8 @@
     <p>Nessun fantasma «pensa» né sa degli altri: quella che sembra una strategia nasce da quattro regole semplici.</p></div>
   <p class="domanda">Un programma decide se bloccare la vostra carta seguendo 200 regole scritte da esperti di frodi. È intelligenza artificiale?</p>
   <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · IA simbolica</h3>
-    <p>L’<b>IA simbolica</b> è l’approccio all’intelligenza artificiale che <b>rappresenta la conoscenza in modo esplicito, con simboli organizzati in fatti e regole</b>, e ne ricava conclusioni <b>applicando le regole ai fatti</b>. Un <b>simbolo</b> è un segno che sta per un oggetto, una proprietà o una relazione del mondo («Marco», «buio», «in casa»).</p>
+    <p>L’<b>IA simbolica</b> è l’approccio all’intelligenza artificiale che <b>rappresenta la conoscenza in modo esplicito, con simboli organizzati in fatti e regole</b>, e ne ricava conclusioni <b>applicando le regole ai fatti</b>.</p>
+    <p>Un <b>simbolo</b> è un segno che sta per un oggetto, una proprietà o una relazione del mondo («Marco», «buio», «in casa»).</p>
     <div class="parafrasi"><span>In altre parole</span><p>Sono le persone a scrivere ciò che la macchina sa, e la macchina lo usa come la casa smart. È detta anche <b>GOFAI</b> (<i>Good Old-Fashioned Artificial Intelligence</i>, «la buona vecchia IA»), perché è stato il primo modo di fare IA, dagli anni Cinquanta.</p></div></div>
   <p>L’altro grande approccio, quello delle reti neurali che imparano dagli esempi, lo metteremo a confronto più avanti nel modulo. Qui resta una domanda pratica: <b>in che lingua vanno scritti fatti e regole</b>, perché una macchina li possa usare?</p>
 
@@ -75,7 +76,8 @@
   </figure>
   <p>Una persona che riceve un ordine così sceglie quasi sempre il significato giusto senza accorgersi dell’altro, grazie al <b>contesto</b>: dove si trova, che cosa sta succedendo, che cosa vuole chi ha dato l’ordine. E nel dubbio può chiedere. Un programma no: esegue la regola in uno dei due modi e, se è quello sbagliato, la guardia colpisce le persone sbagliate.</p>
   <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Linguaggio naturale e ambiguità</h3>
-    <p>Un <b>linguaggio naturale</b> è una lingua storica, come l’italiano o l’inglese, che si è formata e si trasforma <b>spontaneamente nell’uso</b> di una comunità di parlanti, <b>senza regole stabilite in anticipo</b>. Una frase è <b>ambigua</b> quando <b>ammette più di un’interpretazione</b>.</p>
+    <p>Un <b>linguaggio naturale</b> è una lingua storica, come l’italiano o l’inglese, che si è formata e si trasforma <b>spontaneamente nell’uso</b> di una comunità di parlanti, <b>senza regole stabilite in anticipo</b>.</p>
+    <p>Una frase è <b>ambigua</b> quando <b>ammette più di un’interpretazione</b>.</p>
     <div class="parafrasi"><span>In altre parole</span><p>Nessuno ha progettato l’italiano, e le sue frasi spesso si possono capire in più modi. Le persone si capiscono lo stesso perché usano il <b>contesto</b> e il buon senso; <b>un computer non ha né l’uno né l’altro</b>: davanti a un’istruzione ambigua non può «capire che cosa si intendeva».</p></div></div>
   <p>Le ambiguità si nascondono anche nelle parole più piccole, proprio quelle che servono per scrivere le regole.</p>
   <div class="ese"><b>Esempio · Ambiguità nelle parole piccole</b><ul>
@@ -86,7 +88,8 @@
     <p>Le ritroveremo tutte nel modulo, una alla volta.</p></div>
   <h3 class="con-ic"><i data-ic="code" class="ic-20"></i>La soluzione: un linguaggio formale</h3>
   <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Linguaggio formale</h3>
-    <p>Un <b>linguaggio formale</b> è un linguaggio <b>artificiale</b> definito da un insieme di <b>simboli</b> e da <b>regole esplicite</b>: le regole di <b>sintassi</b> stabiliscono quali sequenze di simboli sono <b>formule ben formate</b>, quelle di <b>semantica</b> assegnano a ciascuna formula <b>un solo significato</b>. <b>Formalizzare</b> una frase significa <b>tradurla dal linguaggio naturale in una formula di un linguaggio formale</b>.</p>
+    <p>Un <b>linguaggio formale</b> è un linguaggio <b>artificiale</b> definito da un insieme di <b>simboli</b> e da <b>regole esplicite</b>: le regole di <b>sintassi</b> stabiliscono quali sequenze di simboli sono <b>formule ben formate</b>, quelle di <b>semantica</b> assegnano a ciascuna formula <b>un solo significato</b>.</p>
+    <p><b>Formalizzare</b> una frase significa <b>tradurla dal linguaggio naturale in una formula di un linguaggio formale</b>.</p>
     <div class="parafrasi"><span>In altre parole</span><p>Un linguaggio formale non nasce dall’uso, lo progetta qualcuno, e ogni frase scritta correttamente si capisce in un modo solo. Se la frase di partenza è ambigua, formalizzarla obbliga a <b>scegliere uno dei suoi significati</b>.</p></div></div>
   <p>I linguaggi di programmazione sono linguaggi formali: Python non accetta una riga «più o meno» giusta, e una riga che accetta fa sempre la stessa cosa. Le due riscritture della regola della guardia sono un primo passo verso la formalizzazione: ognuna sceglie uno dei due significati e scarta l’altro.</p>
   <div class="forma"><span>linguaggio naturale<small>ambiguo</small></span><span class="fr"><i>⟶</i>formalizzare</span><span class="out">linguaggio formale<small>un solo significato</small></span></div>
@@ -94,8 +97,7 @@
   <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Che cos’è la logica</h3>
     <p>La <b>logica</b> è la disciplina che studia le <b>condizioni di validità dei ragionamenti</b>: stabilisce in quali casi la verità di alcune affermazioni (le <i>proposizioni</i>, come diremo nel capitolo 2) <b>garantisce, per la sola forma, la verità di un’altra</b>. Per farlo scrive le affermazioni in un <b>linguaggio formale</b>.</p>
     <div class="parafrasi"><span>In altre parole</span><p>La logica non si chiede se una cosa è vera, ma se <b>segue con certezza</b> da ciò che si dà per vero, qualunque sia l’argomento e chiunque ragioni, una persona o una macchina.</p></div></div>
-  <p>È proprio il linguaggio che serve a un sistema di IA simbolica, e la logica gli serve a due cose. La prima è <b>rappresentare la conoscenza</b>: scrivere in modo preciso ciò che il sistema sa. L’insieme dei fatti e delle regole di un sistema, scritti in questo modo, è la sua <b>base di conoscenza</b>. La seconda è <b>ricavare conoscenza nuova</b> con l’<b>inferenza</b>, il passaggio da affermazioni date per vere a un’affermazione che ne segue. È ciò che fa la casa quando una regola scatta e aggiunge un fatto.</p>
-  <div class="forma"><span>base di conoscenza<small>fatti + regole</small></span><span class="fr"><i>⟶</i>inferenza</span><span class="out">fatti nuovi</span></div>
+  <p>È proprio il linguaggio che serve a un sistema di IA simbolica, e la logica gli serve a due cose. La prima è <b>rappresentare la conoscenza</b>: scrivere in modo preciso ciò che il sistema sa. L’insieme dei fatti e delle regole di un sistema, scritti in questo modo, è la sua <b>base di conoscenza</b>. La seconda è <b>ricavare conoscenza nuova</b> da quella che ha, come fa la casa quando una regola scatta e aggiunge un fatto.</p>
   <div class="box storia"><figure class="foto-lato testa dx"><a class="fonte" href="https://commons.wikimedia.org/wiki/File:Ludwig_Wittgenstein.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/a/ab/Ludwig_Wittgenstein.jpg" alt="Ludwig Wittgenstein" referrerpolicy="no-referrer"></a><figcaption class="foto-tit">Ludwig Wittgenstein</figcaption></figure><h3><i data-ic="history" class="ic-20"></i> Nella storia · Wittgenstein e la frase come immagine</h3>
     <p>Il filosofo austriaco Ludwig Wittgenstein (1889–1951), nel <i>Tractatus logico-philosophicus</i> (1921), sostenne che <b>una proposizione è un’immagine dei fatti</b>: funziona perché i suoi elementi stanno tra loro come le cose stanno nel mondo. L’idea gli venne leggendo di un processo a Parigi in cui un incidente stradale era stato ricostruito con automobiline e pupazzi: il modellino «diceva» come erano andate le cose perché ne ripeteva la disposizione. Una base di conoscenza fa lo stesso: è un’immagine del mondo fatta di simboli. Sua è la frase: «I limiti del mio linguaggio significano i limiti del mio mondo».</p></div>
   <p>Un passaggio di questo tipo, da ciò che si sa a ciò che ne segue, è un <b>ragionamento</b>. Prima di imparare il linguaggio della logica, guardiamo da vicino com’è fatto.</p>
@@ -105,9 +107,12 @@
   <section class="sez">
   <h2 id="p3"><span class="num">1.3</span>Ragionare: dalle premesse alla conclusione</h2>
   <p>Quando la regola 1 scatta, la casa parte da due informazioni, la regola e i fatti, e ne ricava una terza. È un piccolo ragionamento, con le stesse parti di qualunque ragionamento fatto da una persona.</p>
-  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Premesse, conclusione, argomento</h3>
-    <p>Un <b>argomento</b> (o ragionamento) è una <b>sequenza di affermazioni</b> in cui una, la <b>conclusione</b>, è <b>presentata come conseguenza</b> delle altre, le <b>premesse</b>. L’<b>inferenza</b> è il passaggio dalle premesse alla conclusione.</p>
-    <div class="parafrasi"><span>In altre parole</span><p>Le premesse sono ciò che si dà per vero, la conclusione è ciò che se ne ricava. In logica «argomento» non vuol dire «tema di cui si parla»: è un insieme di premesse con la conclusione che se ne ricava.</p></div></div>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Argomento e inferenza</h3>
+    <p>Un <b>argomento</b> (o <b>ragionamento</b>: in logica le due parole sono sinonimi) è una <b>sequenza di affermazioni</b> in cui una, la <b>conclusione</b>, è <b>presentata come conseguenza</b> delle altre, le <b>premesse</b>.</p>
+    <p>L’<b>inferenza</b> è il <b>passaggio</b> con cui, in un argomento, <b>dalle premesse si arriva alla conclusione</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>L’argomento è il ragionamento intero, premesse e conclusione messe insieme; l’inferenza è il suo «quindi», la freccia che porta dalle une all’altra. In logica «argomento» non vuol dire «tema di cui si parla».</p></div></div>
+  <p>In un sistema di IA simbolica le premesse sono i fatti e le regole della <b>base di conoscenza</b>, e ogni inferenza ne ricava un <b>fatto nuovo</b>.</p>
+  <div class="forma"><span>base di conoscenza<small>fatti + regole</small></span><span class="fr"><i>⟶</i>inferenza</span><span class="out">fatti nuovi</span></div>
   <p>In logica un argomento si scrive in colonna: premesse sopra, una riga, conclusione sotto. Il ragionamento della casa diventa:</p>
   <div class="argomento">
     <p>Se è sera e fuori è buio, allora serve la luce.</p>
@@ -160,6 +165,22 @@
   </section>
   <section class="sez">
   <h2 id="p4"><span class="num">1.4</span>Validità e verità</h2>
+  <h3 class="con-ic"><i data-ic="toggle-left" class="ic-20"></i>Vero o falso</h3>
+  <p>Per dire quando un ragionamento va storto bisogna prima stabilire che cosa vogliono dire «vero» e «falso».</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · La logica classica</h3>
+    <p>La <b>logica classica</b> è la logica fondata su tre principi:</p>
+    <ul>
+      <li><b>bivalenza</b>: i valori di verità sono <b>due soli</b>, vero e falso, e <b>ogni affermazione ne ha uno</b>;</li>
+      <li><b>non contraddizione</b>: un’affermazione e la sua negazione («non è vero che…») <b>non possono essere vere insieme</b>;</li>
+      <li><b>terzo escluso</b>: un’affermazione e la sua negazione <b>non possono essere false insieme</b>: non c’è una terza possibilità (in latino <i>tertium non datur</i>, «un terzo non è dato»).</li>
+    </ul>
+    <div class="parafrasi"><span>In altre parole</span><p>Non esistono il «quasi vero», il «dipende» o il «né vero né falso»: ogni affermazione ha un verdetto, uno solo. È la logica di tutto questo modulo. Le logiche che rinunciano a uno di questi principi si dicono <b>non classiche</b>: ne vedremo una, la logica <i>fuzzy</i>, nel capitolo 7.</p></div></div>
+  <p>I tre principi sembrano dire la stessa cosa, ma guardano due cose diverse. La <b>bivalenza</b> parla dei <b>valori</b>: quanti sono e che ogni affermazione ne ha uno. Gli altri due parlano di <b>un’affermazione e della sua negazione</b>, prese insieme: la non contraddizione esclude che siano <b>vere tutte e due</b>, il terzo escluso che siano <b>false tutte e due</b>. Messi insieme: <b>ne è vera esattamente una</b>.</p>
+  <div class="ese"><b>Esempio · I tre principi su «piove»</b><ul>
+      <li><b>Bivalenza</b>: «piove» è vera oppure falsa; non è vera «al 70%» e non resta senza valore.</li>
+      <li><b>Non contraddizione</b>: «piove» e «non piove» non sono vere tutte e due nello stesso momento.</li>
+      <li><b>Terzo escluso</b>: «piove» e «non piove» non sono false tutte e due nello stesso momento: non esiste un terzo caso che non sia né l’uno né l’altro.</li>
+    </ul></div>
   <h3 class="con-ic"><i data-ic="circle-x" class="ic-20"></i>Due modi di sbagliare</h3>
   <p>Un argomento può andare storto per due motivi molto diversi:</p>
   <ul>
@@ -171,21 +192,22 @@
   <p>La logica si occupa del secondo motivo: non controlla se le premesse sono vere, controlla <b>il passaggio</b> dalle premesse alla conclusione.</p>
   <h3 class="con-ic"><i data-ic="circle-check" class="ic-20"></i>La validità</h3>
   <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Valido e corretto</h3>
-    <p>Un argomento è <b>valido</b> quando <b>è impossibile che tutte le premesse siano vere e la conclusione falsa</b>. Un argomento è <b>corretto</b> (o fondato) quando <b>è valido e ha tutte le premesse vere</b>.</p>
+    <p>Un argomento è <b>valido</b> quando <b>è impossibile che tutte le premesse siano vere e la conclusione falsa</b>.</p>
+    <p>Un argomento è <b>corretto</b> (o fondato) quando <b>è valido e ha tutte le premesse vere</b>.</p>
     <div class="parafrasi"><span>In altre parole</span><p>In un argomento valido, se le premesse sono vere la conclusione lo è per forza. La validità non dice se le premesse sono vere: dice che cosa succede alla conclusione se lo sono. Solo un argomento corretto garantisce che la conclusione sia vera.</p></div></div>
-  <p>Per capire se un argomento è valido si guarda la sua <b>forma logica</b>: la struttura che resta quando ai termini specifici si sostituiscono delle lettere e rimangono solo le <b>parole logiche</b>, come «tutti», «non», «e», «o», «se… allora». Per esempio «Tutti gli A sono B; x è un A; quindi x è un B». Qualunque cosa si metta al posto di A, B e x, se le premesse sono vere lo è per forza anche la conclusione: è uno «stampo» valido.</p>
   <p class="domanda">Tutti i pesci sanno volare. Bolla è un pesce. Quindi Bolla sa volare. Il ragionamento è corretto?</p>
   <figure>
     <div class="tela passi-anim" id="f-stampo" data-titolo="Lo stampo del ragionamento" data-inizio="Uno stampo: la forma di un ragionamento, con caselle vuote al posto delle parole.">
       <svg viewBox="0 0 720 300" role="img" aria-label="A sinistra lo stampo di un ragionamento con le lettere A, B e x, a destra le frasi che lo riempiono. Con lo stampo «Tutti gli A sono B, x è un A, quindi x è un B» il ragionamento è valido anche quando una premessa è falsa; scambiando A e B lo stampo non è più valido: premesse vere e conclusione falsa."></svg>
       <ol class="passi-testo">
-        <li>Riempiamo lo stampo: premesse vere, conclusione vera. Il ragionamento è valido.</li>
-        <li>Stesso stampo, altre parole: una premessa è falsa e anche la conclusione. Ma se le premesse fossero vere, la conclusione lo sarebbe per forza: è ancora valido.</li>
+        <li>Riempiamo lo stampo: premesse vere, conclusione vera. Il ragionamento è valido e, dato che le premesse sono vere, anche corretto.</li>
+        <li>Stesso stampo, altre parole: una premessa è falsa e anche la conclusione. Ma se le premesse fossero vere, la conclusione lo sarebbe per forza: è ancora valido, ma non è corretto.</li>
         <li>Cambiamo stampo: nella seconda riga e nella conclusione A e B si scambiano di posto.</li>
         <li>Premesse tutte vere, eppure la conclusione è falsa: questo stampo non garantisce niente. Non è valido.</li>
       </ol>
     </div>
   </figure>
+  <p>Lo stampo dell’animazione ha un nome: è la <b>forma logica</b> dell’argomento, la struttura che resta quando ai termini specifici si sostituiscono delle lettere e rimangono solo le <b>parole logiche</b>, come «tutti», «non», «e», «o», «se… allora». «Tutti gli A sono B; x è un A; quindi x è un B» è una forma valida: qualunque cosa si metta al posto di A, B e x, se le premesse sono vere lo è per forza anche la conclusione.</p>
   <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Conta la forma</h3>
     <p><b>La validità dipende dalla forma logica dell’argomento, non dal suo contenuto</b>: se una forma è valida, è valido ogni argomento che ha quella forma. Per controllarla non serve sapere niente di uomini, pesci o gatti: per questo <b>la può controllare anche una macchina</b>, che delle cose del mondo non sa nulla.</p></div>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
@@ -197,6 +219,7 @@
       <li>Il <b>linguaggio naturale</b> è <b>ambiguo</b>: una frase può ammettere più interpretazioni, e le persone scelgono quella giusta grazie al contesto, che il computer non ha. In un <b>linguaggio formale</b> regole esplicite di <b>sintassi</b> e di <b>semantica</b> danno a ogni formula ben formata un solo significato; <b>formalizzare</b> è tradurre una frase in una formula.</li>
       <li>La <b>logica</b> studia le <b>condizioni di validità dei ragionamenti</b> e usa un linguaggio formale. Serve a <b>rappresentare la conoscenza</b> (la <b>base di conoscenza</b>) e a ricavarne di nuova con l’<b>inferenza</b>.</li>
       <li>Un <b>argomento</b> è una sequenza di affermazioni in cui la <b>conclusione</b> è presentata come conseguenza delle <b>premesse</b>; l’<b>inferenza</b> è il passaggio dalle une all’altra.</li>
+      <li>La <b>logica classica</b>, la logica di tutto il modulo, si fonda su tre principi: <b>bivalenza</b> (due soli valori di verità, vero e falso, e ogni affermazione ne ha uno), <b>non contraddizione</b> (un’affermazione e la sua negazione non sono mai vere insieme) e <b>terzo escluso</b> (non sono mai false insieme): tra un’affermazione e la sua negazione ne è vera esattamente una.</li>
       <li>Un argomento è <b>valido</b> se è impossibile che le premesse siano vere e la conclusione falsa; è <b>corretto</b> se è valido e ha le premesse vere. La validità dipende dalla <b>forma logica</b>, non dal contenuto.</li>
     </ul></div>
   </section>

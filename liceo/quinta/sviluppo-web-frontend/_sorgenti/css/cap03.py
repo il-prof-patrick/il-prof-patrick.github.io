@@ -10,7 +10,7 @@ P.sez('3.1', 'Tipo, classe, id, universale', ic='crosshair',
       R='Tipo, classe, id e universale scelgono per tag, per class, per id unico o tutti; punto e cancelletto fanno parte del selettore.')
 P.p('Il selettore `h1` del tema precedente prende **tutti** i titoli di primo livello. Ma spesso vogliamo colorare solo alcuni elementi: tre avvisi tra trenta paragrafi, una sola immagine in tutta la pagina. Per questo esistono quattro selettori di base, che scelgono gli elementi in modi diversi.',
     'Il **selettore di tipo** sceglie gli elementi per nome del tag: `p` prende tutti i paragrafi. Il **selettore di classe** sceglie gli elementi che hanno quella classe nell’attributo `class`: `.nota` prende tutti gli elementi con `class="nota"`, **qualunque sia il tag**. Il **selettore di id** sceglie l’elemento con quell’`id`: `#robot` prende l’elemento con `id="robot"`. Infine il **selettore universale** `*` prende **tutti gli elementi**.')
-P.css('p      { line-height: 1.5; }        /* tutti i paragrafi */\n.nota  { color: gray; }             /* class="nota" */\n#robot { color: crimson; }          /* id="robot" */\n*      { box-sizing: border-box; }  /* tutti gli elementi */')
+P.css('p      { line-height: 1.5; }        /* tutti i paragrafi */\n.nota  { color: gray; }             /* class="nota" */\n#robot { color: crimson; }          /* id="robot" */\n*      { box-sizing: border-box; }  /* tutti gli elementi */', prova='<h1 id="robot">Robot Mk II</h1>\n<p>Il club si ritrova il venerdì in laboratorio.</p>\n<p class="nota">Porta il portatile carico.</p>')
 P.p('Il **punto** e il **cancelletto** fanno parte del selettore, non del nome: nell’HTML si scrive `class="nota"`, nel CSS `.nota`.')
 P.forma('HTML|`class="nota"` · `id="robot"`', 'nel CSS', 'selettore|`.nota` · `#robot`')
 P.p('Classi e id si comportano però in modo diverso. Un elemento può avere **più classi**, separate da spazi (`class="card big"`), e una classe si può dare a **tutti gli elementi che si vuole**. L’`id` invece è **unico**: nella pagina non ci possono essere due elementi con lo stesso id.',
@@ -58,7 +58,7 @@ P.tab([['Selettore', 'Significato', 'Esempio'],
        ['`[attr~="v"]`', 'v è una delle **parole** del valore', '`[class~="big"]`']],
       'I selettori di attributo')
 P.p('Dopo il valore si può aggiungere una `i` per **ignorare maiuscole e minuscole**: `a[href$=".pdf" i]` prende anche un link a `PROGRAMMA.PDF`.')
-P.css('a[href^="https"]    { color: #0a6f66; }   /* link esterni */\na[href$=".pdf"]     { font-weight: bold; } /* link ai PDF */\ninput[type="email"] { border-color: #0a6f66; }')
+P.css('a[href^="https"]    { color: #0a6f66; }   /* link esterni */\na[href$=".pdf"]     { font-weight: bold; } /* link ai PDF */\ninput[type="email"] { border-color: #0a6f66; }', prova='<p><a href="https://arduino.cc">Sito di Arduino</a> · <a href="regolamento.pdf">Regolamento</a> · <a href="soci.html">Soci</a></p>\n<p><input type="email" placeholder="La tua e-mail" style="border:2px solid #9aa8b6;padding:4px"></p>')
 P.widget('w3_cacc_attr', 'Selettori di attributo nella pagina campione')
 P.err('«`[href=".pdf"]` prende i link ai PDF.»',
       '`=` vuole il valore **esatto**: prenderebbe solo un link con `href=".pdf"`. Per «finisce con» serve `$=`: `a[href$=".pdf"]`.')
@@ -98,7 +98,7 @@ P.widget('w3_pseudoel', 'I pseudo-elementi uno alla volta')
 P.p('La forma con un solo due punti (`:before`) è un’eredità del CSS 2 e funziona ancora, ma la regola è: **due due punti** per i pseudo-elementi, **un due punti** per le pseudo-classi.',
     'Il contenuto generato serve a **decorare**: non si può selezionare né copiare e non tutti gli screen reader lo leggono. **Un’informazione importante va nell’HTML.**')
 P.es('Un’etichetta «NUOVO» accanto ai corsi appena aggiunti: è una decorazione, quindi può nascere da `::after`.')
-P.css('.nuovo::after {\n  content: "NUOVO";\n  background: crimson;\n  color: white;\n  font-size: 0.7em;\n  padding: 2px 6px;\n  margin-left: 6px;\n}', aula='Un’etichetta generata')
+P.css('.nuovo::after {\n  content: "NUOVO";\n  background: crimson;\n  color: white;\n  font-size: 0.7em;\n  padding: 2px 6px;\n  margin-left: 6px;\n}', aula='Un’etichetta generata', prova='<p class="nuovo">Corso di stampa 3D</p>\n<p>Corso di Arduino</p>')
 P.err('«`::before` mette l’icona anche senza `content`.»',
       'Senza la proprietà `content` il pseudo-elemento **non viene creato** e non appare nulla, qualunque altra proprietà gli si dia.')
 

@@ -20,12 +20,17 @@
   <h2 id="p1"><span class="num">3.1</span>Il testo</h2>
   <h3>Titoli</h3>
   <p>I <b>titoli</b> vanno da <code>&lt;h1&gt;</code> a <code>&lt;h6&gt;</code> (<i>heading</i>): <code>h1</code> è il titolo principale, <code>h2</code> i titoli delle sezioni, <code>h3</code> le sottosezioni, e così via. <b>I titoli descrivono la struttura del documento, come l’indice di un libro</b>, non la grandezza del testo: se un titolo è troppo grande, si cambia con il CSS, non scegliendo un livello diverso.</p>
-  <pre class="codice"><code><span class="k">&lt;h1</span><span class="k">&gt;</span>Le mie ricette<span class="k">&lt;/h1</span><span class="k">&gt;</span>
+  <div class="vivo" id="v-dd41a7d1" data-widget="vivo" data-lingua="html" data-codice="&lt;h1&gt;Le mie ricette&lt;/h1&gt;
+&lt;h2&gt;Primi piatti&lt;/h2&gt;
+&lt;h3&gt;Pasta alla carbonara&lt;/h3&gt;
+&lt;h3&gt;Risotto ai funghi&lt;/h3&gt;
+&lt;h2&gt;Dolci&lt;/h2&gt;
+&lt;h3&gt;Tiramisù&lt;/h3&gt;"><pre class="codice"><code><span class="k">&lt;h1</span><span class="k">&gt;</span>Le mie ricette<span class="k">&lt;/h1</span><span class="k">&gt;</span>
 <span class="k">&lt;h2</span><span class="k">&gt;</span>Primi piatti<span class="k">&lt;/h2</span><span class="k">&gt;</span>
 <span class="k">&lt;h3</span><span class="k">&gt;</span>Pasta alla carbonara<span class="k">&lt;/h3</span><span class="k">&gt;</span>
 <span class="k">&lt;h3</span><span class="k">&gt;</span>Risotto ai funghi<span class="k">&lt;/h3</span><span class="k">&gt;</span>
 <span class="k">&lt;h2</span><span class="k">&gt;</span>Dolci<span class="k">&lt;/h2</span><span class="k">&gt;</span>
-<span class="k">&lt;h3</span><span class="k">&gt;</span>Tiramisù<span class="k">&lt;/h3</span><span class="k">&gt;</span></code></pre>
+<span class="k">&lt;h3</span><span class="k">&gt;</span>Tiramisù<span class="k">&lt;/h3</span><span class="k">&gt;</span></code></pre></div>
   <p>Regole: <b>un solo <code>h1</code> per pagina</b> (l’argomento della pagina), e <b>non si saltano livelli</b> (dopo un <code>h2</code> viene un <code>h3</code>, non un <code>h5</code>). <b>Gli utenti degli screen reader navigano saltando da un titolo all’altro</b>, e anche Google usa i titoli per capire di che cosa parla la pagina.</p>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«Uso <code>&lt;h4&gt;</code> perché <code>&lt;h1&gt;</code> è troppo grande.»</p>
@@ -34,10 +39,13 @@
   <p>Il <b>paragrafo</b> si scrive con <code>&lt;p&gt;</code>. <code>&lt;br&gt;</code> va <b>a capo dentro lo stesso paragrafo</b> (indirizzi, poesie); <code>&lt;hr&gt;</code> indica un <b>cambio di argomento</b> e appare come una linea orizzontale.</p>
   <h3>Gli spazi bianchi si riducono a uno</h3>
   <p><b>Il browser riduce ogni sequenza di spazi, tabulazioni e a capo a un solo spazio.</b> Andare a capo nel codice non manda a capo il testo, e dieci spazi diventano uno. Così si può indentare il codice liberamente senza cambiare l’aspetto della pagina.</p>
-  <pre class="codice"><code><span class="k">&lt;p</span><span class="k">&gt;</span>Questa frase
-è scritta
-su tre righe.<span class="k">&lt;/p</span><span class="k">&gt;</span>
-<span class="c">&lt;!-- nel browser: "Questa frase è scritta su tre righe." --&gt;</span></code></pre>
+  <div class="vivo" id="v-49813221" data-widget="vivo" data-lingua="html" data-codice="&lt;p&gt;Questa frase
+  è scritta
+  su tre righe.&lt;/p&gt;
+&lt;!-- nel browser: &quot;Questa frase è scritta su tre righe.&quot; --&gt;"><pre class="codice"><code><span class="k">&lt;p</span><span class="k">&gt;</span>Questa frase
+  è scritta
+  su tre righe.<span class="k">&lt;/p</span><span class="k">&gt;</span>
+<span class="c">&lt;!-- nel browser: "Questa frase è scritta su tre righe." --&gt;</span></code></pre></div>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«Per staccare i paragrafi ho messo cinque <code>&lt;br&gt;</code> di fila.»</p>
     <p class="err-si">Lo spazio tra i blocchi <b>si regola con il CSS</b> (<code>margin</code>), non con i <code>&lt;br&gt;</code>. I <code>&lt;br&gt;</code> vanno usati solo dove l’a capo fa parte del contenuto (un indirizzo, i versi di una poesia).</p></div>
@@ -91,29 +99,47 @@ su tre righe.<span class="k">&lt;/p</span><span class="k">&gt;</span>
       <tr><td>Elenco numerato (ordinato)</td><td><code>&lt;ol&gt;</code> (<i>ordered list</i>) + <code>&lt;li&gt;</code></td><td>L’ordine conta: passaggi di una ricetta, classifica, istruzioni</td></tr>
       <tr><td>Elenco di definizioni</td><td><code>&lt;dl&gt;</code> (<i>description list</i>) + <code>&lt;dt&gt;</code> termine + <code>&lt;dd&gt;</code> descrizione</td><td>Glossari, coppie nome–valore (scheda tecnica)</td></tr>
     </tbody></table></div>
-  <pre class="codice"><code><span class="k">&lt;ol</span><span class="k">&gt;</span>
-<span class="k">&lt;li</span><span class="k">&gt;</span>Cuocere la pasta.<span class="k">&lt;/li</span><span class="k">&gt;</span>
-<span class="k">&lt;li</span><span class="k">&gt;</span>Rosolare il guanciale.<span class="k">&lt;/li</span><span class="k">&gt;</span>
-<span class="k">&lt;li</span><span class="k">&gt;</span>Mescolare uova e pecorino.<span class="k">&lt;/li</span><span class="k">&gt;</span>
+  <div class="vivo" id="v-2cd1d4c7" data-widget="vivo" data-lingua="html" data-codice="&lt;ol&gt;
+  &lt;li&gt;Cuocere la pasta.&lt;/li&gt;
+  &lt;li&gt;Rosolare il guanciale.&lt;/li&gt;
+  &lt;li&gt;Mescolare uova e pecorino.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;dl&gt;
+  &lt;dt&gt;HTML&lt;/dt&gt;
+  &lt;dd&gt;Linguaggio di markup per la struttura delle pagine.&lt;/dd&gt;
+  &lt;dt&gt;CSS&lt;/dt&gt;
+  &lt;dd&gt;Linguaggio per l’aspetto delle pagine.&lt;/dd&gt;
+&lt;/dl&gt;"><pre class="codice"><code><span class="k">&lt;ol</span><span class="k">&gt;</span>
+  <span class="k">&lt;li</span><span class="k">&gt;</span>Cuocere la pasta.<span class="k">&lt;/li</span><span class="k">&gt;</span>
+  <span class="k">&lt;li</span><span class="k">&gt;</span>Rosolare il guanciale.<span class="k">&lt;/li</span><span class="k">&gt;</span>
+  <span class="k">&lt;li</span><span class="k">&gt;</span>Mescolare uova e pecorino.<span class="k">&lt;/li</span><span class="k">&gt;</span>
 <span class="k">&lt;/ol</span><span class="k">&gt;</span>
 <span class="k">&lt;dl</span><span class="k">&gt;</span>
-<span class="k">&lt;dt</span><span class="k">&gt;</span>HTML<span class="k">&lt;/dt</span><span class="k">&gt;</span>
-<span class="k">&lt;dd</span><span class="k">&gt;</span>Linguaggio di markup per la struttura delle pagine.<span class="k">&lt;/dd</span><span class="k">&gt;</span>
-<span class="k">&lt;dt</span><span class="k">&gt;</span>CSS<span class="k">&lt;/dt</span><span class="k">&gt;</span>
-<span class="k">&lt;dd</span><span class="k">&gt;</span>Linguaggio per l’aspetto delle pagine.<span class="k">&lt;/dd</span><span class="k">&gt;</span>
-<span class="k">&lt;/dl</span><span class="k">&gt;</span></code></pre>
+  <span class="k">&lt;dt</span><span class="k">&gt;</span>HTML<span class="k">&lt;/dt</span><span class="k">&gt;</span>
+  <span class="k">&lt;dd</span><span class="k">&gt;</span>Linguaggio di markup per la struttura delle pagine.<span class="k">&lt;/dd</span><span class="k">&gt;</span>
+  <span class="k">&lt;dt</span><span class="k">&gt;</span>CSS<span class="k">&lt;/dt</span><span class="k">&gt;</span>
+  <span class="k">&lt;dd</span><span class="k">&gt;</span>Linguaggio per l’aspetto delle pagine.<span class="k">&lt;/dd</span><span class="k">&gt;</span>
+<span class="k">&lt;/dl</span><span class="k">&gt;</span></code></pre></div>
   <p>Attributi utili di <code>&lt;ol&gt;</code>: <code>start="5"</code> fa iniziare la numerazione da 5, reversed la fa scendere (classifiche dal decimo al primo), <code>type</code> cambia lo stile (a, A, i, I per lettere e numeri romani). <b>Lo stile dei puntini e dei numeri si cambia però di solito con il CSS</b> (<code>list-style</code>).</p>
   <h3>Elenchi annidati</h3>
   <p>Un elenco può contenere un altro elenco, <b>ma il sottoelenco va dentro un <code>&lt;li&gt;</code></b>, non direttamente dentro <code>&lt;ul&gt;</code>: <b><code>ul</code> e <code>ol</code> possono avere come figli solo elementi li</b>.</p>
-  <pre class="codice"><code><span class="k">&lt;ul</span><span class="k">&gt;</span>
-<span class="k">&lt;li</span><span class="k">&gt;</span>Frontend
-<span class="k">&lt;ul</span><span class="k">&gt;</span>
-<span class="k">&lt;li</span><span class="k">&gt;</span>HTML<span class="k">&lt;/li</span><span class="k">&gt;</span>
-<span class="k">&lt;li</span><span class="k">&gt;</span>CSS<span class="k">&lt;/li</span><span class="k">&gt;</span>
-<span class="k">&lt;/ul</span><span class="k">&gt;</span>
-<span class="k">&lt;/li</span><span class="k">&gt;</span>
-<span class="k">&lt;li</span><span class="k">&gt;</span>Backend<span class="k">&lt;/li</span><span class="k">&gt;</span>
-<span class="k">&lt;/ul</span><span class="k">&gt;</span></code></pre>
+  <div class="vivo" id="v-c0afff6c" data-widget="vivo" data-lingua="html" data-codice="&lt;ul&gt;
+  &lt;li&gt;Frontend
+    &lt;ul&gt;
+      &lt;li&gt;HTML&lt;/li&gt;
+      &lt;li&gt;CSS&lt;/li&gt;
+    &lt;/ul&gt;
+  &lt;/li&gt;
+  &lt;li&gt;Backend&lt;/li&gt;
+&lt;/ul&gt;"><pre class="codice"><code><span class="k">&lt;ul</span><span class="k">&gt;</span>
+  <span class="k">&lt;li</span><span class="k">&gt;</span>Frontend
+    <span class="k">&lt;ul</span><span class="k">&gt;</span>
+      <span class="k">&lt;li</span><span class="k">&gt;</span>HTML<span class="k">&lt;/li</span><span class="k">&gt;</span>
+      <span class="k">&lt;li</span><span class="k">&gt;</span>CSS<span class="k">&lt;/li</span><span class="k">&gt;</span>
+    <span class="k">&lt;/ul</span><span class="k">&gt;</span>
+  <span class="k">&lt;/li</span><span class="k">&gt;</span>
+  <span class="k">&lt;li</span><span class="k">&gt;</span>Backend<span class="k">&lt;/li</span><span class="k">&gt;</span>
+<span class="k">&lt;/ul</span><span class="k">&gt;</span></code></pre></div>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«Ho messo il sottoelenco tra un <code>&lt;/li&gt;</code> e il successivo <code>&lt;li&gt;</code>.»</p>
     <p class="err-si">Dentro <code>ul</code> e <code>ol</code> ci possono essere <b>solo elementi li</b>. Il sottoelenco va <b>dentro</b> la voce a cui appartiene, prima del suo <code>&lt;/li&gt;</code>.</p></div>
@@ -126,7 +152,7 @@ su tre righe.<span class="k">&lt;/p</span><span class="k">&gt;</span>
   <section class="sez">
   <h2 id="p3"><span class="num">3.3</span>Collegamenti</h2>
   <p>I <span class="termine">collegamenti</span> (<i>link</i>, o <b>ipertesto</b>) sono l’idea che ha dato il nome all’HTML (<i>HyperText</i>): <b>permettono di saltare da un documento a un altro</b>. Si scrivono con l’elemento <code>&lt;a&gt;</code> (<i>anchor</i>, ancora) e l’attributo <code>href</code> (<i>hypertext reference</i>), che contiene l’indirizzo di destinazione. Il contenuto di a è la parte cliccabile.</p>
-  <pre class="codice"><code><span class="k">&lt;a</span> <span class="a">href</span>=<span class="s">"https://it.wikipedia.org/wiki/World_Wide_Web"</span><span class="k">&gt;</span>La voce di Wikipedia sul Web<span class="k">&lt;/a</span><span class="k">&gt;</span></code></pre>
+  <div class="vivo" id="v-302bfe92" data-widget="vivo" data-lingua="html" data-codice="&lt;a href=&quot;https://it.wikipedia.org/wiki/World_Wide_Web&quot;&gt;La voce di Wikipedia sul Web&lt;/a&gt;"><pre class="codice"><code><span class="k">&lt;a</span> <span class="a">href</span>=<span class="s">"https://it.wikipedia.org/wiki/World_Wide_Web"</span><span class="k">&gt;</span>La voce di Wikipedia sul Web<span class="k">&lt;/a</span><span class="k">&gt;</span></code></pre></div>
   <p><b>Il testo del link deve dire dove porta.</b> “Clicca qui” o “qui” non dicono niente fuori dal contesto: chi usa uno screen reader spesso si fa leggere solo l’elenco dei link della pagina, e anche Google usa quel testo per capire di che cosa parla la pagina di destinazione.</p>
   <h3>Percorsi assoluti e relativi</h3>
   <p>Un <span class="termine">percorso assoluto</span> (URL assoluto) <b>contiene l’indirizzo completo</b>, a partire dal protocollo: https://www.scuola.it/<code>corsi/index.html</code>. Si usa <b>per i link verso altri siti</b>.</p>
@@ -159,11 +185,15 @@ su tre righe.<span class="k">&lt;/p</span><span class="k">&gt;</span>
     <p class="err-si">Il percorso relativo si calcola <b>a partire dalla cartella della pagina che contiene il link</b>, non dalla cartella principale del sito. Se la pagina è già nella cartella principale, ../ esce dal sito.</p></div>
   <h3>Ancore: link a un punto della pagina</h3>
   <p>Se <code>href</code> contiene # seguito da un <b><code>id</code></b>, il link porta <b>al punto della pagina con quell’<code>id</code></b>. Così si fanno gli indici in cima alle pagine lunghe e i pulsanti “torna su”. Si può anche andare a un punto di un’altra pagina: <code>regolamento.html</code>#orari.</p>
-  <pre class="codice"><code><span class="k">&lt;a</span> <span class="a">href</span>=<span class="s">"#ingredienti"</span><span class="k">&gt;</span>Vai agli ingredienti<span class="k">&lt;/a</span><span class="k">&gt;</span>
+  <div class="vivo" id="v-1f408eb3" data-widget="vivo" data-lingua="html" data-codice="&lt;a href=&quot;#ingredienti&quot;&gt;Vai agli ingredienti&lt;/a&gt;
+…
+&lt;h2 id=&quot;ingredienti&quot;&gt;Ingredienti&lt;/h2&gt;
+…
+&lt;a href=&quot;#&quot;&gt;Torna su&lt;/a&gt;"><pre class="codice"><code><span class="k">&lt;a</span> <span class="a">href</span>=<span class="s">"#ingredienti"</span><span class="k">&gt;</span>Vai agli ingredienti<span class="k">&lt;/a</span><span class="k">&gt;</span>
 …
 <span class="k">&lt;h2</span> <span class="a">id</span>=<span class="s">"ingredienti"</span><span class="k">&gt;</span>Ingredienti<span class="k">&lt;/h2</span><span class="k">&gt;</span>
 …
-<span class="k">&lt;a</span> <span class="a">href</span>=<span class="s">"#"</span><span class="k">&gt;</span>Torna su<span class="k">&lt;/a</span><span class="k">&gt;</span></code></pre>
+<span class="k">&lt;a</span> <span class="a">href</span>=<span class="s">"#"</span><span class="k">&gt;</span>Torna su<span class="k">&lt;/a</span><span class="k">&gt;</span></code></pre></div>
   <h3>Altri attributi e link speciali</h3>
   <div class="tab"><table>
     <thead><tr><th>Codice</th><th>Che cosa fa</th></tr></thead>
@@ -181,7 +211,11 @@ su tre righe.<span class="k">&lt;/p</span><span class="k">&gt;</span>
   <section class="sez">
   <h2 id="p4"><span class="num">3.4</span>Immagini</h2>
   <p>Le immagini si inseriscono con l’elemento vuoto <code>&lt;img&gt;</code>. <b>L’immagine non sta dentro il file HTML: è un file separato che il browser chiede al server</b> (1.2). Il tag dice soltanto dove trovarla e come descriverla.</p>
-  <pre class="codice"><code><span class="k">&lt;img</span> <span class="a">src</span>=<span class="s">"img/tiramisu.jpg"</span> <span class="a">alt</span>=<span class="s">"Fetta di tiramisù con cacao in polvere su un piattino bianco"</span> <span class="a">width</span>=<span class="s">"800"</span> <span class="a">height</span>=<span class="s">"600"</span><span class="k">&gt;</span></code></pre>
+  <div class="vivo" id="v-30742ff9" data-widget="vivo" data-lingua="html" data-codice="&lt;img src=&quot;img/tiramisu.jpg&quot;
+     alt=&quot;Fetta di tiramisù con cacao in polvere su un piattino bianco&quot;
+     width=&quot;800&quot; height=&quot;600&quot;&gt;" data-resa="&lt;img src=&quot;https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Tiramisu_-_Raffaele_Diomede.jpg/500px-Tiramisu_-_Raffaele_Diomede.jpg&quot; alt=&quot;Fetta di tiramisù con cacao in polvere su un piattino bianco&quot; width=&quot;800&quot; height=&quot;600&quot;&gt;"><pre class="codice"><code><span class="k">&lt;img</span> <span class="a">src</span>=<span class="s">"img/tiramisu.jpg"</span>
+     <span class="a">alt</span>=<span class="s">"Fetta di tiramisù con cacao in polvere su un piattino bianco"</span>
+     <span class="a">width</span>=<span class="s">"800"</span> <span class="a">height</span>=<span class="s">"600"</span><span class="k">&gt;</span></code></pre></div>
   <div class="tab"><table>
     <thead><tr><th>Attributo</th><th>A che cosa serve</th></tr></thead>
     <tbody>
@@ -222,10 +256,18 @@ su tre righe.<span class="k">&lt;/p</span><span class="k">&gt;</span>
     <p><b>Esempio svolto.</b> Una galleria di 20 foto da 4 MB pesa 80 MB: con una connessione mobile da 20 Mbps (circa 2,5 MB/s) servono più di 30 secondi solo per le immagini, e si consuma il traffico dati dell’utente. Ridimensionate a 1200 pixel e salvate in WebP a circa 200 KB, le stesse foto pesano 4 MB in tutto: meno di 2 secondi.</p></div>
   <h3>figure e figcaption</h3>
   <p>Quando un’immagine ha una <b>didascalia</b>, si racchiudono immagine e didascalia in <code>&lt;figure&gt;</code>, e la didascalia va in <code>&lt;figcaption&gt;</code>: <b>così il browser e gli screen reader sanno che quella didascalia si riferisce a quell’immagine</b>. figure si usa anche per grafici, schemi, porzioni di codice.</p>
-  <pre class="codice"><code><span class="k">&lt;figure</span><span class="k">&gt;</span>
-<span class="k">&lt;img</span> <span class="a">src</span>=<span class="s">"img/server-cern.jpg"</span> <span class="a">alt</span>=<span class="s">"Computer NeXT con un’etichetta scritta a mano sul case"</span><span class="k">&gt;</span>
-<span class="k">&lt;figcaption</span><span class="k">&gt;</span>Il primo web server della storia, al CERN (1990).<span class="k">&lt;/figcaption</span><span class="k">&gt;</span>
-<span class="k">&lt;/figure</span><span class="k">&gt;</span></code></pre>
+  <div class="vivo" id="v-1c03db69" data-widget="vivo" data-lingua="html" data-codice="&lt;figure&gt;
+  &lt;img src=&quot;img/server-cern.jpg&quot;
+       alt=&quot;Computer NeXT con un’etichetta scritta a mano sul case&quot;&gt;
+  &lt;figcaption&gt;Il primo web server della storia, al CERN (1990).&lt;/figcaption&gt;
+&lt;/figure&gt;" data-resa="&lt;figure&gt;
+&lt;img src=&quot;https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/First_Web_Server.jpg/500px-First_Web_Server.jpg&quot; alt=&quot;Computer NeXT con un’etichetta scritta a mano sul case&quot;&gt;
+&lt;figcaption&gt;Il primo web server della storia, al CERN (1990).&lt;/figcaption&gt;
+&lt;/figure&gt;"><pre class="codice"><code><span class="k">&lt;figure</span><span class="k">&gt;</span>
+  <span class="k">&lt;img</span> <span class="a">src</span>=<span class="s">"img/server-cern.jpg"</span>
+       <span class="a">alt</span>=<span class="s">"Computer NeXT con un’etichetta scritta a mano sul case"</span><span class="k">&gt;</span>
+  <span class="k">&lt;figcaption</span><span class="k">&gt;</span>Il primo web server della storia, al CERN (1990).<span class="k">&lt;/figcaption</span><span class="k">&gt;</span>
+<span class="k">&lt;/figure</span><span class="k">&gt;</span></code></pre></div>
   <p><code>alt</code> e didascalia hanno compiti diversi: <b><code>alt</code> sostituisce l’immagine</b> per chi non la vede, <b>la didascalia la commenta</b> per tutti.</p>
   <h3>La favicon</h3>
   <p>La <span class="termine">favicon</span> è <b>l’iconcina che compare nella scheda del browser e nei preferiti</b>. Si collega nel <code>head</code>: <code>&lt;link rel="icon" href="img/favicon.svg"&gt;</code>. Può essere un file .ico, .png (32×32 pixel) o .svg.</p>
@@ -235,28 +277,49 @@ su tre righe.<span class="k">&lt;/p</span><span class="k">&gt;</span>
   <section class="sez">
   <h2 id="p5"><span class="num">3.5</span>Tabelle</h2>
   <p>Una <b>tabella</b> organizza <b>dati in righe e colonne</b>, quando ogni dato ha senso solo incrociando la sua riga con la sua colonna: un orario, una classifica, i risultati di un esperimento. <b>In HTML la tabella si costruisce riga per riga</b>: <code>&lt;table&gt;</code> contiene le righe <code>&lt;tr&gt;</code> (<i><code>table</code> row</i>), e ogni riga contiene le celle <code>&lt;td&gt;</code> (<i><code>table</code> data</i>) o le celle di intestazione <code>&lt;th&gt;</code> (<i><code>table</code> <code>header</code></i>).</p>
-  <pre class="codice"><code><span class="k">&lt;table</span><span class="k">&gt;</span>
-<span class="k">&lt;caption</span><span class="k">&gt;</span>Orario del lunedì<span class="k">&lt;/caption</span><span class="k">&gt;</span>
-<span class="k">&lt;thead</span><span class="k">&gt;</span>
-<span class="k">&lt;tr</span><span class="k">&gt;</span>
-<span class="k">&lt;th</span> <span class="a">scope</span>=<span class="s">"col"</span><span class="k">&gt;</span>Ora<span class="k">&lt;/th</span><span class="k">&gt;</span>
-<span class="k">&lt;th</span> <span class="a">scope</span>=<span class="s">"col"</span><span class="k">&gt;</span>Materia<span class="k">&lt;/th</span><span class="k">&gt;</span>
-<span class="k">&lt;th</span> <span class="a">scope</span>=<span class="s">"col"</span><span class="k">&gt;</span>Aula<span class="k">&lt;/th</span><span class="k">&gt;</span>
-<span class="k">&lt;/tr</span><span class="k">&gt;</span>
-<span class="k">&lt;/thead</span><span class="k">&gt;</span>
-<span class="k">&lt;tbody</span><span class="k">&gt;</span>
-<span class="k">&lt;tr</span><span class="k">&gt;</span>
-<span class="k">&lt;th</span> <span class="a">scope</span>=<span class="s">"row"</span><span class="k">&gt;</span>8:00<span class="k">&lt;/th</span><span class="k">&gt;</span>
-<span class="k">&lt;td</span><span class="k">&gt;</span>Informatica<span class="k">&lt;/td</span><span class="k">&gt;</span>
-<span class="k">&lt;td</span><span class="k">&gt;</span>Lab 2<span class="k">&lt;/td</span><span class="k">&gt;</span>
-<span class="k">&lt;/tr</span><span class="k">&gt;</span>
-<span class="k">&lt;tr</span><span class="k">&gt;</span>
-<span class="k">&lt;th</span> <span class="a">scope</span>=<span class="s">"row"</span><span class="k">&gt;</span>9:00<span class="k">&lt;/th</span><span class="k">&gt;</span>
-<span class="k">&lt;td</span><span class="k">&gt;</span>Matematica<span class="k">&lt;/td</span><span class="k">&gt;</span>
-<span class="k">&lt;td</span><span class="k">&gt;</span>4B<span class="k">&lt;/td</span><span class="k">&gt;</span>
-<span class="k">&lt;/tr</span><span class="k">&gt;</span>
-<span class="k">&lt;/tbody</span><span class="k">&gt;</span>
-<span class="k">&lt;/table</span><span class="k">&gt;</span></code></pre>
+  <div class="vivo" id="v-6f03990a" data-widget="vivo" data-lingua="html" data-codice="&lt;table&gt;
+  &lt;caption&gt;Orario del lunedì&lt;/caption&gt;
+  &lt;thead&gt;
+    &lt;tr&gt;
+      &lt;th scope=&quot;col&quot;&gt;Ora&lt;/th&gt;
+      &lt;th scope=&quot;col&quot;&gt;Materia&lt;/th&gt;
+      &lt;th scope=&quot;col&quot;&gt;Aula&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;
+      &lt;th scope=&quot;row&quot;&gt;8:00&lt;/th&gt;
+      &lt;td&gt;Informatica&lt;/td&gt;
+      &lt;td&gt;Lab 2&lt;/td&gt;
+    &lt;/tr&gt;
+    &lt;tr&gt;
+      &lt;th scope=&quot;row&quot;&gt;9:00&lt;/th&gt;
+      &lt;td&gt;Matematica&lt;/td&gt;
+      &lt;td&gt;4B&lt;/td&gt;
+    &lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;"><pre class="codice"><code><span class="k">&lt;table</span><span class="k">&gt;</span>
+  <span class="k">&lt;caption</span><span class="k">&gt;</span>Orario del lunedì<span class="k">&lt;/caption</span><span class="k">&gt;</span>
+  <span class="k">&lt;thead</span><span class="k">&gt;</span>
+    <span class="k">&lt;tr</span><span class="k">&gt;</span>
+      <span class="k">&lt;th</span> <span class="a">scope</span>=<span class="s">"col"</span><span class="k">&gt;</span>Ora<span class="k">&lt;/th</span><span class="k">&gt;</span>
+      <span class="k">&lt;th</span> <span class="a">scope</span>=<span class="s">"col"</span><span class="k">&gt;</span>Materia<span class="k">&lt;/th</span><span class="k">&gt;</span>
+      <span class="k">&lt;th</span> <span class="a">scope</span>=<span class="s">"col"</span><span class="k">&gt;</span>Aula<span class="k">&lt;/th</span><span class="k">&gt;</span>
+    <span class="k">&lt;/tr</span><span class="k">&gt;</span>
+  <span class="k">&lt;/thead</span><span class="k">&gt;</span>
+  <span class="k">&lt;tbody</span><span class="k">&gt;</span>
+    <span class="k">&lt;tr</span><span class="k">&gt;</span>
+      <span class="k">&lt;th</span> <span class="a">scope</span>=<span class="s">"row"</span><span class="k">&gt;</span>8:00<span class="k">&lt;/th</span><span class="k">&gt;</span>
+      <span class="k">&lt;td</span><span class="k">&gt;</span>Informatica<span class="k">&lt;/td</span><span class="k">&gt;</span>
+      <span class="k">&lt;td</span><span class="k">&gt;</span>Lab 2<span class="k">&lt;/td</span><span class="k">&gt;</span>
+    <span class="k">&lt;/tr</span><span class="k">&gt;</span>
+    <span class="k">&lt;tr</span><span class="k">&gt;</span>
+      <span class="k">&lt;th</span> <span class="a">scope</span>=<span class="s">"row"</span><span class="k">&gt;</span>9:00<span class="k">&lt;/th</span><span class="k">&gt;</span>
+      <span class="k">&lt;td</span><span class="k">&gt;</span>Matematica<span class="k">&lt;/td</span><span class="k">&gt;</span>
+      <span class="k">&lt;td</span><span class="k">&gt;</span>4B<span class="k">&lt;/td</span><span class="k">&gt;</span>
+    <span class="k">&lt;/tr</span><span class="k">&gt;</span>
+  <span class="k">&lt;/tbody</span><span class="k">&gt;</span>
+<span class="k">&lt;/table</span><span class="k">&gt;</span></code></pre></div>
   <p>Nel browser si vede una griglia di tre colonne con le intestazioni in grassetto e centrate; <b>senza CSS la tabella non ha bordi</b>: le linee si aggiungono nel foglio di stile (7.5).</p>
   <div class="tab"><table>
     <thead><tr><th>Elemento</th><th>Ruolo</th></tr></thead>
@@ -267,12 +330,17 @@ su tre righe.<span class="k">&lt;/p</span><span class="k">&gt;</span>
     </tbody></table></div>
   <h3>Celle unite: <code>colspan</code> e <code>rowspan</code></h3>
   <p><code>colspan="2"</code> fa <b>occupare a una cella due colonne</b>, <code>rowspan="2"</code> <b>due righe</b>. <b>Le celle “coperte” da una cella unita non si scrivono</b>: se in una riga una cella ha <code>colspan="2"</code>, quella riga avrà una cella in meno nel codice.</p>
-  <pre class="codice"><code><span class="k">&lt;table</span><span class="k">&gt;</span>
-<span class="k">&lt;tr</span><span class="k">&gt;</span><span class="k">&lt;th</span><span class="k">&gt;</span>Giorno<span class="k">&lt;/th</span><span class="k">&gt;</span><span class="k">&lt;th</span><span class="k">&gt;</span>Mattina<span class="k">&lt;/th</span><span class="k">&gt;</span><span class="k">&lt;th</span><span class="k">&gt;</span>Pomeriggio<span class="k">&lt;/th</span><span class="k">&gt;</span><span class="k">&lt;/tr</span><span class="k">&gt;</span>
-<span class="k">&lt;tr</span><span class="k">&gt;</span><span class="k">&lt;td</span><span class="k">&gt;</span>Lunedì<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;td</span> <span class="a">colspan</span>=<span class="s">"2"</span><span class="k">&gt;</span>Gita a Firenze (tutto il giorno)<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;/tr</span><span class="k">&gt;</span>
-<span class="k">&lt;tr</span><span class="k">&gt;</span><span class="k">&lt;td</span> <span class="a">rowspan</span>=<span class="s">"2"</span><span class="k">&gt;</span>Martedì e mercoledì<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;td</span><span class="k">&gt;</span>Lezione<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;td</span><span class="k">&gt;</span>Laboratorio<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;/tr</span><span class="k">&gt;</span>
-<span class="k">&lt;tr</span><span class="k">&gt;</span><span class="k">&lt;td</span><span class="k">&gt;</span>Lezione<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;td</span><span class="k">&gt;</span>Libero<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;/tr</span><span class="k">&gt;</span>
-<span class="k">&lt;/table</span><span class="k">&gt;</span></code></pre>
+  <div class="vivo" id="v-af37d153" data-widget="vivo" data-lingua="html" data-codice="&lt;table&gt;
+  &lt;tr&gt;&lt;th&gt;Giorno&lt;/th&gt;&lt;th&gt;Mattina&lt;/th&gt;&lt;th&gt;Pomeriggio&lt;/th&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Lunedì&lt;/td&gt;&lt;td colspan=&quot;2&quot;&gt;Gita a Firenze (tutto il giorno)&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td rowspan=&quot;2&quot;&gt;Martedì e mercoledì&lt;/td&gt;&lt;td&gt;Lezione&lt;/td&gt;&lt;td&gt;Laboratorio&lt;/td&gt;&lt;/tr&gt;
+  &lt;tr&gt;&lt;td&gt;Lezione&lt;/td&gt;&lt;td&gt;Libero&lt;/td&gt;&lt;/tr&gt;
+&lt;/table&gt;"><pre class="codice"><code><span class="k">&lt;table</span><span class="k">&gt;</span>
+  <span class="k">&lt;tr</span><span class="k">&gt;</span><span class="k">&lt;th</span><span class="k">&gt;</span>Giorno<span class="k">&lt;/th</span><span class="k">&gt;</span><span class="k">&lt;th</span><span class="k">&gt;</span>Mattina<span class="k">&lt;/th</span><span class="k">&gt;</span><span class="k">&lt;th</span><span class="k">&gt;</span>Pomeriggio<span class="k">&lt;/th</span><span class="k">&gt;</span><span class="k">&lt;/tr</span><span class="k">&gt;</span>
+  <span class="k">&lt;tr</span><span class="k">&gt;</span><span class="k">&lt;td</span><span class="k">&gt;</span>Lunedì<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;td</span> <span class="a">colspan</span>=<span class="s">"2"</span><span class="k">&gt;</span>Gita a Firenze (tutto il giorno)<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;/tr</span><span class="k">&gt;</span>
+  <span class="k">&lt;tr</span><span class="k">&gt;</span><span class="k">&lt;td</span> <span class="a">rowspan</span>=<span class="s">"2"</span><span class="k">&gt;</span>Martedì e mercoledì<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;td</span><span class="k">&gt;</span>Lezione<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;td</span><span class="k">&gt;</span>Laboratorio<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;/tr</span><span class="k">&gt;</span>
+  <span class="k">&lt;tr</span><span class="k">&gt;</span><span class="k">&lt;td</span><span class="k">&gt;</span>Lezione<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;td</span><span class="k">&gt;</span>Libero<span class="k">&lt;/td</span><span class="k">&gt;</span><span class="k">&lt;/tr</span><span class="k">&gt;</span>
+<span class="k">&lt;/table</span><span class="k">&gt;</span></code></pre></div>
   <figure>
     <div class="tela schema" id="s-celleunite"><p class="passi-titolo">Celle unite: colspan e rowspan</p>
       <svg viewBox="0 0 720 246" role="img" aria-label="Una tabella su una griglia di tre colonne e quattro righe: la cella «Gita a Firenze» copre due colonne e la cella «Martedì e mercoledì» due righe; i quadretti coperti non si scrivono"></svg>

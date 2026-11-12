@@ -1105,6 +1105,11 @@ window.AULA = {
    "tipo": "codice",
    "titolo": "Un’etichetta generata",
    "html": "<span class=\"k\">.nuovo::after </span>{\n<span class=\"a\">  content</span>:<span class=\"s\"> \"NUOVO\"</span>;\n<span class=\"a\">  background</span>:<span class=\"s\"> crimson</span>;\n<span class=\"a\">  color</span>:<span class=\"s\"> white</span>;\n<span class=\"a\">  font-size</span>:<span class=\"s\"> 0.7em</span>;\n<span class=\"a\">  padding</span>:<span class=\"s\"> 2px 6px</span>;\n<span class=\"a\">  margin-left</span>:<span class=\"s\"> 6px</span>;\n}",
+   "ris": {
+    "lingua": "css",
+    "codice": ".nuovo::after {\n  content: \"NUOVO\";\n  background: crimson;\n  color: white;\n  font-size: 0.7em;\n  padding: 2px 6px;\n  margin-left: 6px;\n}",
+    "html": "<p class=\"nuovo\">Corso di stampa 3D</p>\n<p>Corso di Arduino</p>"
+   },
    "occhiello": "Pseudo-elementi"
   },
   {

@@ -16,7 +16,7 @@ P.p('Con `relative` l’elemento si sposta **rispetto alla posizione che avrebbe
 P.dom('Un `div` con `position: absolute` sta dentro un genitore **senza** `position`. Rispetto a che cosa si colloca?',
       'Al **più vicino antenato posizionato** (con `position` diverso da `static`). Se non c’è, alla **pagina**: il genitore, da solo, non basta.', prima=True)
 P.p('Da qui nasce lo schema più usato, la coppia **genitore `relative` + figlio `absolute`**: il genitore resta nel flusso e non si sposta (nessun `top` né `left`), ma diventa il riferimento del figlio, che si può mettere in un suo angolo con `top: 0; right: 0`.')
-P.css('.card {\n  position: relative;   /* il riferimento */\n}\n.card .etichetta {\n  position: absolute;\n  top: 8px;\n  right: 8px;            /* angolo in alto a destra della card */\n}', 'stile.css')
+P.css('.card {\n  position: relative;   /* il riferimento */\n}\n.card .etichetta {\n  position: absolute;\n  top: 8px;\n  right: 8px;            /* angolo in alto a destra della card */\n}', 'stile.css', prova='<div class="card" style="width:240px;border:1px solid #9aa8b6;border-radius:8px;padding:10px 14px;background:#f4f7fa">\n  <h3>Stampa 3D</h3>\n  <p>Venerdì, laboratorio 2</p>\n  <span class="etichetta" style="background:crimson;color:#fff;padding:2px 8px;border-radius:4px;font:700 12px sans-serif">NUOVO</span>\n</div>')
 P.widget('w10_position', 'position')
 P.p('Il widget non ha `fixed`, perché dentro una pagina che scorre in un riquadro si comporterebbe come `absolute`. L’animazione seguente mostra `static`, `sticky` e `fixed` mentre la pagina scorre.')
 P.widget('w10_scroll', 'Tre barre mentre la pagina scorre')
@@ -66,7 +66,7 @@ P.schema('s10_float', 'Il testo scorre attorno all’immagine in float', '''    
 P.p('Il float ha però due effetti collaterali. Il primo: un elemento in float **non conta nell’altezza del genitore**. Se un riquadro con un bordo contiene un’immagine in float e poco testo, il bordo avvolge solo il testo e l’immagine **esce sotto**: il genitore è [[collassato]].')
 P.forma('immagine in float', 'non conta nell’altezza', 'genitore collassato|il bordo avvolge solo il testo', 'rimedio', '`flow-root` o clearfix')
 P.p('I rimedi sono due. Il modo moderno è `display: flow-root` sul genitore, che crea un blocco che **contiene i propri float**. Quello classico è il **clearfix**: uno pseudo-elemento vuoto in fondo al genitore che «scende sotto» i float con `clear: both`, trascinando giù il bordo.')
-P.css('.riquadro::after {\n  content: "";\n  display: block;\n  clear: both;\n}', 'clearfix', aula='Il clearfix')
+P.css('.riquadro::after {\n  content: "";\n  display: block;\n  clear: both;\n}', 'clearfix', aula='Il clearfix', prova='<div class="riquadro" style="border:2px solid #0f8d80;padding:8px">\n  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Cat_November_2010-1a.jpg/500px-Cat_November_2010-1a.jpg" alt="" style="float:left;width:140px;margin-right:10px">\n  <p>Il riquadro contiene la foto anche se è «float».</p>\n</div>')
 P.p('Il secondo effetto: gli elementi che seguono il float gli scorrono accanto. Per farli ripartire **sotto** il float si usa `clear: left`, `clear: right` o `clear: both`.')
 P.widget('w10_flowroot', 'Il genitore che collassa')
 P.p('Per anni i float sono stati usati anche per affiancare le colonne di una pagina, con molti trucchi. Oggi quel lavoro lo fanno **Flexbox e Grid**: il float resta per ciò per cui è nato, il testo attorno a un’immagine.')

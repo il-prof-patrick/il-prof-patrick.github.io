@@ -117,11 +117,18 @@ def capitolo(n, conf, out):
             elif t == 'domanda':
                 el.append(('blk', dom(html(b['q'])), None, k))
             elif t == 'quote':
-                cod = codice(b['righe'])
+                t_ = '\n'.join(b['righe'])
+                if lingua(t_) == 'html' and si_vede(t_) and not any(x in t_ for x in conf.get('SENZA_RESA', [])):
+                    # il codice HTML si mostra sempre con il suo risultato (RESA: file che nel sito non ci sono)
+                    resa = t_
+                    for x, y in conf.get('RESA', []): resa = resa.replace(x, y)
+                    cod = vivo(t_, resa=resa if resa != t_ else None)
+                else:
+                    cod = codice(b['righe'])
                 if el and el[-1][0] == 'box' and len(B[k - 1]['x']) < 90 and B[k - 1]['k'] == 'esempio' and 'foto-lato' not in el[-1][1]:
                     # «Esempio svolto: …» seguito dal suo codice: il codice sta dentro il riquadro
                     h_ = el[-1][1]
-                    el[-1] = ('box', h_[:-len('</div>\n')] + cod.replace('  <pre', '    <pre', 1) + '  </div>\n', None, el[-1][3])
+                    el[-1] = ('box', h_[:-len('</div>\n')] + '  ' + cod + '  </div>\n', None, el[-1][3])
                 else:
                     el.append(('blk', cod, None, k))
             k += 1

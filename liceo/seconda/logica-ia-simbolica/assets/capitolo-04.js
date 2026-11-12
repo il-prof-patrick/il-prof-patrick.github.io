@@ -14,7 +14,7 @@
   }
 
   /* Persona con volto minimo e braccia corte, in piedi con i piedi in (x, y).
-     o: { maglia, capelli: 'corti'|'coda', binocolo: 'occhi'|'mano', p, f } */
+     o: { maglia, capelli: 'corti'|'coda', berretto: colore, binocolo: 'occhi'|'mano', p, f } */
   function persona(svg, x, y, o) {
     o = o || {};
     var g = S(svg, 'g', K.pa(o)), maglia = o.maglia || VERDE;
@@ -41,6 +41,10 @@
     if (o.capelli === 'coda') E('path', { d: 'M' + (x + 12) + ' ' + (ty - 6) + ' q12 6 8 24', stroke: CAPELLI, 'stroke-width': 7, 'stroke-linecap': 'round', fill: 'none' });
     E('circle', { cx: x, cy: ty, r: 16, fill: PELLE });
     E('path', { d: 'M' + (x - 16) + ' ' + (ty - 1) + ' a16 16 0 0 1 32 0 q-8 -9 -16 -7 q-9 -2 -16 7 z', fill: CAPELLI });
+    if (o.berretto) {   // berretto con visiera (guardia)
+      E('path', { d: 'M' + (x - 16) + ' ' + (ty - 5) + ' a16 14 0 0 1 32 0 z', fill: o.berretto });
+      E('rect', { x: x - 19, y: ty - 7, width: 38, height: 5, rx: 2.5, fill: 'var(--ink)' });
+    }
     if (o.binocolo !== 'occhi') {
       [-6, 6].forEach(function (d) {
         E('circle', { cx: x + d, cy: ty + 2, r: 3.4, fill: '#fff' });
@@ -308,7 +312,7 @@
     { testo: '«Ho visto due video di gatti che odiano l’acqua: tutti i gatti odiano l’acqua.»', giusta: 'fallacia', nome: 'generalizzazione affrettata', spiega: 'due casi sono troppo pochi per una regola generale: basta un gatto a cui piace l’acqua per smentirla.' },
     { testo: '«Da quando ho la cover nuova la batteria dura meno: è colpa della cover.»', giusta: 'fallacia', nome: 'post hoc (falsa causa)', spiega: 'le due cose capitano insieme, ma magari la batteria si è consumata con il tempo o è arrivato un aggiornamento.' },
     { testo: '«Non ascoltare i suoi consigli su come studiare: ha solo 15 anni.»', giusta: 'fallacia', nome: 'ad hominem', spiega: 'attacca la persona invece di discutere i consigli: l’età non dice se sono giusti o sbagliati.' }
-  ], 'Le fallacie si smontano con un controesempio: un caso con le premesse vere e la conclusione falsa.');
+  ], 'Le fallacie formali si smontano con un controesempio, un caso con le premesse vere e la conclusione falsa; quelle informali mostrando che cosa non regge nelle premesse.');
 
   /* ===================== 4.5 · l’indagine del detective ===================== */
   costruisci('f-detective', function (svg, A) {
@@ -433,6 +437,26 @@
     A.txt(160, 140, 'ore 9: il cibo non arriva', 't-e', { p: 4 });
     A.box(480, 146, 224, 80, 'nodo guasto', { p: 4 });
     A.icona('utensils', 520, 186, { s: 36, p: 4 }); A.txt(560, 182, 'il pranzo', 't-e', { p: 4 }, 'start'); A.txt(560, 204, 'di Natale', 't-e', { p: 4 }, 'start');
+  });
+
+  /* ===================== 4.3 · il modus ponens nella tavola / 4.5 · la riga del controesempio ===================== */
+  function tavolaImp(svg, A, r, tono, scritta, sotto) {
+    var R = [['F', 'F', 'V'], ['F', 'V', 'V'], ['V', 'F', 'F'], ['V', 'V', 'V']];
+    var T = tavola(svg, A, 40, 24, [70, 70, 120], ['p', 'q', 'p → q'], R, { cella: function () { return null; } });
+    evidRiga(A, T, r, tono);
+    R.forEach(function (rr, i) { rr.forEach(function (v, c) { vf(A, T.X[c] + [70, 70, 120][c] / 2, T.riga(i) + 22, v, {}); }); });
+    var y = T.riga(r) + T.h / 2;
+    A.path('M' + (T.X[3] + 6) + ' ' + y + ' H' + 380, tono === 'evid' ? 'lin ok' : 'lin err');
+    pillola(A, 530, y, scritta, tono === 'evid' ? 'ok' : 'no', {}, 300);
+    righe(A, 530, y + 36, sotto, 40, tono === 'evid' ? 't-b' : 't-e', {}, 'middle');
+  }
+  costruisci('s-mp', function (svg, A) {
+    A.txt(530, 40, 'premesse: p → q e p · conclusione: q', 't-m');
+    tavolaImp(svg, A, 3, 'evid', 'premesse vere → anche q è vera', 'l’unica riga con le due premesse vere');
+  });
+  costruisci('s-contro', function (svg, A) {
+    A.txt(530, 40, 'premesse: p → q e q · conclusione: p', 't-m');
+    tavolaImp(svg, A, 1, 'guasto', 'controesempio', 'premesse p → q e q vere, conclusione p falsa');
   });
 
 })();

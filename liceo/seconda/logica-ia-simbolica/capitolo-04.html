@@ -19,17 +19,18 @@
   <section class="sez">
   <h2 id="p1"><span class="num">4.1</span>Condizione necessaria e condizione sufficiente</h2>
   <p>Il regolamento della scuola è pieno di implicazioni: «se hai almeno 18 anni, puoi giustificarti da solo», «se superi il limite di assenze, non puoi essere scrutinato». Per leggerle bene servono due parole.</p>
-  <p>In un’implicazione <b>p → q</b>:</p>
-  <ul>
-    <li>p è <b>condizione sufficiente</b> per q: <b>basta che p sia vera perché q sia vera</b>;</li>
-    <li>q è <b>condizione necessaria</b> per p: <b>senza q non può esserci p</b>, ma q da sola non basta.</li>
-  </ul>
+  <h3 class="con-ic"><i data-ic="key-round" class="ic-20"></i>Che cosa basta e che cosa serve</h3>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Condizione sufficiente e condizione necessaria</h3>
+    <p>In un’implicazione vera p → q, l’antecedente p è <b>condizione sufficiente</b> per q: la verità di p <b>garantisce</b> quella di q. Il conseguente q è <b>condizione necessaria</b> per p: se q è falsa, <b>p non può essere vera</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Sufficiente vuol dire che <b>basta</b>: se c’è p, c’è anche q. Necessaria vuol dire che <b>serve</b>: senza q non può esserci p, ma q da sola non basta.</p></div></div>
   <figure>
     <div class="tela schema" id="s-roma"><p class="passi-titolo">Roma e l'Italia</p>
       <svg viewBox="0 0 720 320" role="img" aria-label="Cartina dell’Italia con Roma e Milano. Essere a Roma è sufficiente per essere in Italia; essere in Italia è necessario per essere a Roma, ma non basta: si può essere a Milano. In formula: Roma → Italia."></svg>
     </div>
   </figure>
-  <p>Quando una condizione è <b>sia necessaria sia sufficiente</b>, vale l’implicazione nei due sensi: è la <b>doppia implicazione</b> del capitolo 2, «se e solo se». «Un numero è pari se e solo se è divisibile per 2»: essere divisibile per 2 basta e serve.</p>
+  <h3 class="con-ic"><i data-ic="arrow-left-right" class="ic-20"></i>Necessaria e sufficiente insieme</h3>
+  <p>Quando una condizione è <b>sia necessaria sia sufficiente</b>, vale l’implicazione nei due sensi: è la <b>doppia implicazione</b> del capitolo 2, «se e solo se».</p>
+  <div class="ese"><b>Esempio · Basta e serve</b><p>«Un numero è pari se e solo se è divisibile per 2.» Essere divisibile per 2 <b>basta</b> (ogni numero divisibile per 2 è pari) e <b>serve</b> (ogni numero pari è divisibile per 2).</p></div>
   <p class="domanda">Per essere promossi serve la sufficienza in tutte le materie. Se ho la sufficienza in tutte, sono promosso per forza?</p>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«L’ossigeno è sufficiente per accendere un fuoco.»</p>
@@ -39,12 +40,17 @@
   </section>
   <section class="sez">
   <h2 id="p2"><span class="num">4.2</span>Inversa, contraria e contronominale</h2>
-  <p>Da un’implicazione p → q si possono costruire altre tre frasi, che si somigliano ma non dicono la stessa cosa:</p>
-  <ul>
-    <li>l’<b>inversa</b> scambia le due parti: <b>q → p</b>;</li>
-    <li>la <b>contraria</b> le nega: <b>¬p → ¬q</b>;</li>
-    <li>la <b>contronominale</b> le scambia e le nega: <b>¬q → ¬p</b>.</li>
-  </ul>
+  <p>Da un’implicazione si possono costruire altre tre frasi, che le somigliano ma non dicono la stessa cosa.</p>
+  <h3 class="con-ic"><i data-ic="shuffle" class="ic-20"></i>Tre frasi che somigliano a un’implicazione</h3>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Inversa, contraria, contronominale</h3>
+    <p>Data un’implicazione p → q, si chiamano:</p>
+    <ul>
+      <li><b>inversa</b> l’implicazione <b>q → p</b>, che scambia antecedente e conseguente;</li>
+      <li><b>contraria</b> l’implicazione <b>¬p → ¬q</b>, che li nega;</li>
+      <li><b>contronominale</b> l’implicazione <b>¬q → ¬p</b>, che li scambia e li nega.</li>
+    </ul>
+    <div class="parafrasi"><span>In altre parole</span><p>Sono tre modi di rimescolare le stesse due parti. Si somigliano tanto da sembrare la stessa frase, ma non lo sono.</p></div></div>
+  <h3 class="con-ic"><i data-ic="equal" class="ic-20"></i>Solo la contronominale</h3>
   <p><b>Solo la contronominale è equivalente all’implicazione di partenza</b>: ha la stessa colonna nella tavola di verità. L’inversa e la contraria invece possono essere false anche quando l’originale è vera.</p>
   <figure>
     <div class="tela schema" id="s-quadrato"><p class="passi-titolo">Il quadrato delle quattro frasi</p>
@@ -57,18 +63,32 @@
   </section>
   <section class="sez">
   <h2 id="p3"><span class="num">4.3</span>Le regole di inferenza</h2>
-  <p>Una <span class="termine">regola di inferenza</span> è <b>uno schema di ragionamento sempre valido</b>: se le premesse hanno una certa forma, permette di ricavare una certa conclusione, qualunque cosa ci sia al posto delle lettere. Sono gli «stampi» validi del capitolo 1, e sono gli strumenti con cui ragiona un motore inferenziale.</p>
+  <p>Nel capitolo 1 un argomento era valido quando è impossibile che le premesse siano vere e la conclusione falsa. Con le tavole di verità del capitolo 3 questa idea si può controllare caso per caso.</p>
+  <h3 class="con-ic"><i data-ic="table" class="ic-20"></i>La conseguenza logica</h3>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Conseguenza logica</h3>
+    <p>Una formula C è <b>conseguenza logica</b> di alcune formule, le premesse, se <b>in ogni riga</b> della tavola di verità in cui <b>le premesse sono tutte vere</b> è vera anche C.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>È la validità del capitolo 1, controllata con la tavola. Si guardano solo le righe in cui le premesse sono vere: se in nessuna di queste la conclusione è falsa, la conclusione segue dalle premesse e il ragionamento è valido.</p></div></div>
+  <div class="ese"><b>Esempio · Il modus ponens con la tavola</b><p>Premesse p → q e p, conclusione q. Le due premesse sono vere insieme in una sola riga, quella con p vero e q vero, e lì anche q è vera. Quindi q è conseguenza logica di p → q e p: lo schema è valido, qualunque cosa ci sia al posto di p e di q.</p></div>
+  <figure>
+    <div class="tela schema" id="s-mp"><p class="passi-titolo">Il modus ponens nella tavola</p>
+      <svg viewBox="0 0 720 210" role="img" aria-label="La tavola di p → q: le premesse p → q e p sono vere insieme solo nella quarta riga, p vero e q vero, e lì anche la conclusione q è vera."></svg>
+    </div>
+  </figure>
+  <h3 class="con-ic"><i data-ic="stamp" class="ic-20"></i>Gli stampi sempre validi</h3>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Regola di inferenza</h3>
+    <p>Una <b>regola di inferenza</b> è uno <b>schema di argomento</b> in cui la conclusione è <b>conseguenza logica</b> delle premesse <b>qualunque formula si metta al posto delle lettere</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Sono gli «stampi» validi del capitolo 1. Basta controllarli una volta con la tavola, e poi valgono per sempre, qualunque cosa ci sia al posto di p e di q. Sono gli strumenti con cui ragiona il programma che applica le regole di un sistema a regole (il <i>motore inferenziale</i>, come diremo nel capitolo 8).</p></div></div>
   <p>Nella tabella il simbolo ∴ si legge «quindi».</p>
   <div class="tab"><table>
     <thead><tr><th>Regola</th><th>Schema</th><th>Esempio</th></tr></thead>
     <tbody>
-      <tr><td><b><i>modus ponens</b></i></td><td>p → q, p ∴ q</td><td>«Se è sera e fuori è buio serve la luce; è sera e fuori è buio; quindi serve la luce»</td></tr>
-      <tr><td><b><i>modus tollens</b></i></td><td>p → q, ¬q ∴ ¬p</td><td>«Se fosse entrato dalla porta, la serratura sarebbe rotta; la serratura è intatta; quindi non è entrato dalla porta»</td></tr>
-      <tr><td><b>sillogismo ipotetico</b></td><td>p → q, q → r ∴ p → r</td><td>«Se piove prendo l’ombrello; se prendo l’ombrello non mi bagno; quindi se piove non mi bagno»</td></tr>
-      <tr><td><b>sillogismo disgiuntivo</b></td><td>p ∨ q, ¬p ∴ q</td><td>«Il ladro è entrato dalla porta o dalla finestra; non dalla porta; quindi dalla finestra»</td></tr>
-      <tr><td><b>introduzione della congiunzione</b></td><td>p, q ∴ p ∧ q</td><td>«È sera; fuori è buio; quindi è sera e fuori è buio»</td></tr>
-      <tr><td><b>eliminazione della congiunzione</b></td><td>p ∧ q ∴ p</td><td>«È sera e fuori è buio; quindi è sera»</td></tr>
-      <tr><td><b>introduzione della disgiunzione</b></td><td>p ∴ p ∨ q</td><td>«Ho la tessera; quindi ho la tessera o un documento»</td></tr>
+      <tr><td><b><i>modus ponens</b></i></td><td><span class="fa nw">p → q, p ∴ q</span></td><td>«Se è sera e fuori è buio serve la luce; è sera e fuori è buio; quindi serve la luce»</td></tr>
+      <tr><td><b><i>modus tollens</b></i></td><td><span class="fa nw">p → q, ¬q ∴ ¬p</span></td><td>«Se fosse entrato dalla porta, la serratura sarebbe rotta; la serratura è intatta; quindi non è entrato dalla porta»</td></tr>
+      <tr><td><b>sillogismo ipotetico</b></td><td><span class="fa nw">p → q, q → r ∴ p → r</span></td><td>«Se piove prendo l’ombrello; se prendo l’ombrello non mi bagno; quindi se piove non mi bagno»</td></tr>
+      <tr><td><b>sillogismo disgiuntivo</b></td><td><span class="fa nw">p ∨ q, ¬p ∴ q</span></td><td>«Il ladro è entrato dalla porta o dalla finestra; non dalla porta; quindi dalla finestra»</td></tr>
+      <tr><td><b>introduzione della congiunzione</b></td><td><span class="fa nw">p, q ∴ p ∧ q</span></td><td>«È sera; fuori è buio; quindi è sera e fuori è buio»</td></tr>
+      <tr><td><b>eliminazione della congiunzione</b></td><td><span class="fa nw">p ∧ q ∴ p</span></td><td>«È sera e fuori è buio; quindi è sera»</td></tr>
+      <tr><td><b>introduzione della disgiunzione</b></td><td><span class="fa nw">p ∴ p ∨ q</span></td><td>«Ho la tessera; quindi ho la tessera o un documento»</td></tr>
     </tbody></table></div>
   <p>Due di queste le abbiamo già viste all’opera. Il <b><i>modus ponens</b></i> <b>è proprio ciò che fa la casa smart quando una regola scatta</b>: c’è la regola, ci sono i fatti, e la casa ricava la conclusione. Il <b>sillogismo ipotetico</b> è il <b>ragionamento a catena</b> del capitolo 1: da «sera e buio → serve la luce» e «serve la luce e qualcuno in casa → accendi» si arriva dalla sera alle luci accese.</p>
   <figure>
@@ -80,41 +100,12 @@
   <!-- ===================== 4.4 ===================== -->
   </section>
   <section class="sez">
-  <h2 id="p4"><span class="num">4.4</span>Le fallacie</h2>
-  <p>Una <span class="termine">fallacia</span> è <b>un ragionamento che sembra valido ma non lo è</b>. Alcune fallacie hanno la forma di una regola valida, ma «storta»; altre sbagliano nel contenuto, pur sembrando ragionevoli. In tutti i casi <b>si smontano con un controesempio</b>: un caso in cui le premesse sono vere e la conclusione falsa.</p>
-  <p class="domanda">“Se piove, la strada è bagnata”. La strada è bagnata: quindi piove?</p>
-  <p>Le fallacie che somigliano alle regole valide:</p>
-  <ul>
-    <li><b>affermazione del conseguente</b>: p → q, q, quindi p. «Se piove la strada è bagnata; la strada è bagnata; quindi piove.» È lo stampo non valido del capitolo 1 (Fido ha quattro zampe, quindi è un gatto): ora ha un nome. Somiglia al <i>modus ponens</i>, ma parte dal conseguente.</li>
-    <li><b>negazione dell’antecedente</b>: p → q, ¬p, quindi ¬q. «Se studi passi la verifica; non hai studiato; quindi non la passi» (magari la passi lo stesso). Somiglia al <i>modus tollens</i>, ma nega l’antecedente.</li>
-    <li><b>affermazione di un disgiunto</b>: p ∨ q, p, quindi ¬q. «Per entrare serve la tessera o un documento; ho la tessera; quindi non ho un documento.» È l’errore di chi legge l’OR come se fosse uno XOR (capitolo 2).</li>
-  </ul>
-  <p>Le fallacie della vita di tutti i giorni:</p>
-  <ul>
-    <li><b>falso dilemma</b>: «O sei con me o sei contro di me». Presenta come uno XOR due sole possibilità, quando ce ne sono altre.</li>
-    <li><b>generalizzazione affrettata</b>: «Due ragazzi dell’altra classe copiano, quindi copiano tutti». È un’induzione (vedi il 4.6) fatta con pochissimi esempi.</li>
-    <li><b><i>post hoc</i>, cioè scambiare la correlazione per una causa</b>: «Da quando ho il braccialetto portafortuna prendo voti migliori». Che due cose capitino insieme non vuol dire che una causi l’altra. Vale anche per l’IA: <b>un modello che impara dai dati trova correlazioni, non cause</b>.</li>
-    <li><b><i>ad hominem</b></i>: attaccare la persona invece dell’argomento. «Cosa ne sai tu di matematica, che hai 5?»</li>
-    <li><b>uomo di paglia</b>: deformare la tesi dell’altro per attaccarla meglio. «Vuoi meno compiti? Allora vuoi che non si studi più niente.»</li>
-    <li><b>appello alla maggioranza e all’autorità</b>: «Lo fanno tutti», «l’ha detto un influencer». Che molti lo facciano, o che lo dica qualcuno di famoso, non lo rende vero.</li>
-  </ul>
-  <figure>
-    <div class="tela" data-widget="fallacie"></div>
-  </figure>
-  <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
-    <p class="err-no">«Tutti i campioni bevono questa bibita: se la bevo divento un campione.»</p>
-    <p class="err-si">È un’<b>affermazione del conseguente</b> («campione → beve la bibita; bevo la bibita; quindi sono un campione») e insieme una <b>falsa causa</b>: la pubblicità fa passare per una causa del successo una cosa che, al massimo, lo accompagna.</p></div>
-  <p>Un altro esempio della stessa fallacia, molto comune: «Chi ha l’influenza ha la febbre; ho la febbre; quindi ho l’influenza». La febbre può avere tante altre cause.</p>
-
-  <!-- ===================== 4.5 ===================== -->
-  </section>
-  <section class="sez">
-  <h2 id="p5"><span class="num">4.5</span>Conseguenza logica e derivazione</h2>
-  <p>Una conclusione è <b>conseguenza logica</b> di alcune premesse quando <b>è vera in tutti i casi in cui le premesse sono vere</b>. È un altro modo di dire che il ragionamento è valido. Si può verificare in due modi:</p>
-  <ul>
-    <li>con la <b>tavola di verità</b>: si scrivono tutte le righe e si controlla che, dove le premesse sono tutte vere, sia vera anche la conclusione. È un metodo sicuro, ma <b>le righe sono 2ⁿ</b> e con molte variabili diventano troppe;</li>
-    <li>con una <b>derivazione</b>: <b>una catena di passi, ciascuno ottenuto con una regola di inferenza</b>, che porta dalle premesse alla conclusione. <b>È così che ragiona un motore inferenziale</b>: non prova tutti i casi, applica regole.</li>
-  </ul>
+  <h2 id="p4"><span class="num">4.4</span>La derivazione</h2>
+  <p>Con la tavola la conseguenza logica si controlla in modo sicuro, ma <b>le righe sono 2ⁿ</b>: con molte variabili diventano troppe. C’è un’altra strada: invece di provare tutti i casi, si applicano le regole di inferenza una dopo l’altra.</p>
+  <h3 class="con-ic"><i data-ic="link" class="ic-20"></i>Una catena di regole</h3>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Derivazione</h3>
+    <p>Una <b>derivazione</b> (o <b>dimostrazione</b>) di una conclusione da certe premesse è una <b>sequenza finita di formule</b> in cui ognuna è <b>una premessa</b> oppure è <b>ottenuta dalle formule precedenti con una regola di inferenza</b>, e l’ultima è la conclusione.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>È una catena di passi, ciascuno giustificato da una regola. «Dimostrazione» è la parola dei matematici: un teorema si dimostra proprio così, un passo alla volta. <b>È così che ragiona un motore inferenziale</b>: non prova tutti i casi, applica regole.</p></div></div>
   <figure>
     <div class="tela passi-anim" id="f-detective" data-titolo="L'indagine del detective" data-inizio="Un furto: il detective ha quattro indizi. Ognuno è una proposizione, scritta anche in formula.">
       <svg viewBox="0 0 720 346" role="img" aria-label="Quattro indizi di un furto, scritti anche in formula. Con il modus tollens dagli indizi 2 e 3 si ricava «non dalla porta»; con il sillogismo disgiuntivo dagli indizi 1 e 5 «dalla finestra»; con il modus ponens dagli indizi 4 e 6 «impronte in giardino»."></svg>
@@ -126,17 +117,71 @@
       </ol>
     </div>
   </figure>
+  <p>Ma non tutti i ragionamenti che sembrano una derivazione lo sono davvero.</p>
+
+  <!-- ===================== 4.5 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p5"><span class="num">4.5</span>Le fallacie</h2>
+  <p class="domanda">“Se piove, la strada è bagnata”. La strada è bagnata: quindi piove?</p>
+  <h3 class="con-ic"><i data-ic="triangle-alert" class="ic-20"></i>Ragionamenti che sembrano validi</h3>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Fallacia</h3>
+    <p>Una <b>fallacia</b> è un <b>argomento non valido</b> che <b>ha l’apparenza di un argomento valido</b>. È <b>formale</b> se l’errore sta nella <b>forma</b>: lo schema non è valido, ma somiglia a una regola di inferenza. È <b>informale</b> se l’errore sta nel <b>contenuto</b>: le premesse sono false, non c’entrano con la conclusione o non bastano a sostenerla.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Una fallacia «suona» giusta, ed è per questo che inganna. Una fallacia formale si smonta con un controesempio che ha la stessa forma; una fallacia informale si smonta mostrando che cosa non regge nelle premesse.</p></div></div>
+  <h3 class="con-ic"><i data-ic="shapes" class="ic-20"></i>Le fallacie formali</h3>
+  <p>Le fallacie formali hanno la forma di una regola valida, ma «storta».</p>
+  <div class="tab"><table>
+    <thead><tr><th>Fallacia</th><th>Schema</th><th>Somiglia a</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td><b>affermazione del conseguente</b></td><td><span class="fa nw">p → q, q ∴ p</span></td><td>il <i>modus ponens</i>, ma parte dal conseguente</td><td>«Se piove la strada è bagnata; la strada è bagnata; quindi piove»</td></tr>
+      <tr><td><b>negazione dell’antecedente</b></td><td><span class="fa nw">p → q, ¬p ∴ ¬q</span></td><td>il <i>modus tollens</i>, ma nega l’antecedente</td><td>«Se studi passi la verifica; non hai studiato; quindi non la passi» (magari la passi lo stesso)</td></tr>
+      <tr><td><b>affermazione di un disgiunto</b></td><td><span class="fa nw">p ∨ q, p ∴ ¬q</span></td><td>il sillogismo disgiuntivo, ma legge l’OR come uno XOR (capitolo 2)</td><td>«Per entrare serve la tessera o un documento; ho la tessera; quindi non ho un documento»</td></tr>
+    </tbody></table></div>
+  <p>L’affermazione del conseguente è lo stampo non valido del capitolo 1 (Fido ha quattro zampe, quindi è un gatto): ora ha un nome.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Controesempio</h3>
+    <p>Un <b>controesempio</b> a un argomento è un <b>caso</b> in cui <b>le premesse sono tutte vere</b> e <b>la conclusione è falsa</b>. Ne basta <b>uno</b> per dimostrare che l’argomento non è valido.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Nella tavola di verità un controesempio è una riga con le premesse vere e la conclusione falsa. Se uno schema ha anche una sola riga così, non è una regola di inferenza.</p></div></div>
+  <div class="ese"><b>Esempio · La riga che smonta l’affermazione del conseguente</b><p>Premesse p → q e q, conclusione p. Nella riga con p falso e q vero le premesse sono vere (p → q è vera a vuoto) e la conclusione p è falsa: è un controesempio. A parole: non piove, ma la strada è bagnata perché è passata la macchina che lava le strade.</p></div>
+  <figure>
+    <div class="tela schema" id="s-contro"><p class="passi-titolo">La riga del controesempio</p>
+      <svg viewBox="0 0 720 210" role="img" aria-label="La tavola di p → q: nella seconda riga, p falso e q vero, le premesse p → q e q sono vere e la conclusione p è falsa. È un controesempio all’affermazione del conseguente."></svg>
+    </div>
+  </figure>
+  <h3 class="con-ic"><i data-ic="message-circle-warning" class="ic-20"></i>Le fallacie informali</h3>
+  <p>Le fallacie della vita di tutti i giorni hanno spesso una forma che sembra a posto: a non reggere è il contenuto.</p>
+  <div class="tab"><table>
+    <thead><tr><th>Fallacia</th><th>Esempio</th><th>Perché non regge</th></tr></thead>
+    <tbody>
+      <tr><td><b>falso dilemma</b></td><td>«O sei con me o sei contro di me»</td><td>presenta come uno XOR due sole possibilità, quando ce ne sono altre</td></tr>
+      <tr><td><b>generalizzazione affrettata</b></td><td>«Due ragazzi dell’altra classe copiano, quindi copiano tutti»</td><td>è un’induzione (paragrafo 4.6) fatta con pochissimi esempi</td></tr>
+      <tr><td><b><i>post hoc</b></i> (falsa causa)</td><td>«Da quando ho il braccialetto portafortuna prendo voti migliori»</td><td>scambia la correlazione per una causa: che due cose capitino insieme non vuol dire che una causi l’altra</td></tr>
+      <tr><td><b><i>ad hominem</b></i></td><td>«Cosa ne sai tu di matematica, che hai 5?»</td><td>attacca la persona invece dell’argomento</td></tr>
+      <tr><td><b>uomo di paglia</b></td><td>«Vuoi meno compiti? Allora vuoi che non si studi più niente»</td><td>deforma la tesi dell’altro per attaccarla meglio</td></tr>
+      <tr><td><b>appello alla maggioranza e all’autorità</b></td><td>«Lo fanno tutti», «l’ha detto un influencer»</td><td>che molti lo facciano, o che lo dica qualcuno di famoso, non lo rende vero</td></tr>
+    </tbody></table></div>
+  <p>Il <i>post hoc</i> riguarda anche l’IA: <b>un modello che impara dai dati trova correlazioni, non cause</b>.</p>
+  <figure>
+    <div class="tela" data-widget="fallacie"></div>
+  </figure>
+  <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
+    <p class="err-no">«Tutti i campioni bevono questa bibita: se la bevo divento un campione.»</p>
+    <p class="err-si">È un’<b>affermazione del conseguente</b> («campione → beve la bibita; bevo la bibita; quindi sono un campione») e insieme una <b>falsa causa</b>: la pubblicità fa passare per una causa del successo una cosa che, al massimo, lo accompagna.</p></div>
 
   <!-- ===================== 4.6 ===================== -->
   </section>
   <section class="sez">
   <h2 id="p6"><span class="num">4.6</span>Deduzione, induzione e abduzione</h2>
-  <p>Non tutti i ragionamenti che facciamo sono deduzioni. Ne esistono tre tipi:</p>
-  <ul>
-    <li>la <b>deduzione</b> <b>va da una regola generale a un caso particolare</b>, e la sua conclusione è <b>certa</b> (se le premesse sono vere). È quella di cui abbiamo parlato finora.</li>
-    <li>l’<b>induzione</b> <b>ricava una regola generale da tanti casi osservati</b>, e la sua conclusione è solo <b>probabile</b>: un caso nuovo può smentirla.</li>
-    <li>l’<b>abduzione</b> <b>cerca la spiegazione più probabile di un fatto osservato</b>. È il ragionamento del medico e del detective, e anche la sua conclusione è solo <b>probabile</b>.</li>
-  </ul>
+  <p>Non tutti i ragionamenti che facciamo sono deduzioni, e alcuni usano proprio la forma di una fallacia.</p>
+  <h3 class="con-ic"><i data-ic="split" class="ic-20"></i>Tre tipi di inferenza</h3>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Deduzione, induzione e abduzione</h3>
+    <p>Deduzione, induzione e abduzione sono tre tipi di <b>inferenza</b>:</p>
+    <ul>
+      <li>nella <b>deduzione</b> la conclusione è <b>conseguenza logica</b> delle premesse: se le premesse sono vere, è <b>certa</b>;</li>
+      <li>l’<b>induzione</b> ricava una <b>regola generale</b> da <b>casi osservati</b>;</li>
+      <li>l’<b>abduzione</b> ricava, da una regola e da un fatto osservato, l’<b>ipotesi che meglio spiega</b> il fatto.</li>
+    </ul>
+    <p>Le conclusioni dell’induzione e dell’abduzione sono solo <b>probabili</b>: un caso nuovo può smentirle.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>La deduzione di solito va da una regola generale a un caso particolare, ed è quella di cui abbiamo parlato finora. L’induzione fa il cammino opposto, dai casi alla regola. L’abduzione è il ragionamento del medico e del detective: cerca la spiegazione più probabile di ciò che vede.</p></div></div>
   <figure>
     <div class="tela passi-anim" id="f-fagioli" data-titolo="I fagioli di Peirce" data-inizio="Un sacco, una manciata di fagioli: tre ragionamenti diversi con gli stessi elementi.">
       <svg viewBox="0 0 720 340" role="img" aria-label="Un sacco di fagioli e tre schede: regola, caso, risultato. La deduzione ricava il risultato da regola e caso ed è certa; l’induzione ricava la regola da caso e risultato, l’abduzione il caso da regola e risultato: sono solo probabili."></svg>
@@ -149,6 +194,7 @@
   </figure>
   <div class="box storia"><figure class="foto-lato testa dx"><a class="fonte" href="https://commons.wikimedia.org/wiki/File:Charles_Sanders_Peirce.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/5/58/Charles_Sanders_Peirce.jpg" alt="Charles S. Peirce" referrerpolicy="no-referrer"></a><figcaption class="foto-tit">Charles S. Peirce</figcaption></figure><h3><i data-ic="history" class="ic-20"></i> Nella storia · Peirce e i fagioli</h3>
     <p>Il filosofo e logico americano Charles S. Peirce (1839–1914) fu il primo a distinguere con chiarezza i tre tipi di ragionamento, in un articolo del 1878 in cui usava proprio l’esempio del sacco di fagioli.</p></div>
+  <h3 class="con-ic"><i data-ic="bird" class="ic-20"></i>Il limite dell’induzione</h3>
   <p>Il limite dell’induzione lo racconta una storia famosa: il <b>tacchino induttivista</b>.</p>
   <figure>
     <div class="tela passi-anim" id="f-tacchino" data-titolo="Il tacchino induttivista" data-inizio="Un tacchino arriva in una fattoria e osserva quello che succede.">
@@ -163,6 +209,7 @@
   </figure>
   <div class="box storia"><figure class="foto-lato testa dx"><a class="fonte" href="https://www.uqp.com.au/books/what-is-this-thing-called-science" target="_blank" rel="noopener"><img src="https://d3f44jafdqsrtg.cloudfront.net/authors/author-1135/_1600x1600_crop_center-center_none/Chalmers-pic.jpg" alt="Alan Chalmers" referrerpolicy="no-referrer"></a><figcaption class="foto-tit">Alan Chalmers</figcaption></figure><h3><i data-ic="history" class="ic-20"></i> Nella storia · Da un pollo a un tacchino</h3>
     <p>L’esempio nasce da Bertrand Russell, che nel 1912 parlava di un pollo nutrito ogni giorno, fino al giorno in cui il fattore gli tira il collo. Il filosofo Alan Chalmers lo trasformò nel «tacchino induttivista» nel suo libro <i>Che cos’è questa scienza?</i> (1976), dedicato a come funziona il metodo scientifico.</p></div>
+  <h3 class="con-ic"><i data-ic="columns-3" class="ic-20"></i>I tre ragionamenti a confronto</h3>
   <div class="tab"><table>
     <thead><tr><th></th><th>Deduzione</th><th>Induzione</th><th>Abduzione</th></tr></thead>
     <tbody>
@@ -172,18 +219,18 @@
       <tr><td>Esempio</td><td>«Tutti gli abbonati entrano gratis; Anna è abbonata; quindi Anna entra gratis»</td><td>il tacchino</td><td>il medico: «febbre e mal di gola: probabilmente è influenza»</td></tr>
       <tr><td>Nell’IA</td><td>l’IA simbolica, che applica regole</td><td>l’apprendimento automatico, che ricava regole dagli esempi</td><td>i sistemi di diagnosi</td></tr>
     </tbody></table></div>
-  <p>L’abduzione ha la forma di un’<b>affermazione del conseguente</b> («se è influenza c’è la febbre; c’è la febbre; quindi è influenza»): non è valida, ma <b>usata con prudenza</b> è il modo in cui medici e detective scelgono l’ipotesi da verificare.</p>
+  <p>L’abduzione ha la forma di un’<b>affermazione del conseguente</b> (paragrafo 4.5): «chi ha l’influenza ha la febbre; ho la febbre; quindi ho l’influenza». Non è valida, perché la febbre può avere tante altre cause, ma <b>usata con prudenza</b> è il modo in cui medici e detective scelgono l’ipotesi da verificare.</p>
   <p class="domanda">Il medico vede febbre e mal di gola e dice “è influenza”: ha fatto una deduzione?</p>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«Il tacchino aveva visto il cibo arrivare per 300 giorni di fila: la sua regola era sicura.»</p>
     <p class="err-si">Era un’<b>induzione</b>, quindi solo <b>probabile</b>: per quanti siano i casi osservati, il caso successivo può smentire la regola.</p></div>
   <div class="box nota"><h3><i data-ic="lightbulb" class="ic-20"></i> Ricorda</h3>
     <ul>
-      <li>In <b>p → q</b>, p è condizione <b>sufficiente</b> per q e q è condizione <b>necessaria</b> per p; se valgono entrambe, è un «se e solo se».</li>
+      <li>In <b>p → q</b>, p è condizione <b>sufficiente</b> per q (basta) e q è condizione <b>necessaria</b> per p (serve); se valgono entrambe, è un «se e solo se».</li>
       <li>Da p → q si ricavano inversa (q → p), contraria (¬p → ¬q) e contronominale (¬q → ¬p): <b>solo la contronominale è equivalente</b> all’originale.</li>
-      <li>Le <b>regole di inferenza</b> (<i>modus ponens</i>, <i>modus tollens</i>, sillogismi…) sono schemi di ragionamento sempre validi; il <i>modus ponens</i> è ciò che fa un sistema a regole quando una regola scatta.</li>
-      <li>Una <b>fallacia</b> sembra valida ma non lo è (affermazione del conseguente, negazione dell’antecedente, falso dilemma, falsa causa…): si smonta con un controesempio.</li>
-      <li>Una conclusione è <b>conseguenza logica</b> delle premesse se è vera in tutti i casi in cui lo sono le premesse; si verifica con la tavola o con una <b>derivazione</b>, una catena di regole di inferenza.</li>
+      <li>Una conclusione è <b>conseguenza logica</b> delle premesse se è vera in ogni riga in cui lo sono tutte le premesse. Una <b>regola di inferenza</b> (<i>modus ponens</i>, <i>modus tollens</i>, sillogismi…) è uno schema in cui la conclusione è sempre conseguenza logica delle premesse.</li>
+      <li>Una <b>derivazione</b> (o dimostrazione) è una sequenza di formule in cui ognuna è una premessa o segue dalle precedenti con una regola di inferenza: è così che ragiona un motore inferenziale, senza provare tutte le 2ⁿ righe.</li>
+      <li>Una <b>fallacia</b> è un argomento non valido che sembra valido: <b>formale</b> se sbaglia la forma (affermazione del conseguente, negazione dell’antecedente…), <b>informale</b> se sbaglia il contenuto (falso dilemma, falsa causa…). Un <b>controesempio</b>, un caso con premesse vere e conclusione falsa, basta a dimostrare che un argomento non è valido.</li>
       <li>La <b>deduzione</b> è certa; l’<b>induzione</b> (dai casi alla regola) e l’<b>abduzione</b> (la spiegazione più probabile) danno conclusioni solo probabili.</li>
     </ul></div>
   </section>

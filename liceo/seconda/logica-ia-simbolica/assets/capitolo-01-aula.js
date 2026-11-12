@@ -6,27 +6,9 @@ window.AULA = {
   {
    "tipo": "copertina",
    "titolo": "Macchine che ragionano: che cos'è la logica",
-   "sotto": "Le macchine che seguono regole, il linguaggio senza ambiguità in cui si scrivono e quando un ragionamento è valido.",
-   "indice": [
-    [
-     "1.1",
-     "Macchine che seguono regole"
-    ],
-    [
-     "1.2",
-     "Che cos'è la logica"
-    ],
-    [
-     "1.3",
-     "Ragionare: dalle premesse alla conclusione"
-    ],
-    [
-     "1.4",
-     "Validità e verità"
-    ]
-   ],
+   "sotto": "Come una macchina segue regole e quando un ragionamento è valido",
    "foto": {
-    "src": "../../../assets/immagini/modulo-logica-ai.jpg",
+    "src": "assets/copertine/cap-01.jpg",
     "tit": "",
     "alt": ""
    }
@@ -52,16 +34,15 @@ window.AULA = {
     },
     {
      "titolo": "Accendi le luci",
+     "testo": "nessuno ha premuto un interruttore: l’app ha applicato **una regola scritta da una persona**",
      "icona": "lightbulb",
-     "tono": "fine",
-     "riga": "Nessuno ha premuto un interruttore: l’app ha applicato **una regola scritta da una persona**."
+     "tono": "fine"
     }
    ],
    "frecce": [
     "e",
     "allora"
    ],
-   "msg": "Una sera d’inverno entri in casa e la luce del soggiorno si accende da sola",
    "occhiello": "1.1 · Macchine che seguono regole"
   },
   {
@@ -90,13 +71,6 @@ window.AULA = {
     "tit": "Una regola in un’app per la casa",
     "alt": "Una regola in un'app per la casa"
    },
-   "msg": "Le app permettono a chiunque di scriverle; altre lavorano dove non le vediamo",
-   "occhiello": "1.1 · Macchine che seguono regole"
-  },
-  {
-   "tipo": "anim",
-   "titolo": "La casa che ragiona",
-   "id": "f-casa",
    "occhiello": "1.1 · Macchine che seguono regole"
   },
   {
@@ -121,8 +95,13 @@ window.AULA = {
      "Catena: il fatto nuovo ne fa scattare altre"
     ]
    ],
-   "msg": "Ciò che fa la casa ha un nome",
    "parafrasi": "Le regole le scrive chi conosce il problema: il programma si limita ad applicarle.",
+   "occhiello": "1.1 · Macchine che seguono regole"
+  },
+  {
+   "tipo": "anim",
+   "titolo": "La casa che ragiona",
+   "id": "f-casa",
    "occhiello": "1.1 · Macchine che seguono regole"
   },
   {
@@ -135,8 +114,8 @@ window.AULA = {
    "titolo": "I fantasmi di Pac-Man",
    "gettoni": [
     [
-     "users",
-     "nessuno «pensa» né sa degli altri"
+     "brain",
+     "Sembrano dotati di intelligenza strategica, eppure ognuno segue una sola regola"
     ]
    ],
    "perche": [
@@ -166,7 +145,6 @@ window.AULA = {
     "tit": "Pac-Man (1980)",
     "alt": "Pac-Man (1980)"
    },
-   "msg": "Sembrano dotati di intelligenza strategica, eppure ognuno segue una sola regola",
    "occhiello": "1.1 · Esempio"
   },
   {
@@ -185,10 +163,9 @@ window.AULA = {
     ],
     [
      "history",
-     "GOFAI: il primo modo di fare IA, dagli anni Cinquanta"
+     "GOFAI (*Good Old-Fashioned AI*, «la buona vecchia IA»): il primo modo di fare IA, dagli anni Cinquanta"
     ]
    ],
-   "nota": "*Good Old-Fashioned Artificial Intelligence*, «la buona vecchia IA».",
    "parafrasi": "Sono le persone a scrivere ciò che la macchina sa, e la macchina lo usa come la casa smart.",
    "occhiello": "1.1 · Macchine che seguono regole"
   },
@@ -208,7 +185,6 @@ window.AULA = {
    "tipo": "schema",
    "titolo": "Una regola, due significati",
    "sel": "#s-binocolo",
-   "msg": "Chi ha il binocolo: la guardia o l’uomo?",
    "occhiello": "1.2 · Che cos’è la logica"
   },
   {
@@ -228,7 +204,6 @@ window.AULA = {
      "etichetta": "Un programma"
     }
    ],
-   "msg": "Davanti alla stessa regola ambigua",
    "occhiello": "1.2 · Che cos’è la logica"
   },
   {
@@ -269,7 +244,6 @@ window.AULA = {
      "tutti gli studenti non hanno fatto i compiti: nessuno, o non tutti?"
     ]
    ],
-   "msg": "Proprio le parole che servono per scrivere le regole",
    "occhiello": "1.2 · Esempio"
   },
   {
@@ -292,32 +266,18 @@ window.AULA = {
   {
    "tipo": "definizione",
    "titolo": "Che cos’è la logica",
-   "frase": "La **logica** è la disciplina che studia le **condizioni di validità dei ragionamenti**: in quali casi la verità di alcune affermazioni (*proposizioni*, come diremo nel capitolo 2) **garantisce, per la sola forma**, la verità di un’altra.",
-   "nota": "Per farlo scrive le affermazioni in un **linguaggio formale**: quello che serve a un sistema di IA simbolica.",
+   "frase": "La **logica** è la disciplina che studia le **condizioni di validità dei ragionamenti**: in quali casi la verità di alcune affermazioni (*proposizioni*, come diremo nel capitolo 2) **garantisce, per la sola forma**, la verità di un’altra. Per farlo le scrive in un **linguaggio formale**.",
+   "parti": [
+    [
+     "database",
+     "Rappresentare la conoscenza: la base di conoscenza"
+    ],
+    [
+     "sparkles",
+     "Ricavare conoscenza nuova"
+    ]
+   ],
    "parafrasi": "Non si chiede se una cosa è vera, ma se **segue con certezza** da ciò che si dà per vero, chiunque ragioni: una persona o una macchina.",
-   "occhiello": "1.2 · Che cos’è la logica"
-  },
-  {
-   "tipo": "flusso",
-   "titolo": "A che cosa serve la logica",
-   "blocchi": [
-    {
-     "titolo": "Base di conoscenza",
-     "testo": "rappresentare la conoscenza: i fatti e le regole del sistema",
-     "icona": "database"
-    },
-    {
-     "titolo": "Fatti nuovi",
-     "testo": "ricavare conoscenza nuova",
-     "icona": "sparkles",
-     "tono": "fine",
-     "riga": "L’**inferenza** è il passaggio da affermazioni date per vere a un’affermazione che ne segue: è ciò che fa la casa quando una regola scatta."
-    }
-   ],
-   "frecce": [
-    "inferenza"
-   ],
-   "msg": "In un sistema di IA simbolica, due compiti",
    "occhiello": "1.2 · Che cos’è la logica"
   },
   {
@@ -348,10 +308,9 @@ window.AULA = {
    ],
    "foto": {
     "src": "https://upload.wikimedia.org/wikipedia/commons/a/ab/Ludwig_Wittgenstein.jpg",
-    "tit": "Ludwig Wittgenstein",
-    "alt": "Ludwig Wittgenstein"
+    "tit": "Ludwig Wittgenstein (1889–1951)",
+    "alt": "Ludwig Wittgenstein (1889–1951)"
    },
-   "msg": "Ludwig Wittgenstein (1889–1951)",
    "occhiello": "1.2 · Nella storia"
   },
   {
@@ -360,6 +319,34 @@ window.AULA = {
    "titolo": "Ragionare: dalle premesse alla conclusione",
    "sotto": "Il passaggio da ciò che si sa a ciò che ne segue è un ragionamento: com’è fatto?",
    "icona": "brain"
+  },
+  {
+   "tipo": "definizione",
+   "titolo": "Argomento e inferenza",
+   "frase": "Un **argomento** (o **ragionamento**: in logica le due parole sono sinonimi) è una **sequenza di affermazioni** in cui una, la **conclusione**, è presentata come **conseguenza** delle altre, le **premesse**.\n\nL’**inferenza** è il **passaggio** con cui, in un argomento, **dalle premesse si arriva alla conclusione**.",
+   "parafrasi": "L’argomento è il ragionamento intero, premesse e conclusione messe insieme; l’inferenza è il suo «quindi», la freccia che porta dalle une all’altra.",
+   "occhiello": "1.3 · Ragionare"
+  },
+  {
+   "tipo": "flusso",
+   "titolo": "Dentro un argomento: la casa",
+   "blocchi": [
+    {
+     "titolo": "Premesse",
+     "testo": "i fatti e le regole della **base di conoscenza**",
+     "icona": "database"
+    },
+    {
+     "titolo": "Conclusione",
+     "testo": "un **fatto nuovo**: «serve la luce»",
+     "icona": "sparkles",
+     "tono": "fine"
+    }
+   ],
+   "frecce": [
+    "inferenza"
+   ],
+   "occhiello": "1.3 · Ragionare"
   },
   {
    "tipo": "anatomia",
@@ -382,22 +369,6 @@ window.AULA = {
      "l’affermazione ricavata"
     ]
    ],
-   "msg": "Quando la regola 1 scatta, la casa parte da due informazioni e ne ricava una terza",
-   "occhiello": "1.3 · Ragionare"
-  },
-  {
-   "tipo": "definizione",
-   "titolo": "L’argomento",
-   "frase": "Un **argomento** (o ragionamento) è una **sequenza di affermazioni** in cui una, la **conclusione**, è presentata come **conseguenza** delle altre, le **premesse**.",
-   "parti": [
-    [
-     "arrow-down",
-     "Inferenza: il passaggio dalle premesse alla conclusione"
-    ]
-   ],
-   "nota": "In logica «argomento» non vuol dire «tema di cui si parla».",
-   "msg": "Vale per qualunque ragionamento, non solo per quello della casa",
-   "parafrasi": "Le premesse sono ciò che si dà per vero, la conclusione è ciò che se ne ricava.",
    "occhiello": "1.3 · Ragionare"
   },
   {
@@ -421,15 +392,13 @@ window.AULA = {
      ""
     ]
    ],
-   "msg": "Nella lingua di tutti i giorni la riga non c’è",
-   "effetto": "«quindi», «perciò», «dunque» → **conclusione** · «perché», «dato che», «poiché» → **premessa**",
+   "effetto": "«quindi», «perciò», «dunque» → **conclusione**\n«perché», «dato che», «poiché» → **premessa**",
    "occhiello": "1.3 · Esempio"
   },
   {
    "tipo": "schema",
    "titolo": "Tre argomenti, una stessa forma di scrittura",
    "sel": "#s-argomenti",
-   "msg": "Temi diversissimi, scritti tutti allo stesso modo",
    "occhiello": "1.3 · Ragionare"
   },
   {
@@ -460,10 +429,9 @@ window.AULA = {
    ],
    "foto": {
     "src": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Aristotle_Altemps_Inv8575.jpg",
-    "tit": "Aristotele",
-    "alt": "Aristotele"
+    "tit": "Aristotele (384–322 a.C.)",
+    "alt": "Aristotele (384–322 a.C.)"
    },
-   "msg": "Aristotele (384–322 a.C.)",
    "occhiello": "1.3 · Nella storia"
   },
   {
@@ -472,6 +440,42 @@ window.AULA = {
    "titolo": "Validità e verità",
    "sotto": "Scrivere un ragionamento in colonna non lo rende buono: quando funziona davvero?",
    "icona": "scale"
+  },
+  {
+   "tipo": "definizione",
+   "titolo": "La logica classica",
+   "frase": "La **logica classica** è la logica fondata su tre principi: **bivalenza**, **non contraddizione** e **terzo escluso**.",
+   "parafrasi": "Ogni affermazione ha un verdetto, uno solo. È la logica di tutto il modulo; quelle che rinunciano a un principio si dicono **non classiche**.",
+   "occhiello": "1.4 · Validità e verità"
+  },
+  {
+   "tipo": "casi",
+   "titolo": "I tre principi",
+   "casi": [
+    {
+     "testo": "I valori di verità sono **due soli**, vero e falso, e **ogni affermazione ne ha uno**.",
+     "icona": "toggle-left",
+     "tono": "",
+     "parafrasi": "«piove» è vera oppure falsa: non «al 70%», non senza valore.",
+     "etichetta": "Bivalenza"
+    },
+    {
+     "testo": "Un’affermazione e la sua negazione **non possono essere vere insieme**.",
+     "icona": "ban",
+     "tono": "",
+     "parafrasi": "«piove» e «non piove» non sono mai **vere tutte e due**.",
+     "etichetta": "Non contraddizione"
+    },
+    {
+     "testo": "Un’affermazione e la sua negazione **non possono essere false insieme**: non c’è una terza possibilità (*tertium non datur*).",
+     "icona": "split",
+     "tono": "",
+     "parafrasi": "«piove» e «non piove» non sono mai **false tutte e due**: se una è falsa, l’altra è vera.",
+     "etichetta": "Terzo escluso"
+    }
+   ],
+   "aClic": true,
+   "occhiello": "1.4 · Validità e verità"
   },
   {
    "tipo": "casi",
@@ -490,7 +494,6 @@ window.AULA = {
      "etichetta": "La conclusione non segue"
     }
    ],
-   "msg": "Un argomento può andare storto per due motivi molto diversi",
    "aClic": true,
    "occhiello": "1.4 · Validità e verità"
   },
@@ -511,25 +514,17 @@ window.AULA = {
     },
     {
      "titolo": "Luce accesa",
-     "testo": "in una stanza vuota",
+     "testo": "in una stanza vuota: regole applicate senza errori, ma una premessa è falsa",
      "icona": "lightbulb",
-     "tono": "no",
-     "riga": "Regole applicate senza errori, premessa falsa: conclusione sbagliata. La logica si occupa dell’altro motivo: **il passaggio** dalle premesse alla conclusione."
+     "tono": "no"
     }
    ],
-   "msg": "Il primo motivo una macchina non lo vede",
    "occhiello": "1.4 · Esempio"
   },
   {
    "tipo": "definizione",
    "titolo": "Valido e corretto",
-   "frase": "Un argomento è **valido** quando è **impossibile** che tutte le premesse siano vere e la conclusione falsa.",
-   "parti": [
-    [
-     "circle-check",
-     "Corretto (o fondato): valido e con tutte le premesse vere"
-    ]
-   ],
+   "frase": "Un argomento è **valido** quando è **impossibile** che tutte le premesse siano vere e la conclusione falsa.\n\nUn argomento è **corretto** (o fondato) quando è **valido** e ha **tutte le premesse vere**.",
    "parafrasi": "Se le premesse sono vere, la conclusione lo è per forza. La validità non dice se le premesse sono vere: dice che cosa succede alla conclusione se lo sono.",
    "occhiello": "1.4 · Validità e verità"
   },
@@ -545,24 +540,33 @@ window.AULA = {
    "occhiello": "1.4 · Validità e verità"
   },
   {
-   "tipo": "casi",
-   "titolo": "Conta la forma",
-   "casi": [
-    {
-     "titolo": "Tutti gli A sono B · x è un A · quindi x è un B",
-     "testo": "vale per **ogni argomento** con questa forma, qualunque cosa ci sia al posto delle lettere",
-     "tono": "si",
-     "etichetta": "Valido"
-    },
-    {
-     "titolo": "Tutti gli A sono B · x è un B · quindi x è un A",
-     "testo": "«Tutti i gatti hanno quattro zampe; Fido ha quattro zampe; quindi Fido è un gatto»: premesse vere, conclusione falsa",
-     "tono": "no",
-     "etichetta": "Non valido"
-    }
+   "tipo": "anatomia",
+   "titolo": "La forma logica",
+   "codice": "Tutti gli A sono B\nx è un A\n――――――――――――\nQuindi x è un B",
+   "parti": [
+    [
+     "Tutti",
+     "Parola logica",
+     "resta, come «non», «e», «o», «se… allora»"
+    ],
+    [
+     "A",
+     "Lettera",
+     "al posto di un termine («uomini»)"
+    ],
+    [
+     "x",
+     "Lettera",
+     "al posto di un nome («Socrate»)"
+    ]
    ],
-   "msg": "La **forma logica** è ciò che resta sostituendo con lettere i termini specifici («tutti», «non», «se… allora» restano): la validità dipende da lei, non dal contenuto",
-   "riga": "Per controllarla non serve sapere niente di uomini, pesci o gatti: per questo **la può controllare anche una macchina**.",
+   "occhiello": "1.4 · Validità e verità"
+  },
+  {
+   "tipo": "definizione",
+   "titolo": "Conta la forma",
+   "frase": "La validità dipende dalla **forma logica** dell’argomento, **non dal suo contenuto**: se una forma è valida, è valido **ogni argomento** che ha quella forma.",
+   "parafrasi": "Per controllarla non serve sapere niente di uomini, pesci o gatti: per questo **la può controllare anche una macchina**.",
    "occhiello": "1.4 · Validità e verità"
   },
   {

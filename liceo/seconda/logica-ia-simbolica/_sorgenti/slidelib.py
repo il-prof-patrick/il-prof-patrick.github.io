@@ -8,7 +8,24 @@ from rendi import CONT, cap_json, tit_breve
 from webconv import Tmd
 
 QUI = os.path.dirname(os.path.abspath(__file__))
-COPERTINA = 'local:../../../assets/immagini/modulo-logica-ai.jpg'   # foto d'atmosfera della copertina (quella del modulo)
+# foto d'atmosfera della copertina: una per capitolo, diversa da quella del modulo (Patrick, 11/11/2026).
+# Ogni foto richiama un esempio del capitolo. Copie già ritagliate in verticale 520:720 (la colonna della copertina),
+# centrate sul soggetto, in assets/copertine/cap-NN.jpg (780×1080); originali su Wikimedia Commons:
+COPERTINE = {
+    1: 'Light switch with passive infrared sensor.jpg',      # CC BY-SA 4.0 · la luce che si accende da sola (1.1)
+    2: 'A man walks through heavy rain under an umbrella in Kigali, Rwanda. Emmanuel Kwizera.jpg',  # CC BY-SA 4.0 · «piove», «prendo l'ombrello»
+    3: 'Details of the mechanisms of the Leibniz calculator, the most advanced of its time LCCN2006690495.jpg',  # pubblico dominio · Leibniz, «Calculemus!» (3.1)
+    4: 'Meleagris gallopavo displaying at Deer Island Open Space Preserve.jpg',  # CC BY-SA 4.0 · il tacchino induttivista (4.6)
+    5: 'Turnstile entrance at the west end of Wembley Stadium - geograph.org.uk - 1863567.jpg',  # CC BY-SA 2.0 · «Tutti gli abbonati entrano gratis» (5.1)
+    6: '3A 665.jpg',                                         # CC BY-SA 4.0 · banchi in coppia: «ognuno ha il suo compagno di banco» (6.4)
+    7: 'Emperor-penguins-ge351f4d60 1920.jpg',               # CC0 · il pinguino che non vola (7.2)
+    8: 'Stethoscope 1.jpg',                                  # CC BY-SA 2.0 · i sistemi esperti come MYCIN (8.5)
+    9: 'Bald Eagle Portrait.jpg',                            # CC BY-SA 3.0 · l'aquila del programma dello zoo
+}
+
+
+def copertina(n):
+    return 'local:assets/copertine/cap-%02d.jpg|https://commons.wikimedia.org/wiki/File:%s' % (n, COPERTINE[n].replace(' ', '_'))
 
 NON_TESTO = {'src', 'sel', 'id', 'w', 'tipo', 'num', 'alt', 'icona', 'html', 'tono', 'tonoOcc'}
 
@@ -90,7 +107,7 @@ class Capitolo:
 
     def COP(self, sotto, titolo=None):
         return {'tipo': 'copertina', 'titolo': titolo or self.C['titolo'], 'sotto': sotto,
-                'indice': [[s['num'], s['titolo']] for s in self.C['sezioni']], 'foto': F(COPERTINA, '', '')}
+                'foto': F(copertina(self.n), '', '')}
 
     def scrivi(self, out, slide, **extra):
         mancano = []
@@ -111,9 +128,9 @@ def _d(tipo, titolo, **k):
     return d
 
 
-def nd(titolo=None, testo=None, icona=None, righe=None, tono=None, nota=None, riga=None):
+def nd(titolo=None, testo=None, icona=None, righe=None, tono=None, nota=None, riga=None, parafrasi=None):
     """Blocco di flusso/bivio/casi; tono: si (verde), no (rosso), forse (ambra), fine (risultato)."""
-    b = {'titolo': titolo, 'testo': testo, 'icona': icona, 'righe': righe, 'tono': tono, 'nota': nota, 'riga': riga}
+    b = {'titolo': titolo, 'testo': testo, 'icona': icona, 'righe': righe, 'tono': tono, 'nota': nota, 'riga': riga, 'parafrasi': parafrasi}
     return {a: v for a, v in b.items() if v is not None}
 
 
@@ -142,3 +159,13 @@ def anatomia(titolo, codice, parti, msg=None, effetto=None, occhiello=None):
 
 def gettoni(titolo, gg, perche=None, foto=None, msg=None, occhiello=None, riga=None):
     return _d('gettoni', titolo, gettoni=gg, perche=perche, foto=foto, msg=msg, occhiello=occhiello, riga=riga)
+
+
+def bivio(titolo, frase, rami, msg=None, occhiello=None, riga=None):
+    """Una frase che si divide in due rami (nd), un ramo per clic."""
+    return _d('bivio', titolo, frase=frase, rami=rami, msg=msg, occhiello=occhiello, riga=riga)
+
+
+def tavola(titolo, intest, righe, chiave=None, esempi=None, msg=None, occhiello=None, tonoChiave=None, riga=None, regola=None):
+    """Tavola di verità grande (V verdi, F rosse); regola = la frase che la spiega, accanto; chiave = indici delle righe da cerchiare; esempi = [nd…] accanto, uno per clic."""
+    return _d('tavola', titolo, intest=intest, righe=righe, chiave=chiave, esempi=esempi, msg=msg, occhiello=occhiello, tonoChiave=tonoChiave, riga=riga, regola=regola)

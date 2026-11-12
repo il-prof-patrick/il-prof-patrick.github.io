@@ -17,50 +17,62 @@
 
   <!-- ===================== 2.1 ===================== -->
   <section class="sez">
-  <h2 id="p1"><span class="num">2.1</span>Le proposizioni e i principi della logica classica</h2>
-  <p>Nella base di conoscenza della casa smart ci sono frasi come «è sera», «fuori è buio», «Marco è in casa». Hanno una cosa in comune: in ogni momento <b>sono vere oppure false</b>. Sono i mattoni della logica.</p>
-  <p>Una <span class="termine">proposizione</span> è <b>una frase dichiarativa, cioè che afferma qualcosa, a cui si può attribuire uno e un solo valore di verità: vero (V) oppure falso (F)</b>.</p>
+  <h2 id="p1"><span class="num">2.1</span>Le proposizioni</h2>
+  <p>Nella base di conoscenza della casa smart ci sono frasi come «è sera», «fuori è buio», «Marco è in casa». Hanno una cosa in comune: in ogni momento <b>sono vere oppure false</b>, come vuole la logica classica del capitolo 1. Sono i mattoni della logica, e hanno un nome.</p>
+  <h3 class="con-ic"><i data-ic="toggle-left" class="ic-20"></i>Vero o falso</h3>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Proposizione</h3>
+    <p>Una <b>proposizione</b> è un <b>enunciato dichiarativo</b> a cui si può attribuire, <b>in modo oggettivo</b>, <b>uno e un solo valore di verità</b>: vero (V) oppure falso (F). Un enunciato è <b>dichiarativo</b> quando <b>afferma che le cose stanno in un certo modo</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Una proposizione dice qualcosa su come stanno le cose, e chiunque la controlli arriva allo stesso verdetto. Il verdetto può cambiare nel tempo («è sera» alle otto di mattina è falsa), ma in ogni momento è uno solo.</p></div></div>
   <p class="domanda">“7 è un numero pari” è una proposizione?</p>
+  <h3 class="con-ic"><i data-ic="circle-slash" class="ic-20"></i>Che cosa non è una proposizione</h3>
   <p><b>Una proposizione può benissimo essere falsa</b>: «7 è un numero pari» è una proposizione falsa. Non sono proposizioni, invece:</p>
   <ul>
     <li>le <b>domande</b> («Che ore sono?») e gli <b>ordini</b> («Chiudi la porta!»): non affermano niente, quindi non sono né vere né false;</li>
-    <li>i <b>giudizi personali</b> («La pizza è il cibo più buono»): il loro valore cambia da persona a persona;</li>
-    <li>le <b>frasi paradossali</b> che parlano di sé stesse («Questa frase è falsa»): vedi il riquadro sui paradossi.</li>
+    <li>i <b>giudizi personali</b> («La pizza è il cibo più buono»): il loro valore cambia da persona a persona, quindi non è <b>oggettivo</b>;</li>
+    <li>le <b>frasi paradossali</b> che parlano di sé stesse («Questa frase è falsa»): qualunque valore si dia loro, si arriva a una contraddizione.</li>
   </ul>
+  <div class="box storia"><figure class="foto-lato testa dx"><a class="fonte" href="https://commons.wikimedia.org/wiki/File:Bertrand_Russell_in_1936.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f4/Bertrand_Russell_in_1936.jpg" alt="Bertrand Russell" referrerpolicy="no-referrer"></a><figcaption class="foto-tit">Bertrand Russell</figcaption></figure><h3><i data-ic="history" class="ic-20"></i> Nella storia · I paradossi: frasi che non possono essere né vere né false</h3>
+    <p>Già nel IV secolo a.C. il filosofo greco Eubulide di Mileto proponeva il <b>paradosso del mentitore</b>: un uomo dice «Io sto mentendo». Se la frase è vera, allora sta mentendo, quindi è falsa; se è falsa, allora non sta mentendo, quindi è vera. Qualunque valore le si dia, sarebbe vera e falsa insieme, contro il principio di non contraddizione: <b>non è una proposizione</b>. Nel 1918 il filosofo e matematico inglese <b>Bertrand Russell</b> (1872–1970) raccontò un paradosso simile con la storia del <b>barbiere</b>: in un villaggio il barbiere rade tutti e soli gli uomini che non si radono da soli. Chi rade il barbiere? Se si rade da solo, non dovrebbe farlo; se non si rade, dovrebbe radersi. Conclusione: <b>un barbiere così non può esistere</b>. Russell usava questa storia per spiegare un paradosso che aveva scoperto nel 1901 nella teoria degli insiemi e che mise in crisi le basi della matematica.</p></div>
   <figure>
     <div class="tela" data-widget="proposizione"></div>
   </figure>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«“La pizza è il cibo più buono” è una proposizione: per me è vera.»</p>
     <p class="err-si">Non è una proposizione: è un <b>giudizio personale</b>. Per qualcuno è vera, per qualcun altro falsa: non ha un valore di verità uguale per tutti.</p></div>
-  <p>La logica di questo modulo si chiama <b>logica classica</b> e si basa su tre principi, che dicono con precisione che cosa significa «o vera o falsa»:</p>
-  <ul>
-    <li><b>principio di bivalenza</b>: i valori di verità sono <b>solo due</b>, vero e falso;</li>
-    <li><b>principio di non contraddizione</b>: una proposizione <b>non può essere vera e falsa nello stesso momento</b>;</li>
-    <li><b>principio del terzo escluso</b>: una proposizione <b>è vera oppure falsa</b>, non esiste una terza possibilità (in latino <i>tertium non datur</i>, «un terzo non è dato»).</li>
-  </ul>
-  <p>Due soli valori sono esattamente ciò che un computer sa gestire: <b>vero e falso corrispondono ai due stati di un bit, 1 e 0</b>. Nella programmazione si chiamano valori <b>booleani</b>, dal nome del matematico George Boole, e il tipo di dato che li contiene è il tipo <b>booleano</b>: in Flowgorithm una variabile di tipo <i>Boolean</i> vale <code>true</code> oppure <code>false</code>. <b>Ogni condizione di un blocco «Se» è una proposizione</b>: «voto ≥ 6» è vera o falsa, e a seconda del valore il programma prende un ramo o l’altro.</p>
+  <h3 class="con-ic"><i data-ic="binary" class="ic-20"></i>Vero e falso nel computer</h3>
+  <p>Due soli valori, come vuole il principio di bivalenza, sono esattamente ciò che un computer sa gestire: <b>vero e falso corrispondono ai due stati di un bit, 1 e 0</b>. Nella programmazione il <b>tipo booleano</b> è il tipo di dato che ammette <b>solo due valori</b>, <code>true</code> (vero) e <code>false</code> (falso): in Flowgorithm una variabile di tipo <i>Boolean</i> vale <code>true</code> oppure <code>false</code>. <b>Ogni condizione di un blocco «Se» è una proposizione</b>: «voto ≥ 6» è vera o falsa, e a seconda del valore il programma prende un ramo o l’altro.</p>
   <div class="box storia"><figure class="foto-lato testa dx"><a class="fonte" href="https://commons.wikimedia.org/wiki/File:George_Boole_color.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/c/ce/George_Boole_color.jpg" alt="George Boole" referrerpolicy="no-referrer"></a><figcaption class="foto-tit">George Boole</figcaption></figure><h3><i data-ic="history" class="ic-20"></i> Nella storia · George Boole e l’algebra del pensiero</h3>
     <p>George Boole (1815–1864), figlio di un calzolaio inglese, studiò quasi da solo e diventò professore di matematica a Cork, in Irlanda. Nel 1854 pubblicò <i>Le leggi del pensiero</i> (<i>An Investigation of the Laws of Thought</i>), in cui <b>il ragionamento diventa un calcolo con due soli valori, 1 e 0</b>: è l’<b>algebra di Boole</b>. Da lui prendono il nome i valori e il tipo <b>booleani</b>.</p></div>
-  <div class="box storia"><figure class="foto-lato testa dx"><a class="fonte" href="https://commons.wikimedia.org/wiki/File:Bertrand_Russell_in_1936.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f4/Bertrand_Russell_in_1936.jpg" alt="Bertrand Russell" referrerpolicy="no-referrer"></a><figcaption class="foto-tit">Bertrand Russell</figcaption></figure><h3><i data-ic="history" class="ic-20"></i> Nella storia · I paradossi: frasi che non possono essere né vere né false</h3>
-    <p>Già nel IV secolo a.C. il filosofo greco Eubulide di Mileto proponeva il <b>paradosso del mentitore</b>: un uomo dice «Io sto mentendo». Se la frase è vera, allora sta mentendo, quindi è falsa; se è falsa, allora non sta mentendo, quindi è vera. Non può avere nessuno dei due valori: <b>non è una proposizione</b>. Nel 1918 il filosofo e matematico inglese <b>Bertrand Russell</b> (1872–1970) raccontò un paradosso simile con la storia del <b>barbiere</b>: in un villaggio il barbiere rade tutti e soli gli uomini che non si radono da soli. Chi rade il barbiere? Se si rade da solo, non dovrebbe farlo; se non si rade, dovrebbe radersi. Conclusione: <b>un barbiere così non può esistere</b>. Russell usava questa storia per spiegare un paradosso che aveva scoperto nel 1901 nella teoria degli insiemi e che mise in crisi le basi della matematica.</p></div>
+  <p>Non tutte le proposizioni, però, sono semplici come «è sera».</p>
 
   <!-- ===================== 2.2 ===================== -->
   </section>
   <section class="sez">
   <h2 id="p2"><span class="num">2.2</span>Proposizioni atomiche e composte</h2>
   <p>«Se piove e non ho l’ombrello, mi bagno» è una proposizione, ma dentro ne contiene altre più piccole: «piove», «ho l’ombrello», «mi bagno».</p>
-  <p>Una proposizione è <b>atomica</b> se <b>non si può scomporre in proposizioni più semplici</b> («piove»). È <b>composta</b> se è <b>formata da proposizioni più semplici unite da parole come «non», «e», «o», «se… allora»</b>, che si chiamano <b>connettivi</b>. Anche «non piove» è composta: è «piove» con davanti il connettivo «non».</p>
-  <p>Il punto importante è che <b>il valore di verità di una proposizione composta dipende solo dai valori delle proposizioni atomiche e dai connettivi che le uniscono</b>. Se so se piove e se ho l’ombrello, so anche se mi bagno secondo la regola: non serve sapere altro.</p>
-  <p>Per non riscrivere ogni volta le frasi, le proposizioni atomiche si indicano con lettere minuscole: p = «piove», q = «ho l’ombrello», r = «mi bagno». Queste lettere si chiamano <b>variabili proposizionali</b>: come la x in algebra sta al posto di un numero qualsiasi, <b>una variabile proposizionale sta al posto di una proposizione qualsiasi</b>. La frase diventa: «se p e non q, allora r».</p>
+  <h3 class="con-ic"><i data-ic="puzzle" class="ic-20"></i>Atomiche, composte e connettivi</h3>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Proposizioni atomiche e composte, connettivi</h3>
+    <p>Una proposizione è <b>atomica</b> se <b>non contiene altre proposizioni</b> («piove»).</p>
+    <p>Una proposizione è <b>composta</b> se è <b>ottenuta da altre proposizioni per mezzo di connettivi</b> («se piove e non ho l’ombrello, mi bagno»).</p>
+    <p>Un <b>connettivo logico</b> è un <b>operatore</b> che, applicato a una o più proposizioni, ne forma una nuova, il cui valore di verità <b>dipende solo dai valori di quelle</b>: «non», «e», «o», «se… allora».</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Le atomiche sono i mattoni e i connettivi il modo di unirli. Anche «non piove» è composta: è «piove» con davanti il connettivo «non». E per sapere se la regola «se piove e non ho l’ombrello, mi bagno» è stata rispettata basta sapere se pioveva, se avevo l’ombrello e se mi sono bagnato: non serve sapere altro.</p></div></div>
+  <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
+    <p class="err-no">«“Marco e Luca sono fratelli” è una proposizione composta, perché c’è la “e”.»</p>
+    <p class="err-si">È <b>atomica</b>: qui «e» indica una <b>relazione</b> tra due persone, non unisce due proposizioni. Prova a dividerla: «Marco è fratello» da sola non ha senso. Invece «Marco e Luca sono alti» è composta: «Marco è alto» <b>e</b> «Luca è alto».</p></div>
+  <h3 class="con-ic"><i data-ic="variable" class="ic-20"></i>Le variabili proposizionali</h3>
+  <p>Per non riscrivere ogni volta le frasi, le proposizioni atomiche si indicano con delle lettere. Una <b>variabile proposizionale</b> è un <b>simbolo</b>, di solito una lettera minuscola (p, q, r…), che <b>sta al posto di una proposizione atomica</b>: come la x in algebra sta al posto di un numero. Con p = «piove», q = «ho l’ombrello», r = «mi bagno», la frase diventa: «se p e non q, allora r».</p>
   <figure>
     <div class="tela schema" id="s-smonta"><p class="passi-titolo">Smontare una frase</p>
       <svg viewBox="0 0 720 250" role="img" aria-label="La frase «Se piove e non ho l’ombrello, mi bagno»: i connettivi se-allora, e, non in ambra; le proposizioni atomiche piove, ho l’ombrello, mi bagno in verde, con le lettere p, q, r. Sotto: se p e non q, allora r."></svg>
     </div>
   </figure>
-  <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
-    <p class="err-no">«“Marco e Luca sono fratelli” è una proposizione composta, perché c’è la “e”.»</p>
-    <p class="err-si">È <b>atomica</b>: qui «e» indica una <b>relazione</b> tra due persone, non unisce due proposizioni. Prova a dividerla: «Marco è fratello» da sola non ha senso. Invece «Marco e Luca sono alti» è composta: «Marco è alto» <b>e</b> «Luca è alto».</p></div>
+  <h3 class="con-ic"><i data-ic="atom" class="ic-20"></i>Che cos’è la logica proposizionale</h3>
+  <p>Ora c’è tutto ciò che serve per dire con precisione di che cosa si occupa questo capitolo.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Logica proposizionale</h3>
+    <p>La <b>logica proposizionale</b> è la parte della logica classica che studia i ragionamenti la cui validità dipende <b>soltanto dai connettivi</b>. Le <b>proposizioni atomiche</b> sono <b>unità non analizzate</b>, indicate con variabili proposizionali, e ogni proposizione composta ha un valore di verità <b>determinato da quelli delle atomiche</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>«Se piove, la strada è bagnata; piove; quindi la strada è bagnata» è valido grazie al solo «se… allora», e la logica proposizionale lo riconosce. «Tutti gli uomini sono mortali; Socrate è un uomo; quindi Socrate è mortale» per lei diventa «p, q, quindi r» e <b>non risulta valido</b>: ciò che lo rende valido sta <i>dentro</i> le frasi, in «tutti» e in «Socrate», e lei non lo vede. Servirà la <b>logica dei predicati</b> (capitolo 5).</p></div></div>
+  <div class="forma"><span>valori delle atomiche<small>p, q, r: V o F</small></span><span class="fr"><i>⟶</i>connettivi</span><span class="out">valore della composta<small>V o F</small></span></div>
+  <p>Resta da vedere, connettivo per connettivo, come si calcola quel valore.</p>
 
   <!-- ===================== 2.3 ===================== -->
   </section>
@@ -72,17 +84,18 @@
     <li>«Sconto per chi ha meno di 18 anni <b>o</b> è studente»;</li>
     <li>«Il menù comprende primo <b>o</b> secondo».</li>
   </ul>
-  <p>Ogni connettivo è definito dalla sua <b>tavola di verità</b>: una tabella che, per ogni combinazione dei valori delle proposizioni di partenza, dice il valore della proposizione composta. Un connettivo è <b>unario</b> se agisce su una sola proposizione, <b>binario</b> se ne unisce due (il numero di proposizioni su cui agisce si chiama <b>arietà</b>).</p>
-  <figure>
-    <div class="tela" data-widget="interruttori"></div>
-  </figure>
-  <h3>NOT – negazione</h3>
+  <h3 class="con-ic"><i data-ic="table" class="ic-20"></i>La tavola di verità</h3>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Tavola di verità e arietà</h3>
+    <p>La <b>tavola di verità</b> di un connettivo è la tabella che, per <b>ogni combinazione possibile</b> dei valori di verità delle proposizioni a cui si applica, dà il <b>valore della proposizione composta</b>.</p>
+    <p>L’<b>arietà</b> di un connettivo è il <b>numero di proposizioni</b> a cui si applica: un connettivo è <b>unario</b> se si applica a una sola proposizione, <b>binario</b> se a due.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>La tavola è la carta d’identità del connettivo, perché dice che cosa fa in ogni caso possibile. Con due proposizioni i casi sono quattro, e in tutte le tavole del modulo le righe sono nello stesso ordine, partendo dal falso: F F, F V, V F, V V.</p></div></div>
+  <h3 class="con-ic"><i data-ic="circle-slash-2" class="ic-20"></i>NOT – negazione</h3>
   <div class="tab"><table>
     <thead><tr><th>Nome</th><th>Simboli</th><th>Arietà</th></tr></thead>
     <tbody>
       <tr><td>negazione, «non»</td><td>¬p · ~p · p̄ · NOT p · in Flowgorithm <code>not p</code> o <code>!p</code></td><td>unario</td></tr>
     </tbody></table></div>
-  <p><b>La negazione rovescia il valore di verità</b>: se p è vera, ¬p è falsa, e viceversa.</p>
+  <p>La <span class="termine">negazione</span> (¬p) è la proposizione <b>vera quando p è falsa e falsa quando p è vera</b>: rovescia il valore di verità.</p>
   <div class="tab verita"><table>
     <thead><tr><th>p</th><th>¬p</th></tr></thead>
     <tbody>
@@ -90,13 +103,13 @@
       <tr><td><span class="vv">V</span></td><td><span class="ff">F</span></td></tr>
     </tbody></table></div>
   <p>Esempi: «Non piove» (¬p, con p = «piove»); «Marco non è in casa»; «Non è vero che 7 è pari» (vera, perché «7 è pari» è falsa).</p>
-  <h3>AND – congiunzione</h3>
+  <h3 class="con-ic"><i data-ic="ampersand" class="ic-20"></i>AND – congiunzione</h3>
   <div class="tab"><table>
     <thead><tr><th>Nome</th><th>Simboli</th><th>Arietà</th></tr></thead>
     <tbody>
       <tr><td>congiunzione, «e»</td><td>p ∧ q · p · q · p &amp; q · p AND q · in Flowgorithm <code>p and q</code> o <code>p &amp;&amp; q</code></td><td>binario</td></tr>
     </tbody></table></div>
-  <p><b>La congiunzione è vera solo quando sono vere entrambe le proposizioni</b>; basta che una sia falsa perché sia falsa.</p>
+  <p>La <span class="termine">congiunzione</span> (p ∧ q) è la proposizione <b>vera soltanto quando p e q sono entrambe vere</b>: basta che una sia falsa perché sia falsa.</p>
   <div class="tab verita"><table>
     <thead><tr><th>p</th><th>q</th><th>p ∧ q</th></tr></thead>
     <tbody>
@@ -107,13 +120,13 @@
     </tbody></table></div>
   <p>Esempi: «È sera e fuori è buio»; «Puoi uscire prima se hai l’autorizzazione dei genitori e il permesso della presidenza» (non ne basta una). Anche <b>«ma», «però», «anche se», «eppure» sono congiunzioni</b>: «È bravo ma pigro» afferma che è bravo <b>e</b> che è pigro; la sfumatura di contrasto, in logica, si perde.</p>
   <p class="domanda">“Sconto per chi ha meno di 18 anni o è studente” e “il menù comprende primo o secondo”: in tutti e due i casi posso avere entrambe le cose?</p>
-  <h3>OR – disgiunzione inclusiva</h3>
+  <h3 class="con-ic"><i data-ic="git-merge" class="ic-20"></i>OR – disgiunzione inclusiva</h3>
   <div class="tab"><table>
     <thead><tr><th>Nome</th><th>Simboli</th><th>Arietà</th></tr></thead>
     <tbody>
       <tr><td>disgiunzione inclusiva, «o», latino <i>vel</i></td><td>p ∨ q · p + q · p OR q · in Flowgorithm <code>p or q</code> o <code>p || q</code></td><td>binario</td></tr>
     </tbody></table></div>
-  <p><b>La disgiunzione inclusiva è vera quando è vera almeno una delle due proposizioni, anche entrambe</b>; è falsa solo se sono false tutte e due.</p>
+  <p>La <span class="termine">disgiunzione inclusiva</span> (p ∨ q) è la proposizione <b>vera quando almeno una fra p e q è vera</b>, anche entrambe: è falsa soltanto quando sono false tutte e due.</p>
   <div class="tab verita"><table>
     <thead><tr><th>p</th><th>q</th><th>p ∨ q</th></tr></thead>
     <tbody>
@@ -123,13 +136,13 @@
       <tr><td><span class="vv">V</span></td><td><span class="vv">V</span></td><td><span class="vv">V</span></td></tr>
     </tbody></table></div>
   <p>Esempi: «Sconto per chi ha meno di 18 anni o è studente»; «Per entrare serve la tessera o un documento» (se li hai entrambi, entri lo stesso).</p>
-  <h3>XOR – disgiunzione esclusiva</h3>
+  <h3 class="con-ic"><i data-ic="git-fork" class="ic-20"></i>XOR – disgiunzione esclusiva</h3>
   <div class="tab"><table>
     <thead><tr><th>Nome</th><th>Simboli</th><th>Arietà</th></tr></thead>
     <tbody>
       <tr><td>disgiunzione esclusiva, «o… o…», latino <i>aut aut</i></td><td>p ⊕ q · p ⊻ q · p XOR q · in Flowgorithm non c’è un operatore apposito: si scrive <code>p != q</code></td><td>binario</td></tr>
     </tbody></table></div>
-  <p><b>La disgiunzione esclusiva è vera quando è vera una sola delle due proposizioni</b>: è falsa se sono entrambe vere o entrambe false. Rispetto all’OR cambia solo l’ultima riga.</p>
+  <p>La <span class="termine">disgiunzione esclusiva</span> (p ⊕ q) è la proposizione <b>vera quando esattamente una fra p e q è vera</b>: è falsa se sono entrambe vere o entrambe false. Rispetto all’OR cambia solo l’ultima riga.</p>
   <div class="tab verita"><table>
     <thead><tr><th>p</th><th>q</th><th>p ⊕ q</th></tr></thead>
     <tbody>
@@ -142,21 +155,37 @@
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«“Sconto per chi ha meno di 18 anni o è studente”: se ho 16 anni e sono studente lo sconto non vale, perché la “o” vuol dire una sola delle due.»</p>
     <p class="err-si">In logica <b>«o» è inclusiva</b>, salvo che si dica esplicitamente il contrario: la proposizione è vera anche quando sono vere entrambe. Lo sconto vale.</p></div>
-  <h3>I connettivi dentro il computer</h3>
-  <p>Dentro il processore di un computer ogni connettivo è un piccolo circuito elettronico, la <b>porta logica</b>: <b>riceve in ingresso dei bit (1 = vero, 0 = falso) e restituisce il valore di verità del connettivo</b>. Per farsi un’idea bastano interruttori e lampadina: <b>due interruttori in fila (in serie) fanno un AND</b>, perché la corrente passa solo se sono chiusi entrambi; <b>due interruttori affiancati (in parallelo) fanno un OR</b>, perché basta che ne sia chiuso uno. Nei computer gli interruttori sono i <b>transistor</b>, e un processore di oggi ne contiene miliardi: tutto ciò che fa un computer, anche sommare due numeri, nasce dal combinare porte logiche. Fu l’ingegnere americano Claude Shannon, nel 1937, ad accorgersi che l’algebra di Boole descriveva proprio questi circuiti. Con un solo tipo di porta, la <b>NAND</b> («non e»), si possono costruire tutte le altre; e la memoria «flash NAND» delle chiavette USB e dei telefoni deve il nome a questa porta, perché le sue celle sono collegate come in una NAND.</p>
+  <h3 class="con-ic"><i data-ic="cpu" class="ic-20"></i>I connettivi dentro il computer</h3>
+  <p>Dentro il processore di un computer i connettivi non sono parole ma circuiti.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Porta logica</h3>
+    <p>Una <b>porta logica</b> è un <b>circuito elettronico che realizza un connettivo</b>: riceve in ingresso uno o più <b>bit</b> (1 = vero, 0 = falso) e produce in uscita il bit che corrisponde al <b>valore del connettivo</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Una porta AND, per esempio, dà 1 solo quando riceve due 1, come la tavola della congiunzione. Tutto ciò che fa un computer, anche sommare due numeri, nasce dal combinare porte logiche.</p></div></div>
+  <p>Per farsi un’idea bastano interruttori e lampadina: <b>due interruttori in fila (in serie) fanno un AND</b>, perché la corrente passa solo se sono chiusi entrambi; <b>due interruttori affiancati (in parallelo) fanno un OR</b>, perché basta che ne sia chiuso uno.</p>
+  <figure>
+    <div class="tela schema" id="s-circuiti"><p class="passi-titolo">Interruttori in serie e in parallelo</p>
+      <svg viewBox="0 0 720 260" role="img" aria-label="Due circuiti con una pila, due interruttori e una lampadina; in entrambi p è chiuso e q è aperto. In serie, cioè uno dopo l’altro, la corrente si ferma a q e la lampadina è spenta: è un AND. In parallelo, su due rami affiancati, la corrente passa da p e la lampadina è accesa: è un OR."></svg>
+    </div>
+  </figure>
+  <p>Nei computer gli interruttori sono i <b>transistor</b>, e un processore di oggi ne contiene miliardi. Con un solo tipo di porta, la <b>NAND</b> («non e»), si possono costruire tutte le altre; e la memoria «flash NAND» delle chiavette USB e dei telefoni deve il nome a questa porta, perché le sue celle sono collegate come in una NAND.</p>
+  <div class="box storia"><figure class="foto-lato testa dx"><a class="fonte" href="https://commons.wikimedia.org/wiki/File:ClaudeShannon_MFO3807.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/9/99/ClaudeShannon_MFO3807.jpg" alt="Claude Shannon" referrerpolicy="no-referrer"></a><figcaption class="foto-tit">Claude Shannon</figcaption></figure><h3><i data-ic="history" class="ic-20"></i> Nella storia · Claude Shannon: l’algebra di Boole diventa un circuito</h3>
+    <p>Nel 1937 l’americano Claude Shannon (1916–2001), studente di ingegneria al MIT, scrisse nella sua tesi che <b>l’algebra di Boole descrive proprio i circuiti fatti di interruttori</b>: un circuito si può progettare scrivendo una formula, e una formula si può costruire come circuito. Più di ottant’anni dopo Boole, il calcolo con 1 e 0 diventò elettricità: è l’idea su cui si basa ogni computer.</p></div>
+  <p>Restano le due parole con cui si scrivono le regole: «se… allora» e «se e solo se».</p>
 
   <!-- ===================== 2.4 ===================== -->
   </section>
   <section class="sez">
   <h2 id="p4"><span class="num">2.4</span>Implicazione e doppia implicazione</h2>
   <p>«Se prendi 8 alla verifica, ti porto al cinema.» È una promessa, cioè una proposizione composta: quando si può dire che è stata <b>tradita</b>?</p>
-  <h3>Implicazione – «se… allora…»</h3>
+  <h3 class="con-ic"><i data-ic="arrow-right" class="ic-20"></i>Implicazione – «se… allora…»</h3>
   <div class="tab"><table>
     <thead><tr><th>Nome</th><th>Simboli</th><th>Arietà</th></tr></thead>
     <tbody>
       <tr><td>implicazione (o condizionale), «se… allora…»</td><td>p → q · p ⇒ q · p ⊃ q · in Flowgorithm non c’è un operatore apposito: si scrive <code>not p or q</code> (nel capitolo 3 vedremo perché)</td><td>binario</td></tr>
     </tbody></table></div>
-  <p>In «se p allora q» la prima proposizione si chiama <b>antecedente</b> (p), la seconda <b>conseguente</b> (q). <b>L’implicazione è falsa solo quando l’antecedente è vero e il conseguente è falso</b>: in tutti gli altri casi è vera.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Implicazione</h3>
+    <p>L’<b>implicazione</b> (p → q) è la proposizione composta <b>falsa soltanto quando p è vera e q è falsa</b>, vera in tutti gli altri casi.</p>
+    <p>In «se p allora q» la prima proposizione si chiama <b>antecedente</b> (p), la seconda <b>conseguente</b> (q).</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Un’implicazione è come una promessa o una regola, e la smentisce soltanto un caso in cui la condizione si verifica e la conseguenza no.</p></div></div>
   <div class="tab verita"><table>
     <thead><tr><th>p</th><th>q</th><th>p → q</th></tr></thead>
     <tbody>
@@ -165,16 +194,16 @@
       <tr><td><span class="vv">V</span></td><td><span class="ff">F</span></td><td><span class="ff">F</span></td></tr>
       <tr><td><span class="vv">V</span></td><td><span class="vv">V</span></td><td><span class="vv">V</span></td></tr>
     </tbody></table></div>
-  <p>Le prime due righe, quelle con l’antecedente falso, sorprendono sempre. Il motivo è che <b>l’implicazione dice che cosa succede solo quando l’antecedente è vero</b>: se prendi 5, la promessa non dice niente, quindi non può essere tradita, qualunque cosa succeda. E dato che per il principio di bivalenza ogni proposizione deve essere vera o falsa, «non tradita» vuol dire vera. Per questo si dice anche <i>ex falso quodlibet</i>, «dal falso segue qualunque cosa»: con un antecedente falso l’implicazione è vera, qualunque sia il conseguente.</p>
+  <p>Le prime due righe, quelle con l’antecedente falso, sorprendono sempre. Il motivo è che <b>l’implicazione dice che cosa succede solo quando l’antecedente è vero</b>: se prendi 5, la promessa non dice niente, quindi non può essere tradita, qualunque cosa succeda. E dato che per il principio di bivalenza ogni proposizione deve essere vera o falsa, «non tradita» vuol dire vera. Per questo si dice che un’implicazione con l’antecedente falso è <b>vera a vuoto</b>: è vera qualunque sia il conseguente, perché nessun caso la può smentire.</p>
   <p class="domanda">Prendi 5, ma ti porto al cinema lo stesso: ho tradito la promessa?</p>
   <figure>
     <div class="tela passi-anim" id="f-promessa" data-titolo="La promessa è stata mantenuta?" data-inizio="La promessa collega due proposizioni: p “prendi 8” e q “ti porto al cinema”. Vediamo i quattro casi possibili.">
       <svg viewBox="0 0 720 330" role="img" aria-label="Il fumetto dice «Se prendi 8, ti porto al cinema». Quattro casi riempiono la tavola dell’implicazione: 8 e cinema, vera; 8 e niente cinema, falsa, l’unico caso; 5 e cinema, vera; 5 e niente cinema, vera."></svg>
       <ol class="passi-testo">
-        <li>Prendi 8 e vai al cinema: la promessa è mantenuta. Riga V V: vero.</li>
+        <li>Prendi 5 e niente cinema: la promessa parlava dell’8, e nessuno l’ha tradita. Vero.</li>
+        <li>Prendi 8 e vai al cinema: la promessa è mantenuta. Vero.</li>
         <li>Prendi 8 ma non vai al cinema: la promessa è tradita. È l’unico caso in cui l’implicazione è falsa.</li>
-        <li>Prendi 5 e ti porto lo stesso al cinema: la promessa parlava solo dell’8, quindi non è tradita. Vero.</li>
-        <li>Prendi 5 e niente cinema: anche qui la promessa non è tradita. Vero. Con l’antecedente falso, l’implicazione è sempre vera.</li>
+        <li>Prendi 5 e ti porto lo stesso al cinema: la promessa parlava solo dell’8, quindi non è tradita. Vero. Con l’antecedente falso, l’implicazione è sempre vera.</li>
       </ol>
     </div>
   </figure>
@@ -182,10 +211,10 @@
     <div class="tela passi-anim" id="f-numeri" data-titolo="Una regola sui numeri" data-inizio="Una regola sui numeri è un’implicazione: proviamola con qualche numero.">
       <svg viewBox="0 0 720 330" role="img" aria-label="La regola «se un numero è divisibile per 4, allora è pari» provata con 8, 6 e 7: la riga vero-falso non capita mai, quindi è vera. Rovesciata, «se un numero è pari è divisibile per 4», il 6 è un controesempio e la rende falsa."></svg>
       <ol class="passi-testo">
+        <li>7 non è divisibile per 4 e non è pari: la regola non è violata.</li>
         <li>8 è divisibile per 4 ed è pari: la regola funziona.</li>
-        <li>6 non è divisibile per 4 ma è pari: la regola non parla dei numeri non divisibili per 4, quindi non è violata.</li>
-        <li>7 non è divisibile per 4 e non è pari: anche qui la regola non è violata.</li>
-        <li>Per violarla servirebbe un numero divisibile per 4 ma dispari: non esiste. La riga “vero, falso” non capita mai, quindi la regola è vera per tutti i numeri.</li>
+        <li>Per violarla servirebbe un numero divisibile per 4 ma dispari: non esiste. La riga “vero, falso” non capita mai.</li>
+        <li>6 non è divisibile per 4 ma è pari: la regola non parla dei numeri non divisibili per 4, quindi non è violata. La regola è vera per tutti i numeri.</li>
         <li>Rovesciamo la regola: 6 è pari ma non divisibile per 4. Basta un solo controesempio e la regola è falsa.</li>
       </ol>
     </div>
@@ -193,14 +222,16 @@
   <p>Esempi: «Se prendi 8, ti porto al cinema»; «Se un numero è divisibile per 4, allora è pari»; la regola 1 della casa smart, «Se è sera e fuori è buio, allora serve la luce».</p>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«“Se piove prendo l’ombrello”: oggi non piove, quindi la frase è falsa.»</p>
-    <p class="err-si">Con l’<b>antecedente falso</b> l’implicazione è <b>vera</b>: la regola dice che cosa faccio quando piove, e oggi non è stata violata.</p></div>
-  <h3>Doppia implicazione – «se e solo se»</h3>
+    <p class="err-si">Con l’<b>antecedente falso</b> l’implicazione è <b>vera</b>: la regola dice che cosa faccio quando piove, e oggi non è stata violata. È il principio <b><i>ex falso quodlibet</b></i>, «dal falso segue qualunque cosa»: se l’antecedente è falso, l’implicazione è vera qualunque sia il conseguente.</p></div>
+  <h3 class="con-ic"><i data-ic="arrow-left-right" class="ic-20"></i>Doppia implicazione – «se e solo se»</h3>
   <div class="tab"><table>
     <thead><tr><th>Nome</th><th>Simboli</th><th>Arietà</th></tr></thead>
     <tbody>
       <tr><td>doppia implicazione (o bicondizionale), «se e solo se»</td><td>p ↔ q · p ⇔ q · p ≡ q · in Flowgorithm <code>p == q</code></td><td>binario</td></tr>
     </tbody></table></div>
-  <p><b>La doppia implicazione è vera quando le due proposizioni hanno lo stesso valore di verità</b>, entrambe vere o entrambe false. Equivale a due implicazioni insieme: se p allora q, <b>e</b> se q allora p.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Doppia implicazione</h3>
+    <p>La <b>doppia implicazione</b> (p ↔ q) è la proposizione composta <b>vera quando p e q hanno lo stesso valore di verità</b>, entrambe vere o entrambe false. Equivale a due implicazioni insieme: (p → q) ∧ (q → p).</p>
+    <div class="parafrasi"><span>In altre parole</span><p>«p se e solo se q» vuol dire che p e q vanno sempre insieme: se c’è l’una c’è anche l’altra, se manca l’una manca anche l’altra.</p></div></div>
   <div class="tab verita"><table>
     <thead><tr><th>p</th><th>q</th><th>p ↔ q</th></tr></thead>
     <tbody>
@@ -210,6 +241,12 @@
       <tr><td><span class="vv">V</span></td><td><span class="vv">V</span></td><td><span class="vv">V</span></td></tr>
     </tbody></table></div>
   <p>Esempi: «Un numero è pari se e solo se è divisibile per 2» (vale nei due sensi: ogni numero pari è divisibile per 2 e ogni numero divisibile per 2 è pari); «Puoi uscire se e solo se hai finito i compiti» (senza compiti finiti non esci, con i compiti finiti esci). Tra i numeri si vede la differenza con l’implicazione: «divisibile per 4 → pari» vale, «divisibile per 4 ↔ pari» no, perché 6 è pari ma non divisibile per 4.</p>
+  <p>Ora si scioglie anche la seconda ambiguità del capitolo 1: «<b>se</b> finisci i compiti, puoi uscire: e se non li finisci?». Letta come implicazione, f → u, la frase <b>non dice niente su chi non finisce i compiti</b>: potrebbe uscire lo stesso. Se invece si intende che senza compiti finiti non si esce, è una <b>doppia implicazione</b>, f ↔ u. Nella lingua di tutti i giorni «se» vuol dire spesso «se e solo se»; in logica no.</p>
+  <p>Ecco tutti i connettivi del capitolo, da provare uno accanto all’altro.</p>
+  <figure>
+    <div class="tela" data-widget="interruttori"></div>
+  </figure>
+  <p>Con le proposizioni e i connettivi si può finalmente tradurre in simboli una frase qualunque.</p>
 
   <!-- ===================== 2.5 ===================== -->
   </section>
@@ -227,38 +264,54 @@
       </ol>
     </div>
   </figure>
+  <h3 class="con-ic"><i data-ic="search" class="ic-20"></i>Connettivi nascosti</h3>
   <p>Molte parole italiane nascondono un connettivo:</p>
   <div class="tab"><table>
     <thead><tr><th>Nella lingua</th><th>In logica</th><th>Esempio</th></tr></thead>
     <tbody>
       <tr><td>ma, però, anche se, eppure</td><td>∧</td><td>«È bravo ma pigro» → b ∧ p</td></tr>
-      <tr><td>né… né…</td><td>¬p ∧ ¬q</td><td>«Né Marco né Luca sono venuti» → ¬m ∧ ¬l</td></tr>
+      <tr><td>né… né…</td><td>¬p ∧ ¬q</td><td>«Né piove né nevica» → ¬p ∧ ¬n</td></tr>
       <tr><td>o… o…, oppure ma non entrambi</td><td>⊕</td><td>«O vieni o resti» → v ⊕ r</td></tr>
       <tr><td>se, quando, ogni volta che</td><td>p → q</td><td>«Quando piove prendo l’ombrello» → p → o</td></tr>
       <tr><td>p solo se q</td><td>p → q</td><td>«Esci solo se hai finito i compiti» → e → c</td></tr>
       <tr><td>p a meno che q</td><td>¬q → p</td><td>«Esco, a meno che piova» → ¬p → e</td></tr>
     </tbody></table></div>
+  <p class="domanda">“Né piove né nevica”: come si scrive con i connettivi?</p>
+  <h3 class="con-ic"><i data-ic="parentheses" class="ic-20"></i>Precedenza e parentesi</h3>
   <p>Come in algebra la moltiplicazione si fa prima dell’addizione, anche i connettivi hanno una <b>precedenza</b>: <b>prima ¬, poi ∧, poi ∨, poi → e infine ↔</b>. Così ¬p ∧ q vuol dire (¬p) ∧ q, e non ¬(p ∧ q). Quando c’è un dubbio, <b>le parentesi tolgono ogni ambiguità</b>.</p>
-  <p>Una formula scritta secondo le regole si chiama <b>formula ben formata</b>: una variabile da sola è una formula ben formata; se A lo è, lo è anche ¬A; se A e B lo sono, lo sono anche (A ∧ B), (A ∨ B), (A ⊕ B), (A → B) e (A ↔ B). «p ∧ ∨ q» e «(p ∧ q» non sono ben formate: come una riga di codice con un errore di sintassi, non vogliono dire niente.</p>
-  <p>Ora le due regole della casa smart del capitolo 1 si possono scrivere in formule. Con s = «è sera», b = «fuori è buio», l = «serve la luce», m = «c’è qualcuno in casa», a = «le luci sono accese»:</p>
-  <ul>
-    <li>regola 1: (s ∧ b) → l</li>
-    <li>regola 2: (l ∧ m) → a</li>
-  </ul>
-  <p class="domanda">“Né Marco né Luca sono venuti”: come si scrive con i connettivi?</p>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«“Non è vero che piove e fa freddo” si scrive ¬p ∧ f.»</p>
     <p class="err-si">Si scrive <b>¬(p ∧ f)</b>: il «non è vero che» vale per tutta la frase «piove e fa freddo». Senza parentesi il ¬ vale solo per p, e la formula direbbe «non piove e fa freddo».</p></div>
+  <h3 class="con-ic"><i data-ic="code" class="ic-20"></i>Le formule ben formate</h3>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Formula ben formata</h3>
+    <p>Le <b>formule ben formate</b> della logica proposizionale sono le sequenze di simboli costruite con queste <b>regole di sintassi</b>, e soltanto queste:</p>
+    <ul>
+      <li>ogni variabile proposizionale è una formula ben formata;</li>
+      <li>se A è una formula ben formata, lo è anche ¬A;</li>
+      <li>se A e B sono formule ben formate, lo sono anche (A ∧ B), (A ∨ B), (A ⊕ B), (A → B) e (A ↔ B).</li>
+    </ul>
+    <div class="parafrasi"><span>In altre parole</span><p>Sono le formule che il linguaggio accetta, come le righe di codice senza errori di sintassi; «p ∧ ∨ q» e «(p ∧ q» non sono ben formate e non vogliono dire niente. A e B stanno al posto di formule intere, anche lunghe: le regole si applicano una dentro l’altra, come scatole dentro scatole.</p></div></div>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«In Flowgorithm scrivo la condizione <code>voto == 6 or 7 or 8</code>.»</p>
     <p class="err-si">Ogni parte di un OR deve essere una proposizione completa: <code>voto == 6 or voto == 7 or voto == 8</code>. In italiano «il voto è 6, 7 o 8» sottintende «il voto è» davanti a ogni numero; in un linguaggio formale non si sottintende niente.</p></div>
+  <p>Con le formule ben formate il linguaggio è completo. I suoi <b>simboli</b> sono le variabili, i connettivi e le parentesi; la <b>sintassi</b> dice quali sequenze di simboli sono formule ben formate; la <b>semantica</b>, cioè le tavole di verità, dà a ciascuna il suo valore. La logica proposizionale è un <b>linguaggio formale</b>, come quelli del capitolo 1.</p>
+  <div class="forma"><span>simboli<small>variabili, connettivi, parentesi</small></span><span class="fr"><i>⟶</i>sintassi</span><span>formula ben formata<small>(s ∧ b) → l</small></span><span class="fr"><i>⟶</i>semantica</span><span class="out">valore di verità<small>V o F, dalle tavole</small></span></div>
+  <h3 class="con-ic"><i data-ic="languages" class="ic-20"></i>Prova tu: tradurre</h3>
+  <p>Formalizzare si impara facendolo, nelle due direzioni: dall’italiano alla formula e dalla formula all’italiano, cioè leggere a parole una formula.</p>
+  <figure>
+    <div class="tela" data-widget="traduci"></div>
+  </figure>
+  <figure>
+    <div class="tela" data-widget="leggi"></div>
+  </figure>
   <div class="box nota"><h3><i data-ic="lightbulb" class="ic-20"></i> Ricorda</h3>
     <ul>
-      <li>Una <b>proposizione</b> è una frase dichiarativa con <b>uno e un solo valore di verità</b>, vero o falso; può anche essere falsa. Domande, ordini, giudizi personali e paradossi non sono proposizioni.</li>
-      <li>Una proposizione è <b>atomica</b> se non si scompone, <b>composta</b> se unisce proposizioni con i <b>connettivi</b>; il suo valore dipende solo da quello delle atomiche. Le atomiche si indicano con <b>variabili proposizionali</b> (p, q, r).</li>
-      <li><b>NOT</b> rovescia il valore; <b>AND</b> è vero solo se sono vere entrambe; <b>OR</b> se ne è vera almeno una; <b>XOR</b> se ne è vera esattamente una.</li>
-      <li><b>p → q</b> è falsa solo quando p è vera e q è falsa; <b>p ↔ q</b> è vera quando p e q hanno lo stesso valore.</li>
-      <li><b>Formalizzare</b> significa trovare le atomiche, riconoscere i connettivi anche nascosti e mettere le parentesi; senza parentesi vale la <b>precedenza</b> ¬, ∧, ∨, →, ↔.</li>
+      <li>Una <b>proposizione</b> è un enunciato dichiarativo con <b>uno e un solo valore di verità</b>, vero o falso, attribuito in modo oggettivo; può anche essere falsa. Domande, ordini, giudizi personali e paradossi non sono proposizioni. Vero e falso sono i due valori del <b>tipo booleano</b>.</li>
+      <li>Una proposizione è <b>atomica</b> se non contiene altre proposizioni, <b>composta</b> se è ottenuta da altre con i <b>connettivi</b>, il cui valore dipende solo da quello delle proposizioni a cui si applicano. Le atomiche si indicano con <b>variabili proposizionali</b> (p, q, r).</li>
+      <li>La <b>logica proposizionale</b> è la parte della logica classica che studia i ragionamenti la cui validità dipende soltanto dai connettivi: le atomiche sono unità non analizzate.</li>
+      <li>La <b>tavola di verità</b> di un connettivo dà il valore della composta per ogni combinazione di valori. <b>NOT</b> rovescia il valore; <b>AND</b> è vero solo se sono vere entrambe; <b>OR</b> se ne è vera almeno una; <b>XOR</b> se ne è vera esattamente una. Nel computer i connettivi sono <b>porte logiche</b>.</li>
+      <li><b>p → q</b> è falsa solo quando p è vera e q è falsa (con l’antecedente falso è vera a vuoto); <b>p ↔ q</b> è vera quando p e q hanno lo stesso valore.</li>
+      <li><b>Formalizzare</b> significa trovare le atomiche, riconoscere i connettivi anche nascosti e mettere le parentesi; senza parentesi vale la <b>precedenza</b> ¬, ∧, ∨, →, ↔. Le <b>formule ben formate</b> sono quelle costruite con le regole di sintassi; con le tavole di verità come semantica, la logica proposizionale è un linguaggio formale.</li>
     </ul></div>
   </section>
 

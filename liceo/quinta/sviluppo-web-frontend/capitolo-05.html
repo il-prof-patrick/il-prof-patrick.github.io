@@ -96,10 +96,13 @@
   <h2 id="p2"><span class="num">5.2</span>La sintassi</h2>
   <h3 id="s2-1" class="con-ic"><i data-ic="braces" class="ic-20"></i>Anatomia di una regola</h3>
   <p>Un foglio di stile è un elenco di <b>regole</b>, e ogni regola risponde a due domande: <b>a chi</b> si applica e <b>come</b> deve apparire. Prendiamo la regola che rende blu scuro e grande il titolo principale:</p>
-  <pre class="codice"><code><span class="k">h1 </span>{
-<span class="a">  color</span>:<span class="s"> navy</span>;
-<span class="a">  font-size</span>:<span class="s"> 32px</span>;
-}</code></pre>
+  <div class="vivo" id="v-961247e8" data-widget="vivo" data-lingua="css" data-codice="h1 {
+  color: navy;
+  font-size: 32px;
+}" data-html="&lt;h1&gt;Club di robotica&lt;/h1&gt;"><pre class="codice"><code>h1 {
+  color: navy;
+  font-size: 32px;
+}</code></pre></div>
   <p>All’inizio c’è il <span class="termine">selettore</span>, <code>h1</code>, che sceglie gli elementi a cui la regola si applica: qui tutti i titoli di primo livello. Segue, tra parentesi graffe <code>{ }</code>, il <b>blocco di dichiarazioni</b>, che contiene le istruzioni. Ogni <span class="termine">dichiarazione</span> è una coppia <b><code>proprietà: valore;</code></b>: la <b>proprietà</b> (<code>color</code>) dice che cosa cambiare, il <b>valore</b> (<code>navy</code>) dice come. I due punti separano proprietà e valore, il punto e virgola chiude la dichiarazione.</p>
   <figure>
     <div class="tela schema" id="s2_anatomia"><p class="passi-titolo">Anatomia di una regola</p>
@@ -119,12 +122,17 @@
   <div class="casi"><div class="si"><b>✓ commento CSS</b><p>Tra <code>/*</code> e <code>*/</code>, anche su più righe: il browser lo ignora.</p><pre class="codice"><code><span class="c">/* Titoli della pagina */</span></code></pre></div><div class="no"><b>✗ non è un commento</b><p>La doppia barra viene da JavaScript e Java: in CSS il testo finisce nel selettore e la regola viene scartata.</p><pre class="codice"><code><span class="k">// Titoli della pagina</span></code></pre></div></div>
   <p>Un uso pratico durante le prove: <b>commentare una dichiarazione per disattivarla</b>, senza cancellarla.</p>
   <div class="ese"><b>Esempio</b><p>Nella regola qui sotto la vecchia dimensione del titolo, 40px, è disattivata da un commento: resta lì, pronta per essere rimessa, ma il browser usa solo 32px.</p></div>
-  <pre class="codice"><code><span class="c">/* Titoli della pagina */</span>
-<span class="k">h1 </span>{
-<span class="a">  color</span>:<span class="s"> navy</span>;
-  <span class="c">/* font-size: 40px; */</span>
-<span class="a">  font-size</span>:<span class="s"> 32px</span>;
-}</code></pre>
+  <div class="vivo" id="v-d30ae1e9" data-widget="vivo" data-lingua="css" data-codice="/* Titoli della pagina */
+h1 {
+  color: navy;
+  /* font-size: 40px; */
+  font-size: 32px;
+}" data-html="&lt;h1&gt;Club di robotica&lt;/h1&gt;"><pre class="codice"><code>/* Titoli della pagina */
+h1 {
+  color: navy;
+  /* font-size: 40px; */
+  font-size: 32px;
+}</code></pre></div>
   <p>Spazi, a capo e rientri <b>non cambiano nulla per il browser</b>, ma servono a chi legge. La convenzione è <b>una dichiarazione per riga</b>, rientrata di due o quattro spazi, la graffa di chiusura su una riga sua e una riga vuota tra una regola e l’altra.</p>
   <p>I fogli di stile pubblicati sono invece spesso <b>compressi</b> (<i>minified</i>): tutto su una riga, senza spazi né commenti, per pesare meno. Si leggono male, ma il browser li interpreta esattamente come la versione ordinata. Non si scrivono a mano: li produce un programma, partendo dal file ordinato.</p>
   <figure>
@@ -202,10 +210,15 @@
   <h3 id="s3-1" class="con-ic"><i data-ic="crosshair" class="ic-20"></i>Tipo, classe, id, universale</h3>
   <p>Il selettore <code>h1</code> del tema precedente prende <b>tutti</b> i titoli di primo livello. Ma spesso vogliamo colorare solo alcuni elementi: tre avvisi tra trenta paragrafi, una sola immagine in tutta la pagina. Per questo esistono quattro selettori di base, che scelgono gli elementi in modi diversi.</p>
   <p>Il <b>selettore di tipo</b> sceglie gli elementi per nome del tag: <code>p</code> prende tutti i paragrafi. Il <b>selettore di classe</b> sceglie gli elementi che hanno quella classe nell’attributo <code>class</code>: <code>.nota</code> prende tutti gli elementi con <code>class="nota"</code>, <b>qualunque sia il tag</b>. Il <b>selettore di id</b> sceglie l’elemento con quell’<code>id</code>: <code>#robot</code> prende l’elemento con <code>id="robot"</code>. Infine il <b>selettore universale</b> <code>*</code> prende <b>tutti gli elementi</b>.</p>
-  <pre class="codice"><code><span class="k">p      </span>{<span class="a"> line-height</span>:<span class="s"> 1.5</span>; }        <span class="c">/* tutti i paragrafi */</span>
-<span class="k">.nota  </span>{<span class="a"> color</span>:<span class="s"> gray</span>; }             <span class="c">/* class="nota" */</span>
-<span class="k">#robot </span>{<span class="a"> color</span>:<span class="s"> crimson</span>; }          <span class="c">/* id="robot" */</span>
-<span class="k">*      </span>{<span class="a"> box-sizing</span>:<span class="s"> border-box</span>; }  <span class="c">/* tutti gli elementi */</span></code></pre>
+  <div class="vivo" id="v-7bbb6a24" data-widget="vivo" data-lingua="css" data-codice="p      { line-height: 1.5; }        /* tutti i paragrafi */
+.nota  { color: gray; }             /* class=&quot;nota&quot; */
+#robot { color: crimson; }          /* id=&quot;robot&quot; */
+*      { box-sizing: border-box; }  /* tutti gli elementi */" data-html="&lt;h1 id=&quot;robot&quot;&gt;Robot Mk II&lt;/h1&gt;
+&lt;p&gt;Il club si ritrova il venerdì in laboratorio.&lt;/p&gt;
+&lt;p class=&quot;nota&quot;&gt;Porta il portatile carico.&lt;/p&gt;"><pre class="codice"><code>p      { line-height: 1.5; }        /* tutti i paragrafi */
+.nota  { color: gray; }             /* class="nota" */
+#robot { color: crimson; }          /* id="robot" */
+*      { box-sizing: border-box; }  /* tutti gli elementi */</code></pre></div>
   <p>Il <b>punto</b> e il <b>cancelletto</b> fanno parte del selettore, non del nome: nell’HTML si scrive <code>class="nota"</code>, nel CSS <code>.nota</code>.</p>
   <div class="forma"><span>HTML<small><code>class="nota"</code> · <code>id="robot"</code></small></span><span class="fr"><i>⟶</i>nel CSS</span><span class="out">selettore<small><code>.nota</code> · <code>#robot</code></small></span></div>
   <p>Classi e id si comportano però in modo diverso. Un elemento può avere <b>più classi</b>, separate da spazi (<code>class="card big"</code>), e una classe si può dare a <b>tutti gli elementi che si vuole</b>. L’<code>id</code> invece è <b>unico</b>: nella pagina non ci possono essere due elementi con lo stesso id.</p>
@@ -257,9 +270,12 @@
       <tr><td><code>[attr~="v"]</code></td><td>v è una delle <b>parole</b> del valore</td><td><code>[class~="big"]</code></td></tr>
     </tbody></table></div>
   <p>Dopo il valore si può aggiungere una <code>i</code> per <b>ignorare maiuscole e minuscole</b>: <code>a[href$=".pdf" i]</code> prende anche un link a <code>PROGRAMMA.PDF</code>.</p>
-  <pre class="codice"><code><span class="k">a[href^="https"]    </span>{<span class="a"> color</span>:<span class="s"> #0a6f66</span>; }   <span class="c">/* link esterni */</span>
-<span class="k">a[href$=".pdf"]     </span>{<span class="a"> font-weight</span>:<span class="s"> bold</span>; } <span class="c">/* link ai PDF */</span>
-<span class="k">input[type="email"] </span>{<span class="a"> border-color</span>:<span class="s"> #0a6f66</span>; }</code></pre>
+  <div class="vivo" id="v-dda543b0" data-widget="vivo" data-lingua="css" data-codice="a[href^=&quot;https&quot;]    { color: #0a6f66; }     /* link esterni */
+a[href$=&quot;.pdf&quot;]     { font-weight: bold; }  /* link ai PDF */
+input[type=&quot;email&quot;] { border-color: #0a6f66; }" data-html="&lt;p&gt;&lt;a href=&quot;https://arduino.cc&quot;&gt;Sito di Arduino&lt;/a&gt; · &lt;a href=&quot;regolamento.pdf&quot;&gt;Regolamento&lt;/a&gt; · &lt;a href=&quot;soci.html&quot;&gt;Soci&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;&lt;input type=&quot;email&quot; placeholder=&quot;La tua e-mail&quot; style=&quot;border:2px solid #9aa8b6;padding:4px&quot;&gt;&lt;/p&gt;"><pre class="codice"><code>a[href^="https"]    { color: #0a6f66; }     /* link esterni */
+a[href$=".pdf"]     { font-weight: bold; }  /* link ai PDF */
+input[type="email"] { border-color: #0a6f66; }</code></pre></div>
   <figure>
     <div class="tela" data-widget="w3_cacc_attr"></div>
   </figure>
@@ -304,14 +320,22 @@
   <p>La forma con un solo due punti (<code>:before</code>) è un’eredità del CSS 2 e funziona ancora, ma la regola è: <b>due due punti</b> per i pseudo-elementi, <b>un due punti</b> per le pseudo-classi.</p>
   <p>Il contenuto generato serve a <b>decorare</b>: non si può selezionare né copiare e non tutti gli screen reader lo leggono. <b>Un’informazione importante va nell’HTML.</b></p>
   <div class="ese"><b>Esempio</b><p>Un’etichetta «NUOVO» accanto ai corsi appena aggiunti: è una decorazione, quindi può nascere da <code>::after</code>.</p></div>
-  <pre class="codice"><code><span class="k">.nuovo::after </span>{
-<span class="a">  content</span>:<span class="s"> "NUOVO"</span>;
-<span class="a">  background</span>:<span class="s"> crimson</span>;
-<span class="a">  color</span>:<span class="s"> white</span>;
-<span class="a">  font-size</span>:<span class="s"> 0.7em</span>;
-<span class="a">  padding</span>:<span class="s"> 2px 6px</span>;
-<span class="a">  margin-left</span>:<span class="s"> 6px</span>;
-}</code></pre>
+  <div class="vivo" id="v-b9bee5bc" data-widget="vivo" data-lingua="css" data-codice=".nuovo::after {
+  content: &quot;NUOVO&quot;;
+  background: crimson;
+  color: white;
+  font-size: 0.7em;
+  padding: 2px 6px;
+  margin-left: 6px;
+}" data-html="&lt;p class=&quot;nuovo&quot;&gt;Corso di stampa 3D&lt;/p&gt;
+&lt;p&gt;Corso di Arduino&lt;/p&gt;"><pre class="codice"><code>.nuovo::after {
+  content: "NUOVO";
+  background: crimson;
+  color: white;
+  font-size: 0.7em;
+  padding: 2px 6px;
+  margin-left: 6px;
+}</code></pre></div>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«<code>::before</code> mette l’icona anche senza <code>content</code>.»</p>
     <p class="err-si">Senza la proprietà <code>content</code> il pseudo-elemento <b>non viene creato</b> e non appare nulla, qualunque altra proprietà gli si dia.</p></div>

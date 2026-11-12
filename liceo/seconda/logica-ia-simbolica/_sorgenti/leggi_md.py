@@ -122,6 +122,10 @@ def leggi():
             while j < len(L) and L[j].startswith('>'): j += 1
             for b in citazione(L[i:j]): agg(b)
             i = j; continue
+        if r.startswith('```'):      # blocco di codice (DLV)
+            j = i + 1
+            while not L[j].startswith('```'): j += 1
+            agg({'t': 'quote', 'righe': L[i + 1:j]}); i = j + 1; continue
         if r.startswith('|'):
             j = i
             while j < len(L) and L[j].startswith('|'): j += 1

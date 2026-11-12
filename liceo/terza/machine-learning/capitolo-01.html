@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1. Che cos’è il machine learning e come impara · Machine learning</title>
+<link rel="stylesheet" href="assets/sito.css">
+</head>
+<body data-capitolo="1">
+<div class="corpo">
+<nav class="menu" id="menu" aria-label="Capitoli del modulo"></nav>
+<main class="lezione" lang="it">
+  <div class="meta"><span><i data-ic="layers" class="ic-16"></i> Machine learning · Capitolo 01</span></div>
+  <h1>Che cos’è il machine learning e come impara</h1>
+
+  <div class="contenuto">
+
+  <!-- ===================== 1.1 ===================== -->
+  <section class="sez">
+  <h2 id="p1"><span class="num">1.1</span>Definizione di machine learning</h2>
+  <p class="domanda">La tastiera del telefono oggi vi suggerisce parole che un anno fa non suggeriva: il nome di un amico, un modo di dire vostro. Qualcuno ha riscritto il programma?</p>
+  <p>Dire che un programma «impara» è vago. Nel 1997 l’informatico Tom Mitchell ne ha dato la definizione che si usa ancora oggi.</p>
+  <div class="box concetto"><figure class="foto-lato testa dx"><a class="fonte" href="https://commons.wikimedia.org/wiki/File:ASSA_2025_-_Tom_Mitchell_01.jpg" target="_blank" rel="noopener"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/ASSA%202025%20-%20Tom%20Mitchell%2001.jpg?width=500" alt="Tom Mitchell" referrerpolicy="no-referrer"></a><figcaption class="foto-tit">Tom Mitchell</figcaption></figure><h3><i data-ic="key" class="ic-20"></i> Concetto · Machine learning</h3>
+    <p class="formula">⟨T, P, E⟩</p>
+    <p class="formula">E₁ ⊂ E₂ ⟹ p(E₂) &gt; p(E₁)</p>
+    <p>dove:</p>
+    <ul>
+      <li><b>T</b> è il <b>compito</b> (<i>task</i>): ciò che il programma deve fare;</li>
+      <li><b>P</b> è la <b>misura di prestazione</b> (<i>performance</i>): il criterio che dice, con un numero, quanto bene il programma svolge T;</li>
+      <li><b>E</b> è l’<b>esperienza</b> (<i>experience</i>): gli esempi o le prove su cui il programma si esercita;</li>
+      <li><b>⟨T, P, E⟩</b> è la terna che descrive un <b>problema di apprendimento</b>;</li>
+      <li><b>p(E)</b> è il valore che la misura P assegna al programma nel compito T dopo l’esperienza E;</li>
+      <li><b>E₁ ⊂ E₂</b> dice che l’esperienza E₂ comprende tutta E₁ e qualcosa in più;</li>
+      <li><b>⟹</b> si legge «allora»: il programma <b>impara</b> se, quando l’esperienza cresce, il valore della prestazione cresce.</li>
+    </ul>
+    <p>Il <b><i>machine learning</b></i> (apprendimento automatico) è <b>il settore dell’intelligenza artificiale che studia i programmi capaci di migliorare la propria prestazione attraverso l’esperienza</b>. Secondo la definizione di Mitchell, <b>un programma impara dall’esperienza E, rispetto a un compito T e a una misura di prestazione P, se la sua prestazione nel compito T, misurata da P, migliora con l’esperienza E</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Per dire che un programma ha imparato bisogna saper indicare tre cose. Che cosa deve fare (il compito), su che cosa si esercita (l’esperienza), come si misura se sta migliorando (la prestazione). Se una delle tre manca, non si può parlare di apprendimento.</p></div></div>
+  <div class="tab"><table>
+    <thead><tr><th></th><th>Compito T</th><th>Esperienza E</th><th>Prestazione P</th></tr></thead>
+    <tbody>
+      <tr><td><b>Tastiera del telefono</b></td><td>proporre la parola successiva</td><td>i messaggi che hai scritto</td><td>quante volte scegli la parola proposta</td></tr>
+      <tr><td><b>Filtro antispam</b></td><td>decidere se una mail è spam</td><td>le mail che gli utenti hanno segnalato</td><td>percentuale di mail classificate bene</td></tr>
+      <tr><td><b>Programma di dama</b></td><td>giocare a dama</td><td>le partite giocate</td><td>percentuale di partite vinte</td></tr>
+    </tbody></table></div>
+  <p><b>La prestazione è un numero.</b> Questo distingue la definizione da un modo di dire: un programma ha imparato se quel numero, misurato dopo l’esperienza, è migliore di prima.</p>
+  <div class="box storia"><figure class="foto-lato testa dx"><a class="fonte" href="https://www.ibm.com/history/early-games" target="_blank" rel="noopener"><img src="https://www.ibm.com/content/dam/connectedassets-adobe-cms/worldwide-content/arc/cf/ul/g/7d/e9/1959_ibm7090_as_checkers.jpg/_jcr_content/renditions/cq5dam.medium.1584.1584.jpeg" alt="Arthur Samuel gioca a dama con un IBM 7090 (1959)" referrerpolicy="no-referrer"></a><figcaption class="foto-tit">Arthur Samuel gioca a dama con un IBM 7090 (1959)</figcaption></figure><h3><i data-ic="history" class="ic-20"></i> Nella storia · Arthur Samuel e la dama</h3>
+    <p>Il termine <i>machine learning</i> compare nel titolo di un articolo del 1959 di Arthur Samuel (1901–1990), ingegnere dell’IBM. Samuel aveva scritto, a partire dal 1952, un programma che giocava a dama e che <b>migliorava giocando</b>: dopo qualche anno batteva regolarmente il suo autore. Nel 1962 vinse una partita contro Robert Nealey, un forte giocatore del Connecticut.</p></div>
+
+  <!-- ===================== 1.2 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p2"><span class="num">1.2</span>Dalle regole ai dati: il ponte con la logica</h2>
+  <p>Un <span class="termine">sistema a regole</span> è un programma in cui una persona scrive i fatti e le regole, e il computer le applica. Funziona finché le regole si riescono a scrivere tutte.</p>
+  <p>Si prenda la regola «gli uccelli volano». È falsa per i pinguini, e si corregge aggiungendo l’eccezione a mano. Ma poi ci sono gli struzzi, i kiwi, un passero con un’ala ferita. <b>In un sistema a regole ogni eccezione deve essere prevista e scritta da una persona</b>: è il <b>collo di bottiglia dell’acquisizione della conoscenza</b>, perché tutto ciò che il programma sa deve passare da qualcuno che lo scrive.</p>
+  <p>Il machine learning rovescia il procedimento: <b>le regole non si scrivono, si ricavano dagli esempi</b>.</p>
+  <figure>
+    <div class="tela passi-anim" id="f-regole" data-titolo="Chi scrive le regole?" data-inizio="Una persona scrive le regole, il computer le applica ai dati.">
+      <svg viewBox="0 0 720 360" role="img" aria-label="Al centro un computer. Nel sistema a regole entrano i dati e le regole scritte da una persona, ed esce la risposta; a ogni eccezione la persona aggiunge una riga. Nel machine learning entrano i dati insieme alle risposte giuste ed esce il modello, che poi risponde su un caso nuovo: «non vola (91%)»."></svg>
+      <ol class="passi-testo">
+        <li>Ogni eccezione è una riga in più, scritta a mano.</li>
+        <li>Ora nel computer entrano i dati insieme alle risposte giuste.</li>
+        <li>Ciò che esce non è una risposta: è il modello, cioè le regole ricavate dagli esempi.</li>
+        <li>Il modello si usa poi come un programma qualsiasi, sui casi nuovi.</li>
+      </ol>
+    </div>
+  </figure>
+  <p>Ciò che il programma ricava dagli esempi si chiama <b>modello</b> (la definizione precisa è nel 1.4). Il cambio ha un prezzo. Un sistema a regole dà <b>conclusioni certe</b> e sa <b>spiegarle</b>: basta mostrare la catena di regole applicate. Un modello dà <b>la risposta più probabile</b>, e spesso non sa dire perché.</p>
+  <div class="tab"><table>
+    <thead><tr><th></th><th>Sistema a regole</th><th>Modello di machine learning</th></tr></thead>
+    <tbody>
+      <tr><td>da dove viene la conoscenza</td><td>da un esperto, che la scrive</td><td>dagli esempi</td></tr>
+      <tr><td>che cosa serve</td><td>un esperto e molto tempo</td><td>molti dati</td></tr>
+      <tr><td>risposta</td><td>certa: segue dalle regole</td><td>probabile: può essere sbagliata</td></tr>
+      <tr><td>spiegazione</td><td>la catena delle regole applicate</td><td>spesso difficile da ottenere</td></tr>
+      <tr><td>caso mai previsto</td><td>nessuna risposta, o risposta sbagliata</td><td>una risposta per somiglianza con i casi visti</td></tr>
+    </tbody></table></div>
+
+  <!-- ===================== 1.3 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p3"><span class="num">1.3</span>Quando serve il machine learning e quando no</h2>
+  <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
+    <p class="err-no">«Il machine learning è più moderno, quindi è sempre meglio delle regole.»</p>
+    <p class="err-si">Dove esiste una regola esatta, <b>la regola dà sempre la risposta giusta e il modello quasi sempre</b>. Nessuno vuole una calcolatrice che fa 2 + 2 = 4 «con il 98% di probabilità».</p></div>
+  <p>Il machine learning conviene in tre situazioni:</p>
+  <ul>
+    <li><b>la regola esiste ma nessuno la sa scrivere</b>: riconoscere un volto, capire una frase detta a voce;</li>
+    <li><b>la regola cambia nel tempo</b>: chi manda spam cambia le parole appena un filtro le blocca;</li>
+    <li><b>i casi sono troppi e troppo personali</b>: quale video proporre a ciascuno di milioni di utenti.</li>
+  </ul>
+  <p>Non conviene, o è proprio sbagliato usarlo, in altre tre:</p>
+  <ul>
+    <li><b>la regola è nota ed esatta</b>: calcolare l’IVA, ordinare una rubrica, controllare che una password abbia otto caratteri. Un modello lo farebbe peggio e con più fatica;</li>
+    <li><b>i dati sono pochi</b>: senza esempi non c’è nulla da cui imparare;</li>
+    <li><b>serve una risposta certa o spiegabile</b>: il dosaggio di un farmaco che ha una formula, una decisione che per legge va motivata.</li>
+  </ul>
+  <figure>
+    <div class="tela" data-widget="regoleoml"></div>
+  </figure>
+
+  <!-- ===================== 1.4 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p4"><span class="num">1.4</span>Apprendimento supervisionato</h2>
+  <p>Il modo di imparare più usato è quello dell’animazione del 1.2: <b>al programma si danno esempi che hanno già la risposta giusta</b>, e il programma ne ricava un modello. Prima di tutto, che cos’è con precisione un modello.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Modello</h3>
+    <p class="formula">D = {(x₁, y₁), (x₂, y₂), …, (xₙ, yₙ)}</p>
+    <p class="formula">f : X → Y,  f(xᵢ) ≈ yᵢ</p>
+    <p class="formula">ŷₙ₊₁ = f(xₙ₊₁)</p>
+    <p>dove:</p>
+    <ul>
+      <li><b>D</b> sono i <b>dati</b>: n esempi, ciascuno formato da un ingresso e dalla sua risposta giusta;</li>
+      <li><b>xᵢ</b> è l’ingresso dell’esempio numero i e <b>yᵢ</b> è la sua risposta giusta;</li>
+      <li><b>X</b> è l’insieme di tutti gli ingressi possibili e <b>Y</b> l’insieme di tutte le risposte possibili;</li>
+      <li><b>f : X → Y</b> è il <b>modello</b>: una funzione che a ogni ingresso di X associa una risposta di Y;</li>
+      <li><b>f(xᵢ) ≈ yᵢ</b> dice come si sceglie f: sugli esempi di D deve dare la risposta giusta il più spesso possibile (≈ si legge «circa uguale»);</li>
+      <li><b>xₙ₊₁</b> è un ingresso nuovo, il numero n + 1: in D non c’è, perché D ne ha solo n. <b>ŷₙ₊₁ = f(xₙ₊₁)</b> è la risposta che il modello dà per xₙ₊₁ (si legge «y cappello n più 1»): il cappello distingue la risposta calcolata dal modello, che può essere sbagliata, dalla risposta giusta yₙ₊₁, che nessuno conosce.</li>
+    </ul>
+    <p>Un <b>modello</b> è <b>una funzione f : X → Y ricavata da un insieme di esempi D, scelta in modo da dare sugli esempi la risposta giusta il più spesso possibile, che si usa per ottenere la risposta ŷₙ₊₁ = f(xₙ₊₁) per un ingresso nuovo xₙ₊₁</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Il modello è ciò che resta al programma dopo aver esaminato gli esempi, e che userà per rispondere sui casi nuovi.</p></div></div>
+  <div class="ese"><b>Esempio · Il modello dell’animazione del 1.2</b><p>I dati sono le schede degli uccelli, ognuna con la sua risposta giusta:</p>
+    <p class="formula">D = {(passero, vola), (pinguino, non vola), (aquila, vola), …}</p>
+    <p>Gli ingressi sono uccelli e le risposte possibili sono due:</p>
+    <p class="formula">X = {uccelli},  Y = {vola, non vola}</p>
+    <p>Il modello ricavato da D dà la risposta giusta sugli esempi:</p>
+    <p class="formula">f(passero) = vola,  f(pinguino) = non vola</p>
+    <p>L’uccello dell’ultimo passo non era tra le schede: è un ingresso nuovo xₙ₊₁. Il modello calcola comunque una risposta, che nessuno aveva scritto:</p>
+    <p class="formula">ŷₙ₊₁ = f(xₙ₊₁) = non vola</p></div>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Apprendimento supervisionato</h3>
+    <p>L’<b>apprendimento supervisionato</b> è <b>il tipo di apprendimento automatico in cui il modello si costruisce a partire da esempi ciascuno dei quali è accompagnato dall’uscita corretta y</b>, detta <b>etichetta</b> (<i>label</i>). Applicare il modello a un esempio nuovo xₙ₊₁, privo di etichetta, per ottenerne l’uscita ŷₙ₊₁ = f(xₙ₊₁) si dice <b>predizione</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>È studiare su un eserciziario con le soluzioni. Si dice «supervisionato» perché qualcuno, prima, ha scritto la soluzione di ogni esercizio.</p></div></div>
+
+  <!-- ===================== 1.5 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p5"><span class="num">1.5</span>Differenza tra classificazione e regressione</h2>
+  <p>I problemi supervisionati sono di due tipi, e <b>la differenza sta solo nel tipo di etichetta</b>.</p>
+  <div class="tab"><table>
+    <thead><tr><th></th><th>Classificazione</th><th>Regressione</th></tr></thead>
+    <tbody>
+      <tr><td>l’etichetta è</td><td>una categoria, scelta in un insieme finito</td><td>un numero</td></tr>
+      <tr><td>la domanda è</td><td>«quale?»</td><td>«quanto?»</td></tr>
+      <tr><td>con gli studenti e una verifica</td><td>la verifica sarà superata o no?</td><td>che voto prenderà?</td></tr>
+      <tr><td>altri esempi</td><td>spam o non spam · quale cifra è scritta</td><td>prezzo di una casa · temperatura di domani</td></tr>
+      <tr><td>il modello produce</td><td>un confine tra le categorie</td><td>una linea che passa tra i punti</td></tr>
+    </tbody></table></div>
+  <h3 class="con-ic"><i data-ic="shapes" class="ic-20"></i>Classificazione</h3>
+  <p>Le categorie di una classificazione si chiamano <b>classi</b>. Se sono due la classificazione è <b>binaria</b>, se sono di più è <b>multiclasse</b>. Un esempio con dati inventati: di venti studenti si conoscono le ore di studio e le ore di sonno prima di una verifica, e si sa se l’hanno superata. Le classi sono due: «verifica superata» e «non superata». Ogni studente diventa un punto in un piano: ore di studio in orizzontale, ore di sonno in verticale, colore secondo la classe.</p>
+  <figure>
+    <div class="tela passi-anim" id="f-confine" data-titolo="Il confine di decisione" data-inizio="Venti studenti: ogni punto ha la sua etichetta.">
+      <svg viewBox="0 0 720 360" role="img" aria-label="Piano con le ore di studio in orizzontale e le ore di sonno in verticale: venti studenti, punti verdi per chi ha superato la verifica e rossi per chi no. L’algoritmo prova due rette, poi trova quella che separa meglio i colori; uno studente nuovo cade nella regione verde e il modello predice «verifica superata»."></svg>
+      <ol class="passi-testo">
+        <li>L’algoritmo cerca una retta che lasci i verdi da una parte e i rossi dall’altra.</li>
+        <li>Questa retta è il confine di decisione. Non è perfetta: uno studente che non ha superato la verifica resta dal lato dei promossi.</li>
+        <li>Uno studente nuovo, di cui non si sa l’esito.</li>
+        <li>Cade nella regione verde: il modello predice “verifica superata”.</li>
+      </ol>
+    </div>
+  </figure>
+  <p>Il <span class="termine">confine di decisione</span> è <b>la linea che divide il piano nelle regioni a cui il modello assegna classi diverse</b>. Qui è una retta; con altri algoritmi sarà una curva o una linea spezzata.</p>
+  <div class="box cofano"><h3><i data-ic="wrench" class="ic-20"></i> Sotto il cofano · La retta che divide il piano</h3>
+    <p>Una retta di equazione y = mx + q divide il piano in due semipiani: i punti con y &gt; mx + q stanno sopra la retta, quelli con y &lt; mx + q stanno sotto.</p>
+    <p>Retta y = −2x + 12 e studente (3; 8): −2·3 + 12 = 6, e 8 &gt; 6, quindi il punto sta sopra. Studente (1; 7): −2·1 + 12 = 10, e 7 &lt; 10, quindi sta sotto.</p></div>
+  <h3 class="con-ic"><i data-ic="trending-up" class="ic-20"></i>Regressione</h3>
+  <p>Se degli stessi studenti si conosce il voto, la domanda diventa «che voto prenderà?» e l’etichetta è un numero. Non c’è più un confine da tracciare: il modello cerca <b>una linea che passi il più vicino possibile ai punti</b>, e su quella linea si legge il voto previsto.</p>
+  <figure>
+    <div class="tela passi-anim" id="f-retta" data-titolo="La retta di regressione" data-inizio="Gli stessi venti studenti: ora l’etichetta di ognuno è il voto.">
+      <svg viewBox="0 0 720 360" role="img" aria-label="Piano con le ore di studio in orizzontale e il voto in verticale: venti studenti come punti grigi. L’algoritmo prova una retta orizzontale e una troppo ripida, con le distanze dei punti dalla retta; poi trova la retta che passa più vicino ai punti. Uno studente nuovo ha studiato 3 ore: sulla retta si legge il voto previsto, 6,3."></svg>
+      <ol class="passi-testo">
+        <li>L’algoritmo prova una retta. Le lineette misurano quanto ogni punto ne resta lontano: qui molte sono lunghe.</li>
+        <li>Seconda prova: troppo ripida. Ora sono lontani gli studenti che hanno studiato molto o poco.</li>
+        <li>Questa è la retta che passa più vicino ai punti: è il modello.</li>
+        <li>Uno studente nuovo ha studiato 3 ore. Che voto prenderà?</li>
+        <li>Sulla retta si legge il voto previsto: 6,3.</li>
+      </ol>
+    </div>
+  </figure>
+  <p class="domanda">Stimare l’età di una persona da una foto: classificazione o regressione? E se voglio sapere solo se è maggiorenne?</p>
+
+  <!-- ===================== 1.6 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p6"><span class="num">1.6</span>Apprendimento non supervisionato</h2>
+  <p>Le etichette costano, e spesso non ci sono. Un servizio di musica sa che cosa ascolta ogni utente, ma nessuno ha mai scritto accanto a ciascuno «che tipo di ascoltatore è».</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Apprendimento non supervisionato e clustering</h3>
+    <p>L’<b>apprendimento non supervisionato</b> è <b>il tipo di apprendimento automatico in cui gli esempi non hanno etichetta e l’algoritmo ne ricerca la struttura</b>. Il compito più comune è il <b><i>clustering</b></i>: <b>suddividere gli esempi in gruppi (<i>cluster</i>) in modo che gli esempi di uno stesso gruppo siano simili tra loro e diversi da quelli degli altri gruppi</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>È riordinare un cassetto senza che nessuno abbia detto quali categorie usare. Si mettono insieme le cose che si somigliano.</p></div></div>
+  <figure>
+    <div class="tela passi-anim" id="f-gruppi" data-titolo="Gruppi senza etichette" data-inizio="Sessanta ascoltatori. Nessuna etichetta.">
+      <svg viewBox="0 0 720 360" role="img" aria-label="Sessanta ascoltatori come punti grigi in un piano: ore di ascolto al giorno e canzoni diverse in un mese. L’algoritmo li divide in tre gruppi; una persona dà un nome a ogni gruppo."></svg>
+      <ol class="passi-testo">
+        <li>L’algoritmo ha trovato tre gruppi di ascoltatori simili.</li>
+        <li>Che cosa siano i gruppi lo decide una persona, guardandoli.</li>
+      </ol>
+    </div>
+  </figure>
+  <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
+    <p class="err-no">«Il clustering mi dice che tipo di clienti ho.»</p>
+    <p class="err-si">Il clustering dice <b>quali esempi stanno insieme</b>, non che cosa sono. I gruppi escono senza nome: darglielo, e decidere se hanno senso, tocca a una persona.</p></div>
+
+  <!-- ===================== 1.7 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p7"><span class="num">1.7</span>Apprendimento per rinforzo</h2>
+  <p>Il programma di Samuel non aveva un eserciziario con le soluzioni: nessuno sa dire, per ogni posizione della dama, qual è la mossa giusta. Sapeva solo, a fine partita, se aveva vinto o perso.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Apprendimento per rinforzo</h3>
+    <p>L’<b>apprendimento per rinforzo</b> (<i>reinforcement learning</i>) è <b>il tipo di apprendimento automatico in cui un agente impara quali azioni compiere in un ambiente, sulla base delle ricompense che riceve in conseguenza delle proprie azioni</b>:</p>
+    <ul>
+      <li>l’<b>agente</b> è il programma che decide e agisce;</li>
+      <li>l’<b>ambiente</b> è tutto ciò con cui l’agente interagisce;</li>
+      <li>un’<b>azione</b> è una delle mosse che l’agente può compiere;</li>
+      <li>la <b>ricompensa</b> (<i>reward</i>) è il numero, positivo o negativo, con cui l’ambiente valuta l’effetto di un’azione.</li>
+    </ul>
+    <div class="parafrasi"><span>In altre parole</span><p>È imparare per tentativi, come si impara ad andare in bicicletta. Nessuno spiega la mossa giusta: si prova, si cade, e si ripete ciò che ha funzionato.</p></div></div>
+  <figure>
+    <div class="tela passi-anim" id="f-labirinto" data-titolo="Il ciclo agente–ambiente" data-inizio="Il robot è l’agente, il labirinto è l’ambiente. Le azioni possibili sono quattro: su, giù, sinistra, destra.">
+      <svg viewBox="0 0 720 360" role="img" aria-label="A sinistra un labirinto di sedici caselle con un robot, una buca e un’uscita; a destra il ciclo agente, azione, ambiente, ricompensa e il tabellone del punteggio. Ogni mossa vale −1, la buca −10, l’uscita +10, e il punteggio di ogni mossa compare nella casella. Primo tentativo: tre mosse e la buca, risultato −12. Secondo: otto mosse fino all’uscita, risultato +3. Dopo duecento tentativi il robot va per la strada più corta, sei mosse, risultato +5."></svg>
+      <ol class="passi-testo">
+        <li>Ogni passo costa −1: così conviene fare presto.</li>
+        <li>Nessuno gli ha detto che la buca era sbagliata: lo ha scoperto dalla ricompensa. Il primo tentativo finisce con −12.</li>
+        <li>Uscita trovata dopo otto mosse: sette da −1 e +10 all’uscita. Risultato: +3.</li>
+        <li>Dopo molti tentativi il robot sceglie le azioni che in passato hanno portato più ricompensa: sei mosse, risultato +5.</li>
+      </ol>
+    </div>
+  </figure>
+  <div class="box storia"><h3><i data-ic="history" class="ic-20"></i> Nella storia · Il programma che gioca contro se stesso</h3>
+    <p>Per far accumulare esperienza al suo programma di dama, Samuel non poteva giocare migliaia di partite di persona. Lo fece allora <b>giocare contro una copia di se stesso</b>: la versione che vinceva veniva tenuta, l’altra scartata. L’idea, chiamata oggi <i>self-play</i>, è ancora alla base dei programmi che giocano meglio degli esseri umani.</p></div>
+
+  <!-- ===================== 1.8 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p8"><span class="num">1.8</span>Quale tipo di apprendimento?</h2>
+  <p>Davanti a un problema, il tipo di apprendimento si riconosce con due domande.</p>
+  <figure>
+    <div class="tela schema" id="s-albero"><p class="passi-titolo">Due domande per scegliere</p>
+      <svg viewBox="0 0 720 350" role="img" aria-label="Albero con due domande. Gli esempi hanno la risposta giusta? Se sì è apprendimento supervisionato: classificazione se la risposta è una categoria (filtro antispam), regressione se è un numero (prezzo di una casa). Se no: c’è un agente che agisce e riceve ricompense? Se sì è apprendimento per rinforzo (robot nel labirinto), se no è apprendimento non supervisionato (gruppi di ascoltatori)."></svg>
+    </div>
+  </figure>
+  <div class="tab"><table>
+    <thead><tr><th>Tipo</th><th>Che cosa riceve</th><th>Che cosa produce</th><th>Dove lo incontri</th></tr></thead>
+    <tbody>
+      <tr><td>supervisionato, classificazione</td><td>esempi con etichetta a categorie</td><td>la categoria di un caso nuovo</td><td>filtro antispam, sblocco con il volto</td></tr>
+      <tr><td>supervisionato, regressione</td><td>esempi con etichetta numerica</td><td>un numero per un caso nuovo</td><td>tempo di arrivo sul navigatore, prezzo stimato di un’auto usata</td></tr>
+      <tr><td>non supervisionato</td><td>esempi senza etichetta</td><td>gruppi di esempi simili</td><td>album di foto per persona, gruppi di clienti</td></tr>
+      <tr><td>per rinforzo</td><td>ricompense dopo le azioni</td><td>una strategia di azione</td><td>programmi che giocano, robot che imparano a camminare</td></tr>
+    </tbody></table></div>
+  <figure>
+    <div class="tela" data-widget="tipoml"></div>
+  </figure>
+
+  <!-- ===================== 1.9 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p9"><span class="num">1.9</span>La pipeline del machine learning</h2>
+  <p>Un modello non si ottiene in un colpo solo. Dai dati al modello in uso si passa per una serie di fasi, sempre nello stesso ordine. Quelle che seguono sono le fasi dell’apprendimento supervisionato, il più usato.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Pipeline</h3>
+    <p>Una <b><i>pipeline</b></i> di machine learning è <b>la sequenza ordinata delle fasi che portano dai dati grezzi a un modello in uso, nella quale il risultato di ogni fase è l’ingresso della successiva</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>È una catena di montaggio. A un capo entrano i dati così come sono stati raccolti, all’altro esce un modello che risponde sui casi nuovi.</p></div></div>
+  <figure>
+    <div class="tela schema" id="d-pipeline"><p class="passi-titolo">Le sei fasi della pipeline</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 610" role="img" aria-label="Le sei fasi della pipeline del machine learning: dati, preparazione, divisione in training set e test set, addestramento sul training set, valutazione sul test set e utilizzo; se il risultato non basta, dalla valutazione si torna alla preparazione" style="font-family:Inter,'Segoe UI',system-ui,sans-serif">
+<rect width="1240" height="610" rx="20" fill="#ffffff"/>
+<defs>
+<linearGradient id="g-blu" x1="0" x2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+<linearGradient id="g-blu-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+<linearGradient id="g-ingr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#475569"/><stop offset="1" stop-color="#1e293b"/></linearGradient>
+<marker id="m-punta" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1e2a4a"/></marker>
+<symbol id="s-ok" viewBox="-10 -10 20 20"><circle r="9" fill="#22c55e"/><path d="M-4.5 0.5 l3 3 l6 -6.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="s-no" viewBox="-10 -10 20 20"><circle r="9" fill="#ef4444"/><path d="M-4 -4 l8 8 M4 -4 l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+</defs>
+<rect x="330.0" y="22" width="580" height="62" rx="16" fill="#1e2a4a"/><text x="620.0" y="63" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">La pipeline del machine learning</text>
+<rect x="20" y="120" width="172" height="380" rx="18" fill="#dbeafe" stroke="#93c5fd" stroke-width="2"/>
+<circle cx="106.0" cy="158" r="18" fill="#1e2a4a"/><text x="106.0" y="165" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="106.0" y="210" font-size="20" font-weight="700" fill="#111827" text-anchor="middle">Dati</text>
+<text x="106.0" y="236" font-size="14" font-weight="400" fill="#374151" text-anchor="middle">Si raccolgono</text><text x="106.0" y="254" font-size="14" font-weight="400" fill="#374151" text-anchor="middle">gli esempi</text>
+<use href="#s-ok" x="31" y="406" width="18" height="18"/><text x="56" y="420" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Tanti esempi</text>
+<use href="#s-ok" x="31" y="434" width="18" height="18"/><text x="56" y="448" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Ognuno etichettato</text>
+<path d="M199 325 h20" stroke="#1e2a4a" stroke-width="4" marker-end="url(#m-punta)"/>
+<rect x="228" y="120" width="172" height="380" rx="18" fill="#dcfce7" stroke="#86efac" stroke-width="2"/>
+<circle cx="314.0" cy="158" r="18" fill="#1e2a4a"/><text x="314.0" y="165" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="314.0" y="210" font-size="20" font-weight="700" fill="#111827" text-anchor="middle">Preparazione</text>
+<text x="314.0" y="236" font-size="14" font-weight="400" fill="#374151" text-anchor="middle">Si puliscono</text><text x="314.0" y="254" font-size="14" font-weight="400" fill="#374151" text-anchor="middle">i dati grezzi</text>
+<use href="#s-ok" x="239" y="406" width="18" height="18"/><text x="264" y="420" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Errori</text>
+<use href="#s-ok" x="239" y="434" width="18" height="18"/><text x="264" y="448" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Valori mancanti</text>
+<path d="M407 325 h20" stroke="#1e2a4a" stroke-width="4" marker-end="url(#m-punta)"/>
+<rect x="436" y="120" width="172" height="380" rx="18" fill="#ede9fe" stroke="#c4b5fd" stroke-width="2"/>
+<circle cx="522.0" cy="158" r="18" fill="#1e2a4a"/><text x="522.0" y="165" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="522.0" y="210" font-size="20" font-weight="700" fill="#111827" text-anchor="middle">Divisione</text>
+<text x="522.0" y="236" font-size="14" font-weight="400" fill="#374151" text-anchor="middle">Gli esempi</text><text x="522.0" y="254" font-size="14" font-weight="400" fill="#374151" text-anchor="middle">in due parti</text>
+<path d="M615 325 h20" stroke="#1e2a4a" stroke-width="4" marker-end="url(#m-punta)"/>
+<rect x="644" y="120" width="172" height="380" rx="18" fill="#ffedd5" stroke="#fdba74" stroke-width="2"/>
+<circle cx="730.0" cy="158" r="18" fill="#1e2a4a"/><text x="730.0" y="165" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="730.0" y="210" font-size="20" font-weight="700" fill="#111827" text-anchor="middle">Addestramento</text>
+<text x="730.0" y="236" font-size="14" font-weight="400" fill="#374151" text-anchor="middle">Si costruisce</text><text x="730.0" y="254" font-size="14" font-weight="400" fill="#374151" text-anchor="middle">il modello</text>
+<path d="M823 325 h20" stroke="#1e2a4a" stroke-width="4" marker-end="url(#m-punta)"/>
+<rect x="852" y="120" width="172" height="380" rx="18" fill="#ecfccb" stroke="#bef264" stroke-width="2"/>
+<circle cx="938.0" cy="158" r="18" fill="#1e2a4a"/><text x="938.0" y="165" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<text x="938.0" y="210" font-size="20" font-weight="700" fill="#111827" text-anchor="middle">Valutazione</text>
+<text x="938.0" y="236" font-size="14" font-weight="400" fill="#374151" text-anchor="middle">Si misura</text><text x="938.0" y="254" font-size="14" font-weight="400" fill="#374151" text-anchor="middle">la prestazione</text>
+<path d="M1031 325 h20" stroke="#1e2a4a" stroke-width="4" marker-end="url(#m-punta)"/>
+<rect x="1060" y="120" width="172" height="380" rx="18" fill="#f3e8ff" stroke="#d8b4fe" stroke-width="2"/>
+<circle cx="1146.0" cy="158" r="18" fill="#1e2a4a"/><text x="1146.0" y="165" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+<text x="1146.0" y="210" font-size="20" font-weight="700" fill="#111827" text-anchor="middle">Utilizzo</text>
+<text x="1146.0" y="236" font-size="14" font-weight="400" fill="#374151" text-anchor="middle">Il modello risponde</text><text x="1146.0" y="254" font-size="14" font-weight="400" fill="#374151" text-anchor="middle">sui casi nuovi</text>
+<use href="#s-ok" x="1071" y="406" width="18" height="18"/><text x="1096" y="420" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Casi senza etichetta</text>
+<use href="#s-ok" x="1071" y="434" width="18" height="18"/><text x="1096" y="448" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Predizione</text>
+<path d="M54.0 285 v16 a30 9 0 0 0 60 0 v-16" fill="url(#g-blu)"/>
+<ellipse cx="84.0" cy="285" rx="30" ry="9" fill="#93c5fd"/>
+<path d="M54.0 307 v16 a30 9 0 0 0 60 0 v-16" fill="url(#g-blu)"/>
+<ellipse cx="84.0" cy="307" rx="30" ry="9" fill="#93c5fd"/>
+<path d="M54.0 329 v16 a30 9 0 0 0 60 0 v-16" fill="url(#g-blu)"/>
+<ellipse cx="84.0" cy="329" rx="30" ry="9" fill="#93c5fd"/>
+<path d="M124.0 275 h28 l12 12 v58 h-40 z" fill="#fff" stroke="#2563eb" stroke-width="2"/><path d="M131.0 295 h26 M131.0 305 h26 M131.0 315 h26 M131.0 325 h18" stroke="#2563eb" stroke-width="2"/>
+<rect x="252.0" y="273" width="124" height="100" rx="6" fill="#fff" stroke="#16a34a" stroke-width="2"/><rect x="253.0" y="274" width="122" height="19" rx="5" fill="#bbf7d0"/><path d="M252.0 293 h124" stroke="#16a34a" stroke-width="2"/>
+<text x="274.0" y="288" font-size="11" font-weight="600" fill="#374151" text-anchor="middle">studio</text><text x="314.0" y="288" font-size="11" font-weight="600" fill="#374151" text-anchor="middle">sonno</text><text x="354.0" y="288" font-size="11" font-weight="600" fill="#374151" text-anchor="middle">esito</text>
+<text x="274.0" y="308" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">5</text><text x="314.0" y="308" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">8</text><text x="354.0" y="308" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">sì</text>
+<path d="M252.0 313 h124" stroke="#d1fae5"/>
+<text x="274.0" y="328" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">1</text><text x="314.0" y="328" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">6</text><text x="354.0" y="328" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">no</text>
+<path d="M252.0 333 h124" stroke="#d1fae5"/>
+<text x="274.0" y="348" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">?</text><text x="314.0" y="348" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">7</text><text x="354.0" y="348" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">sì</text>
+<path d="M252.0 353 h124" stroke="#d1fae5"/>
+<text x="274.0" y="368" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">6</text><text x="314.0" y="368" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">7,5</text><text x="354.0" y="368" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">sì</text>
+<path d="M252.0 373 h124" stroke="#d1fae5"/>
+<path d="M256.0 344 h116" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M522.0,323 L522.0,273.0 A50,50 0 1 1 474.4,307.5 Z" fill="#3b82f6" stroke="#fff" stroke-width="2"/><path d="M522.0,323 L474.4,307.5 A50,50 0 0 1 522.0,273.0 Z" fill="#22c55e" stroke="#fff" stroke-width="2"/>
+<text x="539.6" y="353.0" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">80%</text>
+<text x="504.4" y="303.4" font-size="13" font-weight="700" fill="#fff" text-anchor="middle">20%</text>
+<circle cx="468.0" cy="415" r="7" fill="#3b82f6"/><text x="484.0" y="420" font-size="14" font-weight="600" fill="#111827" text-anchor="start">Training set</text>
+<circle cx="468.0" cy="443" r="7" fill="#22c55e"/><text x="484.0" y="448" font-size="14" font-weight="600" fill="#111827" text-anchor="start">Test set</text>
+<path fill-rule="evenodd" fill="url(#g-ingr)" d="M740.1,335.0 L747.5,341.3 L745.8,347.3 L736.3,349.0 L733.5,353.0 L735.1,362.6 L730.0,366.2 L721.6,361.4 L716.9,362.7 L712.0,371.0 L705.7,370.5 L702.4,361.4 L698.0,359.3 L688.9,362.6 L684.4,358.1 L687.7,349.0 L685.6,344.6 L676.5,341.3 L676.0,335.0 L684.3,330.1 L685.6,325.4 L680.8,317.0 L684.4,311.9 L694.0,313.5 L698.0,310.7 L699.7,301.2 L705.7,299.5 L712.0,306.9 L716.9,307.3 L724.3,301.2 L730.0,303.8 L730.0,313.5 L733.5,317.0 L743.2,317.0 L745.8,322.7 L739.7,330.1 Z M725.0,335 a13,13 0 1 0 -26,0 a13,13 0 1 0 26,0 Z"/><path fill-rule="evenodd" fill="url(#g-ingr)" d="M780.3,297.0 L785.5,302.1 L784.0,306.9 L776.9,308.3 L774.3,311.3 L774.4,318.6 L769.9,321.0 L764.0,316.9 L760.0,317.3 L754.9,322.5 L750.1,321.0 L748.7,313.9 L745.7,311.3 L738.4,311.4 L736.0,306.9 L740.1,301.0 L739.7,297.0 L734.5,291.9 L736.0,287.1 L743.1,285.7 L745.7,282.7 L745.6,275.4 L750.1,273.0 L756.0,277.1 L760.0,276.7 L765.1,271.5 L769.9,273.0 L771.3,280.1 L774.3,282.7 L781.6,282.6 L784.0,287.1 L779.9,293.0 Z M769.0,297 a9,9 0 1 0 -18,0 a9,9 0 1 0 18,0 Z"/><path fill-rule="evenodd" fill="url(#g-ingr)" d="M775.6,365.0 L779.5,369.5 L778.0,373.7 L772.2,374.7 L769.7,377.2 L768.7,383.0 L764.5,384.5 L760.0,380.6 L756.5,380.2 L751.3,383.0 L747.5,380.6 L747.8,374.7 L745.9,371.8 L740.5,369.5 L740.0,365.0 L744.8,361.5 L745.9,358.2 L744.4,352.5 L747.5,349.4 L753.2,350.9 L756.5,349.8 L760.0,345.0 L764.5,345.5 L766.8,350.9 L769.7,352.8 L775.6,352.5 L778.0,356.3 L775.2,361.5 Z M767.0,365 a7,7 0 1 0 -14,0 a7,7 0 1 0 14,0 Z"/>
+<circle cx="664.0" cy="415" r="7" fill="#3b82f6"/><text x="680.0" y="420" font-size="14" font-weight="600" fill="#111827" text-anchor="start">Sul training set</text><use href="#s-ok" x="655.0" y="434" width="18" height="18"/><text x="680.0" y="448" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Esce il modello</text>
+<path d="M894.0 263 h68 l20 20 v100 h-88 z" fill="#fff" stroke="#65a30d" stroke-width="2"/><path d="M962.0 263 v20 h20" fill="#ecfccb" stroke="#65a30d" stroke-width="2"/>
+<use href="#s-ok" x="902.0" y="280" width="14" height="14"/><path d="M922.0 287 h48" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+<use href="#s-ok" x="902.0" y="295" width="14" height="14"/><path d="M922.0 302 h36" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+<use href="#s-no" x="902.0" y="310" width="14" height="14"/><path d="M922.0 317 h48" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+<use href="#s-ok" x="902.0" y="325" width="14" height="14"/><path d="M922.0 332 h36" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+<use href="#s-ok" x="902.0" y="340" width="14" height="14"/><path d="M922.0 347 h48" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+<use href="#s-ok" x="902.0" y="355" width="14" height="14"/><path d="M922.0 362 h36" stroke="#cbd5e1" stroke-width="4" stroke-linecap="round"/>
+<rect x="944.0" y="349" width="58" height="30" rx="15" fill="#1e2a4a"/><text x="973.0" y="370" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">83%</text>
+<circle cx="872.0" cy="415" r="7" fill="#22c55e"/><text x="888.0" y="420" font-size="14" font-weight="600" fill="#111827" text-anchor="start">Sul test set</text><use href="#s-ok" x="863.0" y="434" width="18" height="18"/><text x="888.0" y="448" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Esempi mai visti</text>
+<rect x="1106.0" y="261" width="80" height="124" rx="13" fill="#1e2a4a"/><rect x="1112.0" y="271" width="68" height="102" rx="6" fill="#fff"/><text x="1146.0" y="293" font-size="11" font-weight="600" fill="#374151" text-anchor="middle">studio: 3 h</text><text x="1146.0" y="309" font-size="11" font-weight="600" fill="#374151" text-anchor="middle">sonno: 8 h</text><path d="M1146.0 317 v10" stroke="#1e2a4a" stroke-width="2.5" marker-end="url(#m-punta)"/><rect x="1116.0" y="337" width="60" height="22" rx="11" fill="#dcfce7"/><text x="1146.0" y="352" font-size="12" font-weight="700" fill="#15803d" text-anchor="middle">superata</text>
+<path d="M938.0 502 V536 Q938.0 558 916.0 558 H336.0 Q314.0 558 314.0 536 V512" stroke="#1e2a4a" stroke-width="3" fill="none" marker-end="url(#m-punta)"/>
+<rect x="496.0" y="531" width="260.0" height="54" rx="14" fill="#ffedd5" stroke="#fdba74" stroke-width="2"/><text x="626.0" y="554" font-size="15" font-weight="700" fill="#111827" text-anchor="middle">Il risultato non basta?</text><text x="626.0" y="574" font-size="15" font-weight="700" fill="#111827" text-anchor="middle">Si torna alla preparazione</text>
+</svg>
+    </div>
+    <figcaption>Le sei fasi, una per scheda, nell’ordine in cui si fanno. La divisione separa gli esempi in due parti, per esempio 80% e 20%: il <b>training set</b> (blu) serve all’addestramento, il <b>test set</b> (verde) alla valutazione. Se il risultato non basta, dalla valutazione si torna alla preparazione.</figcaption>
+  </figure>
+  <ol>
+    <li><b>Dati.</b> Si raccolgono gli esempi, ciascuno con la sua etichetta: senza dati non c’è nulla da cui imparare (capitolo 2).</li>
+    <li><b>Preparazione (<i>preprocessing</i>).</b> I dati grezzi contengono errori, valori mancanti, modi diversi di scrivere la stessa cosa: si puliscono e si portano in una forma che l’algoritmo sa leggere (2.6 e 2.7).</li>
+    <li><b>Divisione (<i>split</i>).</b> Gli esempi si dividono in due parti: una più grande con cui costruire il modello (<i>training set</i>) e una più piccola, messa da parte per controllarlo (<i>test set</i>) (5.2).</li>
+    <li><b>Addestramento (<i>training</i>).</b> Un algoritmo di apprendimento costruisce il modello a partire dagli esempi del <i>training set</i> (capitolo 4).</li>
+    <li><b>Valutazione (<i>testing</i>).</b> Si misura la prestazione del modello sugli esempi del <i>test set</i>, che non ha mai visto: è una verifica con esercizi diversi da quelli dell’eserciziario. Se il risultato non basta, si torna alle fasi precedenti (capitolo 5).</li>
+    <li><b>Utilizzo.</b> Il modello che ha superato la valutazione riceve casi nuovi, senza etichetta, e ne predice l’uscita (capitolo 11).</li>
+  </ol>
+  <div class="box nota"><h3><i data-ic="lightbulb" class="ic-20"></i> Ricorda</h3>
+    <ul>
+      <li>Un programma <b>impara</b> se la sua <b>prestazione</b> in un <b>compito</b>, misurata con un numero, migliora con l’<b>esperienza</b>.</li>
+      <li>Nei sistemi a regole la conoscenza la scrive una persona; nel machine learning il <b>modello</b> la ricava dagli esempi, e dà risposte probabili e meno spiegabili.</li>
+      <li>Il machine learning serve quando la regola non si sa scrivere, cambia o riguarda troppi casi; <b>dove c’è una regola esatta, si usa la regola</b>.</li>
+      <li>Nell’apprendimento <b>supervisionato</b> ogni esempio ha la sua <b>etichetta</b>; il modello costruito su quegli esempi <b>predice</b> l’etichetta dei casi nuovi.</li>
+      <li><b>Classificazione</b> se l’etichetta è una categoria, <b>regressione</b> se è un numero: dipende dalla risposta richiesta, non dai dati. Nel primo caso il modello traccia un <b>confine di decisione</b>, nel secondo una linea che passa tra i punti.</li>
+      <li>Nell’apprendimento <b>non supervisionato</b> non ci sono etichette: l’algoritmo trova gruppi, il significato lo dà una persona.</li>
+      <li>Nell’apprendimento <b>per rinforzo</b> un <b>agente</b> agisce in un <b>ambiente</b> e impara dalle <b>ricompense</b>, senza che nessuno gli indichi l’azione giusta.</li>
+      <li>Il tipo si riconosce da due domande: gli esempi hanno la risposta giusta? c’è un agente che riceve ricompense?</li>
+      <li>Una <b>pipeline</b> è la sequenza delle fasi dai dati al modello in uso: dati, preparazione, divisione, addestramento, valutazione, utilizzo.</li>
+    </ul></div>
+  </section>
+
+  </div>
+  <nav class="fine" data-auto aria-label="Capitoli vicini"></nav>
+</main>
+</div>
+<script src="assets/modulo.js"></script>
+<script src="assets/icone.js"></script>
+<script src="assets/sito.js"></script>
+<script src="assets/scena.js"></script>
+<script src="assets/capitolo-01.js"></script>
+<script src="assets/capitolo-01-aula.js"></script>
+</body>
+</html>

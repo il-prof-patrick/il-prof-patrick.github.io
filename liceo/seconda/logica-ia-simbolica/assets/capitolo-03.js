@@ -14,7 +14,7 @@
   }
 
   /* Persona con volto minimo e braccia corte, in piedi con i piedi in (x, y).
-     o: { maglia, capelli: 'corti'|'coda', binocolo: 'occhi'|'mano', p, f } */
+     o: { maglia, capelli: 'corti'|'coda', berretto: colore, binocolo: 'occhi'|'mano', p, f } */
   function persona(svg, x, y, o) {
     o = o || {};
     var g = S(svg, 'g', K.pa(o)), maglia = o.maglia || VERDE;
@@ -41,6 +41,10 @@
     if (o.capelli === 'coda') E('path', { d: 'M' + (x + 12) + ' ' + (ty - 6) + ' q12 6 8 24', stroke: CAPELLI, 'stroke-width': 7, 'stroke-linecap': 'round', fill: 'none' });
     E('circle', { cx: x, cy: ty, r: 16, fill: PELLE });
     E('path', { d: 'M' + (x - 16) + ' ' + (ty - 1) + ' a16 16 0 0 1 32 0 q-8 -9 -16 -7 q-9 -2 -16 7 z', fill: CAPELLI });
+    if (o.berretto) {   // berretto con visiera (guardia)
+      E('path', { d: 'M' + (x - 16) + ' ' + (ty - 5) + ' a16 14 0 0 1 32 0 z', fill: o.berretto });
+      E('rect', { x: x - 19, y: ty - 7, width: 38, height: 5, rx: 2.5, fill: 'var(--ink)' });
+    }
     if (o.binocolo !== 'occhi') {
       [-6, 6].forEach(function (d) {
         E('circle', { cx: x + d, cy: ty + 2, r: 3.4, fill: '#fff' });
@@ -222,6 +226,116 @@
     });
   }
 
+
+  /* Widget «scrivi tu»: una carta per volta, lo studente scrive la risposta.
+     formula = true: scrive una formula, controllata con la tavola di verità (va bene ogni formula equivalente);
+     formula = false: scrive una frase in italiano, la confronta con la soluzione e dice lui se era giusta.
+     carte: [{ testo, legenda: 'p = «…», q = «…»', sol, spiega }] */
+  var SIMBOLI = ['¬', '∧', '∨', '⊕', '→', '↔', '(', ')'];
+  // dalla tastiera: ! o ~ per ¬, & per ∧, | per ∨, ^ per ⊕, -> per →, <-> per ↔
+  function normalizza(s) {
+    return s.replace(/<->|<=>/g, '↔').replace(/->|=>/g, '→').replace(/[!~]/g, '¬').replace(/&/g, '∧').replace(/\|/g, '∨').replace(/\^/g, '⊕');
+  }
+  // precedenza del capitolo: ¬, poi ∧, poi ∨ e ⊕, poi →, infine ↔. null se la formula non è ben formata
+  function leggiFormula(s) {
+    var t = normalizza(s).replace(/\s+/g, ''), i = 0, lettere = {};
+    function no() { throw 0; }
+    function bin(a, b, f) { return function (v) { return f(a(v), b(v)); }; }
+    function sse() { var a = imp(); while (t[i] === '↔') { i++; a = bin(a, imp(), function (x, y) { return x === y; }); } return a; }
+    function imp() { var a = o(); if (t[i] === '→') { i++; a = bin(a, imp(), function (x, y) { return !x || y; }); } return a; }
+    function o() {
+      var a = e();
+      while (t[i] === '∨' || t[i] === '⊕') {
+        var vel = t[i++] === '∨';
+        a = bin(a, e(), vel ? function (x, y) { return x || y; } : function (x, y) { return x !== y; });
+      }
+      return a;
+    }
+    function e() { var a = non(); while (t[i] === '∧') { i++; a = bin(a, non(), function (x, y) { return x && y; }); } return a; }
+    function non() {
+      var c = t[i];
+      if (c === '¬') { i++; var a = non(); return function (v) { return !a(v); }; }
+      if (c === '(') { i++; var b = sse(); if (t[i++] !== ')') no(); return b; }
+      if (c && /[a-z]/.test(c)) { i++; lettere[c] = 1; return function (v) { return v[c]; }; }
+      no();
+    }
+    try { var f = sse(); if (i !== t.length) no(); return { f: f, lettere: Object.keys(lettere) }; } catch (x) { return null; }
+  }
+  function equivalenti(a, b, lettere) {
+    for (var k = 0; k < 1 << lettere.length; k++) {
+      var v = {}; lettere.forEach(function (l, j) { v[l] = !!(k >> j & 1); });
+      if (a.f(v) !== b.f(v)) return false;
+    }
+    return true;
+  }
+  function widgetScrivi(nome, titolo, carte, formula, fineTesto) {
+    W.registra(nome, function (el) {
+      var b = W.base(el, titolo, 'carta 1 di ' + carte.length);
+      var badge = el.querySelector('.wid-badge');
+      var n = 0, punti = 0, fatto = false;
+      b.ctrl.className = 'wid-carte';
+      var carta = W.h('blockquote', { 'class': 'carta-frase' }), leg = W.h('p', { 'class': 'carta-legenda' });
+      var campo = W.h(formula ? 'input' : 'textarea', { 'class': 'carta-campo', spellcheck: 'false', autocomplete: 'off', 'aria-label': formula ? 'La tua formula' : 'La tua frase' });
+      if (!formula) campo.rows = 2;
+      var simboli = W.h('div', { 'class': 'wid-gruppo', role: 'group', 'aria-label': 'Simboli' }, SIMBOLI.map(function (s) {
+        return W.bottone(s, function () { campo.setRangeText(s, campo.selectionStart, campo.selectionEnd, 'end'); campo.focus(); });
+      }));
+      var bCo = W.bottone(formula ? 'Controlla' : 'Confronta con la soluzione', controlla, 'primario');
+      var bSo = W.bottone('Soluzione', function () { chiudi(false); });
+      var bSi = W.bottone('La mia diceva la stessa cosa', function () { punti++; avanti(); });
+      var bNo = W.bottone('La mia era diversa', avanti);
+      var bAv = W.bottone('Avanti', avanti, 'primario');
+      var bDa = W.bottone('Ricomincia', function () { n = 0; punti = 0; mostra(); });
+      var tutti = [bCo, bSo, bSi, bNo, bAv, bDa];
+      b.ctrl.appendChild(carta); b.ctrl.appendChild(campo); if (formula) b.ctrl.appendChild(simboli);
+      b.ctrl.appendChild(W.h('div', { 'class': 'wid-gruppo' }, tutti));
+      b.chiudi();
+      function vedi(q) { tutti.forEach(function (t) { t.hidden = q.indexOf(t) < 0; }); }
+      function avanti() { n++; mostra(); }
+      function mostra() {
+        if (n >= carte.length) {
+          carta.textContent = 'Risposte giuste: ' + punti + ' su ' + carte.length + '.';
+          campo.hidden = simboli.hidden = true; vedi([bDa]); badge.textContent = 'fine';
+          b.dica(fineTesto || 'Premi «Ricomincia» per rifarlo.', 'ok'); return;
+        }
+        var c = carte[n]; fatto = false;
+        badge.textContent = 'carta ' + (n + 1) + ' di ' + carte.length;
+        carta.textContent = c.testo; leg.textContent = c.legenda; carta.appendChild(leg);
+        campo.hidden = simboli.hidden = false; campo.value = ''; campo.readOnly = false;
+        vedi(formula ? [bCo, bSo] : [bCo]);
+        b.dica(formula ? 'Scrivi la formula con le lettere della legenda (tasti qui sotto, oppure ! & | ^ -> <->), poi «Controlla».'
+                       : 'Scrivi la frase in italiano, poi confrontala con la soluzione.');
+      }
+      function chiudi(ok) {
+        var c = carte[n]; fatto = true; campo.readOnly = true; if (ok) punti++;
+        vedi([bAv]); bAv.textContent = n === carte.length - 1 ? 'Vedi il risultato' : 'Avanti';
+        b.dica((ok ? 'Giusto. ' : 'Una soluzione: ' + c.sol + '. ') + c.spiega, ok ? 'ok' : 'no');
+      }
+      function controlla() {
+        var c = carte[n];
+        if (!campo.value.trim()) return b.dica(formula ? 'Scrivi prima la formula.' : 'Scrivi prima la frase.', 'no');
+        if (!formula) {
+          fatto = true; campo.readOnly = true; vedi([bSi, bNo]);
+          return b.dica('Una traduzione: ' + c.sol + '. ' + c.spiega + ' La tua diceva la stessa cosa?');
+        }
+        var tua = leggiFormula(campo.value), legenda = c.legenda.match(/\b[a-z](?= =)/g);
+        if (!tua) return b.dica('Non è una formula ben formata: controlla connettivi e parentesi.', 'no');
+        var fuori = tua.lettere.filter(function (l) { return legenda.indexOf(l) < 0; });
+        if (fuori.length) return b.dica('La lettera ' + fuori[0] + ' non è nella legenda.', 'no');
+        if (equivalenti(tua, leggiFormula(c.sol), legenda)) chiudi(true);
+        else b.dica('Non ancora: questa formula dice una cosa diversa dalla frase. Riprova, oppure guarda la soluzione.', 'no');
+      }
+      if (formula) campo.addEventListener('input', function () {   // -> diventa → mentre si scrive
+        var v = campo.value, w = normalizza(v);
+        if (w !== v) { var k = campo.selectionStart - (v.length - w.length); campo.value = w; campo.setSelectionRange(k, k); }
+      });
+      campo.addEventListener('keydown', function (ev) {
+        if (ev.key === 'Enter' && formula) { ev.preventDefault(); if (fatto) avanti(); else controlla(); }
+      });
+      mostra();
+    });
+  }
+
 /* Capitolo 3 · Tavole di verità — animazione dell’enigma, schemi e widget delle leggi */
 
   /* ===================== 3.1 · la tavola risolve l’enigma ===================== */
@@ -246,6 +360,22 @@
     });
     A.box(64, 262, 592, 48, 'nodo evid', { p: 5 });
     riga(svg, 360, 292, [['Unica riga vera: a falso, b vero → ', ''], ['A è un furfante, B è un cavaliere', 'b']], { p: 5 }, 'middle');
+  });
+
+  /* ===================== 3.1 · la tavola della regola 1 (tre variabili, otto righe) ===================== */
+  costruisci('s-regola', function (svg, A) {
+    var L = [56, 56, 56, 100, 150];
+    var R = [
+      ['F', 'F', 'F', 'F', 'V'], ['F', 'F', 'V', 'F', 'V'], ['F', 'V', 'F', 'F', 'V'], ['F', 'V', 'V', 'F', 'V'],
+      ['V', 'F', 'F', 'F', 'V'], ['V', 'F', 'V', 'F', 'V'], ['V', 'V', 'F', 'V', 'F'], ['V', 'V', 'V', 'V', 'V']
+    ];
+    var T = tavola(svg, A, 40, 14, L, ['s', 'b', 'l', 's ∧ b', '(s ∧ b) → l'], R, { cella: function () { return null; }, finale: 4 });
+    evidRiga(A, T, 6, 'guasto');
+    R.forEach(function (r, i) { r.forEach(function (v, c) { vf(A, T.X[c] + L[c] / 2, T.riga(i) + 22, v, {}); }); });
+    var y = T.riga(6) + T.h / 2, x0 = T.X[5] + 6, cx = 600;
+    A.path('M' + x0 + ' ' + y + ' H' + (cx - 82), 'lin');
+    pillola(A, cx, y, 'unica riga falsa', 'no', {}, 160);
+    righe(A, cx, y - 66, 'è sera, è buio e la luce non serve: il caso che la regola esclude', 24, 't-e', {}, 'middle');
   });
 
   /* ===================== 3.2 · tre formule, tre colonne finali ===================== */

@@ -56,17 +56,6 @@ window.AULA = {
    "risposta": "Con `inline-block`, float e margini calcolati a mano, con molti trucchi. Con **Flexbox** bastano tre righe sul contenitore."
   },
   {
-   "tipo": "sezione",
-   "num": "7.1",
-   "titolo": "L’idea (contenitore ed elementi · asse principale e trasversale)",
-   "sotto": "display:flex sul contenitore dispone i figli lungo un asse principale, con un asse trasversale perpendicolare.",
-   "foto": {
-    "src": "assets/immagini/atmosfera/11-1.jpg",
-    "tit": "",
-    "alt": ""
-   }
-  },
-  {
    "tipo": "punti",
    "titolo": "Contenitore ed elementi",
    "msg": "display: flex va sul contenitore",
@@ -91,12 +80,14 @@ window.AULA = {
      "repeat",
      "Con `column` gli assi **si scambiano**"
     ]
-   ]
+   ],
+   "occhiello": "L’idea (contenitore ed elementi · asse principale e trasversale)"
   },
   {
    "tipo": "widget",
    "titolo": "Flexbox",
-   "w": "w11_flex"
+   "w": "w11_flex",
+   "occhiello": "L’idea (contenitore ed elementi · asse principale e trasversale)"
   },
   {
    "tipo": "errore",
@@ -107,17 +98,6 @@ window.AULA = {
    "tipo": "errore",
    "no": "«`justify-content` lavora sempre in orizzontale.»",
    "si": "`justify-content` lavora sull’**asse principale**: orizzontale con `row`, ma **verticale** con `column`."
-  },
-  {
-   "tipo": "sezione",
-   "num": "7.1",
-   "titolo": "Proprietà del contenitore (flex-direction · flex-wrap · justify-content · align-items · gap)",
-   "sotto": "flex-direction e flex-wrap impostano flusso e a capo; justify-content distribuisce sull’asse principale, align-items sul trasversale.",
-   "foto": {
-    "src": "assets/immagini/atmosfera/11-2.jpg",
-    "tit": "",
-    "alt": ""
-   }
   },
   {
    "tipo": "domanda",
@@ -155,28 +135,19 @@ window.AULA = {
      "spazio tra gli elementi, non ai bordi"
     ]
    ],
-   "nota": "`align-content` distribuisce le righe quando sono più d’una"
+   "nota": "`align-content` distribuisce le righe quando sono più d’una",
+   "occhiello": "Proprietà del contenitore (flex-direction · flex-wrap · justify-content · align-items · gap)"
   },
   {
    "tipo": "schema",
    "titolo": "I sei valori di justify-content",
-   "sel": "#s11_justify"
+   "sel": "#s11_justify",
+   "occhiello": "Proprietà del contenitore (flex-direction · flex-wrap · justify-content · align-items · gap)"
   },
   {
    "tipo": "errore",
    "no": "«`flex-wrap` è attivo di default: se gli elementi non entrano vanno a capo.»",
    "si": "Il valore predefinito è `nowrap`: gli elementi restano **su una riga** e si restringono, fino a uscire dal contenitore. Per andare a capo serve `flex-wrap: wrap`."
-  },
-  {
-   "tipo": "sezione",
-   "num": "7.1",
-   "titolo": "Proprietà degli elementi (flex-grow · flex-shrink · flex-basis · flex · order · align-self)",
-   "sotto": "flex-grow, flex-shrink e flex-basis dicono come un elemento si allarga, si restringe e da quale misura parte.",
-   "foto": {
-    "src": "assets/immagini/atmosfera/11-3.jpg",
-    "tit": "",
-    "alt": ""
-   }
   },
   {
    "tipo": "domanda",
@@ -208,7 +179,8 @@ window.AULA = {
      "arrow-right-to-line",
      "`margin-left: auto` spinge in fondo; `min-width: 0` per i testi lunghi"
     ]
-   ]
+   ],
+   "occhiello": "Proprietà degli elementi (flex-grow · flex-shrink · flex-basis · flex · order · align-self)"
   },
   {
    "tipo": "tabella",
@@ -239,12 +211,14 @@ window.AULA = {
      "`flex: 0 0 auto`",
      "rigido: né cresce né si restringe"
     ]
-   ]
+   ],
+   "occhiello": "Proprietà degli elementi (flex-grow · flex-shrink · flex-basis · flex · order · align-self)"
   },
   {
    "tipo": "widget",
    "titolo": "flex sugli elementi",
-   "w": "w11_elementi"
+   "w": "w11_elementi",
+   "occhiello": "Proprietà degli elementi (flex-grow · flex-shrink · flex-basis · flex · order · align-self)"
   },
   {
    "tipo": "errore",
@@ -257,20 +231,10 @@ window.AULA = {
    "si": "Un elemento flessibile non scende sotto la larghezza del suo contenuto più lungo: una parola o un URL lunghissimi lo fanno sporgere. Serve `min-width: 0` (e magari `overflow-wrap: anywhere`)."
   },
   {
-   "tipo": "sezione",
-   "num": "7.1",
-   "titolo": "Schemi ricorrenti (centrare · barra di navigazione · card affiancate · footer in fondo)",
-   "sotto": "Quattro schemi coprono quasi tutti i casi: centrare, barra di navigazione, card affiancate, footer in fondo.",
-   "foto": {
-    "src": "assets/immagini/atmosfera/11-4.jpg",
-    "tit": "",
-    "alt": ""
-   }
-  },
-  {
    "tipo": "schema",
    "titolo": "Quattro schemi ricorrenti",
-   "sel": "#s11_schemi"
+   "sel": "#s11_schemi",
+   "occhiello": "Schemi ricorrenti (centrare · barra di navigazione · card affiancate · footer in fondo)"
   },
   {
    "tipo": "errore",
@@ -292,17 +256,6 @@ window.AULA = {
    "tipo": "domanda",
    "testo": "Una galleria di foto: su computer quattro colonne, su tablet due, su telefono una. Quante media query servono?",
    "risposta": "**Nessuna**: `grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))` sceglie da sola quante colonne ci stanno."
-  },
-  {
-   "tipo": "sezione",
-   "num": "7.2",
-   "titolo": "L’idea (righe e colonne)",
-   "sotto": "Grid dispone gli elementi in due direzioni insieme, su righe e colonne.",
-   "foto": {
-    "src": "assets/immagini/atmosfera/12-1.jpg",
-    "tit": "",
-    "alt": ""
-   }
   },
   {
    "tipo": "punti",
@@ -329,28 +282,19 @@ window.AULA = {
      "rectangle-horizontal",
      "**Area**: un rettangolo di più celle"
     ]
-   ]
+   ],
+   "occhiello": "L’idea (righe e colonne)"
   },
   {
    "tipo": "schema",
    "titolo": "Linee, tracce, celle, aree",
-   "sel": "#s12_idea"
+   "sel": "#s12_idea",
+   "occhiello": "L’idea (righe e colonne)"
   },
   {
    "tipo": "errore",
    "no": "«`display: grid` va messo sugli elementi da mettere in griglia.»",
    "si": "Va sul **contenitore**, come `display: flex`: sono i suoi figli diretti a diventare elementi della griglia."
-  },
-  {
-   "tipo": "sezione",
-   "num": "7.2",
-   "titolo": "Definire la griglia (grid-template-columns · fr · repeat() · minmax() · auto-fit · gap)",
-   "sotto": "Le colonne si definiscono con grid-template-columns; fr è una frazione dello spazio libero e auto-fit adatta il numero di colonne.",
-   "foto": {
-    "src": "assets/immagini/atmosfera/12-2.jpg",
-    "tit": "",
-    "alt": ""
-   }
   },
   {
    "tipo": "domanda",
@@ -383,17 +327,25 @@ window.AULA = {
      "quante colonne ci stanno, senza media query"
     ]
    ],
-   "nota": "Elementi in più → righe nuove da sole (griglia implicita, `grid-auto-rows`)"
+   "nota": "Elementi in più → righe nuove da sole (griglia implicita, `grid-auto-rows`)",
+   "occhiello": "Definire la griglia (grid-template-columns · fr · repeat() · minmax() · auto-fit · gap)"
   },
   {
    "tipo": "codice",
    "titolo": "La galleria che si adatta",
-   "html": "<span class=\"k\">.galleria </span>{\n<span class=\"a\">  display</span>:<span class=\"s\"> grid</span>;\n<span class=\"a\">  grid-template-columns</span>:<span class=\"s\"> repeat(auto-fit, minmax(200px, 1fr))</span>;\n<span class=\"a\">  gap</span>:<span class=\"s\"> 16px</span>;\n}"
+   "html": "<span class=\"k\">.galleria </span>{\n<span class=\"a\">  display</span>:<span class=\"s\"> grid</span>;\n<span class=\"a\">  grid-template-columns</span>:<span class=\"s\"> repeat(auto-fit, minmax(200px, 1fr))</span>;\n<span class=\"a\">  gap</span>:<span class=\"s\"> 16px</span>;\n}",
+   "ris": {
+    "lingua": "css",
+    "codice": ".galleria {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n  gap: 16px;\n}",
+    "html": "<div class=\"galleria\">\n  <div style=\"border:1px solid #9aa8b6;border-radius:8px;padding:10px 14px;background:#f4f7fa\">Arduino</div>\n  <div style=\"border:1px solid #9aa8b6;border-radius:8px;padding:10px 14px;background:#f4f7fa\">Stampa 3D</div>\n  <div style=\"border:1px solid #9aa8b6;border-radius:8px;padding:10px 14px;background:#f4f7fa\">Robot</div>\n  <div style=\"border:1px solid #9aa8b6;border-radius:8px;padding:10px 14px;background:#f4f7fa\">Droni</div>\n  <div style=\"border:1px solid #9aa8b6;border-radius:8px;padding:10px 14px;background:#f4f7fa\">Fotografia</div>\n  <div style=\"border:1px solid #9aa8b6;border-radius:8px;padding:10px 14px;background:#f4f7fa\">Podcast</div>\n</div>"
+   },
+   "occhiello": "Definire la griglia (grid-template-columns · fr · repeat() · minmax() · auto-fit · gap)"
   },
   {
    "tipo": "widget",
    "titolo": "Grid",
-   "w": "w12_grid"
+   "w": "w12_grid",
+   "occhiello": "Definire la griglia (grid-template-columns · fr · repeat() · minmax() · auto-fit · gap)"
   },
   {
    "tipo": "errore",
@@ -404,17 +356,6 @@ window.AULA = {
    "tipo": "errore",
    "no": "«`auto-fit` e `auto-fill` sono uguali.»",
    "si": "Con molti elementi sì. Con pochi, `auto-fill` lascia **colonne vuote** in fondo, `auto-fit` le chiude e **allarga gli elementi** a tutta la larghezza."
-  },
-  {
-   "tipo": "sezione",
-   "num": "7.2",
-   "titolo": "Posizionare gli elementi (grid-column · grid-row · span · grid-template-areas)",
-   "sotto": "grid-column e grid-row indicano da quale linea a quale; grid-template-areas disegna il layout con i nomi.",
-   "foto": {
-    "src": "assets/immagini/atmosfera/12-3.jpg",
-    "tit": "",
-    "alt": ""
-   }
   },
   {
    "tipo": "punti",
@@ -441,23 +382,14 @@ window.AULA = {
      "smartphone",
      "Sul telefono si ridisegna la stringa, l’HTML non cambia"
     ]
-   ]
+   ],
+   "occhiello": "Posizionare gli elementi (grid-column · grid-row · span · grid-template-areas)"
   },
   {
    "tipo": "widget",
    "titolo": "Dal disegno al layout",
-   "w": "w12_aree"
-  },
-  {
-   "tipo": "sezione",
-   "num": "7.2",
-   "titolo": "Allineamento (justify-items · align-items · place-items)",
-   "sotto": "justify-items e align-items allineano gli elementi dentro le celle, justify-content e align-content la griglia nel contenitore.",
-   "foto": {
-    "src": "assets/immagini/atmosfera/12-4.jpg",
-    "tit": "",
-    "alt": ""
-   }
+   "w": "w12_aree",
+   "occhiello": "Posizionare gli elementi (grid-column · grid-row · span · grid-template-areas)"
   },
   {
    "tipo": "confronto",
@@ -481,23 +413,14 @@ window.AULA = {
      "• `justify-content`, `align-content`",
      "• scorciatoia `place-content`"
     ]
-   }
+   },
+   "occhiello": "Allineamento (justify-items · align-items · place-items)"
   },
   {
    "tipo": "schema",
    "titolo": "place-items: quattro valori",
-   "sel": "#s12_allinea"
-  },
-  {
-   "tipo": "sezione",
-   "num": "7.2",
-   "titolo": "Differenza tra Flexbox e Grid",
-   "sotto": "Flexbox lavora in una direzione partendo dal contenuto, Grid in due partendo dalla struttura; si combinano.",
-   "foto": {
-    "src": "assets/immagini/atmosfera/12-5.jpg",
-    "tit": "",
-    "alt": ""
-   }
+   "sel": "#s12_allinea",
+   "occhiello": "Allineamento (justify-items · align-items · place-items)"
   },
   {
    "tipo": "tabella",
@@ -528,12 +451,14 @@ window.AULA = {
      "barre di navigazione, pulsanti, una fila di card, centrare",
      "l’impaginazione della pagina, gallerie, moduli a colonne"
     ]
-   ]
+   ],
+   "occhiello": "Differenza tra Flexbox e Grid"
   },
   {
    "tipo": "widget",
    "titolo": "Righe indipendenti o colonne allineate",
-   "w": "w12_confronto"
+   "w": "w12_confronto",
+   "occhiello": "Differenza tra Flexbox e Grid"
   },
   {
    "tipo": "sezione",
@@ -550,17 +475,6 @@ window.AULA = {
    "tipo": "domanda",
    "testo": "Aprite lo stesso sito sul telefono e sul computer: che cosa cambia nell’impaginazione?",
    "risposta": "Il numero di colonne, il menu (spesso un’icona sul telefono), la grandezza dei titoli e delle immagini: è il **responsive design**."
-  },
-  {
-   "tipo": "sezione",
-   "num": "7.3",
-   "titolo": "Perché serve (schermi diversi · meta viewport)",
-   "sotto": "Il sito deve adattarsi a schermi diversi; senza meta viewport il telefono rimpicciolisce una pagina disegnata per un computer.",
-   "foto": {
-    "src": "assets/immagini/atmosfera/13-1.jpg",
-    "tit": "",
-    "alt": ""
-   }
   },
   {
    "tipo": "domanda",
@@ -592,33 +506,25 @@ window.AULA = {
      "ruler",
      "I breakpoint si scelgono dove **il contenuto** si rompe"
     ]
-   ]
+   ],
+   "occhiello": "Perché serve (schermi diversi · meta viewport)"
   },
   {
    "tipo": "codice",
    "titolo": "La riga del meta viewport",
-   "html": "<span class=\"k\">&lt;meta</span> <span class=\"a\">name</span>=<span class=\"s\">\"viewport\"</span> <span class=\"a\">content</span>=<span class=\"s\">\"width=device-width, initial-scale=1\"</span><span class=\"k\">&gt;</span>"
+   "html": "<span class=\"k\">&lt;meta</span> <span class=\"a\">name</span>=<span class=\"s\">\"viewport\"</span>\n      <span class=\"a\">content</span>=<span class=\"s\">\"width=device-width, initial-scale=1\"</span><span class=\"k\">&gt;</span>",
+   "occhiello": "Perché serve (schermi diversi · meta viewport)"
   },
   {
    "tipo": "widget",
    "titolo": "Con e senza meta viewport",
-   "w": "w13_viewport"
+   "w": "w13_viewport",
+   "occhiello": "Perché serve (schermi diversi · meta viewport)"
   },
   {
    "tipo": "errore",
    "no": "«Il meta viewport non serve se ho scritto il CSS responsive.»",
    "si": "Senza meta viewport il telefono finge di essere largo 980px: le media query per gli schermi piccoli **non scattano** e la pagina viene rimpicciolita. È la prima riga da scrivere."
-  },
-  {
-   "tipo": "sezione",
-   "num": "7.3",
-   "titolo": "Mobile first contro desktop first",
-   "sotto": "Mobile first parte dallo schermo piccolo e con min-width aggiunge regole; desktop first fa l’inverso con max-width.",
-   "foto": {
-    "src": "assets/immagini/atmosfera/13-2.jpg",
-    "tit": "",
-    "alt": ""
-   }
   },
   {
    "tipo": "domanda",
@@ -649,23 +555,14 @@ window.AULA = {
      "• si **tolgono** colonne",
      "• tipico dei siti più vecchi"
     ]
-   }
+   },
+   "occhiello": "Mobile first contro desktop first"
   },
   {
    "tipo": "widget",
    "titolo": "Stesso risultato, regole diverse",
-   "w": "w13_mobile"
-  },
-  {
-   "tipo": "sezione",
-   "num": "7.3",
-   "titolo": "Media queries (larghezza · orientamento · breakpoint)",
-   "sotto": "Una media query applica le sue regole solo quando la condizione è vera; i breakpoint si scelgono dove il contenuto si rompe.",
-   "foto": {
-    "src": "assets/immagini/atmosfera/13-3.jpg",
-    "tit": "",
-    "alt": ""
-   }
+   "w": "w13_mobile",
+   "occhiello": "Mobile first contro desktop first"
   },
   {
    "tipo": "punti",
@@ -692,33 +589,25 @@ window.AULA = {
      "ruler",
      "576 · 768 · 992 · 1200 (Bootstrap): solo un punto di partenza"
     ]
-   ]
+   ],
+   "occhiello": "Media queries (larghezza · orientamento · breakpoint)"
   },
   {
    "tipo": "codice",
    "titolo": "Come si scrive una media query",
-   "html": "<span class=\"c\">/* base: una colonna */</span>\n<span class=\"k\">.corsi </span>{<span class=\"a\"> display</span>:<span class=\"s\"> grid</span>;<span class=\"a\"> gap</span>:<span class=\"s\"> 16px</span>; }\n\n<span class=\"k\">@media (min-width: 768px) </span>{\n<span class=\"k\">  .corsi </span>{<span class=\"a\"> grid-template-columns</span>:<span class=\"s\"> 1fr 1fr</span>; }\n}\n\n<span class=\"k\">@media (min-width: 768px) and (orientation: landscape) </span>{\n<span class=\"k\">  .testata </span>{<span class=\"a\"> height</span>:<span class=\"s\"> 30vh</span>; }\n}"
+   "html": "<span class=\"c\">/* base: una colonna */</span>\n<span class=\"k\">.corsi </span>{<span class=\"a\"> display</span>:<span class=\"s\"> grid</span>;<span class=\"a\"> gap</span>:<span class=\"s\"> 16px</span>; }\n\n<span class=\"k\">@media (min-width: 768px) </span>{\n<span class=\"k\">  .corsi </span>{<span class=\"a\"> grid-template-columns</span>:<span class=\"s\"> 1fr 1fr</span>; }\n}\n\n<span class=\"k\">@media (min-width: 768px) and (orientation: landscape) </span>{\n<span class=\"k\">  .testata </span>{<span class=\"a\"> height</span>:<span class=\"s\"> 30vh</span>; }\n}",
+   "occhiello": "Media queries (larghezza · orientamento · breakpoint)"
   },
   {
    "tipo": "widget",
    "titolo": "Le media query in azione",
-   "w": "w13_media"
+   "w": "w13_media",
+   "occhiello": "Media queries (larghezza · orientamento · breakpoint)"
   },
   {
    "tipo": "errore",
    "no": "«`@media (min-width: 768px)` vale per gli schermi sotto i 768px.»",
    "si": "`min-width: 768px` vuol dire «larghezza **almeno** 768px»: vale da 768 **in su**. Per «fino a 767px» si scrive `max-width: 767px`."
-  },
-  {
-   "tipo": "sezione",
-   "num": "7.3",
-   "titolo": "Layout fluidi (percentuali · Flexbox e Grid · clamp())",
-   "sotto": "Il responsive non è solo media queries: percentuali, Flexbox, Grid con auto-fit e clamp() adattano il layout senza breakpoint.",
-   "foto": {
-    "src": "assets/immagini/atmosfera/13-4.jpg",
-    "tit": "",
-    "alt": ""
-   }
   },
   {
    "tipo": "tabella",
@@ -744,23 +633,13 @@ window.AULA = {
      "le media query cambiano il layout oltre una certa larghezza",
      "`@media (min-width: 768px) { … }` per passare da una a due colonne"
     ]
-   ]
+   ],
+   "occhiello": "Layout fluidi (percentuali · Flexbox e Grid · clamp())"
   },
   {
    "tipo": "errore",
    "no": "«Il responsive si fa solo con le media query.»",
    "si": "Percentuali, `max-width`, Flexbox con `wrap`, Grid con `auto-fit` e `clamp()` adattano il layout **senza breakpoint**. Le media query servono per i cambiamenti che non si possono ottenere così."
-  },
-  {
-   "tipo": "sezione",
-   "num": "7.3",
-   "titolo": "Immagini responsive (srcset · sizes · picture)",
-   "sotto": "srcset e sizes fanno scegliere al browser il file in base alla larghezza, picture cambia immagine o formato a certe condizioni.",
-   "foto": {
-    "src": "assets/immagini/atmosfera/13-5.jpg",
-    "tit": "",
-    "alt": ""
-   }
   },
   {
    "tipo": "punti",
@@ -787,22 +666,26 @@ window.AULA = {
      "image",
      "`&lt;picture&gt;`: un’immagine o un formato **diversi** a certe condizioni"
     ]
-   ]
+   ],
+   "occhiello": "Immagini responsive (srcset · sizes · picture)"
   },
   {
    "tipo": "codice",
    "titolo": "srcset e sizes",
-   "html": "<span class=\"k\">&lt;img</span> <span class=\"a\">src</span>=<span class=\"s\">\"robot-800.jpg\"</span>\n     <span class=\"a\">srcset</span>=<span class=\"s\">\"robot-480.jpg 480w,\n             robot-800.jpg 800w,\n             robot-1600.jpg 1600w\"</span>\n     <span class=\"a\">sizes</span>=<span class=\"s\">\"(min-width: 800px) 50vw, 100vw\"</span>\n     <span class=\"a\">alt</span>=<span class=\"s\">\"Il robot del club\"</span><span class=\"k\">&gt;</span>"
+   "html": "<span class=\"k\">&lt;img</span> <span class=\"a\">src</span>=<span class=\"s\">\"robot-800.jpg\"</span>\n     <span class=\"a\">srcset</span>=<span class=\"s\">\"robot-480.jpg 480w,\n             robot-800.jpg 800w,\n             robot-1600.jpg 1600w\"</span>\n     <span class=\"a\">sizes</span>=<span class=\"s\">\"(min-width: 800px) 50vw, 100vw\"</span>\n     <span class=\"a\">alt</span>=<span class=\"s\">\"Il robot del club\"</span><span class=\"k\">&gt;</span>",
+   "occhiello": "Immagini responsive (srcset · sizes · picture)"
   },
   {
    "tipo": "widget",
    "titolo": "Quale file sceglie il browser?",
-   "w": "w13_srcset"
+   "w": "w13_srcset",
+   "occhiello": "Immagini responsive (srcset · sizes · picture)"
   },
   {
    "tipo": "codice",
    "titolo": "picture",
-   "html": "<span class=\"k\">&lt;picture</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;source</span> <span class=\"a\">media</span>=<span class=\"s\">\"(min-width: 800px)\"</span> <span class=\"a\">srcset</span>=<span class=\"s\">\"robot-largo.jpg\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;source</span> <span class=\"a\">type</span>=<span class=\"s\">\"image/avif\"</span> <span class=\"a\">srcset</span>=<span class=\"s\">\"robot.avif\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;img</span> <span class=\"a\">src</span>=<span class=\"s\">\"robot.jpg\"</span> <span class=\"a\">alt</span>=<span class=\"s\">\"Il robot del club\"</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/picture</span><span class=\"k\">&gt;</span>"
+   "html": "<span class=\"k\">&lt;picture</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;source</span> <span class=\"a\">media</span>=<span class=\"s\">\"(min-width: 800px)\"</span>\n          <span class=\"a\">srcset</span>=<span class=\"s\">\"robot-largo.jpg\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;source</span> <span class=\"a\">type</span>=<span class=\"s\">\"image/avif\"</span> <span class=\"a\">srcset</span>=<span class=\"s\">\"robot.avif\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;img</span> <span class=\"a\">src</span>=<span class=\"s\">\"robot.jpg\"</span> <span class=\"a\">alt</span>=<span class=\"s\">\"Il robot del club\"</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/picture</span><span class=\"k\">&gt;</span>",
+   "occhiello": "Immagini responsive (srcset · sizes · picture)"
   },
   {
    "tipo": "sezione",
@@ -819,17 +702,6 @@ window.AULA = {
    "tipo": "domanda",
    "testo": "Passate il mouse su un pulsante di un sito ben fatto: cambia colore di colpo o con un passaggio morbido? Chi fa quel passaggio?",
    "risposta": "Una **transition**: il browser calcola i colori intermedi e il cambiamento dura una frazione di secondo."
-  },
-  {
-   "tipo": "sezione",
-   "num": "7.4",
-   "titolo": "transform (translate · rotate · scale · skew · transform-origin)",
-   "sotto": "transform cambia l’aspetto di un elemento senza spostare i vicini; l’ordine delle funzioni conta.",
-   "foto": {
-    "src": "assets/immagini/atmosfera/14-1.jpg",
-    "tit": "",
-    "alt": ""
-   }
   },
   {
    "tipo": "tessere",
@@ -857,28 +729,19 @@ window.AULA = {
      "inclina in un parallelogramma"
     ]
    ],
-   "nota": "`transform-origin` è il punto fisso; l’ordine delle funzioni conta"
+   "nota": "`transform-origin` è il punto fisso; l’ordine delle funzioni conta",
+   "occhiello": "transform (translate · rotate · scale · skew · transform-origin)"
   },
   {
    "tipo": "widget",
    "titolo": "transform",
-   "w": "w14_transform"
+   "w": "w14_transform",
+   "occhiello": "transform (translate · rotate · scale · skew · transform-origin)"
   },
   {
    "tipo": "errore",
    "no": "«`transform` sposta anche gli elementi vicini.»",
    "si": "Per l’impaginazione l’elemento resta **dov’era**: i vicini non si muovono e, se serve, l’elemento trasformato si sovrappone a loro. Per spostare davvero i vicini servono margini, Flexbox o Grid."
-  },
-  {
-   "tipo": "sezione",
-   "num": "7.4",
-   "titolo": "transition",
-   "sotto": "transition interpola il passaggio tra due stati; va scritta nello stato base.",
-   "foto": {
-    "src": "assets/immagini/atmosfera/14-2.jpg",
-    "tit": "",
-    "alt": ""
-   }
   },
   {
    "tipo": "punti",
@@ -901,17 +764,25 @@ window.AULA = {
      "ban",
      "`display` non si interpola: per le dissolvenze `opacity`"
     ]
-   ]
+   ],
+   "occhiello": "transition"
   },
   {
    "tipo": "codice",
    "titolo": "Una transizione sul pulsante",
-   "html": "<span class=\"k\">.bottone </span>{\n<span class=\"a\">  background-color</span>:<span class=\"s\"> #0f8d80</span>;\n<span class=\"a\">  transition</span>:<span class=\"s\"> background-color 0.3s ease-out,</span>\n<span class=\"s\">              transform 0.3s ease-out</span>;\n}\n<span class=\"k\">.bottone:hover </span>{\n<span class=\"a\">  background-color</span>:<span class=\"s\"> #0a6f66</span>;\n<span class=\"a\">  transform</span>:<span class=\"s\"> translateY(-3px)</span>;\n}"
+   "html": "<span class=\"k\">.bottone </span>{\n<span class=\"a\">  background-color</span>:<span class=\"s\"> #0f8d80</span>;\n<span class=\"a\">  transition</span>:<span class=\"s\"> background-color 0.3s ease-out,</span>\n<span class=\"s\">              transform 0.3s ease-out</span>;\n}\n<span class=\"k\">.bottone:hover </span>{\n<span class=\"a\">  background-color</span>:<span class=\"s\"> #0a6f66</span>;\n<span class=\"a\">  transform</span>:<span class=\"s\"> translateY(-3px)</span>;\n}",
+   "ris": {
+    "lingua": "css",
+    "codice": ".bottone {\n  background-color: #0f8d80;\n  transition: background-color 0.3s ease-out,\n              transform 0.3s ease-out;\n}\n.bottone:hover {\n  background-color: #0a6f66;\n  transform: translateY(-3px);\n}",
+    "html": "<button class=\"bottone\" style=\"color:#fff;border:0;padding:10px 18px;border-radius:6px;font:600 16px sans-serif;cursor:pointer\">Iscriviti</button>"
+   },
+   "occhiello": "transition"
   },
   {
    "tipo": "widget",
    "titolo": "transition",
-   "w": "w14_transition"
+   "w": "w14_transition",
+   "occhiello": "transition"
   },
   {
    "tipo": "errore",
@@ -922,17 +793,6 @@ window.AULA = {
    "tipo": "errore",
    "no": "«`display: none` si anima con `transition`.»",
    "si": "`display` non si interpola: passa da un valore all’altro di colpo. Per una dissolvenza si animano `opacity` e `visibility`."
-  },
-  {
-   "tipo": "sezione",
-   "num": "7.4",
-   "titolo": "@keyframes e animation",
-   "sotto": "@keyframes definisce i passi di un’animazione e animation li applica.",
-   "foto": {
-    "src": "assets/immagini/atmosfera/14-3.jpg",
-    "tit": "",
-    "alt": ""
-   }
   },
   {
    "tipo": "punti",
@@ -959,12 +819,14 @@ window.AULA = {
      "pause",
      "`play-state: paused`: in pausa"
     ]
-   ]
+   ],
+   "occhiello": "@keyframes e animation"
   },
   {
    "tipo": "codice",
    "titolo": "@keyframes e animation",
-   "html": "<span class=\"k\">@keyframes sali </span>{\n<span class=\"k\">  0%   </span>{<span class=\"a\"> transform</span>:<span class=\"s\"> translateY(0)</span>;<span class=\"a\">     background</span>:<span class=\"s\"> #2f6fd6</span>; }\n<span class=\"k\">  50%  </span>{<span class=\"a\"> transform</span>:<span class=\"s\"> translateY(-60px)</span>;<span class=\"a\"> background</span>:<span class=\"s\"> #2f9e44</span>; }\n<span class=\"k\">  100% </span>{<span class=\"a\"> transform</span>:<span class=\"s\"> translateY(-90px)</span>;<span class=\"a\"> background</span>:<span class=\"s\"> #e9a313</span>; }\n}\n<span class=\"k\">.box </span>{\n<span class=\"a\">  animation</span>:<span class=\"s\"> sali 1.2s ease-in-out</span>;\n}"
+   "html": "<span class=\"k\">@keyframes sali </span>{\n<span class=\"k\">  0%   </span>{<span class=\"a\"> transform</span>:<span class=\"s\"> translateY(0)</span>;<span class=\"a\">     background</span>:<span class=\"s\"> #2f6fd6</span>; }\n<span class=\"k\">  50%  </span>{<span class=\"a\"> transform</span>:<span class=\"s\"> translateY(-60px)</span>;<span class=\"a\"> background</span>:<span class=\"s\"> #2f9e44</span>; }\n<span class=\"k\">  100% </span>{<span class=\"a\"> transform</span>:<span class=\"s\"> translateY(-90px)</span>;<span class=\"a\"> background</span>:<span class=\"s\"> #e9a313</span>; }\n}\n<span class=\"k\">.box </span>{\n<span class=\"a\">  animation</span>:<span class=\"s\"> sali 1.2s ease-in-out</span>;\n}",
+   "occhiello": "@keyframes e animation"
   },
   {
    "tipo": "tabella",
@@ -1015,28 +877,19 @@ window.AULA = {
      "in corso o in pausa",
      "`paused`"
     ]
-   ]
+   ],
+   "occhiello": "@keyframes e animation"
   },
   {
    "tipo": "widget",
    "titolo": "@keyframes passo per passo",
-   "w": "w14_keyframes"
+   "w": "w14_keyframes",
+   "occhiello": "@keyframes e animation"
   },
   {
    "tipo": "errore",
    "no": "«Finita l’animazione, l’elemento resta nello stato finale.»",
    "si": "Finita l’animazione, l’elemento **torna allo stato iniziale** (quello del suo CSS). Per farlo restare all’ultimo fotogramma serve `animation-fill-mode: forwards`."
-  },
-  {
-   "tipo": "sezione",
-   "num": "7.4",
-   "titolo": "Quando animare e quando no (prestazioni · accessibilità)",
-   "sotto": "transform e opacity si animano a basso costo, width, height, top e left ricalcolano l’impaginazione.",
-   "foto": {
-    "src": "assets/immagini/atmosfera/14-4.jpg",
-    "tit": "",
-    "alt": ""
-   }
   },
   {
    "tipo": "domanda",
@@ -1068,7 +921,8 @@ window.AULA = {
      "accessibility",
      "`prefers-reduced-motion`: rispettare chi chiede meno movimento"
     ]
-   ]
+   ],
+   "occhiello": "Quando animare e quando no (prestazioni · accessibilità)"
   },
   {
    "tipo": "tabella",
@@ -1098,12 +952,14 @@ window.AULA = {
      "`box-shadow` grandi, `filter: blur()`",
      "ogni fotogramma ridipinge molti pixel"
     ]
-   ]
+   ],
+   "occhiello": "Quando animare e quando no (prestazioni · accessibilità)"
   },
   {
    "tipo": "codice",
    "titolo": "Rispettare «riduci movimento»",
-   "html": "<span class=\"k\">@media (prefers-reduced-motion: reduce) </span>{\n<span class=\"k\">  * </span>{<span class=\"a\"> animation</span>:<span class=\"s\"> none !important</span>;<span class=\"a\"> transition</span>:<span class=\"s\"> none !important</span>; }\n}"
+   "html": "<span class=\"k\">@media (prefers-reduced-motion: reduce) </span>{\n<span class=\"k\">  * </span>{<span class=\"a\"> animation</span>:<span class=\"s\"> none !important</span>;<span class=\"a\"> transition</span>:<span class=\"s\"> none !important</span>; }\n}",
+   "occhiello": "Quando animare e quando no (prestazioni · accessibilità)"
   },
   {
    "tipo": "sezione",
@@ -1120,17 +976,6 @@ window.AULA = {
    "tipo": "domanda",
    "testo": "Aprite un modulo di iscrizione: i campi sono rossi prima ancora di aver scritto? Che effetto vi fa?",
    "risposta": "Sembra di aver già sbagliato. Il rosso dovrebbe comparire **dopo** l’interazione: è la differenza tra `:invalid` e `:user-invalid`."
-  },
-  {
-   "tipo": "sezione",
-   "num": "7.5",
-   "titolo": "Stile delle tabelle (border-collapse · righe a zebra · tabelle su schermo piccolo)",
-   "sotto": "border-collapse fonde i bordi vicini; su schermo piccolo la tabella va avvolta in un contenitore che scorre.",
-   "foto": {
-    "src": "assets/immagini/atmosfera/15-1.jpg",
-    "tit": "",
-    "alt": ""
-   }
   },
   {
    "tipo": "punti",
@@ -1157,33 +1002,30 @@ window.AULA = {
      "ruler",
      "`table-layout: fixed`, `caption-side: bottom`: casi particolari"
     ]
-   ]
+   ],
+   "occhiello": "Stile delle tabelle (border-collapse · righe a zebra · tabelle su schermo piccolo)"
   },
   {
    "tipo": "codice",
    "titolo": "Una tabella leggibile",
-   "html": "<span class=\"k\">table </span>{\n<span class=\"a\">  border-collapse</span>:<span class=\"s\"> collapse</span>;\n<span class=\"a\">  width</span>:<span class=\"s\"> 100%</span>;\n}\n<span class=\"k\">th, td </span>{\n<span class=\"a\">  border</span>:<span class=\"s\"> 1px solid #9aa8b6</span>;\n<span class=\"a\">  padding</span>:<span class=\"s\"> 6px 10px</span>;\n<span class=\"a\">  text-align</span>:<span class=\"s\"> left</span>;\n}\n<span class=\"k\">tbody tr:nth-child(even) </span>{\n<span class=\"a\">  background</span>:<span class=\"s\"> #dcefeb</span>;\n}"
+   "html": "<span class=\"k\">table </span>{\n<span class=\"a\">  border-collapse</span>:<span class=\"s\"> collapse</span>;\n<span class=\"a\">  width</span>:<span class=\"s\"> 100%</span>;\n}\n<span class=\"k\">th, td </span>{\n<span class=\"a\">  border</span>:<span class=\"s\"> 1px solid #9aa8b6</span>;\n<span class=\"a\">  padding</span>:<span class=\"s\"> 6px 10px</span>;\n<span class=\"a\">  text-align</span>:<span class=\"s\"> left</span>;\n}\n<span class=\"k\">tbody tr:nth-child(even) </span>{\n<span class=\"a\">  background</span>:<span class=\"s\"> #dcefeb</span>;\n}",
+   "ris": {
+    "lingua": "css",
+    "codice": "table {\n  border-collapse: collapse;\n  width: 100%;\n}\nth, td {\n  border: 1px solid #9aa8b6;\n  padding: 6px 10px;\n  text-align: left;\n}\ntbody tr:nth-child(even) {\n  background: #dcefeb;\n}",
+    "html": "<table>\n  <thead><tr><th>Ora</th><th>Materia</th><th>Aula</th></tr></thead>\n  <tbody>\n    <tr><td>8:00</td><td>Informatica</td><td>Lab 2</td></tr>\n    <tr><td>9:00</td><td>Matematica</td><td>4B</td></tr>\n    <tr><td>10:00</td><td>Fisica</td><td>Lab 1</td></tr>\n    <tr><td>11:00</td><td>Inglese</td><td>4B</td></tr>\n  </tbody>\n</table>"
+   },
+   "occhiello": "Stile delle tabelle (border-collapse · righe a zebra · tabelle su schermo piccolo)"
   },
   {
    "tipo": "widget",
    "titolo": "Quattro ritocchi a una tabella",
-   "w": "w15_tabella"
+   "w": "w15_tabella",
+   "occhiello": "Stile delle tabelle (border-collapse · righe a zebra · tabelle su schermo piccolo)"
   },
   {
    "tipo": "errore",
    "no": "«Con il bordo sulle celle ho un bordo solo tra una cella e l’altra.»",
    "si": "Con il valore iniziale `border-collapse: separate` ogni cella ha la sua cornice: i bordi vicini sono **due**. Per fonderli serve `border-collapse: collapse`."
-  },
-  {
-   "tipo": "sezione",
-   "num": "7.5",
-   "titolo": "Stile dei moduli (input · label · :focus · :valid e :invalid · accent-color)",
-   "sotto": "Un campo obbligatorio vuoto è già non valido all’apertura: per colorare solo dopo l’interazione c’è :user-invalid.",
-   "foto": {
-    "src": "assets/immagini/atmosfera/15-2.jpg",
-    "tit": "",
-    "alt": ""
-   }
   },
   {
    "tipo": "domanda",
@@ -1215,17 +1057,25 @@ window.AULA = {
      "palette",
      "`accent-color` per caselle e cursori; `font: inherit` per i campi"
     ]
-   ]
+   ],
+   "occhiello": "Stile dei moduli (input · label · :focus · :valid e :invalid · accent-color)"
   },
   {
    "tipo": "widget",
    "titolo": ":invalid e :user-invalid",
-   "w": "w15_moduli"
+   "w": "w15_moduli",
+   "occhiello": "Stile dei moduli (input · label · :focus · :valid e :invalid · accent-color)"
   },
   {
    "tipo": "codice",
    "titolo": "Un modulo curato",
-   "html": "<span class=\"k\">input, button, select, textarea </span>{\n<span class=\"a\">  font</span>:<span class=\"s\"> inherit</span>;\n}\n<span class=\"k\">input:focus-visible </span>{\n<span class=\"a\">  outline</span>:<span class=\"s\"> 3px solid #e9a313</span>;\n<span class=\"a\">  outline-offset</span>:<span class=\"s\"> 2px</span>;\n}\n<span class=\"k\">input:user-invalid </span>{\n<span class=\"a\">  border-color</span>:<span class=\"s\"> #c0392b</span>;\n}\n<span class=\"k\">form </span>{\n<span class=\"a\">  accent-color</span>:<span class=\"s\"> #0f8d80</span>;\n}"
+   "html": "<span class=\"k\">input, button, select, textarea </span>{\n<span class=\"a\">  font</span>:<span class=\"s\"> inherit</span>;\n}\n<span class=\"k\">input:focus-visible </span>{\n<span class=\"a\">  outline</span>:<span class=\"s\"> 3px solid #e9a313</span>;\n<span class=\"a\">  outline-offset</span>:<span class=\"s\"> 2px</span>;\n}\n<span class=\"k\">input:user-invalid </span>{\n<span class=\"a\">  border-color</span>:<span class=\"s\"> #c0392b</span>;\n}\n<span class=\"k\">form </span>{\n<span class=\"a\">  accent-color</span>:<span class=\"s\"> #0f8d80</span>;\n}",
+   "ris": {
+    "lingua": "css",
+    "codice": "input, button, select, textarea {\n  font: inherit;\n}\ninput:focus-visible {\n  outline: 3px solid #e9a313;\n  outline-offset: 2px;\n}\ninput:user-invalid {\n  border-color: #c0392b;\n}\nform {\n  accent-color: #0f8d80;\n}",
+    "html": "<form>\n  <p><label>E-mail <input type=\"email\" required></label></p>\n  <p><label><input type=\"checkbox\" checked> Accetto il regolamento</label></p>\n  <p><button>Iscriviti</button></p>\n</form>"
+   },
+   "occhiello": "Stile dei moduli (input · label · :focus · :valid e :invalid · accent-color)"
   },
   {
    "tipo": "errore",
@@ -1254,17 +1104,6 @@ window.AULA = {
    "risposta": "Si può partire da un **framework CSS**, che offre tutto già pronto attraverso le sue classi."
   },
   {
-   "tipo": "sezione",
-   "num": "7.6",
-   "titolo": "Che cos’è un framework CSS e come si collega",
-   "sotto": "Un framework è CSS già scritto che si usa con le sue classi, collegato con un link o con una build.",
-   "foto": {
-    "src": "assets/immagini/atmosfera/16-1.jpg",
-    "tit": "",
-    "alt": ""
-   }
-  },
-  {
    "tipo": "confronto",
    "titolo": "Framework CSS",
    "msg": "CSS già scritto, da usare con le sue classi",
@@ -1287,28 +1126,19 @@ window.AULA = {
      "• il CSS va capito comunque"
     ]
    },
-   "verdetto": "Si collega con un `&lt;link&gt;` a una CDN (prove) o con una build (progetti veri)"
+   "verdetto": "Si collega con un `&lt;link&gt;` a una CDN (prove) o con una build (progetti veri)",
+   "occhiello": "Che cos’è un framework CSS e come si collega"
   },
   {
    "tipo": "schema",
    "titolo": "Lo stesso pulsante in tre modi",
-   "sel": "#s16_bottone"
+   "sel": "#s16_bottone",
+   "occhiello": "Che cos’è un framework CSS e come si collega"
   },
   {
    "tipo": "errore",
    "no": "«Con un framework non serve conoscere il CSS.»",
    "si": "Il framework è CSS: per personalizzarlo, capire perché qualcosa non funziona o andare oltre i suoi componenti servono **cascata, specificità, box model, Flexbox e Grid**. Senza, si è in balia delle classi."
-  },
-  {
-   "tipo": "sezione",
-   "num": "7.6",
-   "titolo": "Bootstrap",
-   "sotto": "Bootstrap offre componenti pronti e una griglia a 12 colonne.",
-   "foto": {
-    "src": "assets/immagini/atmosfera/16-2.jpg",
-    "tit": "",
-    "alt": ""
-   }
   },
   {
    "tipo": "punti",
@@ -1331,7 +1161,8 @@ window.AULA = {
      "tag",
      "Stabile: **5.3.8** · Bootstrap 6 in *alpha* dall’8 ottobre 2026"
     ]
-   ]
+   ],
+   "occhiello": "Bootstrap"
   },
   {
    "tipo": "foto",
@@ -1342,23 +1173,14 @@ window.AULA = {
      "tit": "",
      "alt": "La pagina Buttons della documentazione di Bootstrap 5.3 con i pulsanti colorati e il codice HTML"
     }
-   ]
+   ],
+   "occhiello": "Bootstrap"
   },
   {
    "tipo": "codice",
    "titolo": "La griglia di Bootstrap",
-   "html": "<span class=\"k\">&lt;div</span> <span class=\"a\">class</span>=<span class=\"s\">\"container\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;div</span> <span class=\"a\">class</span>=<span class=\"s\">\"row\"</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;div</span> <span class=\"a\">class</span>=<span class=\"s\">\"col-md-6\"</span><span class=\"k\">&gt;</span>Arduino<span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span>   <span class=\"c\">&lt;!-- metà riga da 768px in su --&gt;</span>\n    <span class=\"k\">&lt;div</span> <span class=\"a\">class</span>=<span class=\"s\">\"col-md-6\"</span><span class=\"k\">&gt;</span>Stampa 3D<span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span>"
-  },
-  {
-   "tipo": "sezione",
-   "num": "7.6",
-   "titolo": "Tailwind",
-   "sotto": "Tailwind è utility-first: classi piccole e componibili direttamente nell’HTML.",
-   "foto": {
-    "src": "assets/immagini/atmosfera/16-3.jpg",
-    "tit": "",
-    "alt": ""
-   }
+   "html": "<span class=\"k\">&lt;div</span> <span class=\"a\">class</span>=<span class=\"s\">\"container\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;div</span> <span class=\"a\">class</span>=<span class=\"s\">\"row\"</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;div</span> <span class=\"a\">class</span>=<span class=\"s\">\"col-md-6\"</span><span class=\"k\">&gt;</span>Arduino<span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span>   <span class=\"c\">&lt;!-- metà riga da 768px in su --&gt;</span>\n    <span class=\"k\">&lt;div</span> <span class=\"a\">class</span>=<span class=\"s\">\"col-md-6\"</span><span class=\"k\">&gt;</span>Stampa 3D<span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/div</span><span class=\"k\">&gt;</span>",
+   "occhiello": "Bootstrap"
   },
   {
    "tipo": "punti",
@@ -1381,7 +1203,8 @@ window.AULA = {
      "flask-conical",
      "Script dalla CDN solo per **prove**; nei siti veri una **build**"
     ]
-   ]
+   ],
+   "occhiello": "Tailwind"
   },
   {
    "tipo": "foto",
@@ -1392,18 +1215,8 @@ window.AULA = {
      "tit": "",
      "alt": "La pagina Play CDN della documentazione di Tailwind CSS con il codice HTML di esempio"
     }
-   ]
-  },
-  {
-   "tipo": "sezione",
-   "num": "7.6",
-   "titolo": "Differenza tra Bootstrap e Tailwind",
-   "sotto": "Bootstrap dà componenti pronti da personalizzare, Tailwind mattoni per costruirli.",
-   "foto": {
-    "src": "assets/immagini/atmosfera/16-4.jpg",
-    "tit": "",
-    "alt": ""
-   }
+   ],
+   "occhiello": "Tailwind"
   },
   {
    "tipo": "tabella",
@@ -1449,7 +1262,9 @@ window.AULA = {
      "dipendenza da una versione: con quella nuova qualcosa cambia",
      "idem"
     ]
-   ]
+   ],
+   "occhiello": "Differenza tra Bootstrap e Tailwind"
   }
- ]
+ ],
+ "stile": "schema"
 };

@@ -1824,6 +1824,11 @@ window.AULA = {
    "tipo": "codice",
    "titolo": "Il clearfix",
    "html": "<span class=\"k\">.riquadro::after </span>{\n<span class=\"a\">  content</span>:<span class=\"s\"> \"\"</span>;\n<span class=\"a\">  display</span>:<span class=\"s\"> block</span>;\n<span class=\"a\">  clear</span>:<span class=\"s\"> both</span>;\n}",
+   "ris": {
+    "lingua": "css",
+    "codice": ".riquadro::after {\n  content: \"\";\n  display: block;\n  clear: both;\n}",
+    "html": "<div class=\"riquadro\" style=\"border:2px solid #0f8d80;padding:8px\">\n  <img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Cat_November_2010-1a.jpg/500px-Cat_November_2010-1a.jpg\" alt=\"\" style=\"float:left;width:140px;margin-right:10px\">\n  <p>Il riquadro contiene la foto anche se è «float».</p>\n</div>"
+   },
    "occhiello": "Float e clear (testo attorno a un’immagine · contenitore collassato · clearfix)"
   },
   {

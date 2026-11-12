@@ -8,7 +8,7 @@ P.sez('11.1', 'L’idea (contenitore ed elementi · asse principale e trasversal
       R='display:flex sul contenitore dispone i figli lungo un asse principale, con un asse trasversale perpendicolare.')
 P.p('Con il flusso normale affiancare tre card, centrare un riquadro in verticale o spingere una voce di menu a destra richiede trucchi. [[Flexbox]] (*flexible box*) nasce per questo: dispone gli elementi **in una direzione**, distribuendo lo spazio in modo flessibile.',
     'Si scrive `display: flex` sul **contenitore** (*flex container*). I suoi **figli diretti** diventano **elementi flessibili** (*flex item*) e si mettono in fila, uno accanto all’altro. I nipoti no: dentro ogni elemento continua il flusso normale, a meno di fare di quell’elemento un altro contenitore flex.')
-P.html('<div class="corsi">          <!-- contenitore: display: flex -->\n  <div class="card">Arduino</div>   <!-- elemento flessibile -->\n  <div class="card">Stampa 3D</div>\n  <div class="card">Robot</div>\n</div>', 'index.html')
+P.html('<div class="corsi">          <!-- contenitore: display: flex -->\n  <div class="card">Arduino</div>   <!-- elemento flessibile -->\n  <div class="card">Stampa 3D</div>\n  <div class="card">Robot</div>\n</div>', 'index.html', prova='.corsi { display: flex; gap: 8px; }\n.card { border:1px solid #9aa8b6;border-radius:8px;padding:10px 14px;background:#f4f7fa; }')
 P.p('Tutto Flexbox ragiona su **due assi**:')
 P.ul(['l’[[asse principale]] (*main axis*) è la direzione in cui gli elementi si mettono in fila: con il valore iniziale `flex-direction: row` è **orizzontale**, da sinistra a destra;',
       'l’[[asse trasversale]] (*cross axis*) è **perpendicolare**: con `row` è verticale.'])

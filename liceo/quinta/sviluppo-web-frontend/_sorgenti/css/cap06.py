@@ -68,7 +68,7 @@ P.err('«Il terzo valore di `box-shadow` è la distanza dell’ombra.»',
 P.sez('6.7', 'Immagini nella pagina', ic='frame',
       R='max-width:100% adatta l’immagine al contenitore, object-fit decide come entra in un riquadro dato.')
 P.p('Resta l’immagine che non è decorazione ma **contenuto**, scritta nell’HTML con `<img>`. Ha la sua grandezza naturale e, se è più larga del contenitore, **ne esce**. La regola che si scrive quasi sempre è questa:')
-P.css('img {\n  max-width: 100%;  /* mai più larga del contenitore */\n  height: auto;     /* l’altezza segue, senza deformare */\n}')
+P.css('img {\n  max-width: 100%;  /* mai più larga del contenitore */\n  height: auto;     /* l’altezza segue, senza deformare */\n}', prova='<div style="width:240px;border:2px dashed #9aa8b6;padding:6px">\n  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Cat_November_2010-1a.jpg/500px-Cat_November_2010-1a.jpg" width="500" height="375" alt="">\n</div>')
 P.p('Quando invece l’immagine deve riempire un riquadro di misura data (una miniatura quadrata, la foto di una card), si usa `object-fit`, che funziona **come `background-size` ma per le immagini di contenuto**. Il valore iniziale, `fill`, riempie il riquadro **deformando** l’immagine; `cover` lo riempie mantenendo le proporzioni e **taglia** ciò che avanza; `contain` mostra **tutta** l’immagine e può lasciare dei vuoti.',
     '`aspect-ratio: 16 / 9` dà a un elemento delle **proporzioni fisse**. E gli attributi `width` e `height` scritti nell’`<img>` servono anche con il CSS: dicono al browser le proporzioni **prima** che l’immagine sia scaricata, così riserva lo spazio giusto e il testo non salta in basso quando la foto arriva.')
 P.widget('w6_objectfit', 'Una foto in un riquadro')

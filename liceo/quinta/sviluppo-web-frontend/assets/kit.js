@@ -294,6 +294,48 @@
     })(t0);
   }
 
+  /* ---------- codice e il suo risultato (sitolib.vivo): il codice a sinistra o sopra, la pagina vera accanto o sotto ----------
+     data-lingua html: si disegna il codice (o data-resa); css: si disegna data-html con il CSS mostrato. data-solo: solo il risultato (slide). */
+  var VIVO_EXTRA = 'img,video,iframe{max-width:100%;height:auto}';
+  W.registra('vivo', function (el) {
+    var g = function (k) { return el.getAttribute('data-' + k); };
+    var ling = g('lingua') || 'html', cod = g('codice') || '';
+    var h = ling === 'html' ? (g('resa') || cod) : (g('html') || ''), c = ling === 'html' ? (g('css') || '') : (g('css') || cod);
+    var tit = /<title>([^<]*)<\/title>/i.exec(h);
+    el.innerHTML = '';
+    var a = anteprima({ indirizzo: tit ? tit[1] : 'index.html' });
+    a.metti(h, c, ling === 'html' ? VIVO_EXTRA : '');   // nel CSS da studiare non si aggiunge niente
+    // nell'anteprima i link non portano via dalla pagina e i moduli non partono: si dice che cosa invierebbe il browser
+    var invio = W.h('p', { 'class': 'vivo-invio' });
+    a.root.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('a[href]')) e.preventDefault(); });
+    a.root.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var f = e.target, q = new URLSearchParams(new FormData(f)).toString(), m = (f.getAttribute('method') || 'get').toUpperCase();
+      invio.textContent = 'Il browser invierebbe: ' + m + ' ' + (f.getAttribute('action') || '') + (m === 'GET' ? '?' + q : '  con i dati  ' + q);
+      a.appendChild(invio);
+    });
+    if (g('solo') != null) {
+      // nella slide il risultato si legge da lontano (zoom fino a 1,5) ma la colonna deve stare tutta nel palco
+      el.appendChild(a);
+      var corpo = el.closest('.pl-corpo'), col = el.parentNode;
+      var fit = function () {
+        if (!corpo) return;
+        for (var k = 0, z = 1.5; k < 8; k++) {
+          a.host.style.zoom = z.toFixed(3);
+          if (col.scrollHeight <= corpo.clientHeight + 1 || corpo.clientHeight < 100) break;
+          z = Math.max(0.5, z * corpo.clientHeight / col.scrollHeight * 0.98);
+        }
+      };
+      requestAnimationFrame(fit);
+      a.root.addEventListener('load', fit, true);   // le foto cambiano l'altezza quando arrivano
+      return;
+    }
+    var largo = Math.max.apply(null, cod.split('\n').map(function (r) { return r.length; }));
+    el.classList.toggle('sotto', largo > 40);
+    el.appendChild(file(g('nome') || (ling === 'html' ? 'index.html' : 'stile.css'), cod, ling));
+    el.appendChild(a);
+  });
+
   window.KIT = { esc: esc, css: css, html: html, file: file, anteprima: anteprima, passi: registraPassi, demo: demo,
     menu: menu, casella: casella, campo: campo, riga: riga, CLUB: CLUB, specificita: specificita, confronta: confronta, adatta: adatta,
     flip: flip, scorri: scorri, MOTO: MOTO };

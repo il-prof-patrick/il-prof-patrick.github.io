@@ -21,11 +21,16 @@
   <h3 id="s11-1">L’idea (contenitore ed elementi · asse principale e trasversale)</h3>
   <p>Con il flusso normale affiancare tre card, centrare un riquadro in verticale o spingere una voce di menu a destra richiede trucchi. <span class="termine">Flexbox</span> (<i>flexible box</i>) nasce per questo: dispone gli elementi <b>in una direzione</b>, distribuendo lo spazio in modo flessibile.</p>
   <p>Si scrive <code>display: flex</code> sul <b>contenitore</b> (<i>flex container</i>). I suoi <b>figli diretti</b> diventano <b>elementi flessibili</b> (<i>flex item</i>) e si mettono in fila, uno accanto all’altro. I nipoti no: dentro ogni elemento continua il flusso normale, a meno di fare di quell’elemento un altro contenitore flex.</p>
-  <pre class="codice"><span class="kit-pre-nome">index.html</span><code><span class="k">&lt;div</span> <span class="a">class</span>=<span class="s">"corsi"</span><span class="k">&gt;</span>          <span class="c">&lt;!-- contenitore: display: flex --&gt;</span>
-  <span class="k">&lt;div</span> <span class="a">class</span>=<span class="s">"card"</span><span class="k">&gt;</span>Arduino<span class="k">&lt;/div</span><span class="k">&gt;</span>   <span class="c">&lt;!-- elemento flessibile --&gt;</span>
+  <div class="vivo" id="v-6a3b9b55" data-widget="vivo" data-lingua="html" data-codice="&lt;div class=&quot;corsi&quot;&gt;                &lt;!-- contenitore: display: flex --&gt;
+  &lt;div class=&quot;card&quot;&gt;Arduino&lt;/div&gt;  &lt;!-- elemento flessibile --&gt;
+  &lt;div class=&quot;card&quot;&gt;Stampa 3D&lt;/div&gt;
+  &lt;div class=&quot;card&quot;&gt;Robot&lt;/div&gt;
+&lt;/div&gt;" data-nome="index.html" data-css=".corsi { display: flex; gap: 8px; }
+.card { border:1px solid #9aa8b6;border-radius:8px;padding:10px 14px;background:#f4f7fa; }"><pre class="codice"><code><span class="k">&lt;div</span> <span class="a">class</span>=<span class="s">"corsi"</span><span class="k">&gt;</span>                <span class="c">&lt;!-- contenitore: display: flex --&gt;</span>
+  <span class="k">&lt;div</span> <span class="a">class</span>=<span class="s">"card"</span><span class="k">&gt;</span>Arduino<span class="k">&lt;/div</span><span class="k">&gt;</span>  <span class="c">&lt;!-- elemento flessibile --&gt;</span>
   <span class="k">&lt;div</span> <span class="a">class</span>=<span class="s">"card"</span><span class="k">&gt;</span>Stampa 3D<span class="k">&lt;/div</span><span class="k">&gt;</span>
   <span class="k">&lt;div</span> <span class="a">class</span>=<span class="s">"card"</span><span class="k">&gt;</span>Robot<span class="k">&lt;/div</span><span class="k">&gt;</span>
-<span class="k">&lt;/div</span><span class="k">&gt;</span></code></pre>
+<span class="k">&lt;/div</span><span class="k">&gt;</span></code></pre></div>
   <p>Tutto Flexbox ragiona su <b>due assi</b>:</p>
   <ul>
     <li>l’<span class="termine">asse principale</span> (<i>main axis</i>) è la direzione in cui gli elementi si mettono in fila: con il valore iniziale <code>flex-direction: row</code> è <b>orizzontale</b>, da sinistra a destra;</li>
@@ -171,11 +176,22 @@
     <li><code>gap</code> (o <code>row-gap</code> e <code>column-gap</code>) è lo spazio <b>tra</b> le tracce.</li>
   </ul>
   <p>Insieme danno la riga più famosa di Grid, una galleria che <b>sceglie da sola quante colonne</b> mettere:</p>
-  <pre class="codice"><span class="kit-pre-nome">stile.css</span><code><span class="k">.galleria </span>{
-<span class="a">  display</span>:<span class="s"> grid</span>;
-<span class="a">  grid-template-columns</span>:<span class="s"> repeat(auto-fit, minmax(200px, 1fr))</span>;
-<span class="a">  gap</span>:<span class="s"> 16px</span>;
-}</code></pre>
+  <div class="vivo" id="v-2b15ec02" data-widget="vivo" data-lingua="css" data-codice=".galleria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}" data-nome="stile.css" data-html="&lt;div class=&quot;galleria&quot;&gt;
+  &lt;div style=&quot;border:1px solid #9aa8b6;border-radius:8px;padding:10px 14px;background:#f4f7fa&quot;&gt;Arduino&lt;/div&gt;
+  &lt;div style=&quot;border:1px solid #9aa8b6;border-radius:8px;padding:10px 14px;background:#f4f7fa&quot;&gt;Stampa 3D&lt;/div&gt;
+  &lt;div style=&quot;border:1px solid #9aa8b6;border-radius:8px;padding:10px 14px;background:#f4f7fa&quot;&gt;Robot&lt;/div&gt;
+  &lt;div style=&quot;border:1px solid #9aa8b6;border-radius:8px;padding:10px 14px;background:#f4f7fa&quot;&gt;Droni&lt;/div&gt;
+  &lt;div style=&quot;border:1px solid #9aa8b6;border-radius:8px;padding:10px 14px;background:#f4f7fa&quot;&gt;Fotografia&lt;/div&gt;
+  &lt;div style=&quot;border:1px solid #9aa8b6;border-radius:8px;padding:10px 14px;background:#f4f7fa&quot;&gt;Podcast&lt;/div&gt;
+&lt;/div&gt;"><pre class="codice"><code>.galleria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}</code></pre></div>
   <p><code>auto-fit</code> vuol dire «quante colonne ci stanno, ognuna di almeno 200px»: su un computer quattro, su un tablet due, su un telefono una, <b>senza nessuna media query</b>. Esiste anche <code>auto-fill</code>: la differenza si vede quando gli elementi sono pochi. <code>auto-fill</code> lascia le <b>colonne vuote</b> che ci starebbero, <code>auto-fit</code> le chiude ed <b>espande gli elementi</b> a occupare tutta la larghezza.</p>
   <p>Se gli elementi sono più delle celle definite, la griglia <b>aggiunge righe da sola</b>: sono le righe della <span class="termine">griglia implicita</span>. La loro altezza si decide con <code>grid-auto-rows</code> (per esempio <code>grid-auto-rows: 120px</code>), e con <code>grid-auto-flow: column</code> la griglia cresce invece per colonne. Tra le misure esistono anche <code>min-content</code> e <code>max-content</code>, cioè «quanto il contenuto più stretto possibile» e «quanto il contenuto senza andare a capo».</p>
   <p class="domanda">In una griglia a 3 colonne metto 4 elementi. Che fine fa il quarto?</p>
@@ -351,15 +367,23 @@
     <li>la <b>funzione di temporizzazione</b> (<i>timing function</i>), cioè <b>come</b> procede nel tempo: <code>linear</code> (velocità costante), <code>ease</code> (il valore iniziale: parte svelto e rallenta), <code>ease-in</code> (parte piano e accelera), <code>ease-out</code> (parte svelto e frena), <code>ease-in-out</code> (parte piano, accelera e frena);</li>
     <li>un eventuale <b>ritardo</b> prima di partire (<code>0.2s</code>).</li>
   </ul>
-  <pre class="codice"><span class="kit-pre-nome">stile.css</span><code><span class="k">.bottone </span>{
-<span class="a">  background-color</span>:<span class="s"> #0f8d80</span>;
-<span class="a">  transition</span>:<span class="s"> background-color 0.3s ease-out,</span>
-<span class="s">              transform 0.3s ease-out</span>;
+  <div class="vivo" id="v-392f6ab5" data-widget="vivo" data-lingua="css" data-codice=".bottone {
+  background-color: #0f8d80;
+  transition: background-color 0.3s ease-out,
+              transform 0.3s ease-out;
 }
-<span class="k">.bottone:hover </span>{
-<span class="a">  background-color</span>:<span class="s"> #0a6f66</span>;
-<span class="a">  transform</span>:<span class="s"> translateY(-3px)</span>;
-}</code></pre>
+.bottone:hover {
+  background-color: #0a6f66;
+  transform: translateY(-3px);
+}" data-nome="stile.css" data-html="&lt;button class=&quot;bottone&quot; style=&quot;color:#fff;border:0;padding:10px 18px;border-radius:6px;font:600 16px sans-serif;cursor:pointer&quot;&gt;Iscriviti&lt;/button&gt;"><pre class="codice"><code>.bottone {
+  background-color: #0f8d80;
+  transition: background-color 0.3s ease-out,
+              transform 0.3s ease-out;
+}
+.bottone:hover {
+  background-color: #0a6f66;
+  transform: translateY(-3px);
+}</code></pre></div>
   <p>La <code>transition</code> va scritta nello <b>stato base</b> (<code>.bottone</code>), non nello stato <code>:hover</code>: così vale <b>in tutte e due le direzioni</b>, quando il mouse entra e quando esce. Scritta solo in <code>:hover</code>, l’entrata è morbida ma l’uscita è istantanea. Infine, non tutte le proprietà si possono interpolare: <code>display</code> passa da <code>none</code> a <code>block</code> <b>di colpo</b>. Per far comparire un elemento con una dissolvenza si anima <code>opacity</code> (insieme a <code>visibility</code>).</p>
   <figure>
     <div class="tela" data-widget="w14_transition"></div>
@@ -426,18 +450,37 @@
     <li><code>border-collapse: collapse</code>: i bordi delle celle vicine si <b>fondono in uno solo</b>. È quasi sempre ciò che si vuole.</li>
   </ul>
   <p>Due ritocchi rendono una tabella leggibile. Le <b>righe a zebra</b>, cioè uno sfondo leggero una riga sì e una no, aiutano l’occhio a seguire una riga lunga: si fanno con la pseudo-classe <code>:nth-child(even)</code> (5.3). E un po’ di <code>padding</code> nelle celle stacca il testo dai bordi.</p>
-  <pre class="codice"><span class="kit-pre-nome">stile.css</span><code><span class="k">table </span>{
-<span class="a">  border-collapse</span>:<span class="s"> collapse</span>;
-<span class="a">  width</span>:<span class="s"> 100%</span>;
+  <div class="vivo" id="v-0325fdc9" data-widget="vivo" data-lingua="css" data-codice="table {
+  border-collapse: collapse;
+  width: 100%;
 }
-<span class="k">th, td </span>{
-<span class="a">  border</span>:<span class="s"> 1px solid #9aa8b6</span>;
-<span class="a">  padding</span>:<span class="s"> 6px 10px</span>;
-<span class="a">  text-align</span>:<span class="s"> left</span>;
+th, td {
+  border: 1px solid #9aa8b6;
+  padding: 6px 10px;
+  text-align: left;
 }
-<span class="k">tbody tr:nth-child(even) </span>{
-<span class="a">  background</span>:<span class="s"> #dcefeb</span>;
-}</code></pre>
+tbody tr:nth-child(even) {
+  background: #dcefeb;
+}" data-nome="stile.css" data-html="&lt;table&gt;
+  &lt;thead&gt;&lt;tr&gt;&lt;th&gt;Ora&lt;/th&gt;&lt;th&gt;Materia&lt;/th&gt;&lt;th&gt;Aula&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;
+  &lt;tbody&gt;
+    &lt;tr&gt;&lt;td&gt;8:00&lt;/td&gt;&lt;td&gt;Informatica&lt;/td&gt;&lt;td&gt;Lab 2&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;9:00&lt;/td&gt;&lt;td&gt;Matematica&lt;/td&gt;&lt;td&gt;4B&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;10:00&lt;/td&gt;&lt;td&gt;Fisica&lt;/td&gt;&lt;td&gt;Lab 1&lt;/td&gt;&lt;/tr&gt;
+    &lt;tr&gt;&lt;td&gt;11:00&lt;/td&gt;&lt;td&gt;Inglese&lt;/td&gt;&lt;td&gt;4B&lt;/td&gt;&lt;/tr&gt;
+  &lt;/tbody&gt;
+&lt;/table&gt;"><pre class="codice"><code>table {
+  border-collapse: collapse;
+  width: 100%;
+}
+th, td {
+  border: 1px solid #9aa8b6;
+  padding: 6px 10px;
+  text-align: left;
+}
+tbody tr:nth-child(even) {
+  background: #dcefeb;
+}</code></pre></div>
   <p>Sul telefono, infine, una tabella con molte colonne <b>non entra</b>: si allarga oltre lo schermo e trascina con sé tutta la pagina, che si mette a scorrere di lato. La soluzione è avvolgerla in un contenitore con <code>overflow-x: auto</code> (6.3): a scorrere di lato è <b>solo la tabella</b>, il resto della pagina resta fermo.</p>
   <p>Due proprietà meno usate: <code>table-layout: fixed</code> fa decidere la larghezza delle colonne dalla prima riga invece che da tutto il contenuto (la tabella si impagina prima ed è più prevedibile), e <code>caption-side: bottom</code> sposta sotto la tabella il suo titolo, l’elemento <code>&lt;caption&gt;</code>.</p>
   <figure>
@@ -466,19 +509,35 @@
     <li><b>mai togliere il contorno del focus</b> (<code>outline: none</code>) senza metterne un altro ben visibile: chi naviga con la tastiera non saprebbe più dove si trova;</li>
     <li>ogni campo ha la sua etichetta, collegata con <code>&lt;label for="id-del-campo"&gt;</code>: cliccando l’etichetta si attiva il campo, e i lettori di schermo leggono l’etichetta quando il campo riceve il focus.</li>
   </ul>
-  <pre class="codice"><span class="kit-pre-nome">stile.css</span><code><span class="k">input, button, select, textarea </span>{
-<span class="a">  font</span>:<span class="s"> inherit</span>;
+  <div class="vivo" id="v-7ad8188f" data-widget="vivo" data-lingua="css" data-codice="input, button, select, textarea {
+  font: inherit;
 }
-<span class="k">input:focus-visible </span>{
-<span class="a">  outline</span>:<span class="s"> 3px solid #e9a313</span>;
-<span class="a">  outline-offset</span>:<span class="s"> 2px</span>;
+input:focus-visible {
+  outline: 3px solid #e9a313;
+  outline-offset: 2px;
 }
-<span class="k">input:user-invalid </span>{
-<span class="a">  border-color</span>:<span class="s"> #c0392b</span>;
+input:user-invalid {
+  border-color: #c0392b;
 }
-<span class="k">form </span>{
-<span class="a">  accent-color</span>:<span class="s"> #0f8d80</span>;
-}</code></pre>
+form {
+  accent-color: #0f8d80;
+}" data-nome="stile.css" data-html="&lt;form&gt;
+  &lt;p&gt;&lt;label&gt;E-mail &lt;input type=&quot;email&quot; required&gt;&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;label&gt;&lt;input type=&quot;checkbox&quot; checked&gt; Accetto il regolamento&lt;/label&gt;&lt;/p&gt;
+  &lt;p&gt;&lt;button&gt;Iscriviti&lt;/button&gt;&lt;/p&gt;
+&lt;/form&gt;"><pre class="codice"><code>input, button, select, textarea {
+  font: inherit;
+}
+input:focus-visible {
+  outline: 3px solid #e9a313;
+  outline-offset: 2px;
+}
+input:user-invalid {
+  border-color: #c0392b;
+}
+form {
+  accent-color: #0f8d80;
+}</code></pre></div>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«<code>:invalid</code> colora di rosso il campo solo dopo che ho scritto.»</p>
     <p class="err-si"><code>:invalid</code> vale <b>subito</b>: un campo obbligatorio vuoto è già non valido all’apertura. Solo dopo l’interazione colora <code>:user-invalid</code>.</p></div>

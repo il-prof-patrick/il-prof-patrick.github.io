@@ -38,7 +38,17 @@ FOTO = {
 # rimandi del Word al vecchio piano del modulo → capitoli attuali (HTML semantico è il 4.3; CSS nei cap. 5–7, JavaScript nel cap. 8)
 CORREZIONI = [('header…; 2.12)', 'header…; 4.3)'), ('(da evitare, 3.1)', '(da evitare, 5.1)'), ('(3.9)', '(7.5)'),
               ('(display, 3.10)', '(display, 6.4)'), ('3.12–3.13', '7.1–7.2'), ('(3.12)', '(7.1)'), ('(3.15)', '(7.3)'),
-              ('(cap. 3)', '(cap. 5–7)'), ('(cap. 4)', '(cap. 8)'), ('JavaScript, 4.11)', 'JavaScript, cap. 8)')]
+              ('(cap. 3)', '(cap. 5–7)'), ('(cap. 4)', '(cap. 8)'), ('JavaScript, 4.11)', 'JavaScript, cap. 8)'),
+              # l'albero delle cartelle nel Word ha perso i rientri
+              ('"│ └── style.css"', '"│   └── style.css"'), ('"│ └── script.js"', '"│   └── script.js"'),
+              ('"├── logo.svg"', '"    ├── logo.svg"'), ('"└── foto-classe.jpg"', '"    └── foto-classe.jpg"')]
+# accanto a ogni blocco di codice HTML il suo risultato (kit.js, «vivo»): file che nel sito non ci sono → foto vere
+WM = 'https://upload.wikimedia.org/wikipedia/commons/thumb/'
+RESA = [('src="gatto.jpg"', 'src="' + WM + '5/51/Sleeping_cat_on_the_sofa.jpg/500px-Sleeping_cat_on_the_sofa.jpg"'),
+        ('src="img/tiramisu.jpg"', 'src="' + WM + '5/58/Tiramisu_-_Raffaele_Diomede.jpg/500px-Tiramisu_-_Raffaele_Diomede.jpg"'),
+        ('src="img/server-cern.jpg"', 'src="' + WM + 'd/d1/First_Web_Server.jpg/500px-First_Web_Server.jpg"'),
+        ('poster="img/copertina.jpg"', 'poster="' + WM + 'd/d1/First_Web_Server.jpg/500px-First_Web_Server.jpg"')]
+SENZA_RESA = ['ID_DEL_VIDEO']   # il video di YouTube è un segnaposto: niente risultato
 JS = 'capitolo-02.js'          # schemi e animazioni delle tre pagine HTML (monta_js.py 02)
 TITOLO = 'HTML: introduzione'
 SEZ = ['2.1', '2.2', '2.4']
@@ -52,4 +62,4 @@ RICORDA = [
 
 if __name__ == '__main__':
     OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(QUI, '..')
-    capitolo(2, dict(DA=2, SEZ=SEZ, TITOLO=TITOLO, JS=JS, ANIM=ANIM, SCHEMI=SCHEMI, FOTO=FOTO, RICORDA=RICORDA, CORREZIONI=CORREZIONI), OUT)
+    capitolo(2, dict(DA=2, SEZ=SEZ, TITOLO=TITOLO, JS=JS, ANIM=ANIM, SCHEMI=SCHEMI, FOTO=FOTO, RICORDA=RICORDA, CORREZIONI=CORREZIONI, RESA=RESA, SENZA_RESA=SENZA_RESA), OUT)

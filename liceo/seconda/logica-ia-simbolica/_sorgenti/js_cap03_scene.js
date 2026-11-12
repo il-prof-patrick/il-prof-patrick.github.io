@@ -24,6 +24,22 @@
     riga(svg, 360, 292, [['Unica riga vera: a falso, b vero → ', ''], ['A è un furfante, B è un cavaliere', 'b']], { p: 5 }, 'middle');
   });
 
+  /* ===================== 3.1 · la tavola della regola 1 (tre variabili, otto righe) ===================== */
+  costruisci('s-regola', function (svg, A) {
+    var L = [56, 56, 56, 100, 150];
+    var R = [
+      ['F', 'F', 'F', 'F', 'V'], ['F', 'F', 'V', 'F', 'V'], ['F', 'V', 'F', 'F', 'V'], ['F', 'V', 'V', 'F', 'V'],
+      ['V', 'F', 'F', 'F', 'V'], ['V', 'F', 'V', 'F', 'V'], ['V', 'V', 'F', 'V', 'F'], ['V', 'V', 'V', 'V', 'V']
+    ];
+    var T = tavola(svg, A, 40, 14, L, ['s', 'b', 'l', 's ∧ b', '(s ∧ b) → l'], R, { cella: function () { return null; }, finale: 4 });
+    evidRiga(A, T, 6, 'guasto');
+    R.forEach(function (r, i) { r.forEach(function (v, c) { vf(A, T.X[c] + L[c] / 2, T.riga(i) + 22, v, {}); }); });
+    var y = T.riga(6) + T.h / 2, x0 = T.X[5] + 6, cx = 600;
+    A.path('M' + x0 + ' ' + y + ' H' + (cx - 82), 'lin');
+    pillola(A, cx, y, 'unica riga falsa', 'no', {}, 160);
+    righe(A, cx, y - 66, 'è sera, è buio e la luce non serve: il caso che la regola esclude', 24, 't-e', {}, 'middle');
+  });
+
   /* ===================== 3.2 · tre formule, tre colonne finali ===================== */
   costruisci('s-tre-formule', function (svg, A) {
     tavola(svg, A, 20, 20, [50, 50, 100], ['p', '¬p', 'p ∨ ¬p'], [['F', 'V', 'V'], ['V', 'F', 'V']], { finale: 2 });

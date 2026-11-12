@@ -82,10 +82,15 @@
     <p class="err-si">Il terzo valore è la <b>sfocatura</b>: con 0 l’ombra ha i bordi netti. La distanza la danno i primi due valori, gli spostamenti x e y.</p></div>
   <h3 id="s6-7" class="con-ic"><i data-ic="frame" class="ic-20"></i>Immagini nella pagina</h3>
   <p>Resta l’immagine che non è decorazione ma <b>contenuto</b>, scritta nell’HTML con <code>&lt;img&gt;</code>. Ha la sua grandezza naturale e, se è più larga del contenitore, <b>ne esce</b>. La regola che si scrive quasi sempre è questa:</p>
-  <pre class="codice"><code><span class="k">img </span>{
-<span class="a">  max-width</span>:<span class="s"> 100%</span>;  <span class="c">/* mai più larga del contenitore */</span>
-<span class="a">  height</span>:<span class="s"> auto</span>;     <span class="c">/* l’altezza segue, senza deformare */</span>
-}</code></pre>
+  <div class="vivo" id="v-4decb048" data-widget="vivo" data-lingua="css" data-codice="img {
+  max-width: 100%;  /* mai più larga del contenitore */
+  height: auto;     /* l’altezza segue, senza deformare */
+}" data-html="&lt;div style=&quot;width:240px;border:2px dashed #9aa8b6;padding:6px&quot;&gt;
+  &lt;img src=&quot;https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Cat_November_2010-1a.jpg/500px-Cat_November_2010-1a.jpg&quot; width=&quot;500&quot; height=&quot;375&quot; alt=&quot;&quot;&gt;
+&lt;/div&gt;"><pre class="codice"><code>img {
+  max-width: 100%;  /* mai più larga del contenitore */
+  height: auto;     /* l’altezza segue, senza deformare */
+}</code></pre></div>
   <p>Quando invece l’immagine deve riempire un riquadro di misura data (una miniatura quadrata, la foto di una card), si usa <code>object-fit</code>, che funziona <b>come <code>background-size</code> ma per le immagini di contenuto</b>. Il valore iniziale, <code>fill</code>, riempie il riquadro <b>deformando</b> l’immagine; <code>cover</code> lo riempie mantenendo le proporzioni e <b>taglia</b> ciò che avanza; <code>contain</code> mostra <b>tutta</b> l’immagine e può lasciare dei vuoti.</p>
   <p><code>aspect-ratio: 16 / 9</code> dà a un elemento delle <b>proporzioni fisse</b>. E gli attributi <code>width</code> e <code>height</code> scritti nell’<code>&lt;img&gt;</code> servono anche con il CSS: dicono al browser le proporzioni <b>prima</b> che l’immagine sia scaricata, così riserva lo spazio giusto e il testo non salta in basso quando la foto arriva.</p>
   <figure>
@@ -129,10 +134,10 @@
   <h3 id="s7-2" class="con-ic"><i data-ic="download" class="ic-20"></i>Font web</h3>
   <p>E se il carattere che vogliamo non è installato quasi da nessuno? Allora lo si fa <b>scaricare</b> insieme alla pagina, con la regola <code>@font-face</code>: si sceglie un nome, si indica il file e il peso, e poi quel nome si usa in <code>font-family</code> come qualunque altro.</p>
   <pre class="codice"><code><span class="k">@font-face </span>{
-<span class="a">  font-family</span>:<span class="s"> "Titoli"</span>;                     <span class="c">/* il nome che scegliamo noi */</span>
-<span class="a">  src</span>:<span class="s"> url("font/titoli.woff2") format("woff2")</span>; <span class="c">/* il file */</span>
-<span class="a">  font-weight</span>:<span class="s"> 700</span>;                         <span class="c">/* il peso contenuto nel file */</span>
-<span class="a">  font-display</span>:<span class="s"> swap</span>;                       <span class="c">/* nel frattempo, il font di riserva */</span>
+<span class="a">  font-family</span>:<span class="s"> "Titoli"</span>;                          <span class="c">/* il nome che scegliamo noi */</span>
+<span class="a">  src</span>:<span class="s"> url("font/titoli.woff2") format("woff2")</span>;  <span class="c">/* il file */</span>
+<span class="a">  font-weight</span>:<span class="s"> 700</span>;                               <span class="c">/* il peso contenuto nel file */</span>
+<span class="a">  font-display</span>:<span class="s"> swap</span>;                             <span class="c">/* nel frattempo, il font di riserva */</span>
 }
 <span class="k">h1 </span>{
 <span class="a">  font-family</span>:<span class="s"> "Titoli", Georgia, serif</span>;
@@ -196,11 +201,17 @@
       <tr><td><code>pre-line</code></td><td>uniti in uno</td><td>conservati</td><td>sì</td></tr>
     </tbody></table></div>
   <p><code>white-space</code> serve anche in un caso frequente: tagliare un titolo troppo lungo con i <b>puntini di sospensione</b>. Lo fa <code>text-overflow: ellipsis</code>, che però <b>da solo non fa niente</b>: il testo deve stare <b>su una riga</b> (<code>white-space: nowrap</code>) e la parte che avanza deve essere <b>nascosta</b> (<code>overflow: hidden</code>).</p>
-  <pre class="codice"><code><span class="k">.titolo-card </span>{
-<span class="a">  white-space</span>:<span class="s"> nowrap</span>;      <span class="c">/* su una riga */</span>
-<span class="a">  overflow</span>:<span class="s"> hidden</span>;         <span class="c">/* ciò che avanza è nascosto */</span>
-<span class="a">  text-overflow</span>:<span class="s"> ellipsis</span>;  <span class="c">/* … al posto del taglio */</span>
-}</code></pre>
+  <div class="vivo" id="v-e34566cb" data-widget="vivo" data-lingua="css" data-codice=".titolo-card {
+  white-space: nowrap;      /* su una riga */
+  overflow: hidden;         /* ciò che avanza è nascosto */
+  text-overflow: ellipsis;  /* … al posto del taglio */
+}" data-html="&lt;div style=&quot;width:240px;border:1px solid #9aa8b6;border-radius:8px;padding:10px 14px;background:#f4f7fa&quot;&gt;
+  &lt;h3 class=&quot;titolo-card&quot;&gt;Corso avanzato di stampa 3D e modellazione&lt;/h3&gt;
+&lt;/div&gt;"><pre class="codice"><code>.titolo-card {
+  white-space: nowrap;      /* su una riga */
+  overflow: hidden;         /* ciò che avanza è nascosto */
+  text-overflow: ellipsis;  /* … al posto del taglio */
+}</code></pre></div>
   <figure>
     <div class="tela" data-widget="w7_ellipsis"></div>
   </figure>
@@ -210,10 +221,13 @@
   <h3 id="s7-6" class="con-ic"><i data-ic="link" class="ic-20"></i>Stile dei link</h3>
   <p>Tra i pezzi di testo, i link sono speciali, perché cambiano <b>stato</b>. Hanno pseudo-classi tutte loro: <code>:link</code> (link non ancora visitato) e <code>:visited</code> (già visitato), a cui si aggiungono <code>:hover</code>, <code>:focus</code> e <code>:active</code> (5.3). <code>:any-link</code> prende tutti i link, visitati o no.</p>
   <p>Queste pseudo-classi hanno <b>tutte la stessa specificità</b>, e un link può essere in più stati insieme (visitato e con il mouse sopra). Quindi decide l’<b>ordine di scrittura</b> (5.4), e l’ordine giusto è <b>LVHA</b>: <code>:link</code>, <code>:visited</code>, <code>:hover</code>, <code>:active</code> (in inglese si ricorda con <i>LoVe HAte</i>). Se <code>:hover</code> venisse prima di <code>:visited</code>, un link visitato non cambierebbe mai colore al passaggio del mouse.</p>
-  <pre class="codice"><code><span class="k">a:link    </span>{<span class="a"> color</span>:<span class="s"> #0a6f66</span>; }
-<span class="k">a:visited </span>{<span class="a"> color</span>:<span class="s"> #6b4fa0</span>; }
-<span class="k">a:hover   </span>{<span class="a"> color</span>:<span class="s"> #c2410c</span>; }
-<span class="k">a:active  </span>{<span class="a"> color</span>:<span class="s"> #e9a313</span>; }</code></pre>
+  <div class="vivo" id="v-cc9fd9c2" data-widget="vivo" data-lingua="css" data-codice="a:link    { color: #0a6f66; }
+a:visited { color: #6b4fa0; }
+a:hover   { color: #c2410c; }
+a:active  { color: #e9a313; }" data-html="&lt;p&gt;&lt;a href=&quot;#&quot;&gt;Passa sopra questo link&lt;/a&gt; · &lt;a href=&quot;#&quot;&gt;premilo e tieni premuto&lt;/a&gt;&lt;/p&gt;"><pre class="codice"><code>a:link    { color: #0a6f66; }
+a:visited { color: #6b4fa0; }
+a:hover   { color: #c2410c; }
+a:active  { color: #e9a313; }</code></pre></div>
   <figure>
     <div class="tela" data-widget="w7_lvha"></div>
   </figure>
@@ -447,14 +461,25 @@
   <p><code>fixed</code> funziona come <code>absolute</code>, ma il riferimento è la <b>finestra del browser</b>: quando la pagina scorre, l’elemento <b>resta fermo</b>. <code>sticky</code>, infine, scorre con la pagina finché l’elemento non raggiunge la soglia indicata (per esempio <code>top: 0</code>); da lì <b>resta attaccato</b> al bordo, ma solo <b>finché il suo genitore è visibile</b>: quando il genitore esce, se lo porta via. Senza soglia (<code>top</code>, <code>bottom</code>…) non fa niente, e non funziona se un antenato ha <code>overflow</code> diverso da <code>visible</code>.</p>
   <p class="domanda">Un <code>div</code> con <code>position: absolute</code> sta dentro un genitore <b>senza</b> <code>position</code>. Rispetto a che cosa si colloca?</p>
   <p>Da qui nasce lo schema più usato, la coppia <b>genitore <code>relative</code> + figlio <code>absolute</code></b>: il genitore resta nel flusso e non si sposta (nessun <code>top</code> né <code>left</code>), ma diventa il riferimento del figlio, che si può mettere in un suo angolo con <code>top: 0; right: 0</code>.</p>
-  <pre class="codice"><span class="kit-pre-nome">stile.css</span><code><span class="k">.card </span>{
-<span class="a">  position</span>:<span class="s"> relative</span>;   <span class="c">/* il riferimento */</span>
+  <div class="vivo" id="v-ab543c06" data-widget="vivo" data-lingua="css" data-codice=".card {
+  position: relative;   /* il riferimento */
 }
-<span class="k">.card .etichetta </span>{
-<span class="a">  position</span>:<span class="s"> absolute</span>;
-<span class="a">  top</span>:<span class="s"> 8px</span>;
-<span class="a">  right</span>:<span class="s"> 8px</span>;            <span class="c">/* angolo in alto a destra della card */</span>
-}</code></pre>
+.card .etichetta {
+  position: absolute;
+  top: 8px;
+  right: 8px;            /* angolo in alto a destra della card */
+}" data-nome="stile.css" data-html="&lt;div class=&quot;card&quot; style=&quot;width:240px;border:1px solid #9aa8b6;border-radius:8px;padding:10px 14px;background:#f4f7fa&quot;&gt;
+  &lt;h3&gt;Stampa 3D&lt;/h3&gt;
+  &lt;p&gt;Venerdì, laboratorio 2&lt;/p&gt;
+  &lt;span class=&quot;etichetta&quot; style=&quot;background:crimson;color:#fff;padding:2px 8px;border-radius:4px;font:700 12px sans-serif&quot;&gt;NUOVO&lt;/span&gt;
+&lt;/div&gt;"><pre class="codice"><code>.card {
+  position: relative;   /* il riferimento */
+}
+.card .etichetta {
+  position: absolute;
+  top: 8px;
+  right: 8px;            /* angolo in alto a destra della card */
+}</code></pre></div>
   <figure>
     <div class="tela" data-widget="w10_position"></div>
   </figure>
@@ -513,11 +538,18 @@
   <p>Il float ha però due effetti collaterali. Il primo: un elemento in float <b>non conta nell’altezza del genitore</b>. Se un riquadro con un bordo contiene un’immagine in float e poco testo, il bordo avvolge solo il testo e l’immagine <b>esce sotto</b>: il genitore è <span class="termine">collassato</span>.</p>
   <div class="forma"><span>immagine in float</span><span class="fr"><i>⟶</i>non conta nell’altezza</span><span>genitore collassato<small>il bordo avvolge solo il testo</small></span><span class="fr"><i>⟶</i>rimedio</span><span class="out"><code>flow-root</code> o clearfix</span></div>
   <p>I rimedi sono due. Il modo moderno è <code>display: flow-root</code> sul genitore, che crea un blocco che <b>contiene i propri float</b>. Quello classico è il <b>clearfix</b>: uno pseudo-elemento vuoto in fondo al genitore che «scende sotto» i float con <code>clear: both</code>, trascinando giù il bordo.</p>
-  <pre class="codice"><span class="kit-pre-nome">clearfix</span><code><span class="k">.riquadro::after </span>{
-<span class="a">  content</span>:<span class="s"> ""</span>;
-<span class="a">  display</span>:<span class="s"> block</span>;
-<span class="a">  clear</span>:<span class="s"> both</span>;
-}</code></pre>
+  <div class="vivo" id="v-beab84ee" data-widget="vivo" data-lingua="css" data-codice=".riquadro::after {
+  content: &quot;&quot;;
+  display: block;
+  clear: both;
+}" data-nome="clearfix" data-html="&lt;div class=&quot;riquadro&quot; style=&quot;border:2px solid #0f8d80;padding:8px&quot;&gt;
+  &lt;img src=&quot;https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Cat_November_2010-1a.jpg/500px-Cat_November_2010-1a.jpg&quot; alt=&quot;&quot; style=&quot;float:left;width:140px;margin-right:10px&quot;&gt;
+  &lt;p&gt;Il riquadro contiene la foto anche se è «float».&lt;/p&gt;
+&lt;/div&gt;"><pre class="codice"><code>.riquadro::after {
+  content: "";
+  display: block;
+  clear: both;
+}</code></pre></div>
   <p>Il secondo effetto: gli elementi che seguono il float gli scorrono accanto. Per farli ripartire <b>sotto</b> il float si usa <code>clear: left</code>, <code>clear: right</code> o <code>clear: both</code>.</p>
   <figure>
     <div class="tela" data-widget="w10_flowroot"></div>

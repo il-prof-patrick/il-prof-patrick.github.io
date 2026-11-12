@@ -6,35 +6,9 @@ window.AULA = {
   {
    "tipo": "copertina",
    "titolo": "Implicazione e ragionamenti",
-   "sotto": "Gli schemi di ragionamento sempre validi, che si concatenano fino a una conclusione sicura, e quelli che sembrano validi ma non lo sono.",
-   "indice": [
-    [
-     "4.1",
-     "Condizione necessaria e condizione sufficiente"
-    ],
-    [
-     "4.2",
-     "Inversa, contraria e contronominale"
-    ],
-    [
-     "4.3",
-     "Le regole di inferenza"
-    ],
-    [
-     "4.4",
-     "Le fallacie"
-    ],
-    [
-     "4.5",
-     "Conseguenza logica e derivazione"
-    ],
-    [
-     "4.6",
-     "Deduzione, induzione e abduzione"
-    ]
-   ],
+   "sotto": "Ragionamenti validi e ragionamenti che ingannano",
    "foto": {
-    "src": "../../../assets/immagini/modulo-logica-ai.jpg",
+    "src": "assets/copertine/cap-04.jpg",
     "tit": "",
     "alt": ""
    }
@@ -43,51 +17,59 @@ window.AULA = {
    "tipo": "sezione",
    "num": "4.1",
    "titolo": "Condizione necessaria e condizione sufficiente",
-   "sotto": "Che cosa basta e che cosa serve",
+   "sotto": "«Se hai almeno 18 anni, puoi giustificarti da solo»: che cosa basta, e che cosa serve?",
    "icona": "key-round"
   },
   {
-   "tipo": "punti",
-   "titolo": "Le implicazioni del regolamento",
-   "msg": "Per leggerle bene servono due parole",
-   "punti": [
-    [
-     "scroll-text",
-     "«Se hai almeno 18 anni, puoi giustificarti da solo»"
-    ],
-    [
-     "scroll-text",
-     "«Se superi il limite di assenze, non puoi essere scrutinato»"
-    ]
-   ]
-  },
-  {
-   "tipo": "tessere",
-   "titolo": "Sufficiente e necessaria",
-   "msg": "In p → q",
-   "tessere": [
+   "tipo": "definizione",
+   "titolo": "Condizione sufficiente e condizione necessaria",
+   "frase": "In un’implicazione vera p → q, l’antecedente p è **condizione sufficiente** per q: la verità di p **garantisce** quella di q. Il conseguente q è **condizione necessaria** per p: se q è falsa, **p non può essere vera**.",
+   "parti": [
     [
      "circle-check",
-     "p è sufficiente per q",
-     "**basta** che p sia vera perché q sia vera"
+     "Sufficiente: **basta**. Se c’è p, c’è anche q"
     ],
     [
-     "key-round",
-     "q è necessaria per p",
-     "**senza q non può esserci p**, ma q da sola non basta"
+     "lock",
+     "Necessaria: **serve**. Senza q niente p, ma q da sola non basta"
     ]
    ],
-   "nota": "Se una condizione è sia necessaria sia sufficiente vale il «se e solo se»: pari ↔ divisibile per 2."
+   "msg": "Il regolamento della scuola è pieno di implicazioni: per leggerle bene servono due parole",
+   "parafrasi": "Roma → Italia: Roma è sufficiente per l’Italia, l’Italia è necessaria per Roma.",
+   "occhiello": "4.1 · Necessaria e sufficiente"
   },
   {
    "tipo": "schema",
    "titolo": "Roma e l’Italia",
-   "sel": "#s-roma"
+   "sel": "#s-roma",
+   "msg": "Essere a Roma **basta** per essere in Italia; essere in Italia **serve** per essere a Roma",
+   "occhiello": "4.1 · Necessaria e sufficiente"
+  },
+  {
+   "tipo": "casi",
+   "titolo": "Necessaria e sufficiente insieme",
+   "casi": [
+    {
+     "titolo": "divisibile per 2 → pari",
+     "testo": "ogni numero divisibile per 2 è pari",
+     "tono": "si",
+     "etichetta": "Basta"
+    },
+    {
+     "titolo": "pari → divisibile per 2",
+     "testo": "ogni numero pari è divisibile per 2",
+     "tono": "si",
+     "etichetta": "Serve"
+    }
+   ],
+   "msg": "Vale l’implicazione nei due sensi: è la **doppia implicazione** del capitolo 2, «se e solo se»",
+   "riga": "«Un numero è pari **se e solo se** è divisibile per 2»: essere divisibile per 2 basta e serve.",
+   "occhiello": "4.1 · Necessaria e sufficiente"
   },
   {
    "tipo": "domanda",
    "testo": "Per essere promossi serve la sufficienza in tutte le materie. Se ho la sufficienza in tutte, sono promosso per forza?",
-   "risposta": "no. La sufficienza in tutte le materie è una condizione **necessaria**, non sufficiente: serve anche, per esempio, aver frequentato abbastanza ore di lezione."
+   "risposta": "No. La sufficienza in tutte le materie è una condizione **necessaria**, non sufficiente: serve anche, per esempio, aver frequentato abbastanza ore di lezione."
   },
   {
    "tipo": "errore",
@@ -98,236 +80,397 @@ window.AULA = {
    "tipo": "sezione",
    "num": "4.2",
    "titolo": "Inversa, contraria e contronominale",
-   "sotto": "Tre frasi che somigliano a un’implicazione",
+   "sotto": "Da «se è un gatto, ha quattro zampe» si costruiscono altre tre frasi: dicono la stessa cosa?",
    "icona": "shuffle"
   },
   {
-   "tipo": "tessere",
+   "tipo": "definizione",
    "titolo": "Inversa, contraria, contronominale",
-   "msg": "Da p → q si costruiscono altre tre frasi",
-   "tessere": [
+   "frase": "Data un’implicazione p → q, si chiamano **inversa** l’implicazione **q → p**, **contraria** l’implicazione **¬p → ¬q** e **contronominale** l’implicazione **¬q → ¬p**.",
+   "parti": [
     [
-     "shuffle",
-     "Inversa",
-     "scambia le due parti: **q → p**"
+     "arrow-left-right",
+     "Inversa: scambia antecedente e conseguente"
     ],
     [
      "circle-slash",
-     "Contraria",
-     "le nega: **¬p → ¬q**"
+     "Contraria: li nega"
     ],
     [
      "repeat",
-     "Contronominale",
-     "le scambia e le nega: **¬q → ¬p**"
+     "Contronominale: li scambia e li nega"
     ]
    ],
-   "nota": "Solo la contronominale è equivalente all’implicazione di partenza."
+   "parafrasi": "Tre modi di rimescolare le stesse due parti: si somigliano tanto da sembrare la stessa frase, ma non lo sono.",
+   "occhiello": "4.2 · Inversa, contraria, contronominale"
   },
   {
    "tipo": "schema",
    "titolo": "Il quadrato delle quattro frasi",
-   "sel": "#s-quadrato"
+   "sel": "#s-quadrato",
+   "msg": "**Solo la contronominale è equivalente** all’originale: ha la stessa colonna nella tavola",
+   "occhiello": "4.2 · Inversa, contraria, contronominale"
   },
   {
    "tipo": "domanda",
    "testo": "“Chi ha la patente ha almeno 18 anni”. Quindi chi non ha la patente ha meno di 18 anni?",
-   "risposta": "no: quella è la contraria e non vale (tanti maggiorenni non hanno la patente). Vale la contronominale: chi ha meno di 18 anni non ha la patente."
+   "risposta": "No: quella è la contraria e non vale (tanti maggiorenni non hanno la patente). Vale la contronominale: chi ha meno di 18 anni non ha la patente."
   },
   {
    "tipo": "sezione",
    "num": "4.3",
    "titolo": "Le regole di inferenza",
-   "sotto": "Gli stampi sempre validi",
-   "icona": "cog"
+   "sotto": "Come si controlla, una volta per tutte, che uno schema di ragionamento è valido?",
+   "icona": "stamp"
   },
   {
-   "tipo": "punti",
-   "titolo": "Le regole di inferenza",
-   "msg": "Schemi di ragionamento sempre validi",
-   "punti": [
+   "tipo": "definizione",
+   "titolo": "La conseguenza logica",
+   "frase": "Una formula C è **conseguenza logica** di alcune formule, le premesse, se **in ogni riga** della tavola di verità in cui **le premesse sono tutte vere** è vera anche C.",
+   "parti": [
     [
-     "shapes",
-     "Se le premesse hanno una certa forma, permettono di ricavare una certa conclusione"
+     "table",
+     "Si guardano solo le righe con le premesse vere"
     ],
     [
-     "repeat",
-     "Valgono **qualunque cosa** ci sia al posto delle lettere"
+     "circle-check",
+     "In nessuna la conclusione è falsa: il ragionamento è valido"
+    ]
+   ],
+   "parafrasi": "È la validità del capitolo 1, controllata con la tavola.",
+   "occhiello": "4.3 · Le regole di inferenza"
+  },
+  {
+   "tipo": "tavola",
+   "titolo": "Il *modus ponens* con la tavola",
+   "intest": [
+    "p",
+    "q",
+    "p → q"
+   ],
+   "righe": [
+    [
+     "F",
+     "F",
+     "V"
+    ],
+    [
+     "F",
+     "V",
+     "V"
+    ],
+    [
+     "V",
+     "F",
+     "F"
+    ],
+    [
+     "V",
+     "V",
+     "V"
+    ]
+   ],
+   "chiave": [
+    3
+   ],
+   "esempi": [
+    {
+     "titolo": "Premesse p → q e p",
+     "testo": "vere tutte e due in **una sola riga**",
+     "icona": "list"
+    },
+    {
+     "titolo": "Conclusione q",
+     "testo": "in quella riga è **vera**",
+     "icona": "circle-check",
+     "tono": "si"
+    }
+   ],
+   "msg": "Premesse p → q e p: in quali righe sono vere tutte e due?",
+   "occhiello": "4.3 · Le regole di inferenza"
+  },
+  {
+   "tipo": "definizione",
+   "titolo": "Le regole di inferenza",
+   "frase": "Una **regola di inferenza** è uno **schema di argomento** in cui la conclusione è **conseguenza logica** delle premesse **qualunque formula si metta al posto delle lettere**.",
+   "parti": [
+    [
+     "stamp",
+     "Gli «stampi» validi del capitolo 1"
     ],
     [
      "cog",
-     "Sono gli strumenti con cui ragiona un **motore inferenziale**"
+     "Gli strumenti del *motore inferenziale* (capitolo 8)"
     ]
-   ]
-  },
-  {
-   "tipo": "tabella",
-   "titolo": "Sette regole",
-   "msg": "Il simbolo ∴ si legge «quindi»",
-   "righe": [
-    [
-     "Regola",
-     "Schema"
-    ],
-    [
-     "*modus ponens*",
-     "p → q, p ∴ q"
-    ],
-    [
-     "*modus tollens*",
-     "p → q, ¬q ∴ ¬p"
-    ],
-    [
-     "sillogismo ipotetico",
-     "p → q, q → r ∴ p → r"
-    ],
-    [
-     "sillogismo disgiuntivo",
-     "p ∨ q, ¬p ∴ q"
-    ],
-    [
-     "introduzione della congiunzione",
-     "p, q ∴ p ∧ q"
-    ],
-    [
-     "eliminazione della congiunzione",
-     "p ∧ q ∴ p"
-    ],
-    [
-     "introduzione della disgiunzione",
-     "p ∴ p ∨ q"
-    ]
-   ]
+   ],
+   "parafrasi": "Basta controllarle una volta con la tavola, e poi valgono per sempre, qualunque cosa ci sia al posto di p e di q.",
+   "occhiello": "4.3 · Le regole di inferenza"
   },
   {
    "tipo": "schema",
    "titolo": "Le regole come stampi",
-   "sel": "#s-stampi"
+   "sel": "#s-stampi",
+   "msg": "Premesse sopra, conclusione sotto; ∴ si legge «quindi»",
+   "occhiello": "4.3 · Le regole di inferenza"
   },
   {
-   "tipo": "punti",
-   "titolo": "Le abbiamo già viste all’opera",
-   "msg": "Nella casa smart del capitolo 1",
-   "punti": [
-    [
-     "house",
-     "Il ***modus ponens*** è ciò che fa la casa quando una regola scatta"
-    ],
-    [
-     "link",
-     "Il **sillogismo ipotetico** è il ragionamento a catena: dalla sera alle luci accese"
-    ]
-   ]
+   "tipo": "casi",
+   "titolo": "Due regole già viste all’opera",
+   "casi": [
+    {
+     "titolo": "p → q, p ∴ q",
+     "testo": "è ciò che fa la **casa smart** quando una regola scatta",
+     "tono": "si",
+     "etichetta": "*Modus ponens*"
+    },
+    {
+     "titolo": "p → q, q → r ∴ p → r",
+     "testo": "è il **ragionamento a catena** del capitolo 1: dalla sera alle luci accese",
+     "tono": "si",
+     "etichetta": "Sillogismo ipotetico"
+    }
+   ],
+   "occhiello": "4.3 · Le regole di inferenza"
   },
   {
    "tipo": "sezione",
    "num": "4.4",
-   "titolo": "Le fallacie",
-   "sotto": "Ragionamenti che sembrano validi",
-   "icona": "triangle-alert"
+   "titolo": "La derivazione",
+   "sotto": "Con 10 variabili la tavola ha 1024 righe: c’è un’altra strada per arrivare alla conclusione?",
+   "icona": "link"
   },
   {
-   "tipo": "punti",
-   "titolo": "Le fallacie",
-   "msg": "Sembrano valide ma non lo sono",
-   "punti": [
+   "tipo": "casi",
+   "titolo": "Due strade per la stessa domanda",
+   "casi": [
+    {
+     "testo": "prova **tutti i casi**: sicura, ma le righe sono **2ⁿ**",
+     "icona": "table",
+     "tono": "forse",
+     "etichetta": "La tavola"
+    },
+    {
+     "testo": "applica le **regole di inferenza**, un passo alla volta",
+     "icona": "link",
+     "tono": "si",
+     "etichetta": "La derivazione"
+    }
+   ],
+   "msg": "La conclusione segue dalle premesse?",
+   "occhiello": "4.4 · La derivazione"
+  },
+  {
+   "tipo": "definizione",
+   "titolo": "La derivazione",
+   "frase": "Una **derivazione** (o **dimostrazione**) di una conclusione da certe premesse è una **sequenza finita di formule** in cui ognuna è **una premessa** oppure è **ottenuta dalle precedenti con una regola di inferenza**, e l’ultima è la conclusione.",
+   "parti": [
     [
-     "triangle-alert",
-     "Alcune hanno la forma di una regola valida, ma «storta»"
+     "link",
+     "Una catena di passi, ciascuno giustificato da una regola"
     ],
     [
-     "message-circle-warning",
-     "Altre sbagliano nel contenuto, pur sembrando ragionevoli"
-    ],
-    [
-     "search",
-     "Si smontano con un **controesempio**: premesse vere e conclusione falsa"
+     "graduation-cap",
+     "«Dimostrazione» è la parola dei matematici"
     ]
-   ]
+   ],
+   "parafrasi": "È così che ragiona un motore inferenziale: non prova tutti i casi, applica regole.",
+   "occhiello": "4.4 · La derivazione"
+  },
+  {
+   "tipo": "anim",
+   "titolo": "L’indagine del detective",
+   "id": "f-detective",
+   "occhiello": "4.4 · La derivazione"
+  },
+  {
+   "tipo": "sezione",
+   "num": "4.5",
+   "titolo": "Le fallacie",
+   "sotto": "Alcuni ragionamenti «suonano» giusti ma non lo sono: come si smascherano?",
+   "icona": "triangle-alert"
   },
   {
    "tipo": "domanda",
    "testo": "“Se piove, la strada è bagnata”. La strada è bagnata: quindi piove?",
-   "risposta": "non necessariamente: può essere passata la macchina che lava le strade, o si è rotto un tubo. È un’affermazione del conseguente."
+   "risposta": ""
   },
   {
-   "tipo": "tessere",
-   "titolo": "Regole storte",
-   "msg": "Somigliano alle regole valide",
-   "tessere": [
+   "tipo": "definizione",
+   "titolo": "Le fallacie",
+   "frase": "Una **fallacia** è un **argomento non valido** che **ha l’apparenza di un argomento valido**. È **formale** se l’errore sta nella **forma**, **informale** se sta nel **contenuto**.",
+   "parti": [
     [
-     "droplets",
-     "Affermazione del conseguente",
-     "p → q, q, quindi p: «la strada è bagnata, quindi piove»"
+     "shapes",
+     "Formale: lo schema somiglia a una regola di inferenza, ma non è valido"
     ],
     [
-     "circle-slash",
-     "Negazione dell’antecedente",
-     "p → q, ¬p, quindi ¬q: «non hai studiato, quindi non passi»"
-    ],
-    [
-     "split",
-     "Affermazione di un disgiunto",
-     "p ∨ q, p, quindi ¬q: l’OR letto come uno XOR"
+     "message-circle-warning",
+     "Informale: premesse false, che non c’entrano o che non bastano"
     ]
-   ]
+   ],
+   "parafrasi": "Una fallacia «suona» giusta, ed è per questo che inganna.",
+   "occhiello": "4.5 · Le fallacie"
   },
   {
-   "tipo": "tessere",
-   "titolo": "Le fallacie di tutti i giorni",
-   "msg": "Nella pubblicità, sui social, nelle discussioni",
-   "tessere": [
+   "tipo": "tabella",
+   "titolo": "Le fallacie formali",
+   "msg": "La forma di una regola valida, ma «storta»",
+   "fissa": 1,
+   "righe": [
     [
-     "git-fork",
-     "Falso dilemma",
-     "«O sei con me o sei contro di me»"
+     "Fallacia",
+     "Schema",
+     "Somiglia a",
+     "Esempio"
     ],
     [
-     "users",
-     "Generalizzazione affrettata",
-     "«Due ragazzi copiano, quindi copiano tutti»"
+     "**affermazione del conseguente**",
+     "p → q, q ∴ p",
+     "il *modus ponens*, ma parte dal conseguente",
+     "«Se piove la strada è bagnata; è bagnata; quindi piove»"
     ],
     [
-     "clover",
-     "*Post hoc*",
-     "«Da quando ho il braccialetto prendo voti migliori»"
+     "**negazione dell’antecedente**",
+     "p → q, ¬p ∴ ¬q",
+     "il *modus tollens*, ma nega l’antecedente",
+     "«Se studi passi la verifica; non hai studiato; quindi non la passi»"
     ],
     [
-     "user-x",
-     "*Ad hominem*",
-     "«Cosa ne sai tu di matematica, che hai 5?»"
-    ],
-    [
-     "wheat",
-     "Uomo di paglia",
-     "«Vuoi meno compiti? Allora vuoi che non si studi più»"
-    ],
-    [
-     "megaphone",
-     "Maggioranza e autorità",
-     "«Lo fanno tutti», «l’ha detto un influencer»"
+     "**affermazione di un disgiunto**",
+     "p ∨ q, p ∴ ¬q",
+     "il sillogismo disgiuntivo, ma legge l’OR come uno XOR",
+     "«Serve la tessera o un documento; ho la tessera; quindi non ho un documento»"
     ]
-   ]
+   ],
+   "occhiello": "4.5 · Le fallacie"
   },
   {
-   "tipo": "punti",
-   "titolo": "Correlazione non è causa",
-   "msg": "Vale anche per l’IA",
-   "punti": [
+   "tipo": "definizione",
+   "titolo": "Il controesempio",
+   "frase": "Un **controesempio** a un argomento è un **caso** in cui **le premesse sono tutte vere** e **la conclusione è falsa**. Ne basta **uno** per dimostrare che l’argomento non è valido.",
+   "parti": [
     [
-     "clover",
-     "Che due cose capitino insieme **non vuol dire** che una causi l’altra"
+     "history",
+     "L’affermazione del conseguente è lo stampo non valido del capitolo 1 (Fido ha quattro zampe, quindi è un gatto): ora ha un nome"
+    ]
+   ],
+   "parafrasi": "Nella tavola un controesempio è una riga con le premesse vere e la conclusione falsa: se uno schema ne ha anche una sola, non è una regola di inferenza.",
+   "occhiello": "4.5 · Le fallacie"
+  },
+  {
+   "tipo": "tavola",
+   "titolo": "La riga che smonta l’affermazione del conseguente",
+   "intest": [
+    "p",
+    "q",
+    "p → q"
+   ],
+   "righe": [
+    [
+     "F",
+     "F",
+     "V"
     ],
     [
-     "brain-circuit",
-     "Un modello che impara dai dati trova **correlazioni, non cause**"
+     "F",
+     "V",
+     "V"
+    ],
+    [
+     "V",
+     "F",
+     "F"
+    ],
+    [
+     "V",
+     "V",
+     "V"
     ]
-   ]
+   ],
+   "chiave": [
+    1
+   ],
+   "esempi": [
+    {
+     "titolo": "Premesse vere",
+     "testo": "p → q (vera a vuoto) e q",
+     "icona": "list",
+     "tono": "si",
+     "riga": "A parole: non piove, ma la strada è bagnata perché è passata la macchina che lava le strade."
+    },
+    {
+     "titolo": "Conclusione falsa",
+     "testo": "p",
+     "icona": "circle-x",
+     "tono": "no"
+    }
+   ],
+   "msg": "Premesse p → q e q, conclusione p",
+   "tonoChiave": "no",
+   "occhiello": "4.5 · Le fallacie"
+  },
+  {
+   "tipo": "tabella",
+   "titolo": "Le fallacie informali",
+   "msg": "La forma sembra a posto: a non reggere è il contenuto",
+   "righe": [
+    [
+     "Fallacia",
+     "Esempio",
+     "Perché non regge"
+    ],
+    [
+     "**falso dilemma**",
+     "«O sei con me o sei contro di me»",
+     "come uno XOR con due sole possibilità, quando ce ne sono altre"
+    ],
+    [
+     "**generalizzazione affrettata**",
+     "«Due ragazzi dell’altra classe copiano, quindi copiano tutti»",
+     "un’induzione fatta con pochissimi esempi"
+    ],
+    [
+     "***post hoc*** (falsa causa)",
+     "«Da quando ho il braccialetto portafortuna prendo voti migliori»",
+     "scambia la correlazione per una causa"
+    ]
+   ],
+   "occhiello": "4.5 · Le fallacie"
+  },
+  {
+   "tipo": "tabella",
+   "titolo": "Le fallacie informali",
+   "msg": "Anche un modello che impara dai dati trova **correlazioni, non cause**",
+   "righe": [
+    [
+     "Fallacia",
+     "Esempio",
+     "Perché non regge"
+    ],
+    [
+     "***ad hominem***",
+     "«Cosa ne sai tu di matematica, che hai 5?»",
+     "attacca la persona invece dell’argomento"
+    ],
+    [
+     "**uomo di paglia**",
+     "«Vuoi meno compiti? Allora vuoi che non si studi più niente»",
+     "deforma la tesi dell’altro per attaccarla meglio"
+    ],
+    [
+     "**appello alla maggioranza e all’autorità**",
+     "«Lo fanno tutti», «l’ha detto un influencer»",
+     "che molti lo facciano, o che lo dica uno famoso, non lo rende vero"
+    ]
+   ],
+   "occhiello": "4.5 · Le fallacie"
   },
   {
    "tipo": "widget",
    "titolo": "Valido o fallacia?",
-   "w": "fallacie"
+   "w": "fallacie",
+   "msg": "Per ogni ragionamento: valido o fallacia? Poi il nome e il controesempio",
+   "occhiello": "4.5 · Le fallacie"
   },
   {
    "tipo": "errore",
@@ -336,118 +479,96 @@ window.AULA = {
   },
   {
    "tipo": "sezione",
-   "num": "4.5",
-   "titolo": "Conseguenza logica e derivazione",
-   "sotto": "Dalle premesse alla conclusione, passo dopo passo",
-   "icona": "footprints"
-  },
-  {
-   "tipo": "punti",
-   "titolo": "La conseguenza logica",
-   "msg": "Vera in tutti i casi in cui le premesse sono vere",
-   "punti": [
-    [
-     "table",
-     "Con la **tavola di verità**: sicura, ma le righe sono **2ⁿ** e diventano troppe"
-    ],
-    [
-     "footprints",
-     "Con una **derivazione**: una catena di passi, ognuno con una regola di inferenza"
-    ],
-    [
-     "cog",
-     "Un motore inferenziale **non prova tutti i casi: applica regole**"
-    ]
-   ]
-  },
-  {
-   "tipo": "anim",
-   "titolo": "L’indagine del detective",
-   "id": "f-detective"
-  },
-  {
-   "tipo": "sezione",
    "num": "4.6",
    "titolo": "Deduzione, induzione e abduzione",
-   "sotto": "Ragionamenti certi e ragionamenti probabili",
-   "icona": "scale"
+   "sotto": "Non tutti i ragionamenti sono deduzioni: il medico e il detective come ragionano?",
+   "icona": "split"
   },
   {
-   "tipo": "tessere",
-   "titolo": "Tre tipi di ragionamento",
-   "msg": "Non tutti i ragionamenti sono deduzioni",
-   "tessere": [
+   "tipo": "definizione",
+   "titolo": "Deduzione, induzione, abduzione",
+   "frase": "Sono tre tipi di **inferenza**: nella **deduzione** la conclusione è **conseguenza logica** delle premesse; l’**induzione** ricava una **regola generale** da **casi osservati**; l’**abduzione** ricava, da una regola e da un fatto, l’**ipotesi che meglio lo spiega**.",
+   "parti": [
     [
-     "arrow-down",
-     "Deduzione",
-     "dalla regola generale al caso particolare: **certa**"
+     "circle-check",
+     "Deduzione: se le premesse sono vere, conclusione **certa**"
     ],
     [
-     "arrow-up",
-     "Induzione",
-     "da tanti casi a una regola generale: **probabile**"
-    ],
-    [
-     "search",
-     "Abduzione",
-     "la spiegazione più probabile di un fatto: **probabile**"
+     "circle-help",
+     "Induzione e abduzione: conclusione solo **probabile**"
     ]
-   ]
+   ],
+   "parafrasi": "L’induzione va dai casi alla regola; l’abduzione cerca la spiegazione più probabile di ciò che si vede: è il ragionamento del medico e del detective.",
+   "occhiello": "4.6 · Deduzione, induzione, abduzione"
   },
   {
    "tipo": "anim",
    "titolo": "I fagioli di Peirce",
-   "id": "f-fagioli"
+   "id": "f-fagioli",
+   "occhiello": "4.6 · Deduzione, induzione, abduzione"
   },
   {
-   "tipo": "punti",
-   "titolo": "Charles S. Peirce",
-   "msg": "Il primo a distinguere i tre ragionamenti (1839–1914)",
-   "punti": [
+   "tipo": "gettoni",
+   "titolo": "Peirce e i fagioli",
+   "gettoni": [],
+   "perche": [
     [
-     "scroll-text",
-     "In un articolo del **1878**"
+     "split",
+     "Tre tipi di ragionamento",
+     "il primo a distinguerli con chiarezza"
     ],
     [
-     "bean",
-     "Con l’esempio del **sacco di fagioli**"
+     "newspaper",
+     "Un articolo del 1878",
+     "con proprio l’esempio del sacco di fagioli"
     ]
    ],
    "foto": {
     "src": "https://upload.wikimedia.org/wikipedia/commons/5/58/Charles_Sanders_Peirce.jpg",
     "tit": "Charles S. Peirce",
     "alt": "Charles S. Peirce"
-   }
+   },
+   "msg": "Charles S. Peirce (1839–1914), filosofo e logico americano",
+   "occhiello": "4.6 · Nella storia"
   },
   {
    "tipo": "anim",
    "titolo": "Il tacchino induttivista",
-   "id": "f-tacchino"
+   "id": "f-tacchino",
+   "occhiello": "4.6 · Deduzione, induzione, abduzione"
   },
   {
-   "tipo": "punti",
+   "tipo": "gettoni",
    "titolo": "Da un pollo a un tacchino",
-   "msg": "La storia ha due autori",
-   "punti": [
+   "gettoni": [],
+   "perche": [
     [
-     "history",
-     "**Russell**, 1912: un pollo nutrito ogni giorno, fino al giorno in cui il fattore gli tira il collo"
+     "egg",
+     "Bertrand Russell, 1912",
+     "un pollo nutrito ogni giorno, finché il fattore gli tira il collo"
     ],
     [
-     "book",
-     "**Alan Chalmers**, 1976: il «tacchino induttivista» in *Che cos’è questa scienza?*"
+     "book-open",
+     "Alan Chalmers, 1976",
+     "il «tacchino induttivista» nel libro *Che cos’è questa scienza?*"
+    ],
+    [
+     "flask-conical",
+     "Il metodo scientifico",
+     "il libro spiega come funziona"
     ]
    ],
    "foto": {
     "src": "https://d3f44jafdqsrtg.cloudfront.net/authors/author-1135/_1600x1600_crop_center-center_none/Chalmers-pic.jpg",
     "tit": "Alan Chalmers",
     "alt": "Alan Chalmers"
-   }
+   },
+   "msg": "Il limite dell’induzione in una storia famosa",
+   "occhiello": "4.6 · Nella storia"
   },
   {
    "tipo": "tabella",
-   "titolo": "Deduzione, induzione, abduzione",
-   "msg": "A confronto",
+   "titolo": "I tre ragionamenti a confronto",
    "righe": [
     [
      "",
@@ -475,42 +596,48 @@ window.AULA = {
     ],
     [
      "Esempio",
-     "Anna è abbonata: entra gratis",
+     "«Tutti gli abbonati entrano gratis; Anna è abbonata; quindi Anna entra gratis»",
      "il tacchino",
-     "il medico: «probabilmente è influenza»"
+     "il medico: «febbre e mal di gola: probabilmente è influenza»"
     ],
     [
      "Nell’IA",
      "l’IA simbolica, che applica regole",
-     "l’apprendimento automatico, che ricava regole",
+     "l’apprendimento automatico, che ricava regole dagli esempi",
      "i sistemi di diagnosi"
     ]
-   ]
+   ],
+   "occhiello": "4.6 · Deduzione, induzione, abduzione"
   },
   {
-   "tipo": "punti",
-   "titolo": "L’abduzione",
-   "msg": "Non è valida, ma usata con prudenza è utile",
-   "punti": [
-    [
-     "triangle-alert",
-     "Ha la forma di un’**affermazione del conseguente**: influenza → febbre; febbre; quindi influenza"
-    ],
-    [
-     "stethoscope",
-     "È il modo in cui medici e detective **scelgono l’ipotesi da verificare**"
-    ]
-   ]
+   "tipo": "casi",
+   "titolo": "L’abduzione ha la forma di una fallacia",
+   "casi": [
+    {
+     "titolo": "influenza → febbre, febbre ∴ influenza",
+     "testo": "è un’**affermazione del conseguente**: la febbre può avere tante altre cause",
+     "tono": "no",
+     "etichetta": "Non è valida"
+    },
+    {
+     "testo": "**usata con prudenza**, sceglie l’ipotesi da verificare: medici e detective",
+     "icona": "stethoscope",
+     "tono": "forse",
+     "etichetta": "Ma è utile"
+    }
+   ],
+   "occhiello": "4.6 · Deduzione, induzione, abduzione"
   },
   {
    "tipo": "domanda",
    "testo": "Il medico vede febbre e mal di gola e dice “è influenza”: ha fatto una deduzione?",
-   "risposta": "no, un’abduzione: ha scelto la spiegazione più probabile, che potrebbe essere sbagliata. Per questo a volte servono altri esami."
+   "risposta": "No, un’abduzione: ha scelto la spiegazione più probabile, che potrebbe essere sbagliata. Per questo a volte servono altri esami."
   },
   {
    "tipo": "errore",
    "no": "«Il tacchino aveva visto il cibo arrivare per 300 giorni di fila: la sua regola era sicura.»",
    "si": "Era un’**induzione**, quindi solo **probabile**: per quanti siano i casi osservati, il caso successivo può smentire la regola."
   }
- ]
+ ],
+ "stile": "schema"
 };

@@ -27,6 +27,7 @@
     'arrow-left-right': '<path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/>',
     'waves': '<path d="M2 12q2.5 2 5 0t5 0 5 0 5 0"/><path d="M2 19q2.5 2 5 0t5 0 5 0 5 0"/><path d="M2 5q2.5 2 5 0t5 0 5 0 5 0"/>',
     'binary': '<rect x="14" y="14" width="4" height="6" rx="2"/><rect x="6" y="4" width="4" height="6" rx="2"/><path d="M6 20h4"/><path d="M14 10h4"/><path d="M6 14h2v6"/><path d="M14 4h2v6"/>',
+    'search': '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
     'globe': '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
     'mail': '<path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/><rect x="2" y="4" width="20" height="16" rx="2"/>',
     'ear': '<path d="M6 8.5a6.5 6.5 0 1 1 13 0c0 6-6 6-6 10a3.5 3.5 0 1 1-7 0"/><path d="M15 8.5a2.5 2.5 0 0 0-5 0v1a2 2 0 1 1 0 4"/>',
@@ -114,8 +115,7 @@
       '<span class="marchio-testo"><b>Informatica</b> <span>con il Prof. Patrick</span></span></a>' +
       '<div class="strumenti">' +
       (cur ? '<button class="tasto" id="b-presenta">' + icona('presentation', 'ic-16') + '<span class="testo-tasto">Presenta in aula</span></button>' : '') +
-      '<button class="tasto solo" id="b-tema" aria-label="Cambia tema"></button>' +
-      '<button class="tasto solo" id="b-menu-mob" aria-label="Apri il menu" aria-expanded="false">' + icona('panel-left-open', 'ic-16') + '</button></div>';
+      '<button class="tasto solo" id="b-tema" aria-label="Cambia tema"></button></div>';
     document.body.insertBefore(barra, document.body.firstChild);
     var piede = document.createElement('footer'); piede.className = 'foot';
     piede.innerHTML = '<div class="foot-wrap foot-cols">' +
@@ -124,36 +124,70 @@
       '<div class="foot-col foot-col-right"><strong>Contatti</strong><a href="mailto:patrick.militello@iisaltierospinelli.it">patrick.militello@iisaltierospinelli.it</a></div>' +
       '</div>';
     document.body.appendChild(piede);
+    // indice del modulo: un pannello a scomparsa che si apre da «dove sei» nella barra.
+    // Freccia a sinistra (› chiuso, ⌄ aperto) = apri/chiudi le sottovoci; clic sul titolo = vai lì. Una sola voce aperta per livello.
     var menu = document.getElementById('menu');
     if (menu) {
-      var h = '<div class="menu-testa"><span class="menu-anno">' + M.anno + '</span><button class="tasto solo" id="b-menu" aria-label="Chiudi il menu" aria-expanded="true">' + icona('panel-left-close', 'ic-16') + '</button></div>';
+      var h = '<div class="menu-testa"><span class="menu-anno">' + M.anno + '</span><button class="tasto solo" id="b-menu" aria-label="Chiudi l’indice">' + icona('panel-left-close', 'ic-16') + '</button></div>';
       h += '<a class="menu-gruppo" href="index.html">' + M.titolo + '</a>';
       M.capitoli.forEach(function (c) {
-        var n = (c.n < 10 ? '0' : '') + c.n;
-        if (c.file) h += '<a class="voce" href="' + c.file + '"' + (String(c.n) === cur ? ' aria-current="page"' : '') + '><span class="n">' + n + '</span><span class="t">' + c.titolo + '</span></a>';
-        else h += '<span class="voce futura"><span class="n">' + n + '</span><span class="t">' + c.titolo + '</span></span>';
+        var n = (c.n < 10 ? '0' : '') + c.n, qui = String(c.n) === cur;
+        if (c.file) h += '<div class="cap' + (qui ? ' corrente' : '') + '"><a class="voce" href="' + c.file + '"' + (qui ? ' aria-current="page"' : '') + '><span class="n">' + n + '</span><span class="t">' + c.titolo + '</span></a>' + freccia(c.titolo) + '</div>';
+        else h += '<div class="cap"><span class="voce futura"><span class="n">' + n + '</span><span class="t">' + c.titolo + '</span></span></div>';
       });
       menu.innerHTML = h;
-      var bm = document.getElementById('b-menu');
-      function statoMenu(chiuso) {
-        document.body.classList.toggle('menu-chiuso', chiuso);
-        bm.innerHTML = icona(chiuso ? 'panel-left-open' : 'panel-left-close', 'ic-16');
-        bm.setAttribute('aria-expanded', String(!chiuso)); bm.setAttribute('aria-label', chiuso ? 'Apri il menu' : 'Chiudi il menu');
-      }
-      statoMenu(leggi('ip-menu') === 'chiuso');
-      bm.onclick = function () {
-        if (innerWidth <= 840) { document.body.classList.remove('menu-aperto'); return; }
-        var c = !document.body.classList.contains('menu-chiuso'); statoMenu(c); salva('ip-menu', c ? 'chiuso' : 'aperto');
+      var cc = M.capitoli.find(function (c) { return String(c.n) === cur; });
+      var dove = document.createElement('button'); dove.className = 'dove'; dove.type = 'button';
+      dove.setAttribute('aria-controls', 'menu'); dove.setAttribute('aria-expanded', 'false'); dove.setAttribute('aria-label', 'Apri l’indice del modulo');
+      dove.innerHTML = icona('panel-left-open', 'ic-16') + '<span class="dove-cap">' + (cc ? cc.n + ' · ' + cc.titolo : M.titolo) + '</span><span class="dove-par" hidden></span>';
+      barra.querySelector('.marchio').after(dove);
+      var aperto = function () { return document.body.classList.contains('menu-aperto'); };
+      var apriVoce = function (box, si) {
+        if (si) [].forEach.call(box.parentNode.children, function (x) { if (x !== box) x.classList.remove('su'); });
+        box.classList.toggle('su', si);
+        [].forEach.call(menu.querySelectorAll('.freccia'), function (f) { f.setAttribute('aria-expanded', String(f.parentNode.classList.contains('su'))); });
       };
-      var att = menu.querySelector('[aria-current]'); if (att) att.scrollIntoView({ block: 'nearest' });
+      // stato di base: aperti solo il capitolo attuale e il paragrafo in corso
+      var statoBase = function () {
+        [].forEach.call(menu.querySelectorAll('.su'), function (x) { x.classList.remove('su'); });
+        var c = menu.querySelector('.cap.corrente'), li = menu.querySelector('.cap.corrente .paragrafi>li.aperto');
+        if (c) apriVoce(c, true);
+        if (li && li.querySelector('.freccia')) apriVoce(li, true);
+      };
+      var apriMenu = function (si, tastiera) {
+        document.body.classList.toggle('menu-aperto', si); dove.setAttribute('aria-expanded', String(si)); statoBase();
+        if (si) {
+          var a = menu.querySelector('.paragrafi a[aria-current]') || menu.querySelector('.voce[aria-current]') || menu.querySelector('a.voce');
+          if (a) { menu.scrollTop = a.offsetTop - menu.clientHeight / 2; if (tastiera) a.focus({ preventScroll: true }); }
+        }
+      };
+      // i paragrafi degli altri capitoli si leggono dalla loro pagina al primo clic sulla freccia
+      var caricaParagrafi = function (box) {
+        var file = box.querySelector('a.voce').getAttribute('href');
+        return fetch(file).then(function (r) { if (!r.ok) throw r; return r.text(); }).then(function (html) {
+          var doc = new DOMParser().parseFromString(html, 'text/html'), ol = document.createElement('ol'); ol.className = 'paragrafi';
+          ol.innerHTML = [].map.call(doc.querySelectorAll('main.lezione h2[id]'), function (t) {
+            var nu = t.querySelector('.num'), num = nu ? nu.textContent : '';
+            return '<li><a href="' + file + '#' + t.id + '"><span class="n">' + num + '</span><span class="t">' + t.textContent.replace(num, '').trim() + '</span></a></li>';
+          }).join('');
+          box.appendChild(ol);
+        });
+      };
+      menu.addEventListener('click', function (e) {
+        var f = e.target.closest('.freccia');
+        if (!f) { if (e.target.closest('a[href^="#"]')) apriMenu(false); else statoBase(); return; }
+        var box = f.parentNode, si = !box.classList.contains('su');
+        if (si && box.classList.contains('cap') && !box.querySelector('ol')) {
+          caricaParagrafi(box).then(function () { apriVoce(box, true); }, function () { location.href = box.querySelector('a.voce').href; });
+          return;
+        }
+        apriVoce(box, si);
+      });
+      dove.onclick = function (e) { e.stopPropagation(); apriMenu(!aperto(), e.detail === 0); };
+      document.getElementById('b-menu').onclick = function () { apriMenu(false); dove.focus(); };
+      document.addEventListener('click', function (e) { if (aperto() && !e.target.closest('.menu')) apriMenu(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && aperto()) { apriMenu(false); dove.focus(); } });
     }
-    var bmm = document.getElementById('b-menu-mob');
-    bmm.onclick = function () { var a = document.body.classList.toggle('menu-aperto'); bmm.setAttribute('aria-expanded', String(a)); };
-    if (innerWidth > 840) bmm.style.display = 'none';
-    addEventListener('resize', function () { bmm.style.display = innerWidth > 840 ? 'none' : ''; });
-    document.addEventListener('click', function (e) {
-      if (document.body.classList.contains('menu-aperto') && !e.target.closest('.menu') && !e.target.closest('#b-menu-mob')) document.body.classList.remove('menu-aperto');
-    });
     var bt = document.getElementById('b-tema'); iconaTema(bt);
     bt.onclick = function () { var n = temaAttuale() === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); salva('ip-tema', n); iconaTema(bt); };
     // navigazione di fondo
@@ -408,10 +442,12 @@
       imposta(H);
     });
   }
-  // indice del capitolo accanto al testo: «In questo capitolo», con il paragrafo in corso illuminato
+  function freccia(nome) { return '<button class="freccia" type="button" aria-expanded="false" aria-label="Paragrafi di ' + nome.replace(/"/g, '&quot;') + '">' + icona('chevron-right', 'ic-16') + '</button>'; }
+  // paragrafi del capitolo nel pannello dell'indice, sotto il capitolo attuale; mentre scorri: paragrafo in corso, «dove sei» e linea di lettura
   function indiceCapitolo() {
-    var main = document.querySelector('main.lezione'); if (!main) return;
-    var titoli = [].slice.call(main.querySelectorAll('h2[id]')); if (titoli.length < 2) return;
+    var main = document.querySelector('main.lezione'), cap = document.querySelector('.menu .cap.corrente'), barra = document.querySelector('.barra');
+    if (!main || !cap || !barra) return;
+    var titoli = [].slice.call(main.querySelectorAll('h2[id]')); if (!titoli.length) return;
     // titoletti dei paragrafi (h3 nel flusso del sottocapitolo, non quelli dei riquadri), raggruppati sotto il loro h2
     var sotto = titoli.map(function () { return []; }), gi = -1;
     [].forEach.call(main.querySelectorAll('h2[id], .sez>h3'), function (h) {
@@ -421,30 +457,34 @@
       sotto[gi].push(h);
     });
     function nome(h) { var n = h.querySelector('.num'); return h.textContent.replace(n ? n.textContent : '', '').trim(); }
-    var wrap = document.createElement('div'); wrap.className = 'lezione-wrap';
-    main.parentNode.insertBefore(wrap, main);
-    var aside = document.createElement('aside'); aside.className = 'indice-cap'; aside.setAttribute('aria-label', 'Paragrafi del capitolo');
-    aside.innerHTML = '<p>In questo capitolo</p><ol>' + titoli.map(function (h, i) {
+    var ol = document.createElement('ol'); ol.className = 'paragrafi';
+    ol.innerHTML = titoli.map(function (h, i) {
       var n = h.querySelector('.num');
-      var sub = sotto[i].length ? '<ol class="sotto">' + sotto[i].map(function (s) { return '<li><a href="#' + s.id + '"><span class="n"></span><span class="t">' + nome(s) + '</span></a></li>'; }).join('') + '</ol>' : '';
-      return '<li><a href="#' + h.id + '"><span class="n">' + (n ? n.textContent : '') + '</span><span class="t">' + nome(h) + '</span></a>' + sub + '</li>'; }).join('') + '</ol>';
-    wrap.appendChild(aside); wrap.appendChild(main);
-    var voci = [].slice.call(aside.querySelectorAll(':scope>ol>li'));
+      var sub = sotto[i].length ? freccia(nome(h)) + '<ol class="sotto">' + sotto[i].map(function (s) { return '<li><a href="#' + s.id + '"><span class="n"></span><span class="t">' + nome(s) + '</span></a></li>'; }).join('') + '</ol>' : '';
+      return '<li><a href="#' + h.id + '"><span class="n">' + (n ? n.textContent : '') + '</span><span class="t">' + nome(h) + '</span></a>' + sub + '</li>'; }).join('');
+    cap.appendChild(ol);
+    var voci = [].slice.call(ol.children), par = barra.querySelector('.dove-par');
+    var linea = document.createElement('div'); linea.className = 'letto'; barra.appendChild(linea);
     function aggiorna() {
-      var cur = -1; titoli.forEach(function (h, i) { if (h.getBoundingClientRect().top < 140) cur = i; });
-      if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) cur = titoli.length - 1;
+      var cur = -1, cs = -1, max = document.documentElement.scrollHeight - innerHeight;
+      titoli.forEach(function (h, i) { if (h.getBoundingClientRect().top < 140) cur = i; });
+      if (scrollY >= max - 4) cur = titoli.length - 1;
+      if (cur >= 0) sotto[cur].forEach(function (s, k) { if (s.getBoundingClientRect().top < 140) cs = k; });
       voci.forEach(function (li, i) {
-        var a = li.firstElementChild;
-        a.classList.toggle('fatto', i < cur); li.classList.toggle('aperto', i === cur);
+        var a = li.firstElementChild; li.classList.toggle('aperto', i === cur);
         if (i === cur) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
-        var cs = -1; if (i === cur) sotto[i].forEach(function (s, k) { if (s.getBoundingClientRect().top < 140) cs = k; });
-        [].forEach.call(li.querySelectorAll('ol.sotto a'), function (b, k) { if (k === cs) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+        [].forEach.call(li.querySelectorAll('ol.sotto a'), function (b, k) { if (i === cur && k === cs) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
       });
+      if (par) {
+        var t = cur < 0 ? '' : '<b>' + voci[cur].querySelector('.n').textContent + '</b> ' + (cs >= 0 ? nome(sotto[cur][cs]) : nome(titoli[cur]));
+        if (par.innerHTML !== t) par.innerHTML = t;
+        par.hidden = !t;
+      }
+      linea.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, scrollY / max) : 0) + ')';
     }
     var raf = 0; window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(function () { raf = 0; aggiorna(); }); }, { passive: true });
     window.addEventListener('resize', aggiorna); aggiorna();
   }
-  document.addEventListener('DOMContentLoaded', indiceCapitolo);
 
   // zoom delle foto: dopo 1 secondo fermi sopra, la foto si apre quasi a schermo intero (sempre la stessa grandezza)
   function zoomFoto() {
@@ -479,8 +519,154 @@
   window.addEventListener('load', bilanciaFoto);
   document.addEventListener('DOMContentLoaded', function () { [].forEach.call(document.querySelectorAll('.lezione .foto-lato img, .lezione .foto-margine img'), function (im) { if (!im.complete) im.addEventListener('load', function () { clearTimeout(_bt); _bt = setTimeout(bilanciaFoto, 100); }); }); });
 
+  /* ---------- Cerca nel modulo: campo nella barra, risultati da tutti i capitoli (letti alla prima ricerca) ----------
+     parole affini in MODULO.sinonimi (modulo.js): gruppi di termini equivalenti, cercati insieme */
+  function cercaNorm(t) { return String(t).normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase(); }
+  function cercaEsc(t) { return String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;'); }
+  // testo normalizzato + per ogni carattere la posizione nel testo originale (per evidenziare il punto giusto)
+  function cercaMappa(t) {
+    var n = '', m = [];
+    for (var i = 0; i < t.length; i++) { var c = cercaNorm(t[i]); for (var j = 0; j < c.length; j++) { n += c[j]; m.push(i); } }
+    m.push(t.length); return { n: n, m: m };
+  }
+  // una parola lunga trova anche plurale e varianti (implicazione → implicazioni); le sigle corte solo intere (and ≠ andare);
+  // trattino e spazio valgono uguale (wi-fi = wi fi, peer to peer = peer-to-peer)
+  function cercaRegola(termine) {
+    var t = cercaNorm(termine).trim();
+    if (!/[a-z0-9]/.test(t)) return t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return '(?<![a-z0-9])' + t.split(/[\s-]+/).filter(Boolean).map(function (w) {
+      var e = w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      if (w.length <= 3) return e + '(?![a-z0-9])';
+      return (/[aeiou]$/.test(w) ? e.slice(0, -1) : e) + '[a-z]*';
+    }).join('[\\s-]+');
+  }
+  function cercaTermini(q) {
+    var nq = cercaNorm(q).trim(), tutti = [q.trim()], anche = [];
+    if (nq.length >= 3) ((window.MODULO || {}).sinonimi || []).forEach(function (g) {
+      if (!g.some(function (x) { var nx = cercaNorm(x); return nx === nq || (nq.length >= 4 && nx.indexOf(nq) === 0); })) return;
+      g.forEach(function (x) { if (cercaNorm(x) !== nq && anche.indexOf(x) < 0) { anche.push(x); tutti.push(x); } });
+    });
+    return { re: new RegExp(tutti.map(cercaRegola).join('|'), 'g'), anche: anche };
+  }
+  function ricerca() {
+    var str = document.querySelector('.barra .strumenti'), M = window.MODULO; if (!str || !M || !M.capitoli) return;
+    var BLOCCHI = 'h2,h3,h4,p,li,td,th,dt,dd,figcaption,blockquote,pre', indice = null, caricamento = null;
+    function leggiCapitolo(c, html) {
+      var doc = new DOMParser().parseFromString(html, 'text/html'), lez = doc.querySelector('.lezione'), sez = [], cur = null;
+      if (!lez) return null;
+      function nuova(id, tit) { cur = { id: id, tit: tit, testi: [] }; sez.push(cur); }
+      nuova('', c.titolo);
+      [].forEach.call(lez.querySelectorAll(BLOCCHI), function (el) {
+        if (el.querySelector(BLOCCHI) || el.closest('script,style,svg,nav,.indice-cap,[aria-hidden="true"]')) return;
+        var t = el.textContent.replace(/\s+/g, ' ').trim(); if (!t) return;
+        if (el.tagName === 'H2') { var nu = el.querySelector('.num'), k = nu ? nu.textContent.trim() : ''; nuova(el.id, k ? k + ' · ' + t.slice(k.length).trim() : t); return; }
+        cur.testi.push(t);
+      });
+      sez.forEach(function (s) { s.blocchi = s.testi.map(cercaMappa); });
+      return { c: c, sez: sez };
+    }
+    function carica() {
+      if (!caricamento) caricamento = Promise.all(M.capitoli.filter(function (c) { return c.file; }).map(function (c) {
+        return fetch(c.file).then(function (r) { if (!r.ok) throw r; return r.text(); }).then(function (h) { return leggiCapitolo(c, h); }, function () { return null; });
+      })).then(function (r) { indice = r.filter(Boolean); return indice; });
+      return caricamento;
+    }
+    function cerca(q) {
+      var T = cercaTermini(q), gruppi = [], totale = 0;
+      indice.forEach(function (cap) {
+        var voci = [], tot = 0;
+        cap.sez.forEach(function (s) {
+          var n = 0, primo = null;
+          s.blocchi.forEach(function (b, k) {
+            var m; T.re.lastIndex = 0;
+            while ((m = T.re.exec(b.n))) {
+              if (!m[0].length) { T.re.lastIndex++; continue; }
+              n++; if (!primo) primo = { k: k, a: b.m[m.index], z: b.m[m.index + m[0].length] };
+            }
+          });
+          if (n) { voci.push({ s: s, n: n, primo: primo }); tot += n; }
+        });
+        if (voci.length) { gruppi.push({ c: cap.c, voci: voci, n: tot }); totale += voci.length; }
+      });
+      return { gruppi: gruppi, totale: totale, anche: T.anche };
+    }
+    function ritaglio(s, p) {
+      var t = s.testi[p.k], a = Math.max(0, p.a - 55), z = Math.min(t.length, p.z + 85);
+      if (a > 0) { var sp = t.indexOf(' ', a); if (sp > 0 && sp < p.a) a = sp + 1; }
+      if (z < t.length) { var sp2 = t.lastIndexOf(' ', z); if (sp2 > p.z) z = sp2; }
+      return (a > 0 ? '… ' : '') + cercaEsc(t.slice(a, p.a)) + '<mark>' + cercaEsc(t.slice(p.a, p.z)) + '</mark>' + cercaEsc(t.slice(p.z, z)) + (z < t.length ? ' …' : '');
+    }
+
+    var box = document.createElement('div'); box.className = 'cerca'; box.setAttribute('role', 'search');
+    box.innerHTML = icona('search', 'ic-16') +
+      '<input type="search" placeholder="Cerca nel modulo" aria-label="Cerca in tutti i capitoli del modulo" autocomplete="off" spellcheck="false">' +
+      '<div class="cerca-p" hidden></div>';
+    str.insertBefore(box, str.firstChild);
+    var inp = box.querySelector('input'), pan = box.querySelector('.cerca-p'), tm = null, qui = parseInt(document.body.getAttribute('data-capitolo'), 10);
+    function disegna() {
+      var q = inp.value.trim();
+      if (cercaNorm(q).length < 3) { pan.hidden = true; return; }
+      pan.hidden = false;
+      if (!indice) { pan.innerHTML = '<div class="cerca-vuoto">Leggo i capitoli del modulo…</div>'; carica().then(disegna); return; }
+      if (!indice.length) { pan.innerHTML = '<div class="cerca-vuoto">La ricerca funziona sul sito pubblicato (non aprendo il file dal computer).</div>'; return; }
+      var R = cerca(q), h = '<div class="cerca-testa">';
+      h += R.totale ? '<b>' + R.totale + '</b> ' + (R.totale === 1 ? 'paragrafo' : 'paragrafi') + ' in <b>' + R.gruppi.length + '</b> ' + (R.gruppi.length === 1 ? 'capitolo' : 'capitoli') : 'Nessun risultato per «' + cercaEsc(q) + '»';
+      if (R.anche.length) h += '<div class="cerca-anche">Cerco anche:' + R.anche.map(function (x) { return '<span>' + cercaEsc(x) + '</span>'; }).join('') + '</div>';
+      h += '</div>';
+      R.gruppi.forEach(function (g) {
+        h += '<div class="cerca-g"><div class="cerca-cap">Capitolo ' + g.c.n + (g.c.n === qui ? ' <span class="qui">· sei qui</span>' : '') + '<span class="n">' + g.n + (g.n === 1 ? ' volta' : ' volte') + '</span></div>';
+        g.voci.forEach(function (v) {
+          var href = g.c.file + '?cerca=' + encodeURIComponent(q) + (v.s.id ? '#' + v.s.id : '');
+          h += '<a class="cerca-v" href="' + href + '"><span class="t">' + cercaEsc(v.s.tit) + (v.n > 1 ? '<small>' + v.n + ' volte</small>' : '') + '</span><span class="r">' + ritaglio(v.s, v.primo) + '</span></a>';
+        });
+        h += '</div>';
+      });
+      pan.innerHTML = h;
+    }
+    inp.addEventListener('focus', function () { carica(); if (inp.value) disegna(); });
+    inp.addEventListener('input', function () { clearTimeout(tm); tm = setTimeout(disegna, 120); });
+    inp.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') { pan.hidden = true; inp.blur(); }
+      else if (e.key === 'ArrowDown' || e.key === 'Enter') { var a = pan.querySelector('.cerca-v'); if (a) { e.preventDefault(); if (e.key === 'Enter') a.click(); else a.focus(); } }
+    });
+    pan.addEventListener('keydown', function (e) {
+      var v = [].slice.call(pan.querySelectorAll('.cerca-v')), k = v.indexOf(document.activeElement);
+      if (e.key === 'ArrowDown' && k >= 0) { e.preventDefault(); (v[k + 1] || v[k]).focus(); }
+      else if (e.key === 'ArrowUp' && k >= 0) { e.preventDefault(); (k ? v[k - 1] : inp).focus(); }
+      else if (e.key === 'Escape') { pan.hidden = true; inp.focus(); }
+    });
+    document.addEventListener('mousedown', function (e) { if (!box.contains(e.target)) pan.hidden = true; });
+    // arrivo da una ricerca: la parola si accende nel paragrafo e poi si spegne
+    var q0 = new URLSearchParams(location.search).get('cerca');
+    if (q0) { inp.value = q0; setTimeout(function () { cercaEvidenzia(q0); }, 250); }
+  }
+  function cercaEvidenzia(q) {
+    var lez = document.querySelector('.lezione'); if (!lez) return;
+    var re = cercaTermini(q).re, h2 = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+    var dopo = h2 ? [].filter.call(lez.querySelectorAll('h2'), function (x) { return h2.compareDocumentPosition(x) & 4; })[0] : lez.querySelector('h2');
+    var w = document.createTreeWalker(lez, NodeFilter.SHOW_TEXT), nodi = [], n, segni = [];
+    while ((n = w.nextNode())) {
+      if (h2 && !(h2.compareDocumentPosition(n) & 4)) continue;
+      if (dopo && !(n.compareDocumentPosition(dopo) & 4)) break;
+      if (!n.parentNode.closest('script,style,svg')) nodi.push(n);
+    }
+    nodi.forEach(function (t) {
+      var M = cercaMappa(t.data), pezzi = [], m, qui = []; re.lastIndex = 0;
+      while ((m = re.exec(M.n))) { if (!m[0].length) { re.lastIndex++; continue; } pezzi.push([M.m[m.index], M.m[m.index + m[0].length]]); }
+      for (var i = pezzi.length - 1; i >= 0; i--) {
+        var r = t.splitText(pezzi[i][0]); r.splitText(pezzi[i][1] - pezzi[i][0]);
+        var mk = document.createElement('mark'); mk.className = 'cerca-segno'; r.parentNode.replaceChild(mk, r); mk.appendChild(r); qui.unshift(mk);
+      }
+      segni = segni.concat(qui);
+    });
+    if (!segni.length) return;
+    segni[0].scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+    setTimeout(function () { segni.forEach(function (s) { s.classList.add('via'); }); }, 7000);
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
-    costruisciPagina(); iconeInline(document); avviaTutto(document); presentazione(); bilanciaFoto(); if (document.fonts) document.fonts.ready.then(bilanciaFoto);
+    costruisciPagina(); indiceCapitolo(); ricerca(); iconeInline(document); avviaTutto(document); presentazione(); bilanciaFoto(); if (document.fonts) document.fonts.ready.then(bilanciaFoto);
+    if (BASE_AULA) { var sg = document.createElement('script'); sg.src = BASE_AULA + '../segnala.js'; document.body.appendChild(sg); }
   });
 })();
 

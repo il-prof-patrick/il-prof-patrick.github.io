@@ -47,8 +47,8 @@ SCHEMI = {
     'F1.2.1': schema_js(1, 'F1.2.1', 's-binocolo', '0 0 720 360',
                         'La regola «Se vedi un uomo con il binocolo, uccidilo» ha due significati. A sinistra la guardia guarda nel binocolo un uomo lontano, sull’altra sponda di un fiume: se, guardando nel binocolo, vedi un uomo. A destra la guardia, a occhio nudo, vede da vicino un uomo che tiene in mano un binocolo: se vedi un uomo che ha in mano un binocolo.'),
     'F1.2.2': dict(html=forma('linguaggio naturale|ambiguo', 'formalizzare', 'linguaggio formale|un solo significato')),
-    'F1.2.3': dict(html=forma('base di conoscenza|fatti + regole', 'inferenza', 'fatti nuovi')),
-    'F1.3.1': dict(id='s-argomenti', titolo='Tre argomenti, una stessa forma di scrittura', svg=S_ARG),
+    'F1.3.1': dict(html=forma('base di conoscenza|fatti + regole', 'inferenza', 'fatti nuovi')),
+    'F1.3.2': dict(id='s-argomenti', titolo='Tre argomenti, una stessa forma di scrittura', svg=S_ARG),
 }
 
 # icone dei sotto-titoli (una per idea)
@@ -58,6 +58,7 @@ IC = {
     'Il problema: le nostre frasi sono ambigue': 'split',
     'La soluzione: un linguaggio formale': 'code',
     'La logica': 'scale',
+    'Vero o falso': 'toggle-left',
     'Due modi di sbagliare': 'circle-x',
     'La validità': 'circle-check',
 }

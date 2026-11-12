@@ -4,6 +4,8 @@
 @import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap");
 
 body.presenta{overflow:hidden}
+/* la pagina sotto il palco non si disegna (barra con backdrop-filter, foto sfocate, animazioni) */
+body.presenta>:not(#palco):not(#zoom-foto){visibility:hidden}
 #palco{display:none}
 body.presenta #palco{
   --pl-disp:"Bricolage Grotesque",var(--font-sans);
@@ -66,8 +68,9 @@ body.presenta #palco{
 @keyframes pl-zoom{from{transform:scale(1.12)}}
 
 /* ---------- ciò che si svela a ogni clic ---------- */
-.rv{opacity:0;transform:translate3d(0,18px,0);filter:blur(6px);transition:opacity .5s var(--pl-ease),transform .7s var(--pl-ease),filter .5s var(--pl-ease)}
-.rv.visto{opacity:1;transform:none;filter:none}
+/* niente filter:blur sugli elementi a comparsa: decine di livelli sfocati per slide, ridisegnati al passaggio a schermo intero, bloccavano la scheda video */
+.rv{opacity:0;transform:translate3d(0,18px,0);transition:opacity .5s var(--pl-ease),transform .7s var(--pl-ease)}
+.rv.visto{opacity:1;transform:none}
 .pl-lista li.rv.visto:not(.ult){opacity:.72}
 
 /* ---------- copertina ---------- */
@@ -211,6 +214,7 @@ body.presenta #palco{
 .pl-tab td:first-child,.pl-tab th:first-child{padding-left:0}
 .pl-tab td:first-child{font-weight:700;color:var(--brand-ink)}
 .pl-tab tbody tr:last-child td{border-bottom:0}
+.pl-tab .pl-fa{display:block}.pl-tab td.nw{white-space:nowrap}.pl-tab .pl-fa+.pl-fa{margin-top:.3em}
 
 /* ---------- codice ---------- */
 .pl-codice{display:grid;grid-template-rows:minmax(0,1fr);gap:30px;align-items:center;font-size:26px}
@@ -221,6 +225,10 @@ body.presenta #palco{
 .pl-cod-cella pre.codice{margin:0;font-size:1em;line-height:1.55;padding:.8em 1.1em;overflow:visible;border-radius:0}
 .pl-cod-note{font-size:30px}
 .pl-codice.sopra .pl-cod-note{grid-template-columns:1fr 1fr;gap:0 40px}
+/* codice con il suo risultato (s.ris): codice a sinistra, a destra il risultato (al primo clic) e le note; righe lunghe: il risultato sotto */
+.pl-codice.con-ris{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+.pl-cod-dx{display:grid;gap:24px;align-content:center;min-height:0;min-width:0}
+.pl-cod-ris{min-width:0}
 
 /* ---------- domanda: un campo di colore, la risposta sale dal basso ---------- */
 .pl-t-domanda{background:var(--pl-campo);color:var(--pl-su)}
@@ -301,6 +309,9 @@ body.presenta #palco{
 .pl-nd.si{border:3px solid var(--brand-600)}
 .pl-nd.no{border:3px solid var(--errore-ink)}
 .pl-nd.no .pl-nd-nota{color:var(--errore-ink)}
+.pl-nd-para{margin-top:.8em;background:var(--brand-100);border-radius:var(--radius-sm,4px);padding:.5em .8em .6em}
+.pl-nd-para>span{display:block;font-size:.62em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-ink);margin-bottom:.2em}
+.pl-nd-para p{font-size:.9em;line-height:1.34}
 .pl-nd.forse{border:3px dashed var(--accent-ink)}
 /* tono «fine» (risultato): azzera le regole di .fine del sito (navigazione a fondo pagina), che lo spostavano 48px più in basso */
 .pl-nd.fine{border:3px solid var(--ink);margin-top:0;padding-top:22px;display:block}
@@ -318,6 +329,7 @@ body.presenta #palco{
 .pl-def{display:flex;flex-direction:column;justify-content:center;gap:30px}
 .pl-def-frase{margin:0;font-size:38px;line-height:1.36;font-weight:500;max-width:1080px;overflow:hidden;flex:0 1 auto;min-height:0}
 .pl-def-frase b{color:var(--brand-ink)}
+.pl-def-frase+.pl-def-frase{margin-top:8px}
 .pl-def-giu{margin-top:30px;flex:none}
 .pl-def-parti{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
 .pl-def-parti.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -360,6 +372,29 @@ body.presenta #palco{
 
 /* bivio */
 .pl-bivio{display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,1fr);align-items:center;gap:16px;font-size:27px}
+/* tavola di verità: grande, V verdi e F rosse, righe chiave cerchiate, esempi accanto */
+.pl-tavola{display:grid;grid-template-columns:auto minmax(0,1fr);gap:64px;align-items:center;font-size:27px}
+.pl-tavola.sola{grid-template-columns:auto;justify-content:center}
+.pl-tv{border-collapse:separate;border-spacing:10px;font-family:var(--font-mono);font-size:1.45em;font-weight:700}
+.pl-tv th,.pl-tv td{font:inherit;letter-spacing:0;text-transform:none;border:0;line-height:1.3}
+.pl-tv th{padding:.15em .6em;text-align:center;color:var(--ink);white-space:nowrap;background:none}
+.pl-tv td{min-width:2.8em;text-align:center;padding:.2em 0;border-radius:12px;background:var(--surface-100)}
+.pl-tv td.v{background:var(--brand-100);color:var(--brand-ink)}
+.pl-tv td.f{background:var(--errore-bg);color:var(--errore-ink)}
+.pl-tv tr.ch td{outline:4px solid var(--ink);outline-offset:-2px}
+.pl-tv tr.ch.no td{outline-color:var(--errore-ink)}
+.pl-tv-es{display:flex;flex-direction:column;gap:20px;min-width:0;font-size:25px}
+.pl-tv-regola{margin:0;font-size:29px;line-height:1.3;font-weight:600;color:var(--ink);border-top:4px solid var(--brand-600);padding-top:14px}
+.pl-tv-regola b{color:var(--brand-ink)}
+/* esercizi da fare insieme: griglia di carte numerate, soluzione a clic */
+.pl-eserc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(min-content,1fr);gap:20px;font-size:26px}
+.pl-eserc.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pl-es-v{display:flex;gap:14px;align-items:flex-start;background:var(--surface-000,#fff);border:2px solid var(--surface-200);border-radius:var(--radius-sm,4px);padding:16px 18px;min-height:0}
+.pl-es-n{flex:none;display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--brand-600);color:#fff;font-weight:700;font-size:.8em}
+.pl-es-v p{margin:0}
+.pl-es-t{font-weight:600;line-height:1.28}
+.pl-es-l{margin-top:.35em!important;font-size:.68em;line-height:1.3;color:var(--ink-muted)}
+.pl-es-s{margin-top:.5em!important;font-weight:700;color:var(--brand-ink)}
 .pl-bv-frase{font-family:var(--pl-disp);font-weight:700;font-size:1.25em;line-height:1.2;text-align:center;padding:40px 30px}
 .pl-bv-fr{display:flex;flex-direction:column;align-items:center;gap:70px;color:var(--border-strong)}
 #palco .pl-bv-fr .ic{width:44px;height:44px;stroke-width:1.8}
@@ -430,7 +465,7 @@ body.presenta #palco{
 .pl-an-et b{display:block;color:var(--ink);font-size:1.04em}
 .pl-an-et span{display:block;color:var(--ink-muted);font-size:.86em;margin-top:2px}
 .pl-an-et.rv.visto:not(.ult){opacity:.75}
-.pl-an-eff{position:absolute;left:0;right:0;bottom:0;margin:0;text-align:center;font-size:27px;font-weight:600;color:var(--brand-ink)}
+.pl-an-eff{position:absolute;left:0;right:0;bottom:0;margin:0;text-align:center;white-space:pre-line;font-size:27px;font-weight:600;color:var(--brand-ink)}
 
 /* domanda e errore nello stile schema */
 .st-schema .pl-t-domanda{background:var(--pl-fondo);color:var(--ink)}

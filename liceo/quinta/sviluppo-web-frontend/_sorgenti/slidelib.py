@@ -3,14 +3,14 @@ dal contenuto del Word (contenuto.json) e dalle scelte della pagina (capitolo_NN
 Le slide di spiegazione (punti, tessere, confronto, formula, tabella, storia) si scrivono nel file slide_NN.py."""
 import json, os, re, importlib
 import html as _h
-from sitolib import F, scrivi_aula, configura, evidenzia
+from sitolib import F, scrivi_aula, configura, evidenzia, rientra, lingua, si_vede
 from rendi import CONT, tit_breve
 from webconv import Tmd
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 ATM = json.load(open(os.path.join(QUI, 'atmosfera.json'), encoding='utf8'))
 
-NON_TESTO = {'src', 'sel', 'id', 'w', 'tipo', 'num', 'alt', 'icona', 'html'}
+NON_TESTO = {'src', 'sel', 'id', 'w', 'tipo', 'num', 'alt', 'icona', 'html', 'codice', 'lingua', 'css'}
 
 
 def fix(o, chiave=None):
@@ -63,9 +63,14 @@ class Capitolo:
     def SC(self, fid, titolo):
         self.usati['fig'].add(fid); return {'tipo': 'schema', 'titolo': titolo, 'sel': '#' + self.conf.SCHEMI[fid]['id']}
 
-    def COD(self, righe, titolo, note=None):
-        """Slide con un blocco di codice colorato e, a destra, le note che compaiono a clic."""
-        d = {'tipo': 'codice', 'titolo': titolo, 'html': evidenzia(righe if isinstance(righe, str) else chr(10).join(righe))}
+    def COD(self, righe, titolo, note=None, ris=True):
+        """Slide con un blocco di codice colorato e, a destra, il suo risultato (HTML che si vede) e le note che compaiono a clic."""
+        t = rientra(righe if isinstance(righe, str) else chr(10).join(righe), largo=52 if ris else 72)   # accanto al risultato la colonna è stretta
+        d = {'tipo': 'codice', 'titolo': titolo, 'html': evidenzia(t)}
+        if ris and lingua(t) == 'html' and si_vede(t) and not any(x in t for x in getattr(self.conf, 'SENZA_RESA', [])):
+            resa = t
+            for x, y in getattr(self.conf, 'RESA', []): resa = resa.replace(x, y)
+            d['ris'] = {'lingua': 'html', 'codice': resa}
         if note: d['note'] = note
         return d
 
@@ -100,6 +105,7 @@ class Capitolo:
         togli = getattr(self.conf, 'TOGLI', [])
         mancano += ['figura ' + f for f in self.fig if f not in self.usati['fig'] and self.fig_sez[f] in self.sez and f not in togli and getattr(self.conf, 'FOTO', {}).get(f, {}).get('modo') != 'no']
         for w in re.findall(r'data-widget="(\w+)"', open(os.path.join(out, 'capitolo-%02d.html' % self.n), encoding='utf8').read()):
-            if not any(s.get('w') == w for s in slide): mancano.append('widget ' + w)
+            # i «vivo» (codice e risultato) stanno nelle slide di codice, con ris
+            if w != 'vivo' and not any(s.get('w') == w for s in slide): mancano.append('widget ' + w)
         if mancano: print('MANCANO NELLE SLIDE:\n  ' + '\n  '.join(mancano))
         scrivi_aula(os.path.join(out, 'assets', 'capitolo-%02d-aula.js' % self.n), '%02d' % self.n, self.titolo, fix(slide))

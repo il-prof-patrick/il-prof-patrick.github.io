@@ -133,7 +133,13 @@ def capitolo(n, conf, out):
                 tag = 'ul' if t == 'list' else 'ol'
                 el.append(('p', f'  <{tag}>\n' + ''.join(f'    <li>{termini(html(i))}</li>\n' for i in b['items']) + f'  </{tag}>\n', None, k))
             elif t == 'table':
-                rows = [[{'V': '<span class="vv">V</span>', 'F': '<span class="ff">F</span>'}.get(c.strip(), html(c)) for c in r] for r in b['rows'] if any(c.strip() for c in r)]
+                # «<br>» in una cella = due facce della stessa riga, una sotto l'altra; le colonne «Legge» e «Formula» non vanno mai a capo
+                nw = [i for i, c in enumerate(b['rows'][0]) if c.strip() in ('Formula', 'Legge', 'Schema')]
+                def cella(c, i, r0):
+                    if c.strip() in ('V', 'F'): return {'V': '<span class="vv">V</span>', 'F': '<span class="ff">F</span>'}[c.strip()]
+                    if r0 or ('<br>' not in c and i not in nw): return html(c)
+                    return ''.join(f'<span class="fa{" nw" if i in nw else ""}">{html(x.strip())}</span>' for x in c.split('<br>'))
+                rows = [[cella(c, i, j == 0) for i, c in enumerate(r)] for j, r in enumerate(b['rows']) if any(c.strip() for c in r)]
                 h_ = tab(rows)
                 if all(c.strip() in ('V', 'F') for r in b['rows'][1:] for c in r):   # tavola di verità: stretta e centrata
                     h_ = h_.replace('<div class="tab">', '<div class="tab verita">', 1)
@@ -159,8 +165,8 @@ def capitolo(n, conf, out):
             elif t == 'domanda':
                 el.append(('blk', dom(html(b['q'])), None, k))
             elif t == 'quote':
-                cod = codice(b['righe'])
-                if el and el[-1][0] == 'box' and len(B[k - 1]['x']) < 90 and B[k - 1]['k'] == 'esempio' and 'foto-lato' not in el[-1][1]:
+                cod = f'  <pre class="codice"><code>{evidenzia_dlv(chr(10).join(b["righe"]))}</code></pre>\n'
+                if el and el[-1][0] == 'box' and B[k - 1].get('k') == 'esempio' and 'foto-lato' not in el[-1][1]:
                     # «Esempio svolto: …» seguito dal suo codice: il codice sta dentro il riquadro
                     h_ = el[-1][1]
                     el[-1] = ('box', h_[:-len('</div>\n')] + cod.replace('  <pre', '    <pre', 1) + '  </div>\n', None, el[-1][3])
@@ -248,3 +254,23 @@ def schema_js(n, fid, id, vb, aria, titolo=None):
     """Schema disegnato in js_capNN_scene.js (qui solo lo svg vuoto con la descrizione per chi non vede)."""
     b = figura_md(n, fid)
     return dict(id=id, titolo=titolo or virgolette(b['titolo']), svg=f'      <svg viewBox="{vb}" role="img" aria-label="{aria}"></svg>')
+
+
+_DLV = re.compile(r'(%[^\n]*)|(:-|\bnot\b|(?<= )v(?= )|\?)|([a-z_]\w*)(?=\()|(\b[A-Z]\w*\b)|(\b\d+\b)')
+
+
+def evidenzia_dlv(codice):
+    """Codice DLV con i colori: commenti, simboli (:- not v ?), predicati, variabili, numeri."""
+    import html as _h
+    out, pos = [], 0
+    for m in _DLV.finditer(codice):
+        out.append(_h.escape(codice[pos:m.start()], quote=False))
+        cls = 'cksan'[[i for i in range(1, 6) if m.group(i)][0] - 1]
+        cls = {'c': 'c', 'k': 'k', 's': 'k', 'a': 's', 'n': 'a'}[cls]
+        out.append(f'<span class="{cls}">{_h.escape(m.group(0), quote=False)}</span>')
+        pos = m.end()
+    out.append(_h.escape(codice[pos:], quote=False))
+    return ''.join(out)
+
+
+assert evidenzia_dlv('p(X) :- q(X, 3), not r(X). % c') == '<span class="k">p</span>(<span class="s">X</span>) <span class="k">:-</span> <span class="k">q</span>(<span class="s">X</span>, <span class="a">3</span>), <span class="k">not</span> <span class="k">r</span>(<span class="s">X</span>). <span class="c">% c</span>'

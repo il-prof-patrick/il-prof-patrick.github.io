@@ -74,7 +74,7 @@ P.tab([['`white-space`', 'Spazi multipli', 'A capo dell’HTML', 'Va a capo da s
        ['`pre-line`', 'uniti in uno', 'conservati', 'sì']],
       'I valori di white-space')
 P.p('`white-space` serve anche in un caso frequente: tagliare un titolo troppo lungo con i **puntini di sospensione**. Lo fa `text-overflow: ellipsis`, che però **da solo non fa niente**: il testo deve stare **su una riga** (`white-space: nowrap`) e la parte che avanza deve essere **nascosta** (`overflow: hidden`).')
-P.css('.titolo-card {\n  white-space: nowrap;      /* su una riga */\n  overflow: hidden;         /* ciò che avanza è nascosto */\n  text-overflow: ellipsis;  /* … al posto del taglio */\n}')
+P.css('.titolo-card {\n  white-space: nowrap;      /* su una riga */\n  overflow: hidden;         /* ciò che avanza è nascosto */\n  text-overflow: ellipsis;  /* … al posto del taglio */\n}', prova='<div style="width:240px;border:1px solid #9aa8b6;border-radius:8px;padding:10px 14px;background:#f4f7fa">\n  <h3 class="titolo-card">Corso avanzato di stampa 3D e modellazione</h3>\n</div>')
 P.widget('w7_ellipsis', 'Tre dichiarazioni per i puntini')
 P.err('«`text-overflow: ellipsis` basta per avere i puntini.»',
       'Servono anche `white-space: nowrap`, perché il testo non vada a capo, e `overflow: hidden`, perché la parte in eccesso sia tagliata.')
@@ -84,7 +84,7 @@ P.sez('7.6', 'Stile dei link', ic='link',
       R='Gli stati dei link hanno la stessa specificità: decide l’ordine, LVHA.')
 P.p('Tra i pezzi di testo, i link sono speciali, perché cambiano **stato**. Hanno pseudo-classi tutte loro: `:link` (link non ancora visitato) e `:visited` (già visitato), a cui si aggiungono `:hover`, `:focus` e `:active` (5.3). `:any-link` prende tutti i link, visitati o no.',
     'Queste pseudo-classi hanno **tutte la stessa specificità**, e un link può essere in più stati insieme (visitato e con il mouse sopra). Quindi decide l’**ordine di scrittura** (5.4), e l’ordine giusto è **LVHA**: `:link`, `:visited`, `:hover`, `:active` (in inglese si ricorda con *LoVe HAte*). Se `:hover` venisse prima di `:visited`, un link visitato non cambierebbe mai colore al passaggio del mouse.')
-P.css('a:link    { color: #0a6f66; }\na:visited { color: #6b4fa0; }\na:hover   { color: #c2410c; }\na:active  { color: #e9a313; }')
+P.css('a:link    { color: #0a6f66; }\na:visited { color: #6b4fa0; }\na:hover   { color: #c2410c; }\na:active  { color: #e9a313; }', prova='<p><a href="#">Passa sopra questo link</a> · <a href="#">premilo e tieni premuto</a></p>')
 P.widget('w7_lvha', 'L’ordine delle regole dei link')
 P.p('Ci sono poi un limite e due attenzioni. Il limite: per motivi di **privacy** `:visited` accetta **solo proprietà di colore**, altrimenti un sito potrebbe scoprire, misurando la pagina, quali altri siti hai visitato. La prima attenzione: non si toglie l’`outline` del fuoco senza metterci un altro segno ben visibile, perché chi naviga con la tastiera non saprebbe più dove si trova. La seconda: il colore da solo non basta a riconoscere un link, perché chi non distingue i colori non lo vede; di solito si tiene la **sottolineatura**.')
 P.err('«L’ordine delle regole sui link non conta.»',

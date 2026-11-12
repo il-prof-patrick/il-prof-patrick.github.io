@@ -19,4 +19,7 @@ for n in sys.argv[1:]:
             if len(o) >= 2 and isinstance(o[0], str) and re.fullmatch(r'[a-z0-9-]+', o[0]) and isinstance(o[1], str): usate.add(o[0])
             for x in o: vai(x)
     vai(d['slide'])
+    # icone dei sotto-titoli della pagina e delle scene
+    usate |= set(re.findall(r'data-ic="([a-z0-9-]+)"', open(os.path.join(QUI, '..', f'capitolo-{n}.html'), encoding='utf8').read()))
+    usate |= set(re.findall(r"icona\('([a-z0-9-]+)'", open(os.path.join(A, f'capitolo-{n}.js'), encoding='utf8').read()))
 print(' '.join(sorted(u for u in usate if u not in ok)))

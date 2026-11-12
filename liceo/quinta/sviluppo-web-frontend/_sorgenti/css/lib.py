@@ -72,16 +72,16 @@ def evidenzia_css(t):
 
 def codice_css(t, nome=''):
     testa = f'<span class="kit-pre-nome">{nome}</span>' if nome else ''
-    return f'  <pre class="codice">{testa}<code>{evidenzia_css(t.strip(chr(10)))}</code></pre>\n'
+    return f'  <pre class="codice">{testa}<code>{evidenzia_css(SL.rientra(t, 'css'))}</code></pre>\n'
 
 
 def codice_html(t, nome=''):
     testa = f'<span class="kit-pre-nome">{nome}</span>' if nome else ''
-    return f'  <pre class="codice">{testa}<code>{SL.evidenzia(t.strip(chr(10)))}</code></pre>\n'
+    return f'  <pre class="codice">{testa}<code>{SL.evidenzia(SL.rientra(t, 'html'))}</code></pre>\n'
 
 
 def cod_aula(t, lingua='css'):
-    return evidenzia_css(t.strip('\n')) if lingua == 'css' else SL.evidenzia(t.strip('\n'))
+    return evidenzia_css(SL.rientra(t, 'css')) if lingua == 'css' else SL.evidenzia(SL.rientra(t, 'html', largo=52))
 
 
 # ---------------------------------------------------------------- pagina
@@ -123,13 +123,16 @@ class Pagina:
         self.c += SL.tab(r)
         if aula: self.S['fig'].append(('tab', righe, titolo))
 
-    def css(self, t, nome='', aula=None):
-        self.c += codice_css(t, nome)
-        if aula: self.S['fig'].append(('cod', t, aula, 'css'))
+    def css(self, t, nome='', aula=None, prova=None):
+        """Codice CSS; con prova = l'HTML a cui si applica, accanto c'è il risultato vero (sitolib.vivo)."""
+        self.c += SL.vivo(t, 'css', html=prova, nome=nome or None) if prova else codice_css(t, nome)
+        if aula: self.S['fig'].append(('cod', t, aula, 'css', prova))
 
-    def html(self, t, nome='', aula=None):
-        self.c += codice_html(t, nome)
-        if aula: self.S['fig'].append(('cod', t, aula, 'html'))
+    def html(self, t, nome='', aula=None, prova=None):
+        """Codice HTML; con prova (il CSS che serve, o True) accanto c'è il risultato vero."""
+        css = prova if isinstance(prova, str) else ''
+        self.c += SL.vivo(t, 'html', css=css, nome=nome or None) if prova else codice_html(t, nome)
+        if aula: self.S['fig'].append(('cod', t, aula, 'html', prova))
 
     def es(self, t, titolo='Esempio'):
         """Riquadro «Esempio»: riga grigia a sinistra, etichetta piccola; paragrafi separati da una riga vuota, righe con «- » = elenco."""
@@ -243,7 +246,12 @@ class Pagina:
         if t == 'widget': return {'tipo': 'widget', 'titolo': f[2], 'w': f[1]}
         if t == 'schema': return {'tipo': 'schema', 'titolo': f[2], 'sel': '#' + f[1]}
         if t == 'tab': return {'tipo': 'tabella', 'titolo': f[2] or 'Tabella', 'righe': f[1]}
-        if t == 'cod': return {'tipo': 'codice', 'titolo': f[2], 'html': cod_aula(f[1], f[3])}
+        if t == 'cod':
+            d = {'tipo': 'codice', 'titolo': f[2], 'html': cod_aula(f[1], f[3])}
+            pr = f[4] if len(f) > 4 else None
+            if pr and f[3] == 'css': d['ris'] = {'lingua': 'css', 'codice': f[1], 'html': pr}
+            elif pr: d['ris'] = {'lingua': 'html', 'codice': f[1], 'css': pr if isinstance(pr, str) else ''}
+            return d
         if t == 'foto': return {'tipo': 'foto', 'titolo': f[2], 'foto': [F(f[1], '', f[3])]}
         if t == 'foto2': return {'tipo': 'foto', 'titolo': f[2], 'foto': [F(a[0], '', a[2]) for a in f[1]]}
         raise ValueError(t)
@@ -264,7 +272,7 @@ def atm(k):
     return F('local:assets/immagini/atmosfera/' + v, '', '') if v else None
 
 
-NON_TESTO = {'src', 'sel', 'id', 'w', 'tipo', 'num', 'alt', 'icona', 'html', 'tono', 'tonoOcc'}
+NON_TESTO = {'src', 'sel', 'id', 'w', 'tipo', 'num', 'alt', 'icona', 'html', 'codice', 'lingua', 'css', 'tono', 'tonoOcc'}
 
 
 def fix(o, chiave=None):

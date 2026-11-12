@@ -24,7 +24,7 @@ P.ul(['**quale proprietà** animare (`background-color`, `transform`… oppure `
       'la **durata** (`0.3s` o `300ms`);',
       'la **funzione di temporizzazione** (*timing function*), cioè **come** procede nel tempo: `linear` (velocità costante), `ease` (il valore iniziale: parte svelto e rallenta), `ease-in` (parte piano e accelera), `ease-out` (parte svelto e frena), `ease-in-out` (parte piano, accelera e frena);',
       'un eventuale **ritardo** prima di partire (`0.2s`).'])
-P.css('.bottone {\n  background-color: #0f8d80;\n  transition: background-color 0.3s ease-out,\n              transform 0.3s ease-out;\n}\n.bottone:hover {\n  background-color: #0a6f66;\n  transform: translateY(-3px);\n}', 'stile.css', aula='Una transizione sul pulsante')
+P.css('.bottone {\n  background-color: #0f8d80;\n  transition: background-color 0.3s ease-out,\n              transform 0.3s ease-out;\n}\n.bottone:hover {\n  background-color: #0a6f66;\n  transform: translateY(-3px);\n}', 'stile.css', aula='Una transizione sul pulsante', prova='<button class="bottone" style="color:#fff;border:0;padding:10px 18px;border-radius:6px;font:600 16px sans-serif;cursor:pointer">Iscriviti</button>')
 P.p('La `transition` va scritta nello **stato base** (`.bottone`), non nello stato `:hover`: così vale **in tutte e due le direzioni**, quando il mouse entra e quando esce. Scritta solo in `:hover`, l’entrata è morbida ma l’uscita è istantanea. Infine, non tutte le proprietà si possono interpolare: `display` passa da `none` a `block` **di colpo**. Per far comparire un elemento con una dissolvenza si anima `opacity` (insieme a `visibility`).')
 P.widget('w14_transition', 'transition')
 P.err('«Basta scrivere `transition` in `:hover`.»',

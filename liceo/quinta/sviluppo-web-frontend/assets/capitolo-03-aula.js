@@ -49,7 +49,11 @@ window.AULA = {
   {
    "tipo": "codice",
    "titolo": "I titoli: da h1 a h6",
-   "html": "<span class=\"k\">&lt;h1</span><span class=\"k\">&gt;</span>Le mie ricette<span class=\"k\">&lt;/h1</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;h2</span><span class=\"k\">&gt;</span>Primi piatti<span class=\"k\">&lt;/h2</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;h3</span><span class=\"k\">&gt;</span>Pasta alla carbonara<span class=\"k\">&lt;/h3</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;h3</span><span class=\"k\">&gt;</span>Risotto ai funghi<span class=\"k\">&lt;/h3</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;h2</span><span class=\"k\">&gt;</span>Dolci<span class=\"k\">&lt;/h2</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;h3</span><span class=\"k\">&gt;</span>Tiramisù<span class=\"k\">&lt;/h3</span><span class=\"k\">&gt;</span>",
+   "html": "<span class=\"k\">&lt;h1</span><span class=\"k\">&gt;</span>Le mie ricette<span class=\"k\">&lt;/h1</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;h2</span><span class=\"k\">&gt;</span>Primi piatti<span class=\"k\">&lt;/h2</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;h3</span><span class=\"k\">&gt;</span>Pasta alla carbonara<span class=\"k\">&lt;/h3</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;h3</span><span class=\"k\">&gt;</span>Risotto ai funghi<span class=\"k\">&lt;/h3</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;h2</span><span class=\"k\">&gt;</span>Dolci<span class=\"k\">&lt;/h2</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;h3</span><span class=\"k\">&gt;</span>Tiramisù<span class=\"k\">&lt;/h3</span><span class=\"k\">&gt;</span>",
+   "ris": {
+    "lingua": "html",
+    "codice": "<h1>Le mie ricette</h1>\n<h2>Primi piatti</h2>\n<h3>Pasta alla carbonara</h3>\n<h3>Risotto ai funghi</h3>\n<h2>Dolci</h2>\n<h3>Tiramisù</h3>"
+   },
    "note": [
     [
      "list",
@@ -98,7 +102,11 @@ window.AULA = {
   {
    "tipo": "codice",
    "titolo": "Gli spazi bianchi si riducono a uno",
-   "html": "<span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>Questa frase\nè scritta\nsu tre righe.<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"c\">&lt;!-- nel browser: \"Questa frase è scritta su tre righe.\" --&gt;</span>",
+   "html": "<span class=\"k\">&lt;p</span><span class=\"k\">&gt;</span>Questa frase\n  è scritta\n  su tre righe.<span class=\"k\">&lt;/p</span><span class=\"k\">&gt;</span>\n<span class=\"c\">&lt;!-- nel browser: \"Questa frase è scritta su tre righe.\" --&gt;</span>",
+   "ris": {
+    "lingua": "html",
+    "codice": "<p>Questa frase\n  è scritta\n  su tre righe.</p>\n<!-- nel browser: \"Questa frase è scritta su tre righe.\" -->"
+   },
    "note": [
     [
      "minus",
@@ -335,6 +343,10 @@ window.AULA = {
    "tipo": "codice",
    "titolo": "Elenco numerato e di definizioni",
    "html": "<span class=\"k\">&lt;ol</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>Cuocere la pasta.<span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>Rosolare il guanciale.<span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>Mescolare uova e pecorino.<span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/ol</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;dl</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;dt</span><span class=\"k\">&gt;</span>HTML<span class=\"k\">&lt;/dt</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;dd</span><span class=\"k\">&gt;</span>Linguaggio di markup per la struttura.<span class=\"k\">&lt;/dd</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;dt</span><span class=\"k\">&gt;</span>CSS<span class=\"k\">&lt;/dt</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;dd</span><span class=\"k\">&gt;</span>Linguaggio per l’aspetto.<span class=\"k\">&lt;/dd</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/dl</span><span class=\"k\">&gt;</span>",
+   "ris": {
+    "lingua": "html",
+    "codice": "<ol>\n  <li>Cuocere la pasta.</li>\n  <li>Rosolare il guanciale.</li>\n  <li>Mescolare uova e pecorino.</li>\n</ol>\n<dl>\n  <dt>HTML</dt>\n  <dd>Linguaggio di markup per la struttura.</dd>\n  <dt>CSS</dt>\n  <dd>Linguaggio per l’aspetto.</dd>\n</dl>"
+   },
    "note": [
     [
      "list-ordered",
@@ -350,6 +362,10 @@ window.AULA = {
    "tipo": "codice",
    "titolo": "Elenchi annidati",
    "html": "<span class=\"k\">&lt;ul</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>Frontend\n    <span class=\"k\">&lt;ul</span><span class=\"k\">&gt;</span>\n      <span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>HTML<span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span>\n      <span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>CSS<span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;/ul</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;li</span><span class=\"k\">&gt;</span>Backend<span class=\"k\">&lt;/li</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/ul</span><span class=\"k\">&gt;</span>",
+   "ris": {
+    "lingua": "html",
+    "codice": "<ul>\n  <li>Frontend\n    <ul>\n      <li>HTML</li>\n      <li>CSS</li>\n    </ul>\n  </li>\n  <li>Backend</li>\n</ul>"
+   },
    "note": [
     [
      "layers",
@@ -421,6 +437,10 @@ window.AULA = {
    "tipo": "codice",
    "titolo": "I collegamenti",
    "html": "<span class=\"k\">&lt;a</span> <span class=\"a\">href</span>=<span class=\"s\">\"https://it.wikipedia.org/wiki/World_Wide_Web\"</span><span class=\"k\">&gt;</span>La voce di Wikipedia sul Web<span class=\"k\">&lt;/a</span><span class=\"k\">&gt;</span>",
+   "ris": {
+    "lingua": "html",
+    "codice": "<a href=\"https://it.wikipedia.org/wiki/World_Wide_Web\">La voce di Wikipedia sul Web</a>"
+   },
    "note": [
     [
      "link",
@@ -530,6 +550,10 @@ window.AULA = {
    "tipo": "codice",
    "titolo": "Ancore: link a un punto della pagina",
    "html": "<span class=\"k\">&lt;a</span> <span class=\"a\">href</span>=<span class=\"s\">\"#ingredienti\"</span><span class=\"k\">&gt;</span>Vai agli ingredienti<span class=\"k\">&lt;/a</span><span class=\"k\">&gt;</span>\n…\n<span class=\"k\">&lt;h2</span> <span class=\"a\">id</span>=<span class=\"s\">\"ingredienti\"</span><span class=\"k\">&gt;</span>Ingredienti<span class=\"k\">&lt;/h2</span><span class=\"k\">&gt;</span>\n…\n<span class=\"k\">&lt;a</span> <span class=\"a\">href</span>=<span class=\"s\">\"#\"</span><span class=\"k\">&gt;</span>Torna su<span class=\"k\">&lt;/a</span><span class=\"k\">&gt;</span>",
+   "ris": {
+    "lingua": "html",
+    "codice": "<a href=\"#ingredienti\">Vai agli ingredienti</a>\n…\n<h2 id=\"ingredienti\">Ingredienti</h2>\n…\n<a href=\"#\">Torna su</a>"
+   },
    "note": [
     [
      "anchor",
@@ -613,6 +637,10 @@ window.AULA = {
    "tipo": "codice",
    "titolo": "Immagini",
    "html": "<span class=\"k\">&lt;img</span> <span class=\"a\">src</span>=<span class=\"s\">\"img/tiramisu.jpg\"</span>\n     <span class=\"a\">alt</span>=<span class=\"s\">\"Fetta di tiramisù con cacao in polvere su un piattino bianco\"</span>\n     <span class=\"a\">width</span>=<span class=\"s\">\"800\"</span> <span class=\"a\">height</span>=<span class=\"s\">\"600\"</span><span class=\"k\">&gt;</span>",
+   "ris": {
+    "lingua": "html",
+    "codice": "<img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Tiramisu_-_Raffaele_Diomede.jpg/500px-Tiramisu_-_Raffaele_Diomede.jpg\"\n     alt=\"Fetta di tiramisù con cacao in polvere su un piattino bianco\"\n     width=\"800\" height=\"600\">"
+   },
    "note": [
     [
      "image",
@@ -825,7 +853,11 @@ window.AULA = {
   {
    "tipo": "codice",
    "titolo": "figure e figcaption",
-   "html": "<span class=\"k\">&lt;figure</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;img</span> <span class=\"a\">src</span>=<span class=\"s\">\"img/server-cern.jpg\"</span> <span class=\"a\">alt</span>=<span class=\"s\">\"Computer NeXT con un’etichetta scritta a mano sul case\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;figcaption</span><span class=\"k\">&gt;</span>Il primo web server della storia, al CERN (1990).<span class=\"k\">&lt;/figcaption</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/figure</span><span class=\"k\">&gt;</span>",
+   "html": "<span class=\"k\">&lt;figure</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;img</span> <span class=\"a\">src</span>=<span class=\"s\">\"img/server-cern.jpg\"</span>\n       <span class=\"a\">alt</span>=<span class=\"s\">\"Computer NeXT con un’etichetta scritta a mano sul case\"</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;figcaption</span><span class=\"k\">&gt;</span>Il primo web server della storia, al CERN (1990).<span class=\"k\">&lt;/figcaption</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/figure</span><span class=\"k\">&gt;</span>",
+   "ris": {
+    "lingua": "html",
+    "codice": "<figure>\n  <img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/d/d1/First_Web_Server.jpg/500px-First_Web_Server.jpg\"\n       alt=\"Computer NeXT con un’etichetta scritta a mano sul case\">\n  <figcaption>Il primo web server della storia, al CERN (1990).</figcaption>\n</figure>"
+   },
    "note": [
     [
      "image",
@@ -891,7 +923,11 @@ window.AULA = {
   {
    "tipo": "codice",
    "titolo": "Una tabella",
-   "html": "<span class=\"k\">&lt;table</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;caption</span><span class=\"k\">&gt;</span>Orario del lunedì<span class=\"k\">&lt;/caption</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;thead</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;tr</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;th</span> <span class=\"a\">scope</span>=<span class=\"s\">\"col\"</span><span class=\"k\">&gt;</span>Ora<span class=\"k\">&lt;/th</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;th</span> <span class=\"a\">scope</span>=<span class=\"s\">\"col\"</span><span class=\"k\">&gt;</span>Materia<span class=\"k\">&lt;/th</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;th</span> <span class=\"a\">scope</span>=<span class=\"s\">\"col\"</span><span class=\"k\">&gt;</span>Aula<span class=\"k\">&lt;/th</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/tr</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;/thead</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;tbody</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;tr</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;th</span> <span class=\"a\">scope</span>=<span class=\"s\">\"row\"</span><span class=\"k\">&gt;</span>8:00<span class=\"k\">&lt;/th</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;td</span><span class=\"k\">&gt;</span>Informatica<span class=\"k\">&lt;/td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;td</span><span class=\"k\">&gt;</span>Lab 2<span class=\"k\">&lt;/td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/tr</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;tr</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;th</span> <span class=\"a\">scope</span>=<span class=\"s\">\"row\"</span><span class=\"k\">&gt;</span>9:00<span class=\"k\">&lt;/th</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;td</span><span class=\"k\">&gt;</span>Matematica<span class=\"k\">&lt;/td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;td</span><span class=\"k\">&gt;</span>4B<span class=\"k\">&lt;/td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/tr</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;/tbody</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/table</span><span class=\"k\">&gt;</span>"
+   "html": "<span class=\"k\">&lt;table</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;caption</span><span class=\"k\">&gt;</span>Orario del lunedì<span class=\"k\">&lt;/caption</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;thead</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;tr</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;th</span> <span class=\"a\">scope</span>=<span class=\"s\">\"col\"</span><span class=\"k\">&gt;</span>Ora<span class=\"k\">&lt;/th</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;th</span> <span class=\"a\">scope</span>=<span class=\"s\">\"col\"</span><span class=\"k\">&gt;</span>Materia<span class=\"k\">&lt;/th</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;th</span> <span class=\"a\">scope</span>=<span class=\"s\">\"col\"</span><span class=\"k\">&gt;</span>Aula<span class=\"k\">&lt;/th</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/tr</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;/thead</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;tbody</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;tr</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;th</span> <span class=\"a\">scope</span>=<span class=\"s\">\"row\"</span><span class=\"k\">&gt;</span>8:00<span class=\"k\">&lt;/th</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;td</span><span class=\"k\">&gt;</span>Informatica<span class=\"k\">&lt;/td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;td</span><span class=\"k\">&gt;</span>Lab 2<span class=\"k\">&lt;/td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/tr</span><span class=\"k\">&gt;</span>\n    <span class=\"k\">&lt;tr</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;th</span> <span class=\"a\">scope</span>=<span class=\"s\">\"row\"</span><span class=\"k\">&gt;</span>9:00<span class=\"k\">&lt;/th</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;td</span><span class=\"k\">&gt;</span>Matematica<span class=\"k\">&lt;/td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;td</span><span class=\"k\">&gt;</span>4B<span class=\"k\">&lt;/td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/tr</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;/tbody</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/table</span><span class=\"k\">&gt;</span>",
+   "ris": {
+    "lingua": "html",
+    "codice": "<table>\n  <caption>Orario del lunedì</caption>\n  <thead>\n    <tr><th scope=\"col\">Ora</th><th scope=\"col\">Materia</th><th scope=\"col\">Aula</th></tr>\n  </thead>\n  <tbody>\n    <tr><th scope=\"row\">8:00</th><td>Informatica</td><td>Lab 2</td></tr>\n    <tr><th scope=\"row\">9:00</th><td>Matematica</td><td>4B</td></tr>\n  </tbody>\n</table>"
+   }
   },
   {
    "tipo": "tabella",
@@ -923,6 +959,10 @@ window.AULA = {
    "tipo": "codice",
    "titolo": "Celle unite: colspan e rowspan",
    "html": "<span class=\"k\">&lt;table</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;tr</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;th</span><span class=\"k\">&gt;</span>Giorno<span class=\"k\">&lt;/th</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;th</span><span class=\"k\">&gt;</span>Mattina<span class=\"k\">&lt;/th</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;th</span><span class=\"k\">&gt;</span>Pomeriggio<span class=\"k\">&lt;/th</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/tr</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;tr</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;td</span><span class=\"k\">&gt;</span>Lunedì<span class=\"k\">&lt;/td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;td</span> <span class=\"a\">colspan</span>=<span class=\"s\">\"2\"</span><span class=\"k\">&gt;</span>Gita a Firenze (tutto il giorno)<span class=\"k\">&lt;/td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/tr</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;tr</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;td</span> <span class=\"a\">rowspan</span>=<span class=\"s\">\"2\"</span><span class=\"k\">&gt;</span>Martedì e mercoledì<span class=\"k\">&lt;/td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;td</span><span class=\"k\">&gt;</span>Lezione<span class=\"k\">&lt;/td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;td</span><span class=\"k\">&gt;</span>Laboratorio<span class=\"k\">&lt;/td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/tr</span><span class=\"k\">&gt;</span>\n  <span class=\"k\">&lt;tr</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;td</span><span class=\"k\">&gt;</span>Lezione<span class=\"k\">&lt;/td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;td</span><span class=\"k\">&gt;</span>Libero<span class=\"k\">&lt;/td</span><span class=\"k\">&gt;</span><span class=\"k\">&lt;/tr</span><span class=\"k\">&gt;</span>\n<span class=\"k\">&lt;/table</span><span class=\"k\">&gt;</span>",
+   "ris": {
+    "lingua": "html",
+    "codice": "<table>\n  <tr><th>Giorno</th><th>Mattina</th><th>Pomeriggio</th></tr>\n  <tr><td>Lunedì</td><td colspan=\"2\">Gita a Firenze (tutto il giorno)</td></tr>\n  <tr><td rowspan=\"2\">Martedì e mercoledì</td><td>Lezione</td><td>Laboratorio</td></tr>\n  <tr><td>Lezione</td><td>Libero</td></tr>\n</table>"
+   },
    "note": [
     [
      "arrow-left-right",

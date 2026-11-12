@@ -9,7 +9,7 @@ P.capo('La sintassi', 2)
 P.sez('2.1', 'Anatomia di una regola', ic='braces',
       R='Una regola ha un selettore, che dice a chi si applica, e un blocco di dichiarazioni `proprietà: valore;` che dice come.')
 P.p('Un foglio di stile è un elenco di **regole**, e ogni regola risponde a due domande: **a chi** si applica e **come** deve apparire. Prendiamo la regola che rende blu scuro e grande il titolo principale:')
-P.css('h1 {\n  color: navy;\n  font-size: 32px;\n}')
+P.css('h1 {\n  color: navy;\n  font-size: 32px;\n}', prova='<h1>Club di robotica</h1>')
 P.p('All’inizio c’è il [[selettore]], `h1`, che sceglie gli elementi a cui la regola si applica: qui tutti i titoli di primo livello. Segue, tra parentesi graffe `{ }`, il **blocco di dichiarazioni**, che contiene le istruzioni. Ogni [[dichiarazione]] è una coppia **`proprietà: valore;`**: la **proprietà** (`color`) dice che cosa cambiare, il **valore** (`navy`) dice come. I due punti separano proprietà e valore, il punto e virgola chiude la dichiarazione.')
 P.svg('s2_anatomia', 'Anatomia di una regola', '0 0 720 290', 'La regola h1 { color: navy; font-size: 32px; } con indicati il selettore, le proprietà, i valori, le due dichiarazioni e il blocco di dichiarazioni tra graffe', aula=False)
 P.p('I nomi delle proprietà si scrivono in **minuscolo** e, se sono fatti di più parole, le parole sono unite da un **trattino**: `font-size`, `background-color`, `text-align`. L’ultimo punto e virgola prima della graffa si potrebbe omettere, ma conviene **scriverlo sempre**: quando si aggiunge una riga sotto, non lo si dimentica.')
@@ -26,7 +26,7 @@ P.casi(('si', 'commento CSS', 'Tra `/*` e `*/`, anche su più righe: il browser 
        ('no', 'non è un commento', 'La doppia barra viene da JavaScript e Java: in CSS il testo finisce nel selettore e la regola viene scartata.', '// Titoli della pagina'))
 P.p('Un uso pratico durante le prove: **commentare una dichiarazione per disattivarla**, senza cancellarla.')
 P.es('Nella regola qui sotto la vecchia dimensione del titolo, 40px, è disattivata da un commento: resta lì, pronta per essere rimessa, ma il browser usa solo 32px.')
-P.css('/* Titoli della pagina */\nh1 {\n  color: navy;\n  /* font-size: 40px; */\n  font-size: 32px;\n}')
+P.css('/* Titoli della pagina */\nh1 {\n  color: navy;\n  /* font-size: 40px; */\n  font-size: 32px;\n}', prova='<h1>Club di robotica</h1>')
 P.p('Spazi, a capo e rientri **non cambiano nulla per il browser**, ma servono a chi legge. La convenzione è **una dichiarazione per riga**, rientrata di due o quattro spazi, la graffa di chiusura su una riga sua e una riga vuota tra una regola e l’altra.',
     'I fogli di stile pubblicati sono invece spesso **compressi** (*minified*): tutto su una riga, senza spazi né commenti, per pesare meno. Si leggono male, ma il browser li interpreta esattamente come la versione ordinata. Non si scrivono a mano: li produce un programma, partendo dal file ordinato.')
 P.schema('s2_formati', 'Lo stesso CSS scritto in tre modi', '''      <div class="kit-schema-griglia">

@@ -18,13 +18,8 @@
   <!-- ===================== 5.1 ===================== -->
   <section class="sez">
   <h2 id="p1"><span class="num">5.1</span>Quando le proposizioni non bastano</h2>
-  <p>«Tutti gli abbonati entrano gratis. Anna è abbonata. Quindi Anna entra gratis.» Il ragionamento è ovviamente giusto. Proviamo però a scriverlo con la logica proposizionale: le tre frasi sono tre proposizioni atomiche diverse, p, q e r, e il ragionamento diventa «p, q, quindi r». <b>Non è valido</b>: niente collega r a p e q, e c’è una riga della tavola in cui p e q sono vere e r è falsa.</p>
-  <p>Il problema è che <b>la logica proposizionale tratta ogni frase come un blocco chiuso</b>. Non vede:</p>
-  <ul>
-    <li>gli <b>oggetti</b> di cui si parla (Anna);</li>
-    <li>le loro <b>proprietà</b> e <b>relazioni</b> (essere abbonata, entrare gratis);</li>
-    <li>le parole <b>«tutti» e «qualcuno»</b>, che parlano di molti oggetti in una volta.</li>
-  </ul>
+  <p>«Tutti gli abbonati entrano gratis. Anna è abbonata. Quindi Anna entra gratis.» Il ragionamento è ovviamente giusto. Proviamo però a scriverlo con la logica proposizionale: le tre frasi sono tre proposizioni atomiche diverse, p, q e r, e il ragionamento diventa «p, q, quindi r». <b>Non è valido</b>: niente collega r a p e q, e nella tavola c’è una riga in cui p e q sono vere e r è falsa, un controesempio.</p>
+  <p>Il problema è quello visto nel capitolo 2: <b>la logica proposizionale tratta ogni frase come un blocco chiuso</b>. Non vede gli <b>oggetti</b> di cui si parla (Anna), le loro <b>proprietà</b> e <b>relazioni</b> (essere abbonata, entrare gratis), né le parole <b>«tutti» e «qualcuno»</b>, che parlano di molti oggetti in una volta.</p>
   <figure>
     <div class="tela passi-anim" id="f-blocchi" data-titolo="Aprire i blocchi" data-inizio="Un ragionamento chiaramente giusto.">
       <svg viewBox="0 0 720 300" role="img" aria-label="Il ragionamento «Tutti gli abbonati entrano gratis; Anna è abbonata; quindi Anna entra gratis». Per la logica proposizionale sono tre blocchi chiusi p, q, r, senza legami. Aprendoli compaiono l’oggetto anna e i predicati Abbonato ed EntraGratis, in comune tra le frasi."></svg>
@@ -35,26 +30,36 @@
       </ol>
     </div>
   </figure>
+  <h3 class="con-ic"><i data-ic="search" class="ic-20"></i>Che cos’è la logica dei predicati</h3>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Logica dei predicati</h3>
+    <p>La <b>logica dei predicati</b> (o <b>logica del primo ordine</b>) è la parte della logica classica che <b>analizza la struttura interna delle proposizioni</b>: vi distingue gli <b>oggetti</b> di cui si parla, le loro <b>proprietà</b> e le <b>relazioni</b> tra loro, e con i <b>quantificatori</b> («per ogni», «esiste», capitolo 6) parla di molti oggetti in una volta.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Dove la logica proposizionale vede un blocco chiuso, q, la logica dei predicati vede Abbonato(anna): un oggetto e una sua proprietà. Comprende tutta la logica proposizionale, perché i connettivi restano gli stessi, e in più guarda dentro le frasi. Si dice «del primo ordine» perché i suoi quantificatori parlano soltanto di <b>oggetti</b>: si può dire «per ogni persona», non «per ogni proprietà». Una logica che permette anche questo si dice <b>del secondo ordine</b>.</p></div></div>
   <p>Lo stesso problema c’è nella casa smart: per dire chi è in casa servirebbe una proposizione per ogni persona, «Marco è in casa», «Anna è in casa», «Luca è in casa»…, e una regola diversa per ciascuna. Con la logica dei predicati basta scrivere InCasa(x) e <b>una sola regola vale per tutti</b>. Per questo <b>le basi di conoscenza si scrivono con la logica dei predicati</b>.</p>
 
   <!-- ===================== 5.2 ===================== -->
   </section>
   <section class="sez">
   <h2 id="p2"><span class="num">5.2</span>Il linguaggio dei predicati</h2>
-  <p>Per parlare di oggetti servono alcuni elementi nuovi:</p>
-  <ul>
-    <li>il <b>dominio</b>: <b>l’insieme degli oggetti di cui si parla</b> (gli studenti della classe, le città d’Italia, i numeri naturali);</li>
-    <li>le <b>costanti</b>: <b>nomi che indicano un oggetto preciso</b> del dominio (anna, roma, 7). Si scrivono con la minuscola;</li>
-    <li>le <b>variabili</b>: lettere come x, y, z, che <b>stanno al posto di un oggetto qualsiasi</b> del dominio, come la x in algebra;</li>
-    <li>i <b>predicati</b>: <b>esprimono una proprietà di un oggetto o una relazione tra più oggetti</b>, e con i loro argomenti formano una frase vera o falsa. Si scrivono con la maiuscola: Abbonato(anna), Genitore(anna, marco).</li>
-  </ul>
-  <p>Una frase come Genitore(anna, marco), un predicato con i suoi argomenti, si chiama <b>formula atomica</b>: è il «mattone» della logica dei predicati, come la proposizione atomica lo era della logica proposizionale.</p>
+  <p>Per parlare di oggetti servono simboli nuovi, accanto ai connettivi che già conosciamo.</p>
+  <h3 class="con-ic"><i data-ic="shapes" class="ic-20"></i>Dominio, costanti, variabili, predicati</h3>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · I simboli della logica dei predicati</h3>
+    <p>Nella logica dei predicati:</p>
+    <ul>
+      <li>il <b>dominio</b> è l’<b>insieme non vuoto</b> degli oggetti di cui parlano le formule;</li>
+      <li>una <b>costante</b> è un simbolo che indica <b>un oggetto determinato</b> del dominio;</li>
+      <li>una <b>variabile</b> è un simbolo che può indicare <b>un oggetto qualsiasi</b> del dominio;</li>
+      <li>un <b>predicato</b> è un simbolo che, applicato a un numero fissato di argomenti, forma una frase vera o falsa: con un argomento esprime una <b>proprietà</b>, con più argomenti una <b>relazione</b>.</li>
+    </ul>
+    <div class="parafrasi"><span>In altre parole</span><p>Il dominio può essere l’insieme degli studenti della classe, delle città d’Italia o dei numeri naturali. Le costanti sono i nomi (anna, roma, 7) e si scrivono con la minuscola; le variabili (x, y, z) stanno al posto di un oggetto qualsiasi, come la x in algebra; i predicati si scrivono con la maiuscola: Abbonato(anna), Genitore(anna, marco).</p></div></div>
+  <h3 class="con-ic"><i data-ic="atom" class="ic-20"></i>La formula atomica</h3>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Formula atomica e arità</h3>
+    <p>Una <b>formula atomica</b> è un <b>predicato</b> seguito, tra parentesi, da <b>tanti argomenti quanti ne richiede</b>. Il numero di argomenti di un predicato è la sua <b>arità</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Genitore(anna, marco) è una formula atomica. È il «mattone» della logica dei predicati, come la proposizione atomica lo era della logica proposizionale. Genitore ha arità 2, come i connettivi binari del capitolo 2.</p></div></div>
   <figure>
     <div class="tela schema" id="s-anatomia"><p class="passi-titolo">Anatomia di una formula atomica</p>
       <svg viewBox="0 0 720 250" role="img" aria-label="La formula atomica Genitore(anna, marco): Genitore è il predicato, anna e marco sono gli argomenti 1 e 2, l’arità è 2. Si legge: Anna è genitore di Marco."></svg>
     </div>
   </figure>
-  <p>Il numero di argomenti di un predicato si chiama <b>arità</b>, come per i connettivi:</p>
   <div class="tab"><table>
     <thead><tr><th>Arità</th><th>Esempio</th><th>Che cosa dice</th></tr></thead>
     <tbody>
@@ -63,7 +68,7 @@
       <tr><td>3 (relazione)</td><td>Tra(firenze, bologna, roma)</td><td>Firenze sta tra Bologna e Roma</td></tr>
     </tbody></table></div>
   <p><b>L’ordine degli argomenti conta</b>: Genitore(anna, marco) e Genitore(marco, anna) dicono cose diverse. Chi scrive una base di conoscenza deve decidere un ordine e usarlo sempre.</p>
-  <p>Le convenzioni di scrittura (maiuscole per i predicati, minuscole per le costanti) sono quelle dei libri di logica; in DLV, nel capitolo 10, saranno un po’ diverse.</p>
+  <p>Le convenzioni di scrittura (maiuscole per i predicati, minuscole per le costanti) sono quelle dei libri di logica; in DLV, nel capitolo 9, saranno un po’ diverse.</p>
   <p class="domanda">Segue(luca, giulia): vuol dire anche che Giulia segue Luca?</p>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«Genitore(anna, marco) e Genitore(marco, anna) sono la stessa cosa.»</p>
@@ -75,13 +80,22 @@
   </section>
   <section class="sez">
   <h2 id="p3"><span class="num">5.3</span>Le proprietà delle relazioni</h2>
-  <p>Alcune relazioni hanno proprietà che permettono di <b>ricavare fatti nuovi senza scriverli</b>. Una relazione R è:</p>
-  <ul>
-    <li><b>riflessiva</b> se <b>ogni oggetto è in relazione con sé stesso</b>: «è nella stessa classe di» (ognuno è nella stessa classe di sé stesso);</li>
-    <li><b>simmetrica</b> se <b>quando vale R(x, y) vale anche R(y, x)</b>: «è nella stessa classe di» (se Anna è nella stessa classe di Bea, Bea è nella stessa classe di Anna). «Segue su Instagram» invece non è simmetrica;</li>
-    <li><b>transitiva</b> se <b>da R(x, y) e R(y, z) segue R(x, z)</b>: «è più alto di» (se Anna è più alta di Bea e Bea di Carla, Anna è più alta di Carla). L’amicizia invece non è transitiva.</li>
-  </ul>
-  <p>Se un sistema sa che una relazione è transitiva, da pochi fatti ne ricava molti altri. È così che nel capitolo 10, in DLV, una sola regola ricaverà tutti gli <b>antenati</b> di una persona dai soli fatti «genitore».</p>
+  <p>Alcune relazioni hanno proprietà che permettono di <b>ricavare fatti nuovi senza scriverli</b>.</p>
+  <h3 class="con-ic"><i data-ic="repeat" class="ic-20"></i>Riflessiva, simmetrica, transitiva</h3>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Relazione riflessiva, simmetrica, transitiva</h3>
+    <p>Una relazione R tra gli oggetti di un dominio è:</p>
+    <ul>
+      <li><b>riflessiva</b> se <b>R(x, x)</b> vale per ogni oggetto x del dominio;</li>
+      <li><b>simmetrica</b> se, per ogni x e y, <b>da R(x, y) segue R(y, x)</b>;</li>
+      <li><b>transitiva</b> se, per ogni x, y e z, <b>da R(x, y) e R(y, z) segue R(x, z)</b>.</li>
+    </ul>
+    <div class="parafrasi"><span>In altre parole</span><p>Riflessiva vuol dire che ogni oggetto è in relazione con sé stesso; simmetrica, che la relazione vale nei due versi; transitiva, che si può «saltare» un passaggio.</p></div></div>
+  <div class="ese"><b>Esempio · Tre relazioni</b><ul>
+      <li>«È nella stessa classe di» è riflessiva (ognuno è nella stessa classe di sé stesso), simmetrica (se Anna è nella stessa classe di Bea, Bea è nella stessa classe di Anna) e transitiva.</li>
+      <li>«Segue su Instagram» non è simmetrica: Luca può seguire Giulia senza che Giulia segua lui.</li>
+      <li>«È più alto di» è transitiva (se Anna è più alta di Bea e Bea di Carla, Anna è più alta di Carla), ma non è né riflessiva né simmetrica.</li>
+    </ul></div>
+  <p>Se un sistema sa che una relazione è transitiva, da pochi fatti ne ricava molti altri. È così che nel capitolo 9, in DLV, una sola regola ricaverà tutta la <b>catena alimentare</b> di uno zoo dai soli fatti «chi mangia chi».</p>
   <figure>
     <div class="tela" data-widget="relazioni"></div>
   </figure>
@@ -91,8 +105,17 @@
   </section>
   <section class="sez">
   <h2 id="p4"><span class="num">5.4</span>Formule aperte e insiemi di verità</h2>
-  <p>«x è maggiore di 3», o Abbonato(x), non è una proposizione: finché non sappiamo chi è x, non è né vera né falsa. Una formula con una variabile libera si chiama <b>formula aperta</b>: <b>diventa una proposizione quando al posto della variabile si mette un oggetto del dominio</b>. «7 è maggiore di 3» è vera, «2 è maggiore di 3» è falsa.</p>
-  <p>Gli oggetti del dominio che rendono vera una formula aperta formano il suo <b>insieme di verità</b>. Se il dominio sono i numeri da 1 a 10, l’insieme di verità di «x è maggiore di 3» è {4, 5, 6, 7, 8, 9, 10}.</p>
+  <p>«x è maggiore di 3», o Abbonato(x), non è una proposizione: finché non sappiamo chi è x, non è né vera né falsa.</p>
+  <h3 class="con-ic"><i data-ic="square-dashed" class="ic-20"></i>La formula aperta</h3>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Formula aperta</h3>
+    <p>Una <b>formula aperta</b> è una formula in cui compare almeno una <b>variabile non legata</b> da «per ogni» o da «esiste» (una variabile <i>libera</i>, come diremo nel capitolo 6). <b>Non è una proposizione</b>, ma <b>lo diventa</b> quando al posto di ogni variabile si mette un oggetto del dominio.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>«x è maggiore di 3» è come una frase con un buco. Riempito il buco, si può dire se è vera: «7 è maggiore di 3» è vera, «2 è maggiore di 3» è falsa.</p></div></div>
+  <div class="forma"><span>x è maggiore di 3<small>formula aperta</small></span><span class="fr"><i>⟶</i>x = 7</span><span class="out">7 è maggiore di 3<small>proposizione: vera</small></span></div>
+  <h3 class="con-ic"><i data-ic="circle-dot" class="ic-20"></i>L’insieme di verità</h3>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Insieme di verità</h3>
+    <p>L’<b>insieme di verità</b> di una formula aperta P(x) è il <b>sottoinsieme del dominio</b> formato dagli oggetti che, messi al posto di x, <b>rendono vera</b> la formula.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Se il dominio sono i numeri da 1 a 10, l’insieme di verità di «x è maggiore di 3» è {4, 5, 6, 7, 8, 9, 10}.</p></div></div>
+  <h3 class="con-ic"><i data-ic="blend" class="ic-20"></i>I connettivi come operazioni tra insiemi</h3>
   <p>Grazie agli insiemi di verità, <b>i connettivi diventano operazioni tra insiemi</b>, e si possono vedere con i diagrammi di Venn:</p>
   <div class="tab"><table>
     <thead><tr><th>Connettivo</th><th>Operazione tra insiemi</th><th>Nel diagramma</th></tr></thead>
@@ -126,8 +149,13 @@
   </section>
   <section class="sez">
   <h2 id="p5"><span class="num">5.5</span>Interpretazioni e mondi</h2>
-  <p>Il valore di verità di una formula <b>dipende dal mondo di cui si parla</b>: dal dominio e dal significato che diamo a costanti e predicati. Questa scelta si chiama <b>interpretazione</b>. <b>La stessa formula può essere vera in un mondo e falsa in un altro</b>: InCasa(marco) è vera stasera e falsa domattina.</p>
+  <p>Il valore di verità di una formula <b>dipende dal mondo di cui si parla</b>: dal dominio e dal significato che diamo a costanti e predicati.</p>
+  <h3 class="con-ic"><i data-ic="globe" class="ic-20"></i>L’interpretazione</h3>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Interpretazione</h3>
+    <p>Un’<b>interpretazione</b> è la scelta di un <b>dominio</b> e di un <b>significato</b> per i simboli: a ogni costante si assegna un <b>oggetto</b> del dominio, a ogni predicato la <b>proprietà</b> o la <b>relazione</b> che esprime.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>È decidere di quale mondo si parla. <b>La stessa formula può essere vera in un’interpretazione e falsa in un’altra</b>: InCasa(marco) è vera stasera e falsa domattina. Nella logica proposizionale un’interpretazione era più semplice: una riga della tavola di verità, cioè un valore di verità per ogni variabile.</p></div></div>
   <p>Una base di conoscenza è proprio la <b>descrizione di un mondo</b>: un elenco di formule vere in quel mondo. Il sistema ragiona su quella descrizione, non sul mondo reale: se la descrizione è sbagliata o incompleta, anche le conclusioni lo saranno.</p>
+  <h3 class="con-ic"><i data-ic="box" class="ic-20"></i>Il mondo dei blocchi</h3>
   <p>Per allenarsi a leggere le formule in un mondo si usa spesso il <b>mondo dei blocchi</b>: un piccolo mondo di forme geometriche disposte su una scacchiera, su cui si scrivono formule come Cubo(a) o ASinistraDi(a, b). È il mondo di un programma didattico molto usato per insegnare la logica, <i>Tarski’s World</i>, e lo ritroveremo nel capitolo 8 con SHRDLU, uno dei primi programmi di IA.</p>
   <figure class="foto-grande"><a class="fonte" href="https://www.gradegrinder.net/Support/documentation.html" target="_blank" rel="noopener"><img src="https://www.gradegrinder.net/images/static-page-img/Tarskis-main-win7.png" alt="Tarski's World" referrerpolicy="no-referrer"></a><figcaption>A sinistra il mondo dei blocchi sulla scacchiera, a destra l’elenco delle formule; il programma dice se ciascuna è vera o falsa in quel mondo.</figcaption></figure>
   <figure>
@@ -135,10 +163,10 @@
   </figure>
   <div class="box nota"><h3><i data-ic="lightbulb" class="ic-20"></i> Ricorda</h3>
     <ul>
-      <li>La logica proposizionale tratta le frasi come blocchi chiusi: non vede <b>oggetti</b>, <b>proprietà</b>, <b>relazioni</b> né le parole «tutti» e «qualcuno». La logica dei predicati sì, ed è il linguaggio delle basi di conoscenza.</li>
-      <li>Si fissa un <b>dominio</b>; le <b>costanti</b> nominano oggetti, le <b>variabili</b> stanno per oggetti qualsiasi, i <b>predicati</b> esprimono proprietà o relazioni. L’<b>arità</b> è il numero di argomenti, e il loro <b>ordine conta</b>.</li>
+      <li>La logica proposizionale tratta le frasi come blocchi chiusi: non vede <b>oggetti</b>, <b>proprietà</b>, <b>relazioni</b> né le parole «tutti» e «qualcuno». La <b>logica dei predicati</b> (o del primo ordine) analizza l’interno delle proposizioni, ed è il linguaggio delle basi di conoscenza.</li>
+      <li>Il <b>dominio</b> è l’insieme degli oggetti di cui si parla; le <b>costanti</b> indicano oggetti precisi, le <b>variabili</b> oggetti qualsiasi, i <b>predicati</b> esprimono proprietà o relazioni. Una <b>formula atomica</b> è un predicato con i suoi argomenti; l’<b>arità</b> è il numero di argomenti, e il loro <b>ordine conta</b>.</li>
       <li>Una relazione può essere <b>riflessiva</b>, <b>simmetrica</b> o <b>transitiva</b>; conoscere queste proprietà permette di ricavare fatti nuovi.</li>
-      <li>Una <b>formula aperta</b> diventa una proposizione quando la variabile prende un valore; i valori che la rendono vera formano il suo <b>insieme di verità</b>. AND, OR, NOT e XOR diventano intersezione, unione, complementare e differenza simmetrica.</li>
+      <li>Una <b>formula aperta</b> diventa una proposizione quando le variabili prendono un valore; gli oggetti che la rendono vera formano il suo <b>insieme di verità</b>. AND, OR, NOT e XOR diventano intersezione, unione, complementare e differenza simmetrica.</li>
       <li>Il valore di una formula dipende dall’<b>interpretazione</b>, cioè dal mondo di cui si parla; una base di conoscenza è la descrizione di un mondo.</li>
     </ul></div>
   </section>

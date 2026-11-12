@@ -2,7 +2,7 @@
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rendi import *
-from capitolo_02 import ANIM, SCHEMI, FOTO, CORREZIONI, JS
+from capitolo_02 import ANIM, SCHEMI, FOTO, CORREZIONI, JS, RESA, SENZA_RESA
 configura(modulo='Sviluppo Web - Front end')
 
 TITOLO = 'HTML: base'
@@ -17,4 +17,4 @@ RICORDA = [
 
 if __name__ == '__main__':
     OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(QUI, '..')
-    capitolo(3, dict(DA=2, SEZ=SEZ, TITOLO=TITOLO, JS=JS, ANIM=ANIM, SCHEMI=SCHEMI, FOTO=FOTO, RICORDA=RICORDA, CORREZIONI=CORREZIONI), OUT)
+    capitolo(3, dict(DA=2, SEZ=SEZ, TITOLO=TITOLO, JS=JS, ANIM=ANIM, SCHEMI=SCHEMI, FOTO=FOTO, RICORDA=RICORDA, CORREZIONI=CORREZIONI, RESA=RESA, SENZA_RESA=SENZA_RESA), OUT)
