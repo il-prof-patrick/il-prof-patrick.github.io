@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>1. I linguaggi di programmazione · Linguaggi e paradigmi</title>
+<link rel="stylesheet" href="assets/sito.css">
+</head>
+<body data-capitolo="1">
+<div class="corpo">
+<nav class="menu" id="menu" aria-label="Capitoli del modulo"></nav>
+<main class="lezione" lang="it">
+  <div class="meta"><span><i data-ic="layers" class="ic-16"></i> Linguaggi e paradigmi · Capitolo 01</span></div>
+  <h1>I linguaggi di programmazione</h1>
+
+  <div class="contenuto">
+
+  <!-- ===================== 1.1 ===================== -->
+  <section class="sez">
+  <h2 id="p1"><span class="num">1.1</span>Di che cosa parliamo</h2>
+  <p>In Prima abbiamo visto che, per risolvere un problema, si scrive un <b>algoritmo</b> e che un <b>programma</b> è un algoritmo scritto in un linguaggio che il computer può eseguire. Resta una domanda: quale linguaggio?</p>
+  <p>Il problema è questo. <b>La macchina sa eseguire solo istruzioni elementari</b>: sommare due numeri, spostare un dato da un punto della memoria a un altro, confrontare due valori. <b>Noi ragioniamo per problemi</b>: «ordina questa lista», «trova il percorso più breve». Tra i due livelli servono dei traduttori, e i linguaggi di programmazione stanno proprio in mezzo.</p>
+  <div class="forma"><span>Problema<small>ordina questa lista</small></span><span class="fr"><i>⟶</i>si descrive</span><span>Algoritmo<small>i passi da fare</small></span><span class="fr"><i>⟶</i>si scrive</span><span>Programma<small>in un linguaggio</small></span><span class="fr"><i>⟶</i>si traduce</span><span class="out">Istruzioni macchina<small>sommare, spostare, confrontare</small></span></div>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Linguaggio di programmazione</h3>
+    <p>Un <b>linguaggio di programmazione</b> è <b>un linguaggio formale, con sintassi e semantica stabilite in modo esplicito, i cui enunciati descrivono un algoritmo in una forma che un computer può eseguire, direttamente o dopo una traduzione</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>È il modo preciso in cui scriviamo ciò che il computer deve fare, abbastanza vicino al nostro modo di ragionare da poterlo leggere e abbastanza rigoroso da poter essere eseguito.</p></div></div>
+  <p>Esistono centinaia di linguaggi perché <b>nessuno è il migliore per ogni lavoro</b>. Ognuno nasce per uno scopo (gestire dati, costruire pagine web, controllare un microcontrollore, fare calcolo scientifico) e sceglie che cosa nascondere al programmatore e che cosa lasciargli controllare. Un programmatore non cerca «il linguaggio più bello» ma <b>quello adatto al problema</b>: per riuscirci deve sapere in che cosa i linguaggi si differenziano.</p>
+  <p>C’è anche una ragione pratica per studiarlo: <b>chi capisce come sono fatti i linguaggi impara il successivo molto più in fretta</b>. Un esempio. Uno <i>script</i> Python funziona su Windows, Mac e Linux purché sul computer ci sia l’<b>interprete</b> Python, mentre un programma eseguibile per Windows non parte su un Mac. Perché? Lo scopriremo nel 1.4. Le differenze tra linguaggi non sono dettagli da specialisti: decidono dove un programma gira, quanto è veloce e che errori si possono fare.</p>
+  <p>Il modulo ha tre tappe:</p>
+  <ul>
+    <li><b>capitolo 1</b>: come si classificano i linguaggi, per livello, per modo di esecuzione, per tipi e per scopo;</li>
+    <li><b>capitolo 2</b>: come funziona Python, il linguaggio che useremo;</li>
+    <li><b>capitolo 3</b>: i <b>paradigmi</b>, cioè i diversi modi di pensare e organizzare un programma.</li>
+  </ul>
+  <p>Cominciamo dal gradino più basso, il linguaggio che la macchina capisce davvero.</p>
+
+  <!-- ===================== 1.2 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p2"><span class="num">1.2</span>Linguaggio macchina e assembly</h2>
+  <p>Ogni <b>CPU</b> (<i>Central Processing Unit</i>, il processore) è costruita per eseguire un insieme preciso di istruzioni, chiamato <b>ISA</b> (<i>Instruction Set Architecture</i>, «architettura del set di istruzioni»).</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Linguaggio macchina</h3>
+    <p>Il <b>linguaggio macchina</b> è <b>il linguaggio formato dalle istruzioni dell’ISA di una CPU, codificate in sequenze di bit, che quella CPU esegue direttamente</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>È l’unico linguaggio che il processore capisce senza traduzioni, ed è fatto solo di 0 e 1.</p></div></div>
+  <p>Lo abbiamo incontrato in Prima, parlando dell’architettura di von Neumann: la CPU ripete il ciclo <i>fetch–execute</i>, cioè preleva un’istruzione dalla memoria e la esegue. Qui ci interessa un fatto: <b>CPU diverse hanno linguaggi macchina diversi</b>. Quello dei PC (famiglia <i>x86</i>) non è quello dei telefoni (famiglia <i>ARM</i>).</p>
+  <p>Scrivere direttamente in binario è però impraticabile. Per questo si usa l’<b>assembly</b>.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Assembly</h3>
+    <p>L’<b>assembly</b> è <b>un linguaggio che rappresenta ogni istruzione macchina con un nome leggibile, il <i>mnemonico</i>, e i suoi dati con nomi di registri o di valori</b>. Un programma chiamato <b>assemblatore</b> lo traduce in linguaggio macchina.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>È il linguaggio macchina scritto con parole al posto dei bit, una riga per ogni istruzione.</p></div></div>
+  <p>Un’istruzione è formata da un <b>codice operativo</b> (<i>opcode</i>, che cosa fare) e dagli <b>operandi</b> (su che cosa farlo).</p>
+  <figure>
+    <div class="tela schema" id="s-tre-forme"><p class="passi-titolo">La stessa somma in tre forme</p>
+<div class="fuori-file">  <div class="tab"><table>
+    <thead><tr><th>Forma</th><th>Come si scrive</th><th>Che cosa dice</th></tr></thead>
+    <tbody>
+      <tr><td><b>Python</b> (alto livello)</td><td><code>z = x + y</code></td><td>somma x e y e metti il risultato in z</td></tr>
+      <tr><td><b>Assembly</b> RISC-V</td><td><code>add x5, x6, x7</code></td><td>somma i registri x6 e x7 e metti il risultato nel registro x5</td></tr>
+      <tr><td><b>Linguaggio macchina</b> RISC-V (32 bit)</td><td><code>0000000 00111 00110 000 00101 0110011</code></td><td>i campi, da sinistra: <i>funct7</i>, <i>rs2</i> (x7), <i>rs1</i> (x6), <i>funct3</i>, <i>rd</i> (x5), <i>opcode</i></td></tr>
+      <tr><td><b>x86</b> (un’altra CPU)</td><td><code>add eax, ebx</code> → <code>01 D8</code></td><td>la stessa operazione, con un’altra codifica</td></tr>
+    </tbody></table></div>
+</div>
+    </div>
+  </figure>
+  <p>La stessa somma, vista dall’alto verso il basso, perde le parole e acquista i dettagli: in Python basta dire <i>che cosa</i> si vuole, in assembly si dice <i>quali registri</i> usare, in linguaggio macchina resta solo la codifica in bit. E su un’altra CPU, la stessa operazione ha un’altra codifica.</p>
+  <figure>
+    <div class="tela schema" id="s-campi"><p class="passi-titolo">Dentro l’istruzione di 32 bit</p>
+      <svg viewBox="0 0 720 240" role="img" aria-label="L’istruzione add x5, x6, x7 in linguaggio macchina RISC-V: 32 bit divisi in sei campi. Da sinistra: funct7 0000000, rs2 00111 (il registro x7), rs1 00110 (il registro x6), funct3 000, rd 00101 (il registro x5) e opcode 0110011."><text class="t-mono" x="360" y="30" text-anchor="middle">add x5, x6, x7</text><text class="t-m" x="360" y="52" text-anchor="middle">somma i registri x6 e x7 e metti il risultato in x5</text><text class="t-eti" x="94" y="72" text-anchor="middle">funct7</text><rect class="nodo" x="20" y="82" width="149" height="48"/><text class="t-mono" x="94" y="112" text-anchor="middle">0000000</text><text class="t-m" x="94" y="154" text-anchor="middle">variante</text><text class="t-eti" x="222" y="72" text-anchor="middle">rs2</text><rect class="nodo evid" x="169" y="82" width="106" height="48"/><text class="t-mono" x="222" y="112" text-anchor="middle">00111</text><text class="t" x="222" y="154" text-anchor="middle">x7</text><text class="t-m" x="222" y="172" text-anchor="middle">2° addendo</text><text class="t-eti" x="328" y="72" text-anchor="middle">rs1</text><rect class="nodo evid" x="275" y="82" width="106" height="48"/><text class="t-mono" x="328" y="112" text-anchor="middle">00110</text><text class="t" x="328" y="154" text-anchor="middle">x6</text><text class="t-m" x="328" y="172" text-anchor="middle">1° addendo</text><text class="t-eti" x="413" y="72" text-anchor="middle">funct3</text><rect class="nodo" x="381" y="82" width="64" height="48"/><text class="t-mono" x="413" y="112" text-anchor="middle">000</text><text class="t-m" x="413" y="154" text-anchor="middle">variante</text><text class="t-eti" x="498" y="72" text-anchor="middle">rd</text><rect class="nodo evid" x="445" y="82" width="106" height="48"/><text class="t-mono" x="498" y="112" text-anchor="middle">00101</text><text class="t" x="498" y="154" text-anchor="middle">x5</text><text class="t-m" x="498" y="172" text-anchor="middle">risultato</text><text class="t-eti" x="626" y="72" text-anchor="middle">opcode</text><rect class="nodo" x="551" y="82" width="149" height="48"/><text class="t-mono" x="626" y="112" text-anchor="middle">0110011</text><text class="t-m" x="626" y="154" text-anchor="middle">istruzione</text><text class="t-m" x="626" y="172" text-anchor="middle">tra registri</text><path class="lin" d="M20 196 V204 H700 V196"/><text class="t-eti" x="360" y="226" text-anchor="middle">32 BIT</text></svg>
+    </div>
+  </figure>
+  <p class="domanda">Un programma in linguaggio macchina scritto per un PC può girare anche sul telefono?</p>
+  <p>Il linguaggio macchina e l’assembly sono vicinissimi alla macchina. Quasi tutti gli altri linguaggi cercano invece di avvicinarsi alle persone: si classificano dal <b>livello</b>.</p>
+
+  <!-- ===================== 1.3 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p3"><span class="num">1.3</span>Classificazione per livello</h2>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Livello di un linguaggio</h3>
+    <p>Il <b>livello</b> di un linguaggio di programmazione è <b>il grado di astrazione rispetto all’hardware, cioè quanto il linguaggio nasconde i dettagli della macchina (registri, indirizzi di memoria, istruzioni della CPU)</b>. Un linguaggio di <b>alto livello</b> è vicino al modo di ragionare delle persone; uno di <b>basso livello</b> è vicino alla macchina e dà più controllo sull’hardware.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Alto livello vuol dire scrivere <i>che cosa</i> si vuole ottenere, basso livello vuol dire scrivere <i>come</i> lo fa la macchina.</p></div></div>
+  <p>I livelli, dal più basso al più alto, si chiamano anche <b>generazioni</b> (<i>1GL</i>, <i>2GL</i>…). Il <b>linguaggio macchina</b> è di prima generazione e l’<b>assembly</b> di seconda. I linguaggi <b>di alto livello</b> come C, Java e Python sono di terza generazione. I linguaggi <b>di altissimo livello</b>, come SQL, sono di quarta: si descrive il risultato voluto e non i passi per ottenerlo. Alla quinta stanno i linguaggi che si basano su vincoli e logica. Il <b>C</b> è un caso particolare: ha costrutti di alto livello ma permette di accedere direttamente alla memoria, per questo lo si dice <b>di livello medio</b>.</p>
+  <figure>
+    <div class="tela schema" id="s-scala"><p class="passi-titolo">La scala dei livelli</p>
+      <svg viewBox="0 0 720 330" role="img" aria-label="Scala dei livelli, dal più alto al più basso: altissimo (SQL), alto (Python, Java), medio (C), basso (assembly), linguaggio macchina. Una freccia indica che salendo ci si avvicina alle persone e scendendo alla macchina."><rect class="nodo" x="20" y="14" width="440" height="50" rx="4"/><text class="t" x="38" y="36" font-weight="700" text-anchor="start">altissimo</text><text class="t-s" x="38" y="53" text-anchor="start">4GL</text><text class="t" x="220" y="45" text-anchor="start">SQL</text><rect class="nodo evid" x="20" y="76" width="440" height="50" rx="4"/><text class="t" x="38" y="98" font-weight="700" text-anchor="start">alto</text><text class="t-s" x="38" y="115" text-anchor="start">3GL</text><text class="t" x="220" y="107" text-anchor="start">Python, Java</text><rect class="nodo" x="20" y="138" width="440" height="50" rx="4"/><text class="t" x="38" y="160" font-weight="700" text-anchor="start">medio</text><text class="t-s" x="38" y="177" text-anchor="start"></text><text class="t" x="220" y="169" text-anchor="start">C</text><rect class="nodo" x="20" y="200" width="440" height="50" rx="4"/><text class="t" x="38" y="222" font-weight="700" text-anchor="start">basso</text><text class="t-s" x="38" y="239" text-anchor="start">2GL</text><text class="t" x="220" y="231" text-anchor="start">assembly</text><rect class="nodo" x="20" y="262" width="440" height="50" rx="4"/><text class="t" x="38" y="284" font-weight="700" text-anchor="start">macchina</text><text class="t-s" x="38" y="301" text-anchor="start">1GL</text><text class="t" x="220" y="293" text-anchor="start">linguaggio macchina: solo 0 e 1</text><path class="lin" d="M690 14 V316"/><polygon points="690,6 683,20 697,20" fill="var(--ink-muted)"/><polygon points="690,324 683,310 697,310" fill="var(--ink-muted)"/><text class="t-m" x="672" y="34" text-anchor="end">più vicino</text><text class="t-m" x="672" y="52" text-anchor="end">alle persone</text><text class="t-m" x="672" y="292" text-anchor="end">più vicino</text><text class="t-m" x="672" y="310" text-anchor="end">alla macchina</text></svg>
+    </div>
+  </figure>
+  <p>Salire di livello ha un prezzo e un vantaggio, che si leggono nella tabella.</p>
+  <div class="tab"><table>
+    <thead><tr><th></th><th>Basso livello (assembly, C)</th><th>Alto livello (Python, Java)</th></tr></thead>
+    <tbody>
+      <tr><td><b>Astrazione</b></td><td>poca: si gestiscono registri, memoria, indirizzi</td><td>molta: la macchina è nascosta</td></tr>
+      <tr><td><b>Portabilità</b></td><td>scarsa: legato alla CPU (assembly) o da ricompilare (C)</td><td>buona: lo stesso programma su macchine diverse</td></tr>
+      <tr><td><b>Leggibilità</b></td><td>bassa</td><td>alta</td></tr>
+      <tr><td><b>Controllo dell’hardware</b></td><td>massimo</td><td>limitato</td></tr>
+      <tr><td><b>Quanto codice serve</b></td><td>molto</td><td>poco</td></tr>
+    </tbody></table></div>
+  <p>Allora perché non si scrive tutto in assembly? Perché per la maggior parte dei programmi <b>il tempo del programmatore costa più del tempo della macchina</b>: si rinuncia a un po’ di controllo per scrivere meno codice, con meno errori e leggibile da altri.</p>
+  <p>Un linguaggio di alto livello deve però essere <b>tradotto</b>, perché la CPU capisce solo il linguaggio macchina: e ci sono due strategie per farlo.</p>
+
+  <!-- ===================== 1.4 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p4"><span class="num">1.4</span>Compilatore e interprete</h2>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Compilatore e interprete</h3>
+    <p>Un <b>compilatore</b> è <b>un programma che traduce l’intero codice sorgente in un file eseguibile, prima dell’esecuzione</b>. Un <b>interprete</b> è <b>un programma che legge il codice sorgente ed esegue le istruzioni una alla volta, traducendole mentre le esegue</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Il compilatore traduce tutto una volta sola e consegna un programma che gira da solo; l’interprete non produce nessun file eseguibile ed è lui stesso a far girare il programma, ogni volta.</p></div></div>
+  <p>Il testo scritto dal programmatore si chiama <b>codice sorgente</b>; il risultato della traduzione, <b>codice oggetto</b> o <b>eseguibile</b>. Il primo traduttore della storia è l’assemblatore del 1.2, che traduce da assembly a linguaggio macchina.</p>
+  <figure>
+    <div class="tela passi-anim" id="f-compila" data-titolo="Lo stesso programma, compilato e interpretato" data-inizio="Lo stesso programma, eseguito in due modi. Nella riga 4 c’è un errore: la variabile b non esiste.">
+      <svg viewBox="0 0 720 350" role="img" aria-label="Lo stesso programma di cinque righe, con un errore alla riga 4, passato a un compilatore e a un interprete. Il compilatore legge tutto, trova l’errore e non produce nessun eseguibile. L’interprete esegue le righe 1, 2 e 3 e si ferma alla riga 4. Dopo la correzione i due danno lo stesso risultato, ma l’eseguibile del compilatore gira anche senza compilatore, mentre l’interprete serve a ogni esecuzione."></svg>
+      <ol class="passi-testo">
+        <li>Il compilatore legge tutto il programma prima di far partire qualsiasi cosa.</li>
+        <li>Trova l’errore: l’eseguibile non viene creato e il programma non parte nemmeno.</li>
+        <li>L’interprete esegue subito la prima riga.</li>
+        <li>Esegue le righe 2 e 3 una dopo l’altra.</li>
+        <li>Solo alla riga 4 scopre l’errore: le righe 1–3 erano già state eseguite, la riga 5 non parte.</li>
+        <li>Corretto, il risultato è lo stesso. Ma il file eseguibile del compilatore funziona anche senza compilatore; l’interprete deve essere presente a ogni esecuzione.</li>
+      </ol>
+    </div>
+  </figure>
+  <p>Le due strategie hanno vantaggi opposti.</p>
+  <div class="tab"><table>
+    <thead><tr><th></th><th>Compilatore</th><th>Interprete</th></tr></thead>
+    <tbody>
+      <tr><td><b>Velocità di esecuzione</b></td><td>alta: il programma è già in linguaggio macchina</td><td>più bassa: si traduce mentre si esegue</td></tr>
+      <tr><td><b>Errori</b></td><td>molti si trovano <b>prima</b> dell’esecuzione</td><td>si scoprono <b>quando</b> l’istruzione viene eseguita</td></tr>
+      <tr><td><b>Portabilità</b></td><td>l’eseguibile è legato a una CPU e a un sistema operativo; si ricompila il sorgente</td><td>lo stesso sorgente gira ovunque ci sia l’interprete</td></tr>
+      <tr><td><b>Distribuzione</b></td><td>si consegna l’eseguibile, senza sorgente né compilatore</td><td>si consegna il sorgente e serve l’interprete installato</td></tr>
+    </tbody></table></div>
+  <p>Questo risponde alla domanda aperta nel 1.1: lo script Python gira ovunque ci sia l’interprete, mentre l’eseguibile per Windows no. Esistono anche soluzioni miste: il sorgente viene tradotto in un codice intermedio, il <b>bytecode</b>, che una macchina virtuale esegue. È il caso di Java e di Python (il funzionamento di Python è nel capitolo 2).</p>
+  <figure>
+    <div class="tela schema" id="s-strade"><p class="passi-titolo">Tre strade dal sorgente alla CPU</p>
+      <svg viewBox="0 0 720 330" role="img" aria-label="Tre strade dal codice sorgente alla CPU. Compilato (C): il compilatore produce un eseguibile che gira da solo sulla CPU. Interpretato (uno script della shell): l’interprete legge ed esegue le istruzioni una alla volta. Misto (Java, Python): il compilatore produce il bytecode, che una macchina virtuale esegue sulla CPU."><text class="t-b" x="21" y="20">Compilato · C</text><rect class="nodo" x="21" y="30" width="118" height="44" rx="4"/><text class="t" x="80" y="57" text-anchor="middle">codice sorgente</text><rect class="nodo evid" x="161" y="30" width="118" height="44" rx="4"/><text class="t" x="220" y="57" text-anchor="middle">compilatore</text><rect class="nodo" x="301" y="30" width="118" height="44" rx="4"/><text class="t" x="360" y="57" text-anchor="middle">eseguibile</text><rect class="nodo" x="581" y="30" width="118" height="44" rx="4"/><text class="t" x="640" y="57" text-anchor="middle">CPU</text><path class="lin" d="M139 52 H153"/><polygon points="161,52 152,47 152,57" fill="var(--ink-muted)"/><path class="lin" d="M279 52 H293"/><polygon points="301,52 292,47 292,57" fill="var(--ink-muted)"/><path class="lin" d="M419 52 H573"/><polygon points="581,52 572,47 572,57" fill="var(--ink-muted)"/><text class="t-m" x="500" y="44" text-anchor="middle">gira da solo</text><text class="t-b" x="21" y="130">Interpretato · uno script della shell</text><rect class="nodo" x="21" y="140" width="118" height="44" rx="4"/><text class="t" x="80" y="167" text-anchor="middle">codice sorgente</text><rect class="nodo evid" x="161" y="140" width="118" height="44" rx="4"/><text class="t" x="220" y="167" text-anchor="middle">interprete</text><rect class="nodo" x="581" y="140" width="118" height="44" rx="4"/><text class="t" x="640" y="167" text-anchor="middle">CPU</text><path class="lin" d="M139 162 H153"/><polygon points="161,162 152,157 152,167" fill="var(--ink-muted)"/><path class="lin" d="M279 162 H573"/><polygon points="581,162 572,157 572,167" fill="var(--ink-muted)"/><text class="t-m" x="430" y="154" text-anchor="middle">traduce ed esegue riga per riga</text><text class="t-b" x="21" y="240">Misto · Java, Python</text><rect class="nodo" x="21" y="250" width="118" height="44" rx="4"/><text class="t" x="80" y="277" text-anchor="middle">codice sorgente</text><rect class="nodo evid" x="161" y="250" width="118" height="44" rx="4"/><text class="t" x="220" y="277" text-anchor="middle">compilatore</text><rect class="nodo" x="301" y="250" width="118" height="44" rx="4"/><text class="t" x="360" y="277" text-anchor="middle">bytecode</text><rect class="nodo evid" x="441" y="250" width="118" height="44" rx="4"/><text class="t" x="500" y="268" text-anchor="middle">macchina</text><text class="t" x="500" y="286" text-anchor="middle">virtuale</text><rect class="nodo" x="581" y="250" width="118" height="44" rx="4"/><text class="t" x="640" y="277" text-anchor="middle">CPU</text><path class="lin" d="M139 272 H153"/><polygon points="161,272 152,267 152,277" fill="var(--ink-muted)"/><path class="lin" d="M279 272 H293"/><polygon points="301,272 292,267 292,277" fill="var(--ink-muted)"/><path class="lin" d="M419 272 H433"/><polygon points="441,272 432,267 432,277" fill="var(--ink-muted)"/><path class="lin" d="M559 272 H573"/><polygon points="581,272 572,267 572,277" fill="var(--ink-muted)"/></svg>
+    </div>
+  </figure>
+  <p class="domanda">Il C è un linguaggio compilato e Python è un linguaggio interpretato. È una proprietà del linguaggio?</p>
+  <p>Compilare o interpretare dice <i>come</i> si traduce. Resta da dire <i>che cosa</i> il linguaggio controlla prima di eseguire: i tipi.</p>
+
+  <!-- ===================== 1.5 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p5"><span class="num">1.5</span>Classificazione per tipizzazione</h2>
+  <p>Ogni valore in un programma ha un <b>tipo</b> (numero intero, numero decimale, testo, vero o falso) che dice quali operazioni si possono fare su di esso.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Tipizzazione</h3>
+    <p>La <b>tipizzazione</b> di un linguaggio è <b>l’insieme delle regole con cui il linguaggio assegna i tipi ai valori e controlla che le operazioni siano compatibili con essi</b>. Le regole si descrivono con due domande indipendenti: <b>quando</b> si controllano i tipi e <b>quanto severamente</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Un linguaggio può accorgersi di un errore di tipo prima di partire o solo a metà esecuzione, e può rifiutare i tipi sbagliati oppure sistemarli da sé.</p></div></div>
+  <h3 class="con-ic"><i data-ic="clock" class="ic-20"></i>Statica e dinamica</h3>
+  <p>In un linguaggio a <b>tipizzazione statica</b> i tipi sono controllati <b>prima dell’esecuzione</b> (in fase di compilazione) e ogni variabile ha un tipo dichiarato. In un linguaggio a <b>tipizzazione dinamica</b> i tipi sono controllati <b>durante l’esecuzione</b>, e a una variabile si possono assegnare di volta in volta valori di tipo diverso.</p>
+  <h3 class="con-ic"><i data-ic="shield-check" class="ic-20"></i>Forte e debole</h3>
+  <p>In un linguaggio a <b>tipizzazione forte</b> un’operazione tra tipi incompatibili è un errore. In uno a <b>tipizzazione debole</b> il linguaggio converte i tipi da sé, a volte con risultati sorprendenti.</p>
+  <figure>
+    <div class="tela schema" id="s-tipi"><p class="passi-titolo">Le due domande sui tipi</p>
+      <svg viewBox="0 0 720 330" role="img" aria-label="Quadrato con due assi: quando si controllano i tipi (statica o dinamica) e quanto severamente (forte o debole). Statica e forte: Java. Dinamica e forte: Python. Statica e debole: C. Dinamica e debole: JavaScript."><text class="t-eti" x="420" y="16" text-anchor="middle">quando si controllano i tipi</text><text class="t" x="281" y="42" font-weight="700" text-anchor="middle">statica (prima)</text><text class="t" x="559" y="42" font-weight="700" text-anchor="middle">dinamica (durante)</text><text class="t-eti" x="22" y="170" text-anchor="middle" transform="rotate(-90 22 170)">quanto severamente</text><text class="t" x="138" y="116" text-anchor="end" font-weight="700">forte</text><text class="t" x="138" y="238" text-anchor="end" font-weight="700">debole</text><rect class="nodo" x="150" y="54" width="262" height="116" rx="4"/><text class="t" x="281" y="84" font-weight="700" text-anchor="middle">Java</text><text class="t-s" x="281" y="116" text-anchor="middle">int x = "3";</text><text class="t-m" x="281" y="146" text-anchor="middle">errore: non compila</text><rect class="nodo evid" x="428" y="54" width="262" height="116" rx="4"/><text class="t" x="559" y="84" font-weight="700" text-anchor="middle">Python</text><text class="t-s" x="559" y="116" text-anchor="middle">"3" + 5</text><text class="t-m" x="559" y="146" text-anchor="middle">TypeError</text><rect class="nodo" x="150" y="176" width="262" height="116" rx="4"/><text class="t" x="281" y="206" font-weight="700" text-anchor="middle">C</text><text class="t-s" x="281" y="238" text-anchor="middle">int x = 3.7;</text><text class="t-m" x="281" y="268" text-anchor="middle">accetta e memorizza 3</text><rect class="nodo" x="428" y="176" width="262" height="116" rx="4"/><text class="t" x="559" y="206" font-weight="700" text-anchor="middle">JavaScript</text><text class="t-s" x="559" y="238" text-anchor="middle">"3" + 5</text><text class="t-m" x="559" y="268" text-anchor="middle">dà "35"</text></svg>
+    </div>
+  </figure>
+  <p class="domanda">Che cosa stampa <code>“3” + 5</code> in Python? E in JavaScript?</p>
+  <figure>
+    <div class="tela passi-anim" id="f-tipi" data-titolo="Un testo dove serve un numero" data-inizio="In tutti e tre i linguaggi si prova a usare un testo, “3”, dove serve un numero.">
+      <svg viewBox="0 0 720 330" role="img" aria-label="Un testo usato dove serve un numero in tre linguaggi. Java blocca l’errore prima dell’esecuzione. Python stampa «Inizio» e poi si ferma con un TypeError. JavaScript converte il numero in testo e stampa 35 senza errori."></svg>
+      <ol class="passi-testo">
+        <li>Java controlla i tipi prima: l’errore viene bloccato prima dell’esecuzione.</li>
+        <li>Python parte ed esegue le righe prima; si ferma solo quando arriva all’operazione impossibile. Non converte da sé: è un linguaggio forte.</li>
+        <li>JavaScript converte il numero in testo e unisce i due: nessun errore, ma probabilmente non è ciò che volevi.</li>
+      </ol>
+    </div>
+  </figure>
+  <p>Tipizzazione statica non vuol dire scrivere sempre il tipo.</p>
+  <div class="ese"><b>Esempio · Tipi senza scriverli</b><p>In Java con <code>var x = 5;</code> il compilatore <b>deduce</b> (<i>type inference</i>) che <code>x</code> è un intero. Il tipo c’è ed è fisso, ma lo ha capito il compilatore.</p></div>
+  <div class="box storia"><h3><i data-ic="history" class="ic-20"></i> Nella storia · TypeScript</h3>
+    <p>Il <i>JavaScript</i> ha tipizzazione dinamica e debole: è comodo per piccoli script e scomodo nei grandi progetti, dove gli errori di tipo emergono solo a programma avviato. Il 1° ottobre 2012 Microsoft presenta <i>TypeScript</i>, progettato da Anders Hejlsberg: JavaScript con <b>tipi facoltativi</b>, controllati prima dell’esecuzione e poi tradotti in JavaScript normale. È il segno che i tipi statici servono anche dove non erano previsti.</p></div>
+  <p>Dopo come si traduce e come si controllano i tipi, una classificazione guarda ciò che al programmatore interessa di più: a che cosa serve il linguaggio.</p>
+
+  <!-- ===================== 1.6 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p6"><span class="num">1.6</span>Classificazione per scopo</h2>
+  <p>Alcuni linguaggi <b>non sono di uso generale</b>: sono costruiti per un solo compito e questo li rende molto efficaci in quel compito e inutili fuori.</p>
+  <div class="tab"><table>
+    <thead><tr><th>Lavoro</th><th>Linguaggio</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>Descrivere la <b>struttura</b> di una pagina web</td><td>HTML</td><td><code>&lt;h1&gt;Ciao&lt;/h1&gt;</code></td></tr>
+      <tr><td>Descrivere l’<b>aspetto</b> di una pagina</td><td>CSS</td><td><code>h1 { color: teal; }</code></td></tr>
+      <tr><td><b>Interrogare</b> una base di dati</td><td>SQL</td><td><code>SELECT nome FROM studenti WHERE voto &gt; 6;</code></td></tr>
+      <tr><td><b>Automatizzare</b> operazioni del sistema operativo</td><td>linguaggio di <i>scripting</i> (shell)</td><td><code>mv *.txt archivio/</code></td></tr>
+      <tr><td>Fare <b>quasi qualsiasi cosa</b> (dati, web, automazione, intelligenza artificiale)</td><td>Python (uso generale)</td><td><code>print(sum(range(1, 11)))</code></td></tr>
+    </tbody></table></div>
+  <p>Un caso istruttivo è la <b>SQL injection</b>. Se un’applicazione incolla nel testo di una richiesta SQL ciò che l’utente ha scritto in un campo, un utente malintenzionato può scrivere, al posto del suo nome, pezzi di istruzione SQL: il testo diventa <b>codice</b>. Il problema nasce dal fatto che dati e istruzioni viaggiano nello stesso testo. È un buon esempio di come lo scopo di un linguaggio (SQL serve a comandare una base di dati) influisca sulla sicurezza. Chi vuole la versione a fumetti può guardare la vignetta n. 327 di <i>xkcd</i> (https://xkcd.com/327/).</p>
+  <figure>
+    <div class="tela schema" id="s-iniezione"><p class="passi-titolo">Quando i dati diventano codice</p>
+      <svg viewBox="0 0 720 262" role="img" aria-label="Una richiesta SQL che cerca un utente per nome. Se il campo contiene Anna, la richiesta cerca l’utente Anna. Se il campo contiene il testo scritto da un malintenzionato, apice, OR, apice 1 apice uguale apice 1, la condizione diventa sempre vera e la base di dati restituisce tutti gli utenti: il dato è diventato codice."><rect class="nodo" x="8" y="8" width="704" height="108" rx="4"/><text class="t-eti" x="24" y="34">1 · IL CAMPO CONTIENE UN NOME</text><text class="t-mono" x="24" y="66">SELECT * FROM utenti WHERE nome = '<tspan class="t-b">Anna</tspan>';</text><text class="t-m" x="24" y="98">la base di dati cerca l’utente che si chiama Anna</text><rect class="nodo guasto" x="8" y="132" width="704" height="122" rx="4"/><text class="t-eti" x="24" y="158">2 · IL CAMPO CONTIENE UN PEZZO DI ISTRUZIONE</text><text class="t-mono" x="24" y="190">SELECT * FROM utenti WHERE nome = '<tspan class="t-e">' OR '1'='1</tspan>';</text><text class="t-e" x="24" y="222">«'1'='1'» è sempre vera: la base di dati restituisce tutti gli utenti</text><text class="t-m" x="24" y="244">il dato scritto dall’utente è diventato codice</text></svg>
+    </div>
+  </figure>
+  <p><b>Come si sceglie.</b> Si parte dal <b>dominio</b> (che cosa devo costruire), poi si guardano le <b>prestazioni</b> richieste, le <b>librerie</b> già disponibili e la <b>comunità</b> che aiuta. Per un’app per iPhone si usa Swift, per una pagina web interattiva JavaScript, per l’analisi di dati Python.</p>
+  <p>Per vedere insieme livello, tipi e modo di esecuzione, mettiamo alla prova tre linguaggi sullo stesso problema.</p>
+
+  <!-- ===================== 1.7 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p7"><span class="num">1.7</span>Lo stesso programma in C, Java e Python</h2>
+  <p>Scriviamo lo stesso programma in tre linguaggi: la <b>somma dei numeri da 1 a n</b>, con n = 10, che stampa <b>55</b>.</p>
+  <figure>
+    <div class="tela schema" id="s-somma"><p class="passi-titolo">Somma da 1 a n in tre linguaggi</p>
+<div class="fuori-file"><div class="tre-codici"><div><p class="etich"><b>Python</b><span>6 righe</span></p><pre class="codice"><code><span class="k">def</span> somma(n):
+    s = <span class="a">0</span>
+    <span class="k">for</span> i <span class="k">in</span> <span class="k">range</span>(<span class="a">1</span>, n + <span class="a">1</span>):
+        s += i
+    <span class="k">return</span> s
+
+<span class="k">print</span>(somma(<span class="a">10</span>))</code></pre></div><div><p class="etich"><b>C</b><span>12 righe</span></p><pre class="codice"><code><span class="k">#include</span> &lt;stdio.h&gt;
+
+<span class="k">int</span> somma(<span class="k">int</span> n) {
+    <span class="k">int</span> s = <span class="a">0</span>;
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="a">1</span>; i &lt;= n; i++) {
+        s += i;
+    }
+    <span class="k">return</span> s;
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">printf</span>(<span class="s">"%d\n"</span>, somma(<span class="a">10</span>));
+    <span class="k">return</span> <span class="a">0</span>;
+}</code></pre></div><div><p class="etich"><b>Java</b><span>12 righe</span></p><pre class="codice"><code><span class="k">public</span> <span class="k">class</span> Somma {
+    <span class="k">static</span> <span class="k">int</span> somma(<span class="k">int</span> n) {
+        <span class="k">int</span> s = <span class="a">0</span>;
+        <span class="k">for</span> (<span class="k">int</span> i = <span class="a">1</span>; i &lt;= n; i++) {
+            s += i;
+        }
+        <span class="k">return</span> s;
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="k">String</span>[] args) {
+        <span class="k">System</span>.out.println(somma(<span class="a">10</span>));
+    }
+}</code></pre></div></div></div>
+    </div>
+  </figure>
+  <div class="tab"><table>
+    <thead><tr><th></th><th>C</th><th>Java</th><th>Python</th></tr></thead>
+    <tbody>
+      <tr><td><b>Tipi</b></td><td>dichiarati (statici, deboli)</td><td>dichiarati (statici, forti)</td><td>non dichiarati (dinamici, forti)</td></tr>
+      <tr><td><b>Blocchi</b></td><td>parentesi graffe</td><td>parentesi graffe</td><td><b>rientro</b> (indentazione)</td></tr>
+      <tr><td><b>Esecuzione</b></td><td>eseguibile nativo</td><td>bytecode e macchina virtuale (JVM)</td><td>bytecode e interprete CPython</td></tr>
+    </tbody></table></div>
+  <div class="box nota"><h3><i data-ic="lightbulb" class="ic-20"></i> Ricorda</h3>
+    <ul>
+      <li>Un <b>linguaggio di programmazione</b> è un linguaggio formale che sta tra il modo di ragionare delle persone e le istruzioni elementari della macchina; ce ne sono tanti perché ognuno è adatto a certi problemi.</li>
+      <li>Il <b>linguaggio macchina</b> è l’unico che la CPU esegue direttamente ed è <b>diverso per ogni famiglia di CPU</b>; l’<b>assembly</b> ne è la versione leggibile, con un nome per ogni istruzione.</li>
+      <li>Il <b>livello</b> misura la distanza dalla macchina: salendo si guadagna <b>astrazione e leggibilità</b>, scendendo si guadagna <b>controllo dell’hardware</b>.</li>
+      <li>Il <b>compilatore</b> traduce <b>tutto prima</b> e produce un eseguibile; l’<b>interprete</b> traduce <b>mentre esegue</b>. Compilato o interpretato dipende dall’<b>implementazione</b>, non dal linguaggio.</li>
+      <li>La <b>tipizzazione</b> si descrive con due domande: <b>quando</b> si controllano i tipi (statica o dinamica) e <b>quanto severamente</b> (forte o debole). <b>Python è dinamico e forte.</b></li>
+      <li>Molti linguaggi sono <b>specializzati</b>: si sceglie in base al lavoro da fare, alle prestazioni, alle librerie e alla comunità; Python è <b>di uso generale</b>.</li>
+      <li>Lo <b>stesso algoritmo</b> si scrive in linguaggi diversi: cambiano quantità di codice, tipi e modo di esecuzione, non la logica.</li>
+    </ul></div>
+  </section>
+
+  </div>
+  <nav class="fine" data-auto aria-label="Capitoli vicini"></nav>
+</main>
+</div>
+<script src="assets/modulo.js"></script>
+<script src="assets/icone.js"></script>
+<script src="assets/sito.js"></script>
+<script src="assets/scena.js"></script>
+<script src="assets/capitolo-01.js"></script>
+<script src="assets/capitolo-01-aula.js"></script>
+</body>
+</html>

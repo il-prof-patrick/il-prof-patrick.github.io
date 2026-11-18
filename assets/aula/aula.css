@@ -6,6 +6,11 @@
 body.presenta{overflow:hidden}
 /* la pagina sotto il palco non si disegna (barra con backdrop-filter, foto sfocate, animazioni) */
 body.presenta>:not(#palco):not(#zoom-foto){visibility:hidden}
+/* nel palco nessuna sfocatura né ombra-filtro (blur, drop-shadow, backdrop-filter, anche nelle figure clonate dalla pagina):
+   ingrandite a schermo intero sul monitor di classe mandavano in blocco la scheda video (11 e 18/11/2026). Resta solo il grigio, che non sfoca. */
+#palco,#palco *,#palco *::before,#palco *::after{filter:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#palco .w4c-carta.fuori{filter:grayscale(1)!important}
+#palco .pl-cornice::before,.pl-gt-foto>img.sf{display:none}
 #palco{display:none}
 body.presenta #palco{
   --pl-disp:"Bricolage Grotesque",var(--font-sans);
@@ -29,7 +34,7 @@ body.presenta #palco{
 .pl b{font-weight:700;color:var(--brand-ink)}
 .pl i{font-style:italic}
 .pl code{font-family:var(--font-mono);font-size:.84em;background:var(--surface-200);color:var(--ink);padding:.06em .32em;border-radius:3px;font-weight:500}
-.pl-tit{margin:0;font-family:var(--pl-disp);font-weight:800;font-stretch:94%;font-size:52px;line-height:1.05;letter-spacing:-.012em;text-wrap:balance;hyphens:auto;overflow-wrap:break-word}
+.pl-tit{margin:0;font-family:var(--pl-disp);font-weight:800;font-stretch:94%;font-size:52px;line-height:1.05;letter-spacing:-.012em;text-wrap:balance;hyphens:manual;overflow-wrap:normal}   /* mai parole spezzate nei titoli: il testo si rimpicciolisce */
 .pl-tit b,.pl-tit i{color:inherit}
 /* sottotitolo: il concetto della slide, sotto il titolo-argomento */
 .pl-msg{margin:12px 0 0;font-size:29px;line-height:1.25;font-weight:600;color:var(--brand-600);text-wrap:balance}
@@ -424,7 +429,7 @@ body.presenta #palco{
 
 /* gettoni */
 .pl-gt-foto{position:absolute;left:0;top:0;bottom:0;width:40%;overflow:hidden;background:var(--ink)}
-.pl-gt-foto>img.sf{position:absolute;inset:-40px;width:calc(100% + 80px);height:calc(100% + 80px);object-fit:cover;filter:blur(24px) brightness(.8);opacity:.9}
+/* (la copia sfocata della foto non si disegna più: vedi in cima) */
 .pl-gt-foto .pl-cornice{background:transparent}
 .pl-gt-foto .pl-foto{height:100%;gap:0}
 .pl-gt-foto .pl-cornice{border-radius:0;isolation:isolate}
@@ -462,7 +467,7 @@ body.presenta #palco{
 .pl-an-ln path.vis{opacity:.55}
 .pl-an-ln path.on{opacity:1}
 .pl-an-et{position:absolute;max-width:330px;font-size:24px;line-height:1.25;padding:10px 16px;background:var(--surface-000);border:1px solid var(--border);border-left:4px solid var(--brand-600);border-radius:10px}
-.pl-an-et b{display:block;color:var(--ink);font-size:1.04em}
+.pl-an-et>b{display:block;color:var(--ink);font-size:1.04em}
 .pl-an-et span{display:block;color:var(--ink-muted);font-size:.86em;margin-top:2px}
 .pl-an-et.rv.visto:not(.ult){opacity:.75}
 .pl-an-eff{position:absolute;left:0;right:0;bottom:0;margin:0;text-align:center;white-space:pre-line;font-size:27px;font-weight:600;color:var(--brand-ink)}
@@ -487,6 +492,180 @@ body.presenta #palco{
 .pl-x{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:800;background:var(--errore-bg);color:var(--errore-ink);font-family:var(--font-sans)}
 .pl-x.ok{background:var(--brand-100);color:var(--brand-ink)}
 .pl-e2-no .pl-x{margin-top:4px}
+
+/* ---------- stile «tema» (13 novembre 2026): la grafica nasce dal mondo del modulo ----------
+   Regole in .claude/skills/2-sito-dispensa-quiz/references/linguaggio-visivo.md. Il modulo sceglie il supporto
+   (AULA.supporto → classe sup-*) e il carattere dei titoli (AULA.carattere → --pl-disp); i colori sono quelli del modulo. */
+/* colori del tema: tutti presi dai colori del modulo, così funzionano anche con la modalità scura */
+#palco.st-tema{--pl-fondo:var(--surface-000);--pl-carta:var(--surface-000);--pl-tinta:var(--brand-100);
+  --pl-filo:color-mix(in srgb,var(--brand-600) 45%,var(--pl-fondo));--pl-quadretto:color-mix(in srgb,var(--brand-600) 9%,transparent);
+  --pl-chiaro:#fff;--pl-su-tenue:color-mix(in srgb,#fff 82%,var(--pl-campo));--pl-cornice:#fff;--pl-ombra:rgba(0,0,0,.2);--pl-k:var(--brand-ink)}
+/* modalità scura: fondo scuro, riquadri un tono più chiari del fondo, colore del modulo profondo (il testo bianco ci si legge),
+   linee e quadretti più evidenti, cornici delle foto non bianche (abbaglierebbero) */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #palco.st-tema{--pl-fondo:var(--surface-100);--pl-carta:var(--surface-200);
+  --pl-campo:color-mix(in srgb,var(--brand-600) 34%,#071012);--pl-filo:color-mix(in srgb,var(--brand-500) 55%,var(--pl-fondo));
+  --pl-quadretto:color-mix(in srgb,var(--brand-500) 13%,transparent);--pl-cornice:#c9d6df;--pl-ombra:rgba(0,0,0,.55)}}
+:root[data-theme="dark"] #palco.st-tema{--pl-fondo:var(--surface-100);--pl-carta:var(--surface-200);
+  --pl-campo:color-mix(in srgb,var(--brand-600) 34%,#071012);--pl-filo:color-mix(in srgb,var(--brand-500) 55%,var(--pl-fondo));
+  --pl-quadretto:color-mix(in srgb,var(--brand-500) 13%,transparent);--pl-cornice:#c9d6df;--pl-ombra:rgba(0,0,0,.55)}
+/* il supporto: quadretti (Logica), righe… sulle slide chiare */
+.st-tema.sup-quadretti .pl:not(.pl-t-copertina):not(.pl-t-sezione){background-image:linear-gradient(var(--pl-quadretto) 1px,transparent 1px),linear-gradient(90deg,var(--pl-quadretto) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px}
+.st-tema.sup-righe .pl:not(.pl-t-copertina):not(.pl-t-sezione){background-image:linear-gradient(color-mix(in srgb,var(--brand-600) 12%,transparent) 1px,transparent 1px);background-size:100% 40px}
+.st-tema .pl-tit{font-weight:600;font-stretch:100%;letter-spacing:-.005em}
+.st-tema .pl-testa .pl-tit{font-size:54px}
+.st-tema .pl b{color:var(--pl-k)}
+.st-tema .pl-tit b{color:inherit}
+
+/* copertina: il titolo sul colore del modulo, la foto del capitolo a tutta altezza e a colori */
+.st-tema .pl-t-copertina{background:var(--pl-campo);color:var(--pl-chiaro)}
+.st-tema .pl-cop-sx{width:620px;padding:0 56px 0 84px;justify-content:center}
+.st-tema .pl-cop-sx h1{margin:22px 0 0;font-size:66px;line-height:1.06;letter-spacing:-.01em;color:var(--pl-chiaro)}
+.st-tema .pl-marchio{order:-1;font-family:var(--font-sans);font-size:16px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--pl-su-tenue)}
+.st-tema .pl-marchio::before{display:none}
+.st-tema .pl-cop-sotto{font-family:var(--pl-disp);font-style:italic;font-size:30px;color:var(--pl-su-tenue)}
+.st-tema .pl-cop-dx{width:660px;background:none}
+.st-tema .pl-cop-n{display:none}
+
+/* sezione: medaglione a sinistra, numero accanto al titolo */
+.st-tema .pl-sez-med{position:absolute;left:84px;top:150px;width:420px;height:420px;border-radius:50%;overflow:hidden;border:7px solid var(--pl-cornice);box-shadow:0 0 0 2px var(--pl-filo),0 14px 34px var(--pl-ombra)}
+.st-tema .pl-sez-med img{width:100%;height:100%;object-fit:cover;display:block}
+.st-tema .pl-t-sezione.av .pl-sez-med img{animation:pl-zoom 1.6s var(--pl-ease) .2s both}
+.st-tema .pl-sez-testo{left:580px;right:84px;width:auto;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+.st-tema .pl-sez-testo.solo{left:120px;right:120px}
+.st-tema .pl-sez-testo .pl-tit{font-size:66px;line-height:1.08;letter-spacing:-.005em}
+.st-tema .pl-sez-n{font-weight:400;color:var(--pl-su-tenue)}
+.st-tema .pl-sez-testo p{font-family:var(--pl-disp);font-style:italic;font-size:32px;line-height:1.4;color:var(--pl-su-tenue);margin-top:30px}
+
+/* definizione: la frase grande; se resta spazio, un'immagine a destra */
+.st-tema .pl-def-frase{font-family:var(--pl-disp);font-weight:400;font-size:40px;line-height:1.42}
+.st-tema .pl-def.con-foto{right:520px}
+.st-tema .pl-def-foto{position:absolute;right:72px;top:150px;bottom:70px;width:400px;margin:0;border-radius:8px;overflow:hidden;box-shadow:0 12px 30px var(--pl-ombra)}
+.st-tema .pl-def-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.st-tema .pl-def-parti>div{border-top:3px solid var(--pl-filo);font-weight:600;font-size:26px}
+
+/* blocchi, casi, flussi: niente ombre, angoli piccoli, filo del colore del modulo */
+.st-tema .pl-nd{border-radius:6px;box-shadow:none;border:2px solid var(--pl-filo)}
+.st-tema .pl-nd.si{border:3px solid var(--brand-600)}
+.st-tema .pl-nd.no{border:3px solid var(--errore-ink)}
+.st-tema .pl-nd.forse{border:3px dashed var(--accent-ink)}
+.st-tema .pl-nd.fine{background:var(--pl-tinta);border:3px solid var(--brand-600)}
+.st-tema .pl-nd-t b{font-family:var(--pl-disp);font-weight:600;font-size:1.12em}
+.st-tema .pl-ib{border-radius:50%}
+
+/* formule, tavole, tabelle: il carattere dei libri di matematica */
+.st-tema .pl-f{font-family:var(--pl-disp);font-weight:600;background:none;color:var(--ink);padding:0;letter-spacing:0}
+.st-tema .pl-f-righe dt{font-family:var(--pl-disp)}
+.st-tema .pl-tv{font-family:var(--pl-disp)}
+.st-tema .pl-tv td{border-radius:0;background:var(--pl-carta);box-shadow:inset 0 0 0 2px var(--pl-filo)}
+.st-tema .pl-tv td.v{background:var(--pl-carta);color:var(--pl-k)}
+.st-tema .pl-tv td.f{background:var(--pl-carta);color:var(--errore-ink)}
+.st-tema .pl-tab td.nw{font-family:var(--pl-disp);font-size:1.08em;white-space:nowrap}
+.st-tema .pl-tab th{border-bottom:3px solid var(--brand-600)}
+.st-tema .pl-an-cod{font-family:var(--pl-disp);font-weight:600;background:none;border:0;box-shadow:none;padding:0}
+.st-tema .pl-an-et{border-radius:6px;border:2px solid var(--pl-filo);border-left-width:2px;background:var(--pl-carta)}
+.st-tema .pl-an-et>b{font-family:var(--pl-disp)}
+
+/* domanda ed errore: la domanda scritta come una citazione */
+.st-tema .pl-dom p{font-family:var(--pl-disp);font-style:italic;font-weight:400;font-stretch:100%;letter-spacing:0;line-height:1.28}
+.st-tema .pl-dom-ic{border-radius:50%}
+.st-tema .pl-e2-no p{font-family:var(--pl-disp);font-weight:600;font-stretch:100%;letter-spacing:0}
+
+/* storia con il protagonista nel medaglione */
+.st-tema .pl-gt-med{position:absolute;left:84px;top:170px;width:380px;text-align:center}
+.st-tema .pl-gt-med img{width:380px;height:380px;border-radius:50%;object-fit:cover;object-position:50% 22%;display:block;border:7px solid var(--pl-cornice);box-shadow:0 0 0 2px var(--pl-filo),0 14px 34px var(--pl-ombra)}
+.st-tema .pl-gt-med span{display:block;margin-top:18px;font-family:var(--pl-disp);font-size:24px;color:var(--ink-muted)}
+.st-tema .pl-gt-dx.med{left:540px;right:72px}
+.st-tema .pl-gt-perche .pl-ib{border-radius:50%;background:var(--pl-tinta)}
+
+/* disegno fatto apposta: centrato, i pezzi .rv arrivano a clic */
+.pl-disegno{display:grid;place-items:center}
+.pl-disegno>svg{width:100%;height:100%;overflow:visible}
+.pl-disegno text{font-family:var(--font-sans)}
+.pl-disegno .f{font-family:var(--pl-disp)}
+
+/* 13/11 sera (correzioni di Patrick sul cap. 3 di Logica) */
+/* il supporto copre tutto lo schermo, anche le bande fuori dal 16:9 */
+#palco.st-tema.sup-quadretti:not(.campo){background-image:linear-gradient(var(--pl-quadretto) 1px,transparent 1px),linear-gradient(90deg,var(--pl-quadretto) 1px,transparent 1px);background-size:32px 32px;background-position:center}
+#palco.st-tema.sup-righe:not(.campo){background-image:linear-gradient(color-mix(in srgb,var(--brand-600) 12%,transparent) 1px,transparent 1px);background-size:100% 40px}
+/* equilibrio: i casi occupano lo spazio, centrati, tutti alti uguali */
+.st-tema .pl-casi{align-content:center;align-items:stretch;font-size:31px}
+.st-tema .pl-casi .pl-nd{justify-content:center;padding:28px 30px}
+/* le figure della pagina usano tutto lo spazio della slide */
+.st-tema .pl-figura{align-content:center}
+.st-tema .pl-figura:has(.passi-anim){align-content:stretch;bottom:22px}
+.st-tema .pl-figura .tela svg:not(.ic){max-height:370px}
+/* animazione: niente si sposta mentre si avanza. Descrizione alta due righe, disegno ad altezza fissa, pulsanti sotto, al centro */
+/* i comandi occupano il minimo: il disegno prende tutta l'altezza che resta, i pulsanti piccoli subito sotto, vicino al bordo */
+.st-tema .pl-figura .passi-anim{height:100%;grid-template-rows:auto minmax(0,1fr) auto;gap:6px}
+.st-tema .pl-figura .passi-anim .stato.passi-desc{height:84px;min-height:0;overflow:hidden;display:flex;align-items:center;margin:0}
+/* nelle slide il contatore «passo n di m» non serve (c'è già il numero della slide) e copriva il numero di pagina */
+.st-tema .pl-figura .passi-conta{display:none}
+.st-tema .pl-figura .passi-anim>svg{height:100%;max-height:none;width:100%;min-height:0}
+.st-tema .pl-figura .passi-com{justify-content:center;gap:8px;margin:0}
+.st-tema .pl-figura .passi-com .tasto{padding:2px 12px;font-size:14px;min-height:0}
+.st-tema .pl-figura .schema svg{max-height:480px}
+.st-tema .pl-figura .schema svg:not(.ic){max-height:480px}
+/* definizione con un esempio accanto (una tavola di verità) */
+.st-tema .pl-def-es{position:absolute;right:72px;top:150px;bottom:70px;width:440px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px}
+.st-tema .pl-def-es .pl-tv{font-size:24px;border-spacing:6px}
+.st-tema .pl-def-es p{margin:0;font-size:20px;line-height:1.3;color:var(--ink-muted);text-align:center}
+
+/* 13/11 notte (terze correzioni): le regole valgono per TUTTI i tipi di slide, non solo per quello corretto */
+.pl .nw{white-space:nowrap}
+/* equilibrio anche nei flussi: blocchi alti uguali, al centro della slide */
+.st-tema .pl-flusso{align-items:stretch;align-content:center}
+.st-tema .pl-fl-c{display:flex}
+.st-tema .pl-fl-c>.pl-nd{flex:1;display:flex;flex-direction:column;justify-content:center}
+/* equilibrio negli errori e nelle domande: il contenuto al centro dello spazio, più grande */
+.st-tema .pl-err2{top:120px;bottom:84px;justify-content:center;gap:46px}
+.st-tema .pl-e2-no{font-size:54px}
+.st-tema .pl-e2-si{font-size:34px;flex:0 1 auto}
+.st-tema .pl-dom p{margin:auto 0}
+/* equilibrio nelle tabelle: al centro dell'altezza libera */
+.st-tema .pl-corpo:has(>.pl-tab){display:flex;flex-direction:column;justify-content:center}
+/* respiro: tra il testo e l'esempio accanto almeno 100 px */
+.st-tema .pl-def.con-foto{right:600px}
+.st-tema .pl-def-es{width:420px}
+/* immagine dentro un riquadro che avrebbe spazio vuoto */
+.pl-nd.con-foto{display:flex;flex-direction:column}
+.st-tema .pl-casi .pl-nd.con-foto{justify-content:flex-start}
+.pl-nd-foto{flex:1 1 0;min-height:110px;margin:18px 0 0;border-radius:4px;overflow:hidden}
+.pl-nd-foto img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* flussi: il testo usa lo spazio dei blocchi (più grande, al centro), le formule nei titoli più grandi */
+.st-tema .pl-flusso{font-size:31px}
+/* una formula non va mai a capo: se non ci sta, il flusso si rimpicciolisce (data-fit) */
+.st-tema .pl-flusso .pl-nd-t b{font-size:1.15em}
+
+.pl-flusso:has(+.pl-fl-sotto){bottom:150px}
+.pl-fl-sotto{position:absolute;left:72px;right:72px;bottom:66px;margin:0;padding:18px 0 0;list-style:none;display:flex;gap:48px;justify-content:center;font-size:26px;border-top:2px solid var(--border)}
+.st-tema .pl-fl-sotto{border-top-color:var(--pl-filo)}
+.pl-fl-sotto li::before{content:"✓ ";color:var(--brand-600);font-weight:700}
+
+/* modalità scura: i riquadri staccano dal fondo, il testo colorato usa la tinta chiara del modulo */
+.st-tema .pl-nd,.st-tema .pl-an-et,.st-tema .pl-dom-r{background:var(--pl-carta)}
+.st-tema .pl-nd.fine{background:var(--pl-tinta)}
+.st-tema .pl-occ,.st-tema .pl-fl-sotto li::before{color:var(--pl-k)}
+.st-tema .pl-nd-t b,.st-tema .pl-def-frase b,.st-tema .pl-tab td:first-child{color:var(--pl-k)}
+
+/* sulle slide a fondo pieno (copertina, sezione) il testo è sempre chiaro: il colore del modulo è profondo anche nel tema scuro */
+.st-tema .pl-t-sezione,.st-tema .pl-t-sezione .pl-tit,.st-tema .pl-t-copertina .pl-tit{color:var(--pl-chiaro)}
+
+/* modalità scura, per tutti gli stili: le slide a fondo pieno usano il colore del modulo in versione profonda e il testo chiaro
+   (il verde acqua chiaro del tema scuro a tutto schermo abbagliava e il testo scuro sopra si leggeva male) */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.presenta #palco{--pl-campo:color-mix(in srgb,var(--brand-600) 34%,#071012);--pl-su:#fff}}
+:root[data-theme="dark"] body.presenta #palco{--pl-campo:color-mix(in srgb,var(--brand-600) 34%,#071012);--pl-su:#fff}
+
+/* 15/11/2026 (Logica cap. 4) */
+/* stampo nelle tabelle, come nel sito: premesse una sotto l'altra, la riga, la conclusione */
+.pl-stampo{display:inline-flex;flex-direction:column;align-items:center;min-width:5.2em;white-space:nowrap;line-height:1.25}
+.pl-stampo .prem{display:flex;gap:1.1em;justify-content:center}
+.pl-stampo .concl{align-self:stretch;text-align:center;border-top:2px solid currentColor;margin-top:3px;padding-top:2px;font-weight:700}
+/* una parte sola sotto la definizione: tutta la larghezza, non un terzo */
+.pl-def-parti.n1{grid-template-columns:minmax(0,1fr)}
+/* storie: la data nel cerchio al posto dell'icona */
+.pl-gt-perche>div:has(>.pl-data){grid-template-columns:104px 1fr;align-items:center}
+.pl-data{width:104px;height:104px;border-radius:50%;border:3px solid var(--brand-600);display:grid;place-items:center;align-content:center;font-family:var(--pl-disp,inherit);font-size:27px;line-height:1.08;font-weight:600;text-align:center;color:var(--pl-k,var(--brand-ink));background:var(--pl-carta,var(--surface-000))}
 
 @media (prefers-reduced-motion:reduce){
   .pl,.pl *{animation:none!important}

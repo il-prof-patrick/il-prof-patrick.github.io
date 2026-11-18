@@ -12,7 +12,7 @@
       ['V', 'V', 'F', 'F', 'F', 'F']
     ];
     var passoCol = [1, 1, 2, 2, 3, 4];
-    var T = tavola(svg, A, 64, 70, L, ['a', 'b', '¬a', '¬b', '¬a ∧ ¬b', 'a ↔ (¬a ∧ ¬b)'], R, { cella: function () { return null; }, finale: 5, finaleP: { p: 4 } });
+    var T = tavola(svg, A, 64, 70, L, ['a', 'b', '¬a', '¬b', '¬a ∧ ¬b', 'a ↔ (¬a ∧ ¬b)'], R, { cella: function () { return null; }, finale: 5, finaleP: { p: 4 }, intestP: passoCol.map(function (p) { return { p: p }; }) });
     evidRiga(A, T, 1, 'evid', { p: 5 });
     R.forEach(function (r, i) { r.forEach(function (v, c) { vf(A, T.X[c] + L[c] / 2, T.riga(i) + 22, v, { p: passoCol[c] }); }); });
     // la colonna appena riempita ha una cornice ambra

@@ -5,7 +5,13 @@
   'use strict';
 
   window.AulaMotore = function (A, api) {
-    var main = api.main, icona = api.icona, iconeInline = api.iconeInline, avviaTutto = api.avviaTutto, md = api.md;
+    var main = api.main, icona = api.icona, iconeInline = api.iconeInline, avviaTutto = api.avviaTutto, md0 = api.md;
+    // date e intervalli (1646–1716) e coppie come «3 → 8» non vanno mai a capo a metà (Patrick, 13/11/2026)
+    // e «capitolo 8» non si separa dal suo numero
+    function md(t) { return md0(t).replace(/(<[^>]*>)|(\(?\d{3,4}\s?[–-]\s?\d{2,4}\)?|\d+ → \d+)/g, function (m, tag, d) { return tag || '<span class="nw">' + d + '</span>'; })
+      .replace(/(<[^>]*>)|\b(capitol[oi]|paragraf[oi]|pagin[ae]) (\d)/g, function (m, tag, w, n) { return tag || w + '\u00a0' + n; })
+      // e una formula breve (\u00abq \u2192 p\u00bb, \u00ab\u00acq \u2192 \u00acp\u00bb, \u00abp \u2228 q\u00bb) non si spezza a met\u00e0 (Logica, 15/11/2026)
+      .replace(/(<[^>]*>)|((?<![\w\u00e0-\u00f9])(?:[\u00ac(]*[a-z]\)*\s[\u2192\u2194\u2227\u2228\u2295\u2261]\s)+[\u00ac(]*[a-z]\)*(?![\w\u00e0-\u00f9]))/g, function (m, tag, f) { return tag || '<span class="nw">' + f + '</span>'; }); }
     var S = A.slide, i = 0, aperta = false, cur = null, nera = false;
 
     var palco = document.createElement('div');
@@ -23,6 +29,19 @@
     // stile «schema geometrico» (2 novembre 2026): lo sceglie il modulo con AULA.stile = 'schema'; domanda ed errore ridisegnati, fondo chiaro
     var SCHEMA = A.stile === 'schema';
     if (SCHEMA) palco.classList.add('st-schema');
+    // stile «tema» (13 novembre 2026): la grafica nasce dal mondo del modulo (references/linguaggio-visivo.md della skill 2).
+    // Il modulo dà il supporto (AULA.supporto: 'quadretti', 'righe'…) e il carattere dei titoli (AULA.carattere, da Google Fonts).
+    var TEMA = A.stile === 'tema';
+    if (TEMA) {
+      SCHEMA = true; palco.classList.add('st-schema', 'st-tema');
+      if (A.supporto) palco.classList.add('sup-' + A.supporto);
+      if (A.carattere && !document.getElementById('pl-carattere')) {
+        var lk = document.createElement('link'); lk.id = 'pl-carattere'; lk.rel = 'stylesheet';
+        lk.href = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(A.carattere).replace(/%20/g, '+') + ':ital,wght@0,400;0,600;0,700;1,400;1,600&display=swap';
+        document.head.appendChild(lk);
+      }
+      if (A.carattere) palco.style.setProperty('--pl-disp', '"' + A.carattere + '",Georgia,serif');
+    }
     var scena = palco.querySelector('.pl-scena'), tela = palco.querySelector('.pl-tela'), vaiIn = palco.querySelector('#pl-vai'), tot = palco.querySelector('.pl-tot'),
         com = palco.querySelector('.pl-com'), binario = palco.querySelector('.pl-binario'), riempi = binario.querySelector('i');
 
@@ -57,14 +76,12 @@
       return (b.testo ? '<p>' + md(b.testo) + '</p>' : '') +
         (b.righe ? '<ul>' + b.righe.map(function (r) { return '<li>' + md(r) + '</li>'; }).join('') + '</ul>' : '') +
         (b.html ? '<pre class="codice"><code>' + b.html + '</code></pre>' : '') +
-        (b.nota ? '<p class="pl-nd-nota">' + md(b.nota) + '</p>' : '') +
-        // parafrasi: «In altre parole» sotto l'enunciato formale del blocco (come nella definizione)
-        (b.parafrasi ? '<div class="pl-nd-para"><span>In altre parole</span><p>' + md(b.parafrasi) + '</p></div>' : '');
+        (b.nota ? '<p class="pl-nd-nota">' + md(b.nota) + '</p>' : '');   // «In altre parole» (parafrasi) sta solo nel sito, mai nelle slide
     }
     // blocco bianco con icona nel quadratino e titolo; tono: si (verde), no (rosso), forse (ambra), fine (risultato)
     function nodo(b, cls) {
       return '<div class="pl-nd ' + (b.tono || '') + ' ' + (cls || '') + '"' + riga(b.riga) + '>' +
-        (b.titolo || b.icona ? '<div class="pl-nd-t">' + (b.icona ? '<span class="pl-ib">' + icona(b.icona) + '</span>' : '') + '<b>' + md(b.titolo || '') + '</b></div>' : '') + corpoNd(b) + '</div>';
+        (b.titolo || b.icona ? '<div class="pl-nd-t">' + (b.icona ? '<span class="pl-ib">' + icona(b.icona) + '</span>' : '') + '<b' + (/[¬∧∨→↔≡⊕]/.test(b.titolo || '') ? ' class="nw"' : '') + '>' + md(b.titolo || '') + '</b></div>' : '') + corpoNd(b) + '</div>';   // un titolo che è una formula non va a capo
     }
     function tag(c) { return c.etichetta ? '<span class="pl-tag ' + (c.tono || '') + '">' + (c.tono === 'si' ? '✓ ' : c.tono === 'no' ? '✗ ' : '') + md(c.etichetta) + '</span>' : ''; }
 
@@ -130,6 +147,13 @@
       }
       svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H); svg.innerHTML = ln;
     }
+    function tavolaHtml(s) {
+      var ch = [].concat(s.chiave == null ? [] : s.chiave);
+      return '<table class="pl-tv"><thead><tr>' + s.intest.map(function (c) { return '<th>' + md(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
+        s.righe.map(function (r, k) {
+          return '<tr' + (ch.indexOf(k) >= 0 ? ' class="ch ' + (s.tonoChiave || '') + '"' : '') + '>' +
+            r.map(function (c) { return '<td class="' + (c === 'V' ? 'v' : c === 'F' ? 'f' : '') + '">' + md(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+    }
     function nota(s) { return s.nota ? '<p class="pl-nota rv">' + icona('lightbulb') + '<span>' + md(s.nota) + '</span></p>' : ''; }
     function righe(arr, cls) { return arr.map(function (p) { return '<li class="rv">' + ic(p[0]) + '<span>' + md(p[1]) + '</span></li>'; }).join(''); }
 
@@ -151,6 +175,9 @@
           '<div class="pl-cop-dx en">' + (s.foto ? fotoHtml(s.foto, 'pl-cop-foto') : '') + '<div class="pl-cop-n" aria-label="Capitolo ' + A.n + '"><span>' + parseInt(A.n, 10) + '</span></div></div>';
       },
       sezione: function (s) {
+        // tema: il protagonista (o l'oggetto) della sezione nel medaglione, il numero accanto al titolo
+        if (TEMA) return (s.foto ? '<div class="pl-sez-med en"><img src="' + s.foto.src + '" alt="' + esc(s.foto.alt || '') + '" referrerpolicy="no-referrer"></div>' : '') +
+          '<div class="pl-sez-testo en' + (s.foto ? '' : ' solo') + '"><h2 class="pl-tit" data-maxh="300"><span class="pl-sez-n">' + s.num + '</span> ' + md(s.titolo) + '</h2>' + (s.sotto ? '<p>' + md(s.sotto) + '</p>' : '') + '</div>';
         return '<div class="pl-sez-num" aria-hidden="true">' + s.num + '</div>' +
           '<div class="pl-sez-testo en"><h2 class="pl-tit" data-maxh="300">' + md(s.titolo) + '</h2>' + (s.sotto ? '<p>' + md(s.sotto) + '</p>' : '') + '</div>' +
           (s.foto ? fotoHtml(s.foto, 'pl-sez-foto') : '<div class="pl-sez-icona">' + icona(s.icona || 'layers') + '</div>');
@@ -191,9 +218,17 @@
           (s.righe ? '<dl class="pl-f-righe">' + s.righe.map(function (r) { return '<div class="rv"><dt>' + md(r[0]) + '</dt><dd>' + md(r[1]) + '</dd></div>'; }).join('') + '</dl>' : '') + '</div>';
       },
       // tabella; una cella scritta come lista = più righe una sotto l'altra (le due facce di una legge); fissa = indice della colonna che non va mai a capo
+      // «p → q, p ∴ q» = stampo, come nel sito: premesse una sotto l'altra, la riga, la conclusione sotto (15/11/2026)
       tabella: function (s) {
+        function cella(c) {
+          if (Array.isArray(c)) return c.map(function (x) { return '<span class="pl-fa">' + md(x) + '</span>'; }).join('');
+          var st = /^([^∴]+)∴([^∴]+)$/.exec(c);
+          // nelle slide le premesse stanno affiancate sopra la riga: una riga in meno per regola, il testo resta grande
+          if (st) return '<span class="pl-stampo"><span class="prem">' + st[1].split(',').map(function (x) { return '<span>' + md(x.trim()) + '</span>'; }).join('') + '</span><span class="concl">' + md(st[2].trim()) + '</span></span>';
+          return md(c);
+        }
         return testa(s) + '<div class="pl-corpo en" data-fit data-min="14"><table class="pl-tab"><thead><tr>' + s.righe[0].map(function (c) { return '<th>' + md(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-          s.righe.slice(1).map(function (r) { return '<tr>' + r.map(function (c, k) { return '<td' + (k === s.fissa ? ' class="nw"' : '') + '>' + (Array.isArray(c) ? c.map(function (x) { return '<span class="pl-fa">' + md(x) + '</span>'; }).join('') : md(c)) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
+          s.righe.slice(1).map(function (r) { return '<tr class="rv">' + r.map(function (c, k) { return '<td' + (k === s.fissa ? ' class="nw"' : '') + '>' + cella(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table></div>';
       },
       codice: function (s) {
         var piano = document.createElement('div'); piano.innerHTML = s.html;
@@ -229,12 +264,17 @@
       // definizione: la frase grande; al clic, sotto, gli ingredienti con l'icona (e la nota)
       definizione: function (s) {
         // due concetti nella stessa definizione = due paragrafi (frase con una riga vuota in mezzo)
-        return testa(s) + '<div class="pl-corpo pl-def en">' + s.frase.split('\n\n').map(function (f) { return '<p class="pl-def-frase" data-fit data-min="24">' + md(f) + '</p>'; }).join('') +
-          // parafrasi: la stessa definizione in parole semplici, al clic, subito sotto (prima la definizione formale)
-          (s.parafrasi ? '<div class="pl-def-para rv"><span>In altre parole</span><p>' + md(s.parafrasi) + '</p></div>' : '') +
-          (s.parti || s.nota ? '<div class="pl-def-giu rv">' + (s.parti ? '<div class="pl-def-parti n' + s.parti.length + '">' + s.parti.map(function (p) {
-            return '<div>' + icona(p[0]) + '<span>' + md(p[1]) + '</span></div>'; }).join('') + '</div>' : '') +
-            (s.nota ? '<p class="pl-def-nota">' + md(s.nota) + '</p>' : '') + '</div>' : '') + '</div>';
+        // «In altre parole» (parafrasi) sta solo nel sito; se la slide resta vuota, accanto un'immagine (foto)
+        // un concetto per clic: i paragrafi dopo il primo arrivano uno alla volta (Patrick, 13/11/2026)
+        var lato = s.tavola ? '<div class="pl-def-es rv">' + tavolaHtml(s.tavola) + (s.tavola.did ? '<p>' + md(s.tavola.did) + '</p>' : '') + '</div>' :
+          s.foto ? '<figure class="pl-def-foto rv"><img src="' + s.foto.src + '" alt="' + esc(s.foto.alt || '') + '" referrerpolicy="no-referrer"></figure>' : '';
+        // l'esempio accanto arriva dopo la definizione (è nel markup dopo il testo, quindi dopo i suoi clic)
+        return testa(s) +
+          '<div class="pl-corpo pl-def en' + (lato ? ' con-foto' : '') + '">' + s.frase.split('\n\n').map(function (f, k) { return '<p class="pl-def-frase' + (k ? ' rv' : '') + '" data-fit data-min="24">' + md(f) + '</p>'; }).join('') +
+          // un elemento per clic: ogni parte arriva da sola (Patrick, 13/11/2026)
+          (s.parti || s.nota ? '<div class="pl-def-giu">' + (s.parti ? '<div class="pl-def-parti n' + s.parti.length + '">' + s.parti.map(function (p) {
+            return '<div class="rv">' + icona(p[0]) + '<span>' + md(p[1]) + '</span></div>'; }).join('') + '</div>' : '') +
+            (s.nota ? '<p class="pl-def-nota rv">' + md(s.nota) + '</p>' : '') + '</div>' : '') + '</div>' + lato;
       },
       // processo A → B → C: blocchi da sinistra a destra, uno per clic (il primo c'è già); frecce con il nome del passaggio
       flusso: function (s) {
@@ -242,12 +282,15 @@
         return testa(s) + '<div class="pl-corpo pl-flusso n' + s.blocchi.length + (fr.length ? ' con-nomi' : '') + ' en" data-fit data-min="16">' + s.blocchi.map(function (b, k) {
           var f = k ? '<span class="pl-fr">' + icona('arrow-right') + (fr[k - 1] ? '<small>' + md(fr[k - 1]) + '</small>' : '') + '</span>' : '';
           return '<div class="pl-fl-c' + (k ? ' rv' : '') + '"' + riga(b.riga) + '>' + f + nodo(b) + '</div>';
-        }).join('') + '</div>';
+        }).join('') + '</div>' +
+          // sotto: ciò che vale per tutto il flusso (o per il risultato) va in una fascia sotto, a clic, così i blocchi restano in equilibrio
+          (s.sotto ? '<ul class="pl-fl-sotto rv">' + s.sotto.map(function (x) { return '<li>' + md(x) + '</li>'; }).join('') + '</ul>' : '');
       },
       // due casi da confrontare: colonne con bordo verde / rosso ed etichetta ✓ ✗
       casi: function (s) {
         return testa(s) + '<div class="pl-corpo pl-casi n' + s.casi.length + ' en" data-fit data-min="16">' + s.casi.map(function (c, k) {
-          return '<div class="pl-nd ' + (c.tono || '') + (k && s.aClic ? ' rv' : '') + '"' + riga(c.riga) + '>' + tag(c) + (c.titolo || c.icona ? '<div class="pl-nd-t">' + (c.icona ? '<span class="pl-ib">' + icona(c.icona) + '</span>' : '') + '<b>' + md(c.titolo || '') + '</b></div>' : '') + corpoNd(c) + '</div>';
+          return '<div class="pl-nd ' + (c.tono || '') + (k && s.aClic !== false ? ' rv' : '') + (c.foto ? ' con-foto' : '') + '"' + riga(c.riga) + '>' + tag(c) + (c.titolo || c.icona ? '<div class="pl-nd-t">' + (c.icona ? '<span class="pl-ib">' + icona(c.icona) + '</span>' : '') + '<b>' + md(c.titolo || '') + '</b></div>' : '') + corpoNd(c) +
+            (c.foto ? '<figure class="pl-nd-foto"><img src="' + c.foto.src + '" alt="' + esc(c.foto.alt || '') + '" referrerpolicy="no-referrer"></figure>' : '') + '</div>';
         }).join('') + '</div>';
       },
       // un'ambiguità o una scelta: la frase al centro che si divide in due rami
@@ -258,11 +301,7 @@
       },
       // tavola di verità: grande, V verdi e F rosse, righe chiave cerchiate; accanto gli esempi, uno per clic
       tavola: function (s) {
-        var ch = [].concat(s.chiave == null ? [] : s.chiave);
-        var t = '<table class="pl-tv"><thead><tr>' + s.intest.map(function (c) { return '<th>' + md(c) + '</th>'; }).join('') + '</tr></thead><tbody>' +
-          s.righe.map(function (r, k) {
-            return '<tr' + (ch.indexOf(k) >= 0 ? ' class="ch ' + (s.tonoChiave || '') + '"' : '') + '>' +
-              r.map(function (c) { return '<td class="' + (c === 'V' ? 'v' : c === 'F' ? 'f' : '') + '">' + md(c) + '</td>'; }).join('') + '</tr>'; }).join('') + '</tbody></table>';
+        var t = tavolaHtml(s);
         // regola: la frase che spiega la tavola, accanto, subito visibile (prima degli esempi che arrivano a clic)
         return testa(s) + '<div class="pl-corpo pl-tavola en' + (s.esempi || s.regola ? '' : ' sola') + '">' + t +
           (s.esempi || s.regola ? '<div class="pl-tv-es">' + (s.regola ? '<p class="pl-tv-regola">' + md(s.regola) + '</p>' : '') +
@@ -288,12 +327,15 @@
       },
       // oggetti + a che cosa servono: foto a metà slide, gli oggetti come gettoni, poi un perché per clic
       gettoni: function (s) {
-        return (s.foto ? '<div class="pl-gt-foto en"><img class="sf" src="' + s.foto.src + '" alt="" aria-hidden="true">' + fotoHtml(s.foto) + '</div>' : '') +
-          '<div class="pl-gt-dx en' + (s.foto ? '' : ' pieno') + '">' + occ(s) + titolo(s) + sottotitolo(s) +
+        if (TEMA && s.foto) s = Object.assign({}, s, { _med: s.foto, foto: null });
+        return (s._med ? '<div class="pl-gt-med en"><img src="' + s._med.src + '" alt="' + esc(s._med.alt || '') + '" referrerpolicy="no-referrer">' + (s._med.tit ? '<span>' + md(s._med.tit) + '</span>' : '') + '</div>' : '') + (s.foto ? '<div class="pl-gt-foto en"><img class="sf" src="' + s.foto.src + '" alt="" aria-hidden="true">' + fotoHtml(s.foto) + '</div>' : '') +
+          '<div class="pl-gt-dx en' + (s.foto ? '' : s._med ? ' med' : ' pieno') + '">' + occ(s) + titolo(s) + sottotitolo(s) +
           '<div class="pl-gt-chips">' + s.gettoni.map(function (g) { return '<span class="pl-chip">' + icona(g[0]) + '<span>' + md(g[1]) + '</span></span>'; }).join('') + '</div>' +
+          // al posto dell'icona una data («1878», «1839–1914»): la data nel cerchio, come nelle storie approvate da Patrick
           '<div class="pl-gt-perche" data-fit data-min="16">' + (s.perche || []).map(function (p) {
-            return '<div class="rv"><span class="pl-ib">' + icona(p[0]) + '</span><div><b>' + md(p[1]) + '</b>' + (p[2] ? '<p>' + md(p[2]) + '</p>' : '') + '</div></div>'; }).join('') + '</div></div>';
+            return '<div class="rv">' + (/^\d{3,4}/.test(p[0]) ? '<span class="pl-data">' + p[0].split('–').join('<br>') + '</span>' : '<span class="pl-ib">' + icona(p[0]) + '</span>') + '<div><b>' + md(p[1]) + '</b>' + (p[2] ? '<p>' + md(p[2]) + '</p>' : '') + '</div></div>'; }).join('') + '</div></div>';
       },
+      disegno: function (s) { return testa(s) + '<div class="pl-corpo pl-disegno en">' + s.svg + '</div>'; },
       // com'è fatto: il codice (o l'oggetto) al centro, un'etichetta collegata da una linea per clic
       anatomia: function (s) {
         var rr = s.codice.split('\n'), largo = Math.max.apply(null, rr.map(function (r) { return r.length; })), lato = rr.length > 1;
@@ -305,13 +347,7 @@
       }
     };
 
-    // etichetta in basso a sinistra: dove siamo (la funzione della slide, oppure la sezione)
-    function etichetta(s) {
-      if (s.tipo === 'domanda') return 'Domanda alla classe';
-      if (s.tipo === 'errore') return 'Trova l’errore';
-      return s._sez || '';
-    }
-    var CAMPO = { sezione: 1, domanda: SCHEMA ? 0 : 1, copertina: 0 };
+    var CAMPO = { sezione: 1, domanda: SCHEMA ? 0 : 1, copertina: TEMA ? 1 : 0 };
 
     // riduce il testo finché sta nello spazio che ha
     function sfora(el) { return el.scrollHeight > el.clientHeight + 1 || el.scrollWidth > el.clientWidth + 1; }
@@ -332,6 +368,13 @@
         if (c) c.style.top = t.querySelector('.pl-msg,.pl-occ') ? (t.offsetTop + t.offsetHeight + 26) + 'px' : '';
       });
       [].forEach.call(sec.querySelectorAll('[data-fit]'), function (f) { fit(f, parseFloat(f.getAttribute('data-min')) || 14, sfora); });
+      // definizione in più paragrafi: si riducono tutti insieme, se no ogni concetto esce di una grandezza diversa
+      [].forEach.call(sec.querySelectorAll('.pl-def'), function (d) {
+        var pp = [].slice.call(d.querySelectorAll('.pl-def-frase')); if (pp.length < 2) return;
+        pp.forEach(function (p) { p.style.fontSize = ''; });
+        var fs = parseFloat(getComputedStyle(pp[0]).fontSize), min = parseFloat(pp[0].getAttribute('data-min')) || 14, n = 0;
+        while (pp.some(sfora) && fs > min && n++ < 40) { fs -= 1; pp.forEach(function (p) { p.style.fontSize = fs + 'px'; }); }
+      });
       disponiAnatomia(sec);
     }
 
@@ -347,7 +390,7 @@
       var s = S[i], sec = document.createElement('section');
       sec.className = 'pl pl-t-' + s.tipo + (s.ruolo ? ' pl-r-' + s.ruolo : '') + (senzaMoto ? '' : (dietro ? ' ind' : ' av'));
       sec.innerHTML = R[s.tipo](s) + (s.tipo === 'copertina' ? '' :
-        '<footer class="pl-piede"><span>' + md(etichetta(s)) + '</span><span class="pl-pag">' + (i + 1) + ' / ' + S.length + '</span></footer>');
+        '<footer class="pl-piede"><span></span><span class="pl-pag">' + (i + 1) + ' / ' + S.length + '</span></footer>');
       // la slide che esce resta sotto finché la nuova non è arrivata
       [].forEach.call(tela.children, function (o) { if (o !== sec) { o.classList.add('fuori'); o.setAttribute('aria-hidden', 'true'); vecchie.push(o); } });
       tela.appendChild(sec);

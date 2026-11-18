@@ -43,48 +43,25 @@
     var d = A.path('M300 122 L390 138', 'lin ok'); d.style.strokeDasharray = '5 4';
     var e = A.box(330, 114, 30, 30, 'nodo evid'); e.setAttribute('rx', 15);
     A.txt(345, 135, '≡', 't-b').style.fontSize = '20px';
-    // la tavola
-    tavola(svg, A, 150, 262, [60, 60, 150, 150], ['p', 'q', 'p → q', '¬q → ¬p'], [['F', 'F', 'V', 'V'], ['F', 'V', 'V', 'V'], ['V', 'F', 'F', 'F'], ['V', 'V', 'V', 'V']], { alt: 26, finale: [2, 3] });
-    A.txt(360, 410, 'stessa colonna: originale e contronominale sono equivalenti', 't-b');
-  });
-
-  /* ===================== 4.3 · le regole come stampi ===================== */
-  var REGOLE = [
-    ['MODUS PONENS', ['p → q', 'p'], 'q', 'Se è sera e fuori è buio serve la luce; è sera e fuori è buio; quindi serve la luce'],
-    ['MODUS TOLLENS', ['p → q', '¬q'], '¬p', 'Se fosse entrato dalla porta, la serratura sarebbe rotta; è intatta; quindi non è entrato dalla porta'],
-    ['SILLOGISMO IPOTETICO', ['p → q', 'q → r'], 'p → r', 'Se piove prendo l’ombrello; se prendo l’ombrello non mi bagno; quindi se piove non mi bagno'],
-    ['SILLOGISMO DISGIUNTIVO', ['p ∨ q', '¬p'], 'q', 'Il ladro è entrato dalla porta o dalla finestra; non dalla porta; quindi dalla finestra'],
-    ['INTRODUZIONE DELLA ∧', ['p', 'q'], 'p ∧ q', 'È sera; fuori è buio; quindi è sera e fuori è buio'],
-    ['ELIMINAZIONE DELLA ∧', ['p ∧ q'], 'p', 'È sera e fuori è buio; quindi è sera'],
-    ['INTRODUZIONE DELLA ∨', ['p'], 'p ∨ q', 'Ho la tessera; quindi ho la tessera o un documento']
-  ];
-  costruisci('s-stampi', function (svg, A) {
-    // quattro schede per riga: in alto la regola come stampo (premesse, riga, conclusione), sotto l’esempio in italiano
-    REGOLE.forEach(function (r, i) {
-      var col = i % 4, rg = Math.floor(i / 4), x = 12 + col * 237 + (rg ? 118 : 0), y = 12 + rg * 204, cx = x + 112;
-      A.box(x, y, 225, 192, 'nodo');
-      A.txt(x + 12, y + 22, r[0], 't-eti', {}, 'start');
-      var yy = y + 48;
-      r[1].forEach(function (p) { A.txt(cx, yy, p, 't-mono', {}, 'middle'); yy += 20; });
-      S(svg, 'path', { d: 'M' + (cx - 46) + ' ' + (yy - 12) + ' H' + (cx + 46), stroke: 'var(--ink)', 'stroke-width': 2 });
-      var c = A.txt(cx, yy + 8, r[2], 't-mono', {}, 'middle'); c.setAttribute('fill', 'var(--brand-ink)');
-      righe(A, x + 12, y + 122, '«' + r[3] + '»', 31, 't-m', {}, 'start', 17);
+    // la tavola con tutte e quattro le frasi: in verde le due colonne uguali, in rosso le celle in cui inversa e contraria cambiano
+    var R = [['F', 'F', 'V', 'V', 'V', 'V'], ['F', 'V', 'V', 'F', 'F', 'V'], ['V', 'F', 'F', 'V', 'V', 'F'], ['V', 'V', 'V', 'V', 'V', 'V']];
+    var L = [50, 50, 120, 120, 130, 130];
+    var T = tavola(svg, A, 60, 282, L, ['p', 'q', 'p → q', 'q → p', '¬p → ¬q', '¬q → ¬p'], R, { alt: 26, finale: [2, 5], cella: function () { return null; } });
+    ['originale', 'inversa', 'contraria', 'contronominale'].forEach(function (n, k) { A.txt(T.X[k + 2] + L[k + 2] / 2, 274, n, k === 0 || k === 3 ? 't-b' : 't-e'); });
+    R.forEach(function (r, i) {
+      r.forEach(function (v, c) {
+        if ((c === 3 || c === 4) && v !== r[2]) { var b = A.box(T.X[c] + 2, T.riga(i) + 2, L[c] - 4, T.h - 4, 'fondo'); b.setAttribute('style', 'fill:var(--errore-bg);stroke:var(--errore-ink);stroke-width:1.5'); }
+        vf(A, T.X[c] + L[c] / 2, T.riga(i) + 18, v, {});
+      });
     });
+    A.txt(360, 440, 'originale e contronominale: stessa colonna, sono equivalenti', 't-b');
+    A.txt(360, 462, 'inversa e contraria: la colonna cambia in due righe, non dicono la stessa cosa', 't-e');
   });
 
-  /* ===================== 4.4 · valido o fallacia? ===================== */
-  widgetCarte('fallacie', 'Prova tu · valido o fallacia?', [['valido', 'Valido'], ['fallacia', 'Fallacia']], [
-    { testo: '«Se c’è lo sciopero dei bus, arrivo in ritardo. Oggi c’è lo sciopero dei bus. Quindi arrivo in ritardo.»', giusta: 'valido', nome: 'modus ponens', spiega: 'c’è la regola, c’è l’antecedente, quindi segue il conseguente.' },
-    { testo: '«Chi usa questa crema ha la pelle liscia. Giulia ha la pelle liscia. Quindi usa questa crema.»', giusta: 'fallacia', nome: 'affermazione del conseguente', spiega: 'controesempio: Giulia può avere la pelle liscia per tutt’altro motivo, senza aver mai usato la crema.' },
-    { testo: '«Se il telefono fosse carico, si accenderebbe. Non si accende. Quindi non è carico.»', giusta: 'valido', nome: 'modus tollens', spiega: 'il conseguente è falso, quindi lo è anche l’antecedente.' },
-    { testo: '«O compri il telefono nuovo, o resterai indietro rispetto a tutti.»', giusta: 'fallacia', nome: 'falso dilemma', spiega: 'presenta due sole possibilità, ma ce ne sono altre: per esempio tenere il telefono che hai.' },
-    { testo: '«Se studi, prendi la sufficienza. Non hai studiato. Quindi non prenderai la sufficienza.»', giusta: 'fallacia', nome: 'negazione dell’antecedente', spiega: 'controesempio: conoscevi già l’argomento e prendi la sufficienza lo stesso.' },
-    { testo: '«La password è “gatto” oppure “cane”. Non è “gatto”. Quindi è “cane”.»', giusta: 'valido', nome: 'sillogismo disgiuntivo', spiega: 'delle due possibilità una è esclusa, resta l’altra.' },
-    { testo: '«Per iscriverti serve l’email o il numero di telefono. Hai dato l’email. Quindi non hai un numero di telefono.»', giusta: 'fallacia', nome: 'affermazione di un disgiunto', spiega: 'controesempio: si possono avere tutti e due. L’«o» è inclusivo, non è uno XOR.' },
-    { testo: '«Ho visto due video di gatti che odiano l’acqua: tutti i gatti odiano l’acqua.»', giusta: 'fallacia', nome: 'generalizzazione affrettata', spiega: 'due casi sono troppo pochi per una regola generale: basta un gatto a cui piace l’acqua per smentirla.' },
-    { testo: '«Da quando ho la cover nuova la batteria dura meno: è colpa della cover.»', giusta: 'fallacia', nome: 'post hoc (falsa causa)', spiega: 'le due cose capitano insieme, ma magari la batteria si è consumata con il tempo o è arrivato un aggiornamento.' },
-    { testo: '«Non ascoltare i suoi consigli su come studiare: ha solo 15 anni.»', giusta: 'fallacia', nome: 'ad hominem', spiega: 'attacca la persona invece di discutere i consigli: l’età non dice se sono giusti o sbagliati.' }
-  ], 'Le fallacie formali si smontano con un controesempio, un caso con le premesse vere e la conclusione falsa; quelle informali mostrando che cosa non regge nelle premesse.');
+  /* ===================== 4.4 · quale regola? / 4.5 · valido o fallacia? ===================== */
+  widgetCarte('regole', '', [['modus ponens', 'Modus ponens'], ['modus tollens', 'Modus tollens'], ['sillogismo ipotetico', 'Sillogismo ipotetico'],
+    ['sillogismo disgiuntivo', 'Sillogismo disgiuntivo'], ['eliminazione della congiunzione', 'Eliminazione della ∧']], null);
+  widgetCarte('fallacie', '', [['valido', 'Valido'], ['fallacia', 'Fallacia']], null);
 
   /* ===================== 4.5 · l’indagine del detective ===================== */
   costruisci('f-detective', function (svg, A) {
@@ -119,44 +96,70 @@
   });
 
   /* ===================== 4.6 · i fagioli di Peirce ===================== */
-  function sacco(svg, x, y) {
-    S(svg, 'path', { d: 'M' + (x - 50) + ' ' + (y + 70) + ' C' + (x - 70) + ' ' + (y + 10) + ' ' + (x - 40) + ' ' + (y - 30) + ' ' + (x - 16) + ' ' + (y - 50) +
-      ' L' + (x + 16) + ' ' + (y - 50) + ' C' + (x + 40) + ' ' + (y - 30) + ' ' + (x + 70) + ' ' + (y + 10) + ' ' + (x + 50) + ' ' + (y + 70) + ' Z', fill: '#d9bf8f', stroke: '#9c7c45', 'stroke-width': 2 });
-    S(svg, 'path', { d: 'M' + (x - 22) + ' ' + (y - 52) + ' q22 -14 44 0', fill: 'none', stroke: '#9c7c45', 'stroke-width': 4, 'stroke-linecap': 'round' });
-    S(svg, 'path', { d: 'M' + (x - 18) + ' ' + (y - 66) + ' q18 10 36 0 l-4 -14 q-14 8 -28 0 z', fill: '#d9bf8f', stroke: '#9c7c45', 'stroke-width': 2 });
+  // sacco di tela aperto, con i fagioli bianchi che si vedono dalla bocca; (x, y) = centro del fondo, k = scala
+  function sacco(svg, x, y, k, o, opac) {
+    // il gruppo esterno porta il passo (la sua opacità la decide il motore), quello interno la trasparenza del disegno
+    var g = S(S(svg, 'g', K.pa(o)), 'g', { transform: 'translate(' + x + ' ' + y + ') scale(' + (k || 1) + ')', opacity: opac || 1 });
+    S(g, 'path', { d: 'M-48 0 C-64 -46 -54 -100 -34 -124 L34 -124 C54 -100 64 -46 48 0 Z', fill: '#d8b98a', stroke: '#a07c46', 'stroke-width': 2, 'stroke-linejoin': 'round' });
+    S(g, 'path', { d: 'M-30 -96 q8 40 -4 84 M22 -100 q10 44 2 88', fill: 'none', stroke: '#c4a372', 'stroke-width': 2, 'stroke-linecap': 'round' });
+    S(g, 'ellipse', { cx: 0, cy: -124, rx: 38, ry: 11, fill: '#c49f6a', stroke: '#a07c46', 'stroke-width': 2 });
+    S(g, 'ellipse', { cx: 0, cy: -124, rx: 30, ry: 6.5, fill: '#6f5333' });
+    [[-16, -126, 20], [-4, -128, -30], [9, -126, 10], [20, -124, -15], [2, -122, 60]].forEach(function (f) { fagiolo(g, f[0], f[1], f[2]); });
+    return g;
   }
-  function fagioli(svg, x, y, n, seme) {
-    var r = K.rnd(seme || 7);
-    for (var i = 0; i < n; i++) {
-      var fx = x + (r() - .5) * 70, fy = y + (r() - .5) * 18;
-      S(svg, 'ellipse', { cx: fx, cy: fy, rx: 7, ry: 4.6, transform: 'rotate(' + Math.round(r() * 160) + ' ' + fx + ' ' + fy + ')', fill: '#fbfaf5', stroke: 'var(--border-strong)', 'stroke-width': 1.2 });
-    }
+  // un fagiolo a forma di rene
+  function fagiolo(g, x, y, rot, colore) {
+    return S(g, 'path', { d: 'M-8 0 C-8 -6 8 -6 8 0 C8 5 3 5.5 0 3 C-3 5.5 -8 5 -8 0 Z', transform: 'translate(' + x + ' ' + y + ') rotate(' + rot + ')',
+      fill: colore || '#fbfaf3', stroke: colore ? '#2a211c' : '#b3a994', 'stroke-width': 1.2 });
   }
   costruisci('f-fagioli', function (svg, A) {
+    svg.parentNode.setAttribute('data-pari', '');   // i tre passi sono alla pari: l'ultimo non è una conclusione (niente descrizione verde)
     frecce(svg, 'fg');
-    // il tavolo con il sacco e la manciata di fagioli
-    S(svg, 'rect', { x: 14, y: 236, width: 222, height: 12, rx: 3, fill: '#b98b5a' });
-    S(svg, 'path', { d: 'M34 248 V310 M216 248 V310', stroke: '#8d6640', 'stroke-width': 8, 'stroke-linecap': 'round' });
-    sacco(svg, 90, 162); fagioli(svg, 186, 226, 9, 11);
-    A.txt(125, 330, 'DEDUZIONE', 't-b', { p: 1, f: 1 }); A.txt(125, 330, 'INDUZIONE', 't-a', { p: 2, f: 2 }); A.txt(125, 330, 'ABDUZIONE', 't-a', { p: 3, f: 3 });
-    // le tre schede
-    var SC = [['Regola', 'tutti i fagioli di questo sacco sono bianchi', 26], ['Caso', 'questi fagioli vengono da questo sacco', 126], ['Risultato', 'questi fagioli sono bianchi', 226]];
-    // in ogni passo: quale scheda si ricava, con che etichetta
+    // il tavolo, il sacco e la manciata di fagioli bianchi
+    S(svg, 'rect', { x: 16, y: 270, width: 248, height: 12, rx: 3, fill: '#b98b5a' });
+    S(svg, 'path', { d: 'M40 282 V326 M240 282 V326', stroke: '#8d6640', 'stroke-width': 8, 'stroke-linecap': 'round' });
+    sacco(svg, 238, 270, 0.5, { p: 3, f: 3 }, 0.55);
+    A.txt(238, 194, 'un altro sacco?', 't-a', { p: 3, f: 3 });
+    sacco(svg, 92, 270, 1);
+    var mucchio = S(svg, 'g', {});
+    [[156, 262, 10], [171, 263, -20], [186, 262, 30], [200, 263, -5], [163, 254, -35], [178, 254, 15], [193, 255, -25], [178, 246, 40]].forEach(function (f) { fagiolo(mucchio, f[0], f[1], f[2]); });
+    // passo 1: il risultato ricavato riguarda la manciata
+    S(svg, 'ellipse', Object.assign({ cx: 178, cy: 255, rx: 36, ry: 21, fill: 'none', stroke: 'var(--brand-600)', 'stroke-width': 2.5 }, K.pa({ p: 1, f: 1 })));
+    // passo 2: la regola ricavata riguarda tutto il sacco, e in fondo potrebbe esserci un fagiolo nero
+    S(svg, 'ellipse', Object.assign({ cx: 92, cy: 206, rx: 66, ry: 80, fill: 'none', stroke: 'var(--accent-500)', 'stroke-width': 2.5, 'stroke-dasharray': '7 5' }, K.pa({ p: 2, f: 2 })));
+    var nero = fagiolo(S(svg, 'g', K.pa({ p: 2, f: 2 })), 86, 240, 20, '#3d302a'); nero.style.opacity = '.75';
+    A.txt(108, 246, '?', 't-a', { p: 2, f: 2 }).style.fontSize = '22px';
+    // il caso: i fagioli vengono dal sacco (dato nei passi 1 e 2, ipotesi nel passo 3)
+    var fr = A.path('M128 144 C168 144 186 190 182 234', 'lin', { p: 1, f: 2 }); fr.setAttribute('marker-end', 'url(#fg-n)');
+    var fr3 = A.path('M128 144 C168 144 186 190 182 234', 'lin att', { p: 3, f: 3 }); fr3.setAttribute('marker-end', 'url(#fg-att)'); fr3.style.strokeDasharray = '6 5';
+    pillola(A, 176, 172, '?', 'att', { p: 3, f: 3 }, 30);
+    // i tre ragionamenti, alla pari: si accende quello del passo
+    ['DEDUZIONE', 'INDUZIONE', 'ABDUZIONE'].forEach(function (n, i) {
+      var x = 290 + i * 140, b = A.box(x, 12, 128, 32, 'nodo'); b.setAttribute('rx', 16); b.style.fill = 'var(--surface-000)';
+      var on = A.box(x, 12, 128, 32, 'nodo', { p: i + 1, f: i + 1 }); on.setAttribute('rx', 16);
+      on.setAttribute('style', i ? 'fill:var(--accent-100);stroke:var(--accent-500);stroke-width:2' : 'fill:var(--brand-100);stroke:var(--brand-600);stroke-width:2');
+      A.txt(x + 64, 33, n, 't-m', { p: 0, f: i }); if (i < 2) A.txt(x + 64, 33, n, 't-m', { p: i + 2 });   // grigio quando non è il suo passo
+      A.txt(x + 64, 33, n, i ? 't-a' : 't-b', { p: i + 1, f: i + 1 });
+    });
+    // le tre schede: in ogni passo due sono date e la terza si ricava
+    var SC = [['Regola', 'scroll-text', 'tutti i fagioli di questo sacco sono bianchi', 60], ['Caso', 'package-open', 'questi fagioli vengono da questo sacco', 152], ['Risultato', 'bean', 'questi fagioli sono bianchi', 244]];
     var ricava = { 1: [2, 'certo', 'ok'], 2: [0, 'probabile', 'att'], 3: [1, 'probabile', 'att'] };
     SC.forEach(function (s, i) {
-      A.box(272, s[2], 340, 80, 'nodo');
-      A.txt(288, s[2] + 24, s[0].toUpperCase(), 't-eti', {}, 'start');
+      var x = 290, y = s[3];
+      var b = A.box(x, y, 418, 78, 'nodo'); b.style.fill = 'var(--surface-000)';
+      [1, 2, 3].forEach(function (p) {
+        if (ricava[p][0] !== i) return;
+        A.box(x, y, 418, 78, 'nodo', { p: p, f: p }).setAttribute('style', ricava[p][2] === 'ok' ? 'fill:var(--brand-100);stroke:var(--brand-600);stroke-width:3' : 'fill:var(--accent-100);stroke:var(--accent-500);stroke-width:3');
+      });
+      var q = A.box(x + 14, y + 17, 44, 44, 'fondo'); q.setAttribute('rx', 10);
+      A.icona(s[1], x + 36, y + 39, { s: 26 });
+      A.txt(x + 72, y + 28, s[0].toUpperCase(), 't-eti', {}, 'start');
       [1, 2, 3].forEach(function (p) {
         var r = ricava[p], qui = r[0] === i;
-        if (qui) { var b = A.box(272, s[2], 340, 80, 'nodo', { p: p, f: p }); b.setAttribute('style', r[2] === 'ok' ? 'fill:var(--brand-100);stroke:var(--brand-600);stroke-width:3' : 'fill:var(--accent-100);stroke:var(--accent-500);stroke-width:3'); }
-        var t = A.txt(288, s[2] + 54, s[1], qui ? (r[2] === 'ok' ? 't-b' : 't-a') : 't-n', { p: p, f: p }, 'start'); t.style.fontSize = '15px';
-        if (qui) pillola(A, 656, s[2] + 40, r[1], r[2], { p: p, f: p }, 92);
+        var tt = A.txt(x + 72, y + 56, s[2], qui ? (r[2] === 'ok' ? 't-b' : 't-a') : 't-n', { p: p, f: p }, 'start'); tt.style.fontSize = '16px';
+        if (qui) pillola(A, x + 352, y + 23, r[1], r[2], { p: p, f: p }, 96);
+        else A.txt(x + 400, y + 28, 'dato', 't-m', { p: p, f: p }, 'end');
       });
-    });
-    // frecce: dalle due schede date a quella ricavata
-    [[1, 'M612 66 C640 66 640 260 614 262'], [1, 'M612 166 C628 166 630 250 614 254'], [2, 'M612 166 C636 166 636 72 614 70'], [2, 'M612 266 C644 266 644 78 614 74'],
-     [3, 'M612 66 C632 66 632 160 614 162'], [3, 'M612 266 C632 266 632 172 614 170']].forEach(function (f) {
-      var p = A.path(f[1], f[0] === 1 ? 'lin ok' : 'lin att', { p: f[0], f: f[0] }); p.setAttribute('marker-end', 'url(#fg-' + (f[0] === 1 ? 'ok' : 'att') + ')');
     });
   });
 
@@ -211,22 +214,27 @@
     A.icona('utensils', 520, 186, { s: 36, p: 4 }); A.txt(560, 182, 'il pranzo', 't-e', { p: 4 }, 'start'); A.txt(560, 204, 'di Natale', 't-e', { p: 4 }, 'start');
   });
 
-  /* ===================== 4.3 · il modus ponens nella tavola / 4.5 · la riga del controesempio ===================== */
-  function tavolaImp(svg, A, r, tono, scritta, sotto) {
-    var R = [['F', 'F', 'V'], ['F', 'V', 'V'], ['V', 'F', 'F'], ['V', 'V', 'V']];
-    var T = tavola(svg, A, 40, 24, [70, 70, 120], ['p', 'q', 'p → q'], R, { cella: function () { return null; } });
-    evidRiga(A, T, r, tono);
-    R.forEach(function (rr, i) { rr.forEach(function (v, c) { vf(A, T.X[c] + [70, 70, 120][c] / 2, T.riga(i) + 22, v, {}); }); });
-    var y = T.riga(r) + T.h / 2;
-    A.path('M' + (T.X[3] + 6) + ' ' + y + ' H' + 380, tono === 'evid' ? 'lin ok' : 'lin err');
-    pillola(A, 530, y, scritta, tono === 'evid' ? 'ok' : 'no', {}, 300);
-    righe(A, 530, y + 36, sotto, 40, tono === 'evid' ? 't-b' : 't-e', {}, 'middle');
+  /* ===================== 4.3 · la conseguenza logica nella tavola (modus ponens, controesempio, sillogismo disgiuntivo) ===================== */
+  // col: le intestazioni delle tre colonne dopo p e q (due premesse e la conclusione); val(p, q) i loro valori.
+  // Contano solo le righe con le premesse vere: verdi se la conclusione è vera, rosse (controesempio) se è falsa; le altre sbiadite.
+  function tavolaArg(svg, A, col, val) {
+    var L = [56, 56, 112, 112, 120], X0 = 24, Y0 = 40, h = 34;
+    function vf_(b) { return b ? 'V' : 'F'; }
+    var R = [[0, 0], [0, 1], [1, 0], [1, 1]].map(function (pq) { return pq.concat(val(pq[0], pq[1])).map(vf_); });
+    var T = tavola(svg, A, X0, Y0, L, ['p', 'q'].concat(col), R, { alt: h, finale: 4, cella: function () { return null; } });
+    // sopra le colonne: premesse e conclusione
+    var xp0 = T.X[2] + 8, xp1 = T.X[4] - 8, xc0 = T.X[4] + 8, xc1 = T.X[5] - 8;
+    A.path('M' + xp0 + ' 30 V24 H' + xp1 + ' V30', 'lin').style.strokeWidth = 1.5; A.txt((xp0 + xp1) / 2, 18, 'premesse', 't-eti');
+    A.path('M' + xc0 + ' 30 V24 H' + xc1 + ' V30', 'lin').style.strokeWidth = 1.5; A.txt((xc0 + xc1) / 2, 18, 'conclusione', 't-eti');
+    A.path('M' + T.X[4] + ' ' + Y0 + ' V' + (Y0 + h * 5), 'lin').style.strokeWidth = 2.5;
+    R.forEach(function (r, i) {
+      var conta = r[2] === 'V' && r[3] === 'V', ok = r[4] === 'V', y = T.riga(i) + h / 2;
+      if (conta) evidRiga(A, T, i, ok ? 'evid' : 'guasto');
+      r.forEach(function (v, c) { var t_ = vf(A, T.X[c] + L[c] / 2, y + 5, v, {}); if (!conta) t_.style.opacity = '.35'; });
+      if (conta) pillola(A, 600, y, ok ? 'conclusione vera' : 'controesempio', ok ? 'ok' : 'no', {}, 170);
+      else A.txt(600, y + 5, 'premesse non tutte vere', 't-m').style.opacity = '.75';
+    });
   }
-  costruisci('s-mp', function (svg, A) {
-    A.txt(530, 40, 'premesse: p → q e p · conclusione: q', 't-m');
-    tavolaImp(svg, A, 3, 'evid', 'premesse vere → anche q è vera', 'l’unica riga con le due premesse vere');
-  });
-  costruisci('s-contro', function (svg, A) {
-    A.txt(530, 40, 'premesse: p → q e q · conclusione: p', 't-m');
-    tavolaImp(svg, A, 1, 'guasto', 'controesempio', 'premesse p → q e q vere, conclusione p falsa');
-  });
+  costruisci('s-mp', function (svg, A) { tavolaArg(svg, A, ['p → q', 'p', 'q'], function (p, q) { return [!p || q, p, q]; }); });
+  costruisci('s-contro', function (svg, A) { tavolaArg(svg, A, ['p → q', 'q', 'p'], function (p, q) { return [!p || q, q, p]; }); });
+  costruisci('s-dsill', function (svg, A) { tavolaArg(svg, A, ['p ∨ q', '¬p', 'q'], function (p, q) { return [p || q, !p, q]; }); });

@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2. I dati · Machine learning</title>
+<link rel="stylesheet" href="assets/sito.css">
+</head>
+<body data-capitolo="2">
+<div class="corpo">
+<nav class="menu" id="menu" aria-label="Capitoli del modulo"></nav>
+<main class="lezione" lang="it">
+  <div class="meta"><span><i data-ic="layers" class="ic-16"></i> Machine learning · Capitolo 02</span></div>
+  <h1>I dati</h1>
+
+  <div class="contenuto">
+
+  <!-- ===================== 2.1 ===================== -->
+  <section class="sez">
+  <h2 id="p1"><span class="num">2.1</span>Esempi, caratteristiche (<i>feature</i>) ed etichette</h2>
+  <p>Tra il 2007 e il 2009 la biologa Kristen Gorman ha misurato 344 pinguini su tre isole vicino alla stazione Palmer, in Antartide. Per ogni pinguino ha annotato la specie, l’isola, quattro misure del corpo e il sesso. Queste annotazioni, messe in una tabella, sono i <b>pinguini di Palmer</b>: la tabella che useremo in tutto il modulo.</p>
+  <p>Le tre specie sono il pinguino di Adelia (152 esemplari), il pinguino papua (<i>Gentoo</i>, 124) e il pigoscelide antartico (<i>Chinstrap</i>, 68).</p>
+  <div class="foto-coppia tre">
+    <figure><a class="fonte" href="https://commons.wikimedia.org/wiki/File:Hope_Bay-2016-Trinity_Peninsula%E2%80%93Ad%C3%A9lie_penguin_%28Pygoscelis_adeliae%29_04.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/e/e3/Hope_Bay-2016-Trinity_Peninsula%E2%80%93Ad%C3%A9lie_penguin_%28Pygoscelis_adeliae%29_04.jpg" alt="Pinguino di Adelia" referrerpolicy="no-referrer"></a><figcaption>Pinguino di Adelia</figcaption></figure>
+    <figure><a class="fonte" href="https://commons.wikimedia.org/wiki/File:Brown_Bluff-2016-Tabarin_Peninsula%E2%80%93Gentoo_penguin_%28Pygoscelis_papua%29_03.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/0/00/Brown_Bluff-2016-Tabarin_Peninsula%E2%80%93Gentoo_penguin_%28Pygoscelis_papua%29_03.jpg" alt="Pinguino papua" referrerpolicy="no-referrer"></a><figcaption>Pinguino papua</figcaption></figure>
+    <figure><a class="fonte" href="https://commons.wikimedia.org/wiki/File:South_Shetland-2016-Deception_Island%E2%80%93Chinstrap_penguin_%28Pygoscelis_antarctica%29_04.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/0/08/South_Shetland-2016-Deception_Island%E2%80%93Chinstrap_penguin_%28Pygoscelis_antarctica%29_04.jpg" alt="Pigoscelide antartico" referrerpolicy="no-referrer"></a><figcaption>Pigoscelide antartico</figcaption></figure>
+  </div>
+  <div class="tab"><table>
+    <thead><tr><th>specie</th><th>isola</th><th>lunghezza becco (mm)</th><th>altezza becco (mm)</th><th>lunghezza pinna (mm)</th><th>massa (g)</th><th>sesso</th></tr></thead>
+    <tbody>
+      <tr><td>Adelia</td><td>Torgersen</td><td>39,1</td><td>18,7</td><td>181</td><td>3750</td><td>maschio</td></tr>
+      <tr><td>Adelia</td><td>Torgersen</td><td>39,5</td><td>17,4</td><td>186</td><td>3800</td><td>femmina</td></tr>
+      <tr><td>Adelia</td><td>Torgersen</td><td>40,3</td><td>18,0</td><td>195</td><td>3250</td><td>femmina</td></tr>
+      <tr><td>Antartico</td><td>Dream</td><td>51,3</td><td>18,2</td><td>197</td><td>3750</td><td>maschio</td></tr>
+      <tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr>
+    </tbody></table></div>
+  <figure class="foto-grande"><a class="fonte" href="https://allisonhorst.github.io/palmerpenguins/" target="_blank" rel="noopener"><img src="https://allisonhorst.github.io/palmerpenguins/reference/figures/culmen_depth.png" alt="Le misure del becco" referrerpolicy="no-referrer"></a><figcaption>La lunghezza del becco si misura dalla base alla punta, l’altezza dal bordo superiore a quello inferiore. Nella tabella originale le due colonne si chiamano <i>bill length</i> e <i>bill depth</i>.</figcaption></figure>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Dataset, esempio, caratteristica, etichetta</h3>
+    <p>Un <b>dataset</b> è una <b>raccolta di dati organizzata in una tabella</b>, in cui:</p>
+    <ul>
+      <li>ogni riga è un <b>esempio</b> (o osservazione): <b>un singolo oggetto descritto dai dati</b>, qui un pinguino;</li>
+      <li>ogni colonna è una <b>caratteristica</b> (<i>feature</i>): <b>una proprietà misurata o osservata allo stesso modo su tutti gli esempi</b>, qui la massa o l’isola;</li>
+      <li>l’<b>etichetta</b> (<i>label</i>) è <b>la colonna che il modello deve imparare a predire</b> a partire dalle caratteristiche.</li>
+    </ul>
+    <div class="parafrasi"><span>In altre parole</span><p>Una riga per ogni pinguino, una colonna per ogni cosa che sappiamo di lui, e una colonna speciale con la risposta che vogliamo ottenere dal modello.</p></div></div>
+  <p><b>Quale colonna sia l’etichetta non è scritto nei dati: lo decide il problema.</b> Se vogliamo riconoscere la specie dalle misure, l’etichetta è la specie (classificazione). Se vogliamo stimare la massa dalla lunghezza della pinna, l’etichetta è la massa (regressione). La stessa tabella serve a problemi diversi.</p>
+  <p>Per convenzione le caratteristiche si raccolgono in una tabella chiamata <b>X</b> e l’etichetta in una colonna a parte chiamata <b>y</b>.</p>
+  <div class="box cofano"><h3><i data-ic="wrench" class="ic-20"></i> Sotto il cofano · Tabelle, indici e vettori</h3>
+    <p>Una tabella di soli numeri con n righe e m colonne si chiama <b>matrice</b> e si indica con una lettera maiuscola, <b>X</b>. Il numero nella riga i e nella colonna j si scrive x con due indici, xᵢⱼ: x₂₃ è la terza caratteristica del secondo esempio.</p>
+    <p>Una lista ordinata di numeri si chiama <b>vettore</b> e si indica con una lettera minuscola, <b>y</b>: yᵢ è l’etichetta dell’esempio i. Anche una riga di X è un vettore: (39,1; 18,7; 181; 3750) è il primo pinguino.</p></div>
+  <figure>
+    <div class="tela schema" id="s-anatomia"><p class="passi-titolo">Anatomia di un dataset</p>
+      <svg viewBox="0 0 720 350" role="img" aria-label="La tabella dei pinguini con cinque righe. Una riga è incorniciata e porta l’etichetta esempio, la colonna della massa è incorniciata e porta l’etichetta caratteristica. Le quattro colonne delle misure sono raccolte da una graffa con la scritta X, n righe per m colonne; la colonna della specie è staccata a destra e porta la scritta y, l’etichetta. Sulla cella 181 c’è x con indici 1 e 3."></svg>
+    </div>
+  </figure>
+
+  <!-- ===================== 2.2 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p2"><span class="num">2.2</span>Tipi di dato</h2>
+  <p>Le colonne dei pinguini non sono tutte dello stesso tipo: la massa è un numero, l’isola è un nome. La differenza conta, perché <b>sulle colonne di tipo diverso si possono fare operazioni diverse</b>.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Dato numerico e dato categorico</h3>
+    <p>Un dato è <b>numerico</b> (o quantitativo) quando è <b>un numero che esprime una quantità</b>, sul quale hanno senso le operazioni aritmetiche e il confronto. Un dato è <b>categorico</b> (o qualitativo) quando è <b>un valore scelto in un insieme finito di categorie</b>, che indicano una qualità e non una quantità.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Della massa si può calcolare la media, dell’isola no. Chiedersi «quanto fa Biscoe più Dream» non ha senso.</p></div></div>
+  <div class="tab"><table>
+    <thead><tr><th>Tipo</th><th>Che cos’è</th><th>Esempio</th></tr></thead>
+    <tbody>
+      <tr><td>numerico continuo</td><td>può assumere qualsiasi valore in un intervallo</td><td>lunghezza del becco: 39,1 mm</td></tr>
+      <tr><td>numerico discreto</td><td>assume solo valori interi, frutto di un conteggio</td><td>numero di uova nel nido</td></tr>
+      <tr><td>categorico nominale</td><td>categorie senza un ordine</td><td>specie, isola</td></tr>
+      <tr><td>categorico ordinale</td><td>categorie con un ordine, ma senza distanze misurabili</td><td>giudizio: basso, medio, alto</td></tr>
+    </tbody></table></div>
+  <p>Non tutti i dati nascono in tabella. Testi, immagini e suoni sono <b>dati non strutturati</b>: prima di darli a un algoritmo vanno trasformati in numeri, perché <b>un algoritmo di machine learning calcola solo su numeri</b>.</p>
+  <ul>
+    <li><b>Immagine</b>: è una griglia di <i>pixel</i>, e ogni pixel è un numero che dice quanto è chiaro. Un’immagine di 8 × 8 pixel diventa una riga di 64 caratteristiche.</li>
+    <li><b>Testo</b>: un commento su Facebook, una mail o una recensione sono una sequenza di parole, e le parole non sono numeri. Nel modo più semplice si conta: si fa una colonna per ogni parola del vocabolario e in ogni colonna si scrive quante volte quella parola compare nel testo. Il commento «che bella giornata, bella davvero» ha 2 nella colonna «bella», 1 nelle colonne «che», «giornata» e «davvero» e 0 in tutte le altre: un testo diventa una riga di numeri, lunga quanto il vocabolario.</li>
+    <li><b>Suono</b>: un microfono misura la pressione dell’aria e la trasforma in un numero, e la misura si ripete migliaia di volte al secondo (44 100 in un CD). Un secondo di suono diventa così una riga di 44 100 numeri per ogni canale: più il suono dura, più caratteristiche ha l’esempio.</li>
+  </ul>
+  <figure>
+    <div class="tela passi-anim" id="f-cifra" data-titolo="Un'immagine è una riga di numeri" data-inizio="Una cifra scritta a mano, fotografata a 8 × 8 pixel.">
+      <svg viewBox="0 0 720 330" role="img" aria-label="Una cifra «3» scritta a mano in una griglia di 8 per 8 pixel. Ogni pixel diventa un numero da 0 a 16; le otto righe della griglia si mettono in fila e formano una riga di 64 numeri; la riga entra in una tabella con altre righe uguali, e a destra una colonna riporta la cifra rappresentata."></svg>
+      <ol class="passi-testo">
+        <li>Ogni pixel è un numero: più è scuro, più è alto.</li>
+        <li>Le righe messe in fila danno 64 numeri: 64 caratteristiche.</li>
+        <li>Ogni immagine è un esempio, la cifra che rappresenta è l’etichetta.</li>
+      </ol>
+    </div>
+  </figure>
+
+  <!-- ===================== 2.3 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p3"><span class="num">2.3</span>Da dove arrivano i dati</h2>
+  <p>I dati di un progetto arrivano da quattro fonti principali:</p>
+  <ul>
+    <li><b>misure e sensori</b>: i pinguini pesati e misurati a mano, la temperatura registrata da una centralina, i battiti contati da uno smartwatch;</li>
+    <li><b>archivi</b>: i dati che un’organizzazione raccoglie già per lavorare, come i pagamenti di una banca o le cartelle di un ospedale;</li>
+    <li><b>comportamento degli utenti</b>: ricerche, clic, acquisti, canzoni saltate dopo dieci secondi;</li>
+    <li><b>dataset pubblici</b>: raccolte già pronte, messe a disposizione per studio e ricerca. I pinguini di Palmer sono una di queste. Alcuni siti dove trovarne:<ul><li><span class="termine">UCI Machine Learning Repository</span> (archive.ics.uci.edu): l’archivio dell’università della California a Irvine, nato nel 1987 e usato da studenti e ricercatori di tutto il mondo; ci sono anche i pinguini di Palmer;</li><li><span class="termine">Kaggle</span> (kaggle.com): piattaforma di data science con migliaia di dataset caricati da utenti e organizzazioni;</li><li><span class="termine">Hugging Face</span> (huggingface.co/datasets): dataset condivisi dalla comunità, molti di testi, immagini e audio;</li><li><span class="termine">OpenML</span> (openml.org): piattaforma aperta per condividere dataset ed esperimenti di machine learning;</li><li><b>dati.gov.it</b>: il portale nazionale dei dati aperti della pubblica amministrazione italiana.</li></ul></li>
+  </ul>
+  <p>Raccogliere le caratteristiche oggi costa poco: una fotocamera scatta migliaia di foto al giorno. <b>Il costo sta nell’etichetta, perché di solito la può mettere solo una persona</b>: un medico che guarda la radiografia e scrive la diagnosi, un biologo che riconosce la specie. L’operazione si chiama <b>etichettatura</b> (<i>labeling</i>). Le etichette si ottengono in tre modi:</p>
+  <div class="tab"><table>
+    <thead><tr><th>Chi etichetta</th><th>Come</th><th>Limite</th></tr></thead>
+    <tbody>
+      <tr><td>un esperto</td><td>esamina ogni esempio</td><td>lento e costoso</td></tr>
+      <tr><td>molte persone comuni</td><td>compiti semplici distribuiti a migliaia di persone</td><td>etichette meno affidabili</td></tr>
+      <tr><td>gli utenti, usando un servizio</td><td>il pulsante «Segnala come spam» etichetta una mail</td><td>si etichetta solo ciò che gli utenti notano</td></tr>
+    </tbody></table></div>
+  <div class="ese"><figure class="foto-lato dx"><a class="fonte" href="https://commons.wikimedia.org/wiki/File:ReCAPTCHA_idea.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/6/6d/ReCAPTCHA_idea.jpg" alt="Una pagina scansionata con due parole segnate" referrerpolicy="no-referrer"></a><figcaption class="foto-tit">Una pagina scansionata con due parole segnate</figcaption></figure><b>Esempio · Hai etichettato dati anche tu</b><p>Quando un sito chiede di selezionare tutte le immagini con un semaforo, controlla che tu sia una persona e intanto <b>raccoglie etichette</b>: se molte persone scelgono gli stessi riquadri, quei riquadri ricevono l’etichetta «semaforo» e gli altri «non semaforo». Il sistema si chiama reCAPTCHA: è nato nel 2007 all’università Carnegie Mellon e dal 2009 è di Google. Le risposte degli utenti sono servite prima a trascrivere le parole di libri e giornali digitalizzati: nella figura, una pagina scansionata con due parole segnate, la prima letta dal programma e la seconda no; la prima serviva a controllare che tu fossi una persona, la seconda era da trascrivere. Poi sono servite a etichettare immagini di strade.</p></div>
+
+  <!-- ===================== 2.4 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p4"><span class="num">2.4</span>Statistica descrittiva essenziale</h2>
+  <p>Prima di addestrare un modello, un dataset si esplora. Questa fase si chiama <b>analisi esplorativa dei dati</b> (<i>exploratory data analysis</i>, EDA) e serve a conoscere i dati prima di usarli: quanti esempi e quali caratteristiche ci sono, di che tipo sono, quali valori mancano o sembrano sbagliati, come sono distribuiti i valori di ogni colonna, quali colonne sono legate tra loro.</p>
+  <p>Saltarla è un errore, perché <b>un difetto non visto nei dati diventa un difetto del modello</b> (2.6), e ciò che si scopre qui guida la preparazione dei dati (2.7) e la scelta dell’algoritmo.</p>
+  <p>Esplorare, però, non significa leggere 344 valori per colonna: una colonna così non si legge a occhio. È qui che aiuta la <b>statistica descrittiva</b>: riassume la colonna in pochi numeri, che rispondono a tre domande: dove sta il centro, quanto sono sparsi i valori, se due colonne sono legate.</p>
+  <div class="box cofano"><h3><i data-ic="wrench" class="ic-20"></i> Sotto il cofano · Il simbolo Σ</h3>
+    <p>La lettera greca Σ (sigma maiuscola) significa «somma di tutti». Σxᵢ si legge «somma degli x con i»: x₁ + x₂ + … + xₙ. La media di n valori si scrive μ = (1/n)·Σxᵢ.</p></div>
+  <p><b>Il centro.</b></p>
+  <p class="domanda">Dieci persone in una stanza guadagnano 1500 € al mese. Entra un miliardario che ne guadagna un milione. Lo stipendio tipico della stanza è cambiato?</p>
+  <p>La <span class="termine">media</span> è la somma dei valori divisa per il loro numero. La <b>mediana</b> è il valore che sta a metà quando i valori sono messi in ordine. <b>Un solo valore molto lontano dagli altri sposta la media ma non la mediana</b>: per questo, quando i dati hanno valori estremi, il centro si descrive con la mediana.</p>
+  <figure>
+    <div class="tela" data-widget="mediamediana" data-titolo="Media e mediana"></div>
+  </figure>
+  <p><b>La dispersione.</b> Due colonne possono avere la stessa media e valori sparsi in modo molto diverso.</p>
+  <div class="box cofano"><h3><i data-ic="wrench" class="ic-20"></i> Sotto il cofano · Varianza e deviazione standard</h3>
+    <p>La <b>varianza</b> misura quanto i valori sono sparsi attorno alla media: è la media dei quadrati degli scarti dalla media, σ² = (1/n)·Σ(xᵢ − μ)². La <b>deviazione standard</b> σ è la sua radice quadrata e ha la stessa unità di misura dei dati.</p>
+    <p>Voti 4, 6, 8: media 6, scarti −2, 0, +2, quadrati 4, 0, 4, varianza 8/3 ≈ 2,67, σ ≈ 1,63. Voti 6, 6, 6: σ = 0.</p></div>
+  <p>Per i pinguini la massa ha media 4202 g e deviazione standard circa 800 g: <b>un pinguino «tipico» dista dalla media qualche centinaio di grammi</b>, non pochi grammi e non chili.</p>
+  <p><b>Il legame tra due colonne.</b> I pinguini con la pinna più lunga pesano di più? Si mette un punto per ogni pinguino, con la lunghezza della pinna in orizzontale e la massa in verticale: la nuvola di punti sale da sinistra a destra.</p>
+  <div class="box cofano"><h3><i data-ic="wrench" class="ic-20"></i> Sotto il cofano · Il coefficiente di correlazione</h3>
+    <p>Il <b>coefficiente di correlazione</b> r misura quanto i punti di due colonne si dispongono lungo una retta. Vale sempre tra −1 e +1:</p>
+    <ul>
+      <li>r vicino a +1: quando una colonna cresce, cresce anche l’altra;</li>
+      <li>r vicino a −1: quando una cresce, l’altra diminuisce;</li>
+      <li>r vicino a 0: nessun legame lungo una retta.</li>
+    </ul>
+    <p>Si calcola come media dei prodotti degli scarti dalle due medie, divisa per il prodotto delle due deviazioni standard. Tra lunghezza della pinna e massa dei pinguini r = 0,87.</p></div>
+  <figure>
+    <div class="tela" data-widget="correlazione" data-titolo="Quanto vale r?"></div>
+  </figure>
+  <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
+    <p class="err-no">«Nei mesi in cui si vendono più gelati ci sono più annegamenti: i gelati fanno annegare.»</p>
+    <p class="err-si"><b>La correlazione dice che due colonne variano insieme, non che una causa l’altra.</b> Qui entrambe dipendono da una terza cosa che nei dati non c’è: il caldo, che fa vendere gelati e porta le persone a fare il bagno.</p></div>
+
+  <!-- ===================== 2.5 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p5"><span class="num">2.5</span>Guardare i dati</h2>
+  <p>Media, deviazione standard e correlazione riassumono, e riassumendo nascondono. <b>Prima di calcolare, i dati si guardano.</b></p>
+  <div class="box storia"><h3><i data-ic="history" class="ic-20"></i> Nella storia · Il quartetto di Anscombe</h3>
+    <p>Nel 1973 lo statistico inglese Francis Anscombe costruì quattro piccoli dataset di undici punti ciascuno. Tutti e quattro hanno <b>la stessa media, la stessa varianza e la stessa correlazione</b> (r = 0,82). Disegnati, sono quattro figure che non si somigliano. Li pubblicò per convincere i colleghi che un grafico va fatto sempre, prima di qualsiasi calcolo.</p></div>
+  <figure>
+    <div class="tela schema" id="s-anscombe"><p class="passi-titolo">Stessi numeri, quattro storie</p>
+      <svg viewBox="0 0 720 320" role="img" aria-label="Quattro piani cartesiani con i dati del quartetto di Anscombe e la stessa retta y uguale a 3 più 0,5 x: una nuvola allungata, un arco di parabola, dieci punti allineati con uno più in alto, dieci punti nella stessa colonna con uno solo lontano a destra. Sotto ciascuno: media di x 9, media di y 7,5, r uguale a 0,82."></svg>
+    </div>
+  </figure>
+  <p>Tre grafici bastano per la maggior parte dei casi.</p>
+  <p><b>Istogramma: come si distribuisce una colonna.</b> Si divide l’intervallo dei valori in fasce uguali e si disegna, per ogni fascia, una barra alta quanto il numero di esempi che vi cadono. La lunghezza media della pinna dei pinguini è 201 mm, ma l’istogramma mostra <b>due gobbe</b>, una attorno a 190 mm e una attorno a 215 mm, e pochi pinguini proprio a 201: <b>nella colonna ci sono due gruppi diversi, e la media cade nel vuoto tra i due</b>.</p>
+  <p><b>Diagramma a dispersione: il legame tra due colonne.</b> È la nuvola di punti del sottocapitolo precedente (<i>scatter plot</i>). Colorare i punti secondo una categoria può rovesciare ciò che si vede.</p>
+  <figure>
+    <div class="tela passi-anim" id="f-becco" data-titolo="Il becco dei pinguini: un colore cambia tutto" data-inizio="Ogni punto è un pinguino. Becco più lungo vuol dire becco più alto o più basso?">
+      <svg viewBox="0 0 720 360" role="img" aria-label="Diagramma a dispersione dei 342 pinguini con la lunghezza del becco in orizzontale e l’altezza del becco in verticale. Su tutti i pinguini la retta scende, con r uguale a meno 0,24. Colorando i punti per specie compaiono tre nuvole, e dentro ciascuna la retta sale: r vale 0,39, 0,65 e 0,64."></svg>
+      <ol class="passi-testo">
+        <li>Su tutti i pinguini insieme il legame è negativo: becco più lungo, becco più basso.</li>
+        <li>Coloriamo per specie: le nuvole sono tre.</li>
+        <li>Dentro ogni specie il legame è positivo: becco più lungo, becco più alto.</li>
+        <li>Il legame negativo nasceva dal mescolare specie diverse. È il paradosso di Simpson.</li>
+      </ol>
+    </div>
+  </figure>
+  <p><b>Box plot: centro, dispersione e valori estremi in un colpo d’occhio.</b></p>
+  <div class="box cofano"><h3><i data-ic="wrench" class="ic-20"></i> Sotto il cofano · Quartili e scarto interquartile</h3>
+    <p>Messi i valori in ordine, i <b>quartili</b> li dividono in quattro parti con lo stesso numero di valori: sotto il primo quartile Q₁ sta un quarto dei valori, sotto il secondo (la mediana) la metà, sotto il terzo Q₃ i tre quarti. Lo <b>scarto interquartile</b> è Q₃ − Q₁: l’ampiezza della fascia che contiene la metà centrale dei valori.</p>
+    <p>Massa dei pinguini: Q₁ = 3550 g, mediana 4050 g, Q₃ = 4750 g, scarto interquartile 1200 g.</p></div>
+  <figure>
+    <div class="tela schema" id="s-boxplot"><p class="passi-titolo">Come si legge un box plot</p>
+      <svg viewBox="0 0 720 345" role="img" aria-label="Sopra l’istogramma della massa dei pinguini, sotto il box plot sulla stessa scala. La scatola va da Q1 3550 g a Q3 4750 g con la mediana a 4050 g e contiene la metà dei pinguini; i baffi arrivano al minimo 2700 g e al massimo 6300 g. Un valore oltre i baffi si disegna come punto isolato."></svg>
+    </div>
+  </figure>
+
+  <!-- ===================== 2.6 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p6"><span class="num">2.6</span>Qualità dei dati</h2>
+  <p>Un modello non sa distinguere un dato giusto da uno sbagliato: <b>impara tutto ciò che trova nei dati, difetti compresi</b>. Gli informatici lo dicono con la formula <i>garbage in, garbage out</i>: se entra spazzatura, esce spazzatura. I difetti da cercare sono sei.</p>
+  <div class="tab"><table>
+    <thead><tr><th>Difetto</th><th>Che cos’è</th><th>Nei pinguini</th></tr></thead>
+    <tbody>
+      <tr><td>valori mancanti</td><td>celle vuote</td><td>di 2 pinguini mancano tutte le misure, di altri 9 solo il sesso</td></tr>
+      <tr><td>rumore</td><td>piccoli errori casuali nelle misure o nelle etichette</td><td>il calibro letto con mezzo millimetro di errore</td></tr>
+      <tr><td><i>outlier</i></td><td>valori molto lontani da tutti gli altri</td><td>una massa digitata 37 500 g invece di 3750 g</td></tr>
+      <tr><td>duplicati</td><td>lo stesso esempio registrato più volte</td><td>un pinguino inserito due volte</td></tr>
+      <tr><td>dati sbilanciati</td><td>una categoria dell’etichetta ha molti meno esempi delle altre</td><td>68 antartici contro 152 di Adelia</td></tr>
+      <tr><td>bias di campionamento</td><td>gli esempi raccolti non rappresentano i casi su cui il modello sarà usato</td><td>solo tre isole, solo adulti, solo tre anni</td></tr>
+    </tbody></table></div>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Outlier</h3>
+    <p>Un <b><i>outlier</b></i> (valore anomalo) è <b>un valore che si discosta dagli altri della stessa colonna molto più di quanto si discostino tra loro</b>. Può essere un <b>errore</b>, di misura o di trascrizione, oppure un <b>caso raro ma reale</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>È il punto isolato lontano dalla nuvola. Un pinguino da 37 chili è un errore di battitura e va corretto; un pagamento da 20 000 € tra migliaia da 30 € è vero, e forse è proprio la frode che si cerca.</p></div></div>
+  <figure>
+    <div class="tela passi-anim" id="f-difetti" data-titolo="Sei difetti, sei danni" data-inizio="Dati puliti: la retta separa le due specie.">
+      <svg viewBox="0 0 720 360" role="img" aria-label="A sinistra una tabella con sei pinguini, a destra un diagramma pinna e massa con due specie separate da una retta. Uno alla volta si mostrano i sei difetti dei dati: celle vuote, rumore, un valore sbagliato, righe duplicate, una specie con pochi esempi, esempi presi da una sola isola. Ogni difetto sposta o rovina la retta."></svg>
+      <ol class="passi-testo">
+        <li>Una cella vuota non si può disegnare né calcolare: quell’esempio è perso, oppure va riempito.</li>
+        <li>Piccoli errori di misura confondono il confine tra le specie.</li>
+        <li>Un solo valore sbagliato cambia la scala di tutto il resto.</li>
+        <li>Un esempio ripetuto conta più degli altri senza motivo.</li>
+        <li>Con pochi esempi di una specie, al modello conviene ignorarla.</li>
+        <li>Il modello ha visto una sola isola: sulle altre la sua retta non vale.</li>
+      </ol>
+    </div>
+  </figure>
+  <p>Il bias di campionamento è il difetto più difficile da vedere, perché <b>riguarda i dati che mancano, non quelli che ci sono</b>.</p>
+  <p class="domanda">1943. Gli aerei che rientrano dalle missioni hanno i fori dei proiettili soprattutto su ali e coda, quasi mai sui motori. Avete poca corazza: dove la mettete?</p>
+  <div class="box storia"><figure class="foto-lato testa dx multi" data-n="2"><div class="fl-uno"><a class="fonte" href="https://commons.wikimedia.org/wiki/File:Abraham_Wald.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/8/85/Abraham_Wald.jpg" alt="Abraham Wald" referrerpolicy="no-referrer"></a><span class="foto-tit">Abraham Wald</span></div><div class="fl-uno"><a class="fonte" href="https://commons.wikimedia.org/wiki/File:Survivorship-bias.svg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b2/Survivorship-bias.svg" alt="I fori sugli aerei rientrati" referrerpolicy="no-referrer"></a><span class="foto-tit">I fori sugli aerei rientrati</span></div></figure><h3><i data-ic="history" class="ic-20"></i> Nella storia · Abraham Wald e gli aerei che non tornano</h3>
+    <p>La risposta è del matematico Abraham Wald (1902–1950), che nel 1943 lavorava per lo <i>Statistical Research Group</i> della Columbia University, a New York. I militari volevano rinforzare le zone più colpite; Wald fece notare che <b>il campione conteneva solo i sopravvissuti</b>. Questo caso di bias di campionamento si chiama <i>bias del sopravvissuto</i>.</p></div>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Bias di campionamento</h3>
+    <p>Il <b>bias di campionamento</b> è <b>l’errore sistematico che nasce quando gli esempi raccolti non rappresentano l’insieme dei casi</b> a cui il modello sarà applicato, perché alcuni tipi di casi avevano meno probabilità di entrare nella raccolta.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Il modello impara bene il mondo che ha visto, ma quel mondo è solo una parte di quello vero.</p></div></div>
+  <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
+    <p class="err-no">«Più dati ho, meglio è: anche se sono sporchi, il numero compensa.»</p>
+    <p class="err-si">Il numero compensa solo il rumore, che è casuale e in media si annulla. <b>Un bias di campionamento resta identico con cento esempi o con un milione</b>: esaminare diecimila aerei rientrati invece di cento non fa comparire quelli abbattuti.</p></div>
+
+  <!-- ===================== 2.7 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p7"><span class="num">2.7</span>Preparazione</h2>
+  <p>La <span class="termine">preparazione</span> (<i>preprocessing</i>) trasforma la tabella raccolta in una tabella che l’algoritmo può usare. Ha tre passi: pulire, portare i numeri sulla stessa scala, trasformare le categorie in numeri.</p>
+  <p><b>Pulizia.</b> Si eliminano i duplicati e si correggono gli <i>outlier</i> che sono errori. Per i valori mancanti le strade sono due:</p>
+  <ul>
+    <li><b>eliminare</b> le righe incomplete: è semplice, ma si perdono esempi (i pinguini completi sono 333 su 344);</li>
+    <li><span class="termine">imputare</span>, cioè <b>riempire la cella vuota con un valore plausibile</b>: la mediana della colonna per un dato numerico, la categoria più frequente per un dato categorico.</li>
+  </ul>
+  <p><b>Scaling.</b> La massa dei pinguini va da 2700 a 6300 g, la pinna da 172 a 231 mm. Molti algoritmi confrontano gli esempi calcolando una distanza, e in una distanza <b>la colonna con i numeri più grandi pesa di più solo perché i suoi numeri sono più grandi</b>.</p>
+  <figure>
+    <div class="tela passi-anim" id="f-scala" data-titolo="Chi è il vicino più simile?" data-inizio="Quale pinguino somiglia di più ad A: B o C?">
+      <svg viewBox="0 0 720 360" role="img" aria-label="Tre pinguini A, B e C con pinna e massa. Nel piano con la stessa scala sui due assi C è tre volte più vicino ad A di B. Dividendo ogni colonna per la sua deviazione standard le distanze si ricalcolano: A–B vale 0,36 e A–C vale 1,14, quindi il più vicino diventa B."></svg>
+      <ol class="passi-testo">
+        <li>Con i numeri così come sono, C è tre volte più vicino di B: 50 grammi contano più di 16 millimetri.</li>
+        <li>Portiamo le due colonne sulla stessa scala.</li>
+        <li>Ora il più vicino è B, l’altro Adelia: 16 mm di pinna sono una differenza grande, 50 g di massa no.</li>
+      </ol>
+    </div>
+  </figure>
+  <p>Lo <b><i>scaling</b></i> riporta tutte le colonne numeriche su una scala comune. Si fa in due modi.</p>
+  <div class="box cofano"><h3><i data-ic="wrench" class="ic-20"></i> Sotto il cofano · Le due formule dello scaling</h3>
+    <p><b>Normalizzazione</b> (<i>min-max</i>): porta ogni valore tra 0 e 1.</p>
+    <p>x′ = (x − min) / (max − min)</p>
+    <p>Pinna di 181 mm: (181 − 172) / (231 − 172) = 9/59 ≈ 0,15.</p>
+    <p><b>Standardizzazione</b>: dice a quante deviazioni standard dalla media sta il valore. La colonna trasformata ha media 0 e deviazione standard 1.</p>
+    <p>z = (x − μ) / σ</p>
+    <p>Massa di 3750 g: (3750 − 4202) / 800 ≈ −0,56, cioè poco più di mezza deviazione standard sotto la media.</p></div>
+  <p><b>La normalizzazione dipende dal minimo e dal massimo, quindi un solo <i>outlier</i> schiaccia tutti gli altri valori vicino a 0</b>; la standardizzazione ne risente meno ed è la scelta più comune.</p>
+  <p><b>Codifica delle categorie.</b> L’isola è un nome, ma l’algoritmo calcola solo su numeri.</p>
+  <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
+    <p class="err-no">«Codifico le isole con un numero: Biscoe = 1, Dream = 2, Torgersen = 3.»</p>
+    <p class="err-si">Così si <b>inventa un ordine e una distanza che non esistono</b>: per l’algoritmo Torgersen diventa «il triplo» di Biscoe, e Dream sta «a metà» tra le altre due.</p></div>
+  <p>Per una categoria nominale si usa la codifica <b><i>one-hot</b></i>: <b>una colonna nuova per ogni categoria, con 1 nella colonna della categoria giusta e 0 nelle altre</b>.</p>
+  <figure>
+    <div class="tela schema" id="s-onehot"><p class="passi-titolo">La codifica one-hot</p>
+      <svg viewBox="0 0 720 285" role="img" aria-label="Una colonna isola con le righe Torgersen, Biscoe, Dream, Biscoe diventa tre colonne isola_Biscoe, isola_Dream, isola_Torgersen. In ogni riga c’è un solo 1, nella colonna della categoria giusta, e gli altri valori sono 0."></svg>
+    </div>
+  </figure>
+  <p>Per una categoria ordinale (basso, medio, alto) i numeri 1, 2, 3 vanno bene, perché l’ordine esiste davvero.</p>
+  <div class="box nota"><h3><i data-ic="lightbulb" class="ic-20"></i> Ricorda</h3>
+    <ul>
+      <li>Un <b>dataset</b> è una tabella: ogni riga un <b>esempio</b>, ogni colonna una <b>caratteristica</b>; l’<b>etichetta</b> è la colonna da predire e la sceglie il problema.</li>
+      <li>I dati sono <b>numerici</b> o <b>categorici</b>; testi, immagini e suoni vanno prima trasformati in numeri.</li>
+      <li>Raccogliere dati costa poco, <b>etichettarli</b> costa molto, perché l’etichetta di solito la mette una persona.</li>
+      <li>Media o mediana per il centro, <b>deviazione standard</b> per la dispersione, <b>correlazione</b> per il legame tra due colonne, che non è un rapporto di causa.</li>
+      <li>I numeri riassuntivi nascondono la forma dei dati: prima di calcolare si disegna un <b>grafico</b>.</li>
+      <li>Un modello impara anche i <b>difetti</b> dei dati; il più insidioso è il <b>bias di campionamento</b>, perché riguarda i dati che mancano.</li>
+      <li>Preparare i dati significa <b>pulirli</b>, portare le colonne sulla stessa scala (<b><i>scaling</b></i>) e trasformare le categorie in numeri (<b><i>one-hot</b></i>).</li>
+    </ul></div>
+  </section>
+
+  </div>
+  <nav class="fine" data-auto aria-label="Capitoli vicini"></nav>
+</main>
+</div>
+<script src="assets/modulo.js"></script>
+<script src="assets/icone.js"></script>
+<script src="assets/sito.js"></script>
+<script src="assets/scena.js"></script>
+<script src="assets/capitolo-02.js"></script>
+<script src="assets/capitolo-02-aula.js"></script>
+</body>
+</html>

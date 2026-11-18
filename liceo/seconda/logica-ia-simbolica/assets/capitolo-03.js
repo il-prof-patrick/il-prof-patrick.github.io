@@ -80,20 +80,20 @@
   /* ---------- altri aiuti comuni: tavole di verità, frasi a pezzi, testo a capo, widget a carte ---------- */
   var ROSSO = 'var(--errore-ink)';
 
-  /* In Presenta in aula un widget deve stare tutto nel palco: parte da uno zoom di 1,5 (si legge da lontano)
-     e scende finché tutto sta nello spazio; si ricalcola quando il contenuto cambia (come nel modulo CSS). */
+  /* In Presenta in aula un widget deve stare tutto nel palco e occupare lo spazio (le figure sono grandi): parte da uno zoom di 2,2
+     e scende finché tutto sta nello spazio, in altezza e in larghezza; si ricalcola quando il contenuto cambia (come nel modulo CSS). */
   var registraOrig = W.registra;
   W.registra = function (nome, fn) { registraOrig(nome, function (el) { fn(el); adattaAula(el); }); };
   function adattaAula(el) {
     var fig = el.closest && el.closest('.pl-figura'); if (!fig) return;
     var t = 0;
     function fit() {
-      var z = 1.5;
+      var z = 2.2;
       for (var k = 0; k < 8; k++) {
         el.style.zoom = z.toFixed(3);
-        var sh = fig.scrollHeight, ch = fig.clientHeight;
-        if (sh <= ch + 1 || ch < 100) break;
-        z = Math.max(0.4, z * (ch / sh) * 0.99);
+        var sh = fig.scrollHeight, ch = fig.clientHeight, sw = fig.scrollWidth, cw = fig.clientWidth;
+        if ((sh <= ch + 1 && sw <= cw + 1) || ch < 100) break;
+        z = Math.max(0.4, z * Math.min(ch / sh, cw / sw) * 0.99);
       }
     }
     requestAnimationFrame(fit);
@@ -120,7 +120,8 @@
     A.box(x, y, tot, h + righe.length * h, 'nodo', {}, g).style.fill = 'var(--surface-000)';
     [].concat(o.finale == null ? [] : o.finale).forEach(function (fc) { var f = A.box(X[fc], y + h, larg[fc], righe.length * h, 'fondo', o.finaleP || {}, g); f.style.fill = { no: 'var(--errore-bg)', att: 'var(--accent-100)' }[o.finaleTono] || 'var(--brand-100)'; });
     A.box(x, y, tot, h, 'fondo', {}, g);
-    intest.forEach(function (t, c) { var tt = A.txt(X[c] + larg[c] / 2, y + h / 2 + 5, t, 't', {}, 'middle', g); tt.style.fontFamily = 'var(--font-mono)'; });
+    // intestP: il passo in cui compare l'intestazione di ogni colonna (se la tavola si riempie per colonne, anche l'intestazione arriva con la sua colonna)
+    intest.forEach(function (t, c) { var tt = A.txt(X[c] + larg[c] / 2, y + h / 2 + 5, t, 't', (o.intestP && o.intestP[c]) || {}, 'middle', g); tt.style.fontFamily = 'var(--font-mono)'; });
     for (var c = 1; c < larg.length; c++) A.path('M' + X[c] + ' ' + y + ' V' + (y + h + righe.length * h), 'lin', {}, null, g).style.strokeWidth = 1;
     for (var r = 0; r <= righe.length; r++) A.path('M' + x + ' ' + (y + h + r * h) + ' H' + (x + tot), 'lin', {}, null, g).style.strokeWidth = r === 0 ? 2 : 1;
     righe.forEach(function (riga_, r) {
@@ -191,6 +192,9 @@
      carte: [{ testo, giusta: chiave, spiega, nome? }]; scelte: [[chiave, etichetta]] */
   function widgetCarte(nome, titolo, scelte, carte, fineTesto) {
     W.registra(nome, function (el) {
+      var d = W.dati(el);   // carte e messaggio finale dal testo del capitolo (testi/cap-NN.md)
+      if (d) { carte = d.carte; fineTesto = d.fine || fineTesto; }
+      if (!carte || !carte.length) { el.textContent = 'Mancano le carte di questo widget: vanno scritte come righe numerate nel blocco [WIDGET] di testi/cap-NN.md.'; return; }
       var b = W.base(el, titolo, 'carta 1 di ' + carte.length);
       var badge = el.querySelector('.wid-badge');
       var n = 0, punti = 0, risposto = false;
@@ -270,6 +274,9 @@
   }
   function widgetScrivi(nome, titolo, carte, formula, fineTesto) {
     W.registra(nome, function (el) {
+      var d = W.dati(el);   // carte e messaggio finale dal testo del capitolo (testi/cap-NN.md)
+      if (d) { carte = d.carte; fineTesto = d.fine || fineTesto; }
+      if (!carte || !carte.length) { el.textContent = 'Mancano le carte di questo widget: vanno scritte come righe numerate nel blocco [WIDGET] di testi/cap-NN.md.'; return; }
       var b = W.base(el, titolo, 'carta 1 di ' + carte.length);
       var badge = el.querySelector('.wid-badge');
       var n = 0, punti = 0, fatto = false;
@@ -350,7 +357,7 @@
       ['V', 'V', 'F', 'F', 'F', 'F']
     ];
     var passoCol = [1, 1, 2, 2, 3, 4];
-    var T = tavola(svg, A, 64, 70, L, ['a', 'b', '¬a', '¬b', '¬a ∧ ¬b', 'a ↔ (¬a ∧ ¬b)'], R, { cella: function () { return null; }, finale: 5, finaleP: { p: 4 } });
+    var T = tavola(svg, A, 64, 70, L, ['a', 'b', '¬a', '¬b', '¬a ∧ ¬b', 'a ↔ (¬a ∧ ¬b)'], R, { cella: function () { return null; }, finale: 5, finaleP: { p: 4 }, intestP: passoCol.map(function (p) { return { p: p }; }) });
     evidRiga(A, T, 1, 'evid', { p: 5 });
     R.forEach(function (r, i) { r.forEach(function (v, c) { vf(A, T.X[c] + L[c] / 2, T.riga(i) + 22, v, { p: passoCol[c] }); }); });
     // la colonna appena riempita ha una cornice ambra

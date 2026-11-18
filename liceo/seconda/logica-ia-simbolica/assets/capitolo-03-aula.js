@@ -17,8 +17,13 @@ window.AULA = {
    "tipo": "sezione",
    "num": "3.1",
    "titolo": "Costruire la tavola di una formula",
-   "sotto": "Su un’isola c’è chi dice sempre il vero e chi mente sempre: come si scopre chi è chi?",
-   "icona": "table"
+   "sotto": "Come si scopre in quali casi una formula è vera?",
+   "icona": "layers",
+   "foto": {
+    "src": "assets/foto-slide/cap-03-cavaliere.jpg",
+    "tit": "",
+    "alt": "Un cavaliere con l’elmo da giostra"
+   }
   },
   {
    "tipo": "casi",
@@ -28,35 +33,58 @@ window.AULA = {
      "testo": "dicono **sempre il vero**",
      "icona": "shield-check",
      "tono": "si",
-     "etichetta": "Cavalieri"
+     "etichetta": "Cavalieri",
+     "foto": {
+      "src": "assets/foto-slide/cap-03-armatura.jpg",
+      "tit": "",
+      "alt": "Un’armatura da cavaliere"
+     }
     },
     {
      "testo": "**mentono sempre**",
      "icona": "drama",
      "tono": "no",
-     "etichetta": "Furfanti"
+     "etichetta": "Furfanti",
+     "foto": {
+      "src": "assets/foto-slide/cap-03-pinocchio.jpg",
+      "tit": "",
+      "alt": "Pinocchio, che dice le bugie"
+     }
+    },
+    {
+     "testo": "Incontri due abitanti, A e B, e A dice: «**Siamo entrambi furfanti**». Che cosa sono A e B?",
+     "icona": "message-circle-question",
+     "tono": "forse",
+     "etichetta": "L’enigma"
     }
    ],
-   "msg": "Incontri due abitanti, A e B, e A dice: «**Siamo entrambi furfanti**». Che cosa sono A e B?",
+   "aClic": true,
    "occhiello": "3.1 · La tavola di una formula"
   },
   {
-   "tipo": "formula",
+   "tipo": "anatomia",
    "titolo": "Prima si formalizza",
-   "msg": "A è un cavaliere **se e solo se** ciò che dice è vero",
-   "formula": "a ↔ (¬a ∧ ¬b)",
-   "righe": [
+   "codice": "a ↔ (¬a ∧ ¬b)",
+   "parti": [
     [
+     "a",
      "a",
      "A è un cavaliere"
     ],
     [
-     "b",
-     "B è un cavaliere"
+     "↔",
+     "la regola dell’isola",
+     "A è un cavaliere **se e solo se** ciò che dice è vero"
     ],
     [
      "¬a ∧ ¬b",
-     "ciò che dice A: «siamo entrambi furfanti»"
+     "ciò che dice A",
+     "«siamo entrambi furfanti»"
+    ],
+    [
+     "b",
+     "b",
+     "B è un cavaliere"
     ]
    ],
    "occhiello": "3.1 · La tavola di una formula"
@@ -64,14 +92,42 @@ window.AULA = {
   {
    "tipo": "definizione",
    "titolo": "La tavola di una formula",
-   "frase": "La **tavola di verità** di una formula è la tabella che, per **ogni combinazione possibile dei valori di verità delle sue variabili**, dà il **valore della formula**, calcolato applicando le tavole dei connettivi dalle **sottoformule** più interne fino alla formula intera.",
-   "parti": [
-    [
-     "package",
-     "Sottoformula: formula ben formata che compare dentro un’altra"
-    ]
-   ],
-   "parafrasi": "È la tavola dei connettivi del capitolo 2, estesa a una formula intera: ogni riga è un caso possibile, e la tavola li prova tutti, uno per uno.",
+   "frase": "La **tavola di verità** di una formula è la tabella che, per **ogni combinazione possibile dei valori di verità delle sue variabili**, dà il **valore della formula**, calcolato applicando le tavole dei connettivi dalle **sottoformule** più interne fino alla formula intera.\n\nUna **sottoformula** è una **formula ben formata che compare dentro un’altra**.",
+   "tavola": {
+    "intest": [
+     "p",
+     "q",
+     "p ∧ q",
+     "¬(p ∧ q)"
+    ],
+    "righe": [
+     [
+      "F",
+      "F",
+      "F",
+      "V"
+     ],
+     [
+      "F",
+      "V",
+      "F",
+      "V"
+     ],
+     [
+      "V",
+      "F",
+      "F",
+      "V"
+     ],
+     [
+      "V",
+      "V",
+      "V",
+      "F"
+     ]
+    ],
+    "did": "Per esempio ¬(p ∧ q): prima la colonna della sottoformula p ∧ q, poi la formula intera."
+   },
    "occhiello": "3.1 · La tavola di una formula"
   },
   {
@@ -112,10 +168,37 @@ window.AULA = {
    "occhiello": "3.1 · La tavola di una formula"
   },
   {
+   "tipo": "anatomia",
+   "titolo": "La regola 1 della casa smart",
+   "codice": "(s ∧ b) → l",
+   "parti": [
+    [
+     "s",
+     "s",
+     "è sera"
+    ],
+    [
+     "b",
+     "b",
+     "fuori è buio"
+    ],
+    [
+     "→",
+     "se… allora",
+     "«**se** è sera e fuori è buio, **allora** serve la luce»"
+    ],
+    [
+     "l",
+     "l",
+     "serve la luce"
+    ]
+   ],
+   "occhiello": "3.1 · La tavola di una formula"
+  },
+  {
    "tipo": "schema",
    "titolo": "Tre variabili, otto righe",
    "sel": "#s-regola",
-   "msg": "La regola 1 della casa, (s ∧ b) → l: s quattro F e quattro V, b a blocchi di due, l alternata",
    "occhiello": "3.1 · La tavola di una formula"
   },
   {
@@ -146,23 +229,32 @@ window.AULA = {
    ],
    "foto": {
     "src": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Gottfried_Wilhelm_Leibniz%2C_Bernhard_Christoph_Francke.jpg",
-    "tit": "Gottfried Wilhelm Leibniz",
-    "alt": "Gottfried Wilhelm Leibniz"
+    "tit": "Gottfried Wilhelm Leibniz (1646–1716)",
+    "alt": "Gottfried Wilhelm Leibniz (1646–1716)"
    },
-   "msg": "Gottfried Wilhelm Leibniz (1646–1716)",
    "occhiello": "3.1 · Nella storia"
   },
   {
    "tipo": "sezione",
    "num": "3.2",
    "titolo": "Tautologie, contraddizioni e formule soddisfacibili",
-   "sotto": "L’enigma è vero in una riga, la regola è falsa in una riga: e se una formula fosse vera in tutte?",
-   "icona": "scale"
+   "sotto": "Che cosa ci dice la colonna finale di una tavola?",
+   "icona": "layers",
+   "foto": {
+    "src": "assets/foto-slide/cap-03-pioggia.jpg",
+    "tit": "",
+    "alt": "Gocce di pioggia su un vetro"
+   }
+  },
+  {
+   "tipo": "domanda",
+   "testo": "“Domani piove oppure domani non piove”: è una previsione utile?",
+   "risposta": "No. È sempre vera, qualunque tempo faccia: è una tautologia, quindi non dà nessuna informazione sul tempo di domani."
   },
   {
    "tipo": "definizione",
    "titolo": "Tautologia, contraddizione, soddisfacibile",
-   "frase": "Una formula è una **tautologia** se è **vera in ogni riga** della sua tavola di verità; è una **contraddizione** se è **falsa in ogni riga**; è **soddisfacibile** se è **vera in almeno una riga**.",
+   "frase": "Una formula è una **tautologia** se è **vera in ogni riga** della sua tavola di verità.\n\nUna formula è una **contraddizione** se è **falsa in ogni riga**.\n\nUna formula è **soddisfacibile** se è **vera in almeno una riga**.",
    "parti": [
     [
      "puzzle",
@@ -173,22 +265,21 @@ window.AULA = {
      "La regola della casa esclude un caso: per questo dice qualcosa sulla casa"
     ]
    ],
-   "parafrasi": "Tutta V: tautologia. Tutta F: contraddizione. Almeno una V: soddisfacibile. Una tautologia è anche soddisfacibile; una contraddizione è proprio una formula **non** soddisfacibile.",
    "occhiello": "3.2 · Tautologie e contraddizioni"
   },
   {
    "tipo": "casi",
-   "titolo": "I principi della logica in formule",
+   "titolo": "I principi della logica classica in formule",
    "casi": [
     {
      "titolo": "p ∨ ¬p",
-     "testo": "il **terzo escluso**: «piove o non piove»",
+     "testo": "il **terzo escluso** del capitolo 1: «piove o non piove»",
      "tono": "si",
      "etichetta": "Tautologia"
     },
     {
      "titolo": "¬(p ∧ ¬p)",
-     "testo": "la **non contraddizione**: «non è vero che piove e non piove»",
+     "testo": "la **non contraddizione** del capitolo 1: «non è vero che piove e non piove»",
      "tono": "si",
      "etichetta": "Tautologia"
     },
@@ -199,7 +290,6 @@ window.AULA = {
      "etichetta": "Contraddizione"
     }
    ],
-   "msg": "I principi della logica classica del capitolo 1 si scrivono come tautologie",
    "aClic": true,
    "occhiello": "3.2 · Tautologie e contraddizioni"
   },
@@ -207,13 +297,7 @@ window.AULA = {
    "tipo": "schema",
    "titolo": "Tre formule, tre colonne finali",
    "sel": "#s-tre-formule",
-   "msg": "Si guarda soltanto la colonna finale",
    "occhiello": "3.2 · Tautologie e contraddizioni"
-  },
-  {
-   "tipo": "domanda",
-   "testo": "“Domani piove oppure domani non piove”: è una previsione utile?",
-   "risposta": "No. È sempre vera, qualunque tempo faccia: è una tautologia, quindi non dà nessuna informazione sul tempo di domani."
   },
   {
    "tipo": "errore",
@@ -224,8 +308,13 @@ window.AULA = {
    "tipo": "sezione",
    "num": "3.3",
    "titolo": "Equivalenza logica",
-   "sotto": "«Se prendi 8 ti porto al cinema» e «non prendi 8, oppure ti porto al cinema»: dicono la stessa cosa?",
-   "icona": "equal"
+   "sotto": "Due formule scritte in modo diverso possono dire la stessa cosa?",
+   "icona": "layers",
+   "foto": {
+    "src": "assets/foto-slide/cap-03-cinema.jpg",
+    "tit": "",
+    "alt": "Una sala del cinema"
+   }
   },
   {
    "tipo": "definizione",
@@ -235,37 +324,24 @@ window.AULA = {
     [
      "repeat",
      "Una si può sempre sostituire con l’altra"
+    ],
+    [
+     "clapperboard",
+     "p → q ≡ ¬p ∨ q: tutte e due escludono soltanto «prendi 8 e niente cinema»"
     ]
    ],
-   "parafrasi": "Costruite le due tavole sulle stesse righe, la colonna finale è identica: le due formule **dicono la stessa cosa in modi diversi**.",
    "occhiello": "3.3 · Equivalenza logica"
   },
   {
    "tipo": "schema",
    "titolo": "Stessa colonna, stessa formula",
    "sel": "#s-stessa-colonna",
-   "msg": "p → q e ¬p ∨ q: in tutti e due i casi l’unica situazione esclusa è «prendi 8 e niente cinema»",
    "occhiello": "3.3 · Equivalenza logica"
   },
   {
-   "tipo": "casi",
+   "tipo": "disegno",
    "titolo": "≡ non è un connettivo",
-   "casi": [
-    {
-     "titolo": "A ↔ B",
-     "testo": "sta **dentro** una formula, e la formula può essere vera o falsa",
-     "tono": "si",
-     "etichetta": "Un connettivo"
-    },
-    {
-     "titolo": "A ≡ B",
-     "testo": "si fa **su** due formule, e dice che sono equivalenti",
-     "tono": "forse",
-     "etichetta": "Un’affermazione sulle formule"
-    }
-   ],
-   "msg": "**A ≡ B** vuol dire che la formula **A ↔ B** è una tautologia",
-   "riga": "Alcuni libri usano ≡ anche per il connettivo ↔: in questo modulo ≡ indica soltanto l’equivalenza.",
+   "svg": "<svg viewBox=\"0 0 1136 490\" role=\"img\" aria-label=\"A sinistra un riquadro con dentro A ↔ B: il connettivo sta dentro la formula. A destra due riquadri, A e B, con ≡ tra i due, fuori: è un'affermazione sulle due formule. Sotto: A ≡ B vuol dire che A ↔ B è vera in ogni riga, cioè è una tautologia.\">\n <defs><marker id=\"ds-fr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"8\" markerHeight=\"8\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--ink-muted)\"/></marker></defs>\n <text x=\"270\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"var(--brand-600)\" letter-spacing=\"2\">UN CONNETTIVO</text>\n <rect x=\"70\" y=\"70\" width=\"400\" height=\"140\" rx=\"8\" fill=\"var(--pl-carta)\" stroke=\"var(--brand-600)\" stroke-width=\"3\"/>\n <text class=\"f\" x=\"270\" y=\"160\" text-anchor=\"middle\" font-size=\"64\" fill=\"var(--ink)\">A <tspan fill=\"var(--brand-600)\" font-weight=\"700\">↔</tspan> B</text>\n <text x=\"270\" y=\"260\" text-anchor=\"middle\" font-size=\"25\" fill=\"var(--ink)\">sta <tspan font-weight=\"700\">dentro</tspan> una formula,</text>\n <text x=\"270\" y=\"294\" text-anchor=\"middle\" font-size=\"25\" fill=\"var(--ink)\">che può essere vera o falsa</text>\n <g class=\"rv\">\n  <text x=\"850\" y=\"34\" text-anchor=\"middle\" font-size=\"22\" font-weight=\"700\" fill=\"var(--accent-ink)\" letter-spacing=\"2\">UN’AFFERMAZIONE SULLE FORMULE</text>\n  <rect x=\"620\" y=\"70\" width=\"170\" height=\"140\" rx=\"8\" fill=\"var(--pl-carta)\" stroke=\"var(--brand-600)\" stroke-width=\"3\"/>\n  <text class=\"f\" x=\"705\" y=\"160\" text-anchor=\"middle\" font-size=\"64\" fill=\"var(--ink)\">A</text>\n  <rect x=\"910\" y=\"70\" width=\"170\" height=\"140\" rx=\"8\" fill=\"var(--pl-carta)\" stroke=\"var(--brand-600)\" stroke-width=\"3\"/>\n  <text class=\"f\" x=\"995\" y=\"160\" text-anchor=\"middle\" font-size=\"64\" fill=\"var(--ink)\">B</text>\n  <text class=\"f\" x=\"850\" y=\"162\" text-anchor=\"middle\" font-size=\"70\" font-weight=\"700\" fill=\"var(--accent-ink)\">≡</text>\n  <text x=\"850\" y=\"260\" text-anchor=\"middle\" font-size=\"25\" fill=\"var(--ink)\">si fa <tspan font-weight=\"700\">su</tspan> due formule,</text>\n  <text x=\"850\" y=\"294\" text-anchor=\"middle\" font-size=\"25\" fill=\"var(--ink)\">e dice che sono equivalenti</text>\n </g>\n <g class=\"rv\">\n  <text class=\"f\" x=\"190\" y=\"396\" text-anchor=\"middle\" font-size=\"50\" font-weight=\"700\" fill=\"var(--accent-ink)\">A ≡ B</text>\n  <path d=\"M290 380 H418\" stroke=\"var(--ink-muted)\" stroke-width=\"3\" marker-end=\"url(#ds-fr)\"/>\n  <text x=\"354\" y=\"364\" text-anchor=\"middle\" font-size=\"21\" fill=\"var(--ink-muted)\">vuol dire</text>\n  <rect x=\"430\" y=\"330\" width=\"490\" height=\"100\" rx=\"8\" fill=\"var(--pl-carta)\" stroke=\"var(--brand-600)\" stroke-width=\"3\"/>\n  <text class=\"f\" x=\"540\" y=\"396\" text-anchor=\"middle\" font-size=\"44\" fill=\"var(--ink)\">A <tspan fill=\"var(--brand-600)\" font-weight=\"700\">↔</tspan> B</text>\n  <rect x=\"650\" y=\"354\" width=\"52\" height=\"52\" fill=\"var(--pl-carta)\" stroke=\"var(--brand-600)\" stroke-width=\"2\"/><text class=\"f\" x=\"676\" y=\"391\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"var(--brand-600)\">V</text>\n  <rect x=\"712\" y=\"354\" width=\"52\" height=\"52\" fill=\"var(--pl-carta)\" stroke=\"var(--brand-600)\" stroke-width=\"2\"/><text class=\"f\" x=\"738\" y=\"391\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"var(--brand-600)\">V</text>\n  <rect x=\"774\" y=\"354\" width=\"52\" height=\"52\" fill=\"var(--pl-carta)\" stroke=\"var(--brand-600)\" stroke-width=\"2\"/><text class=\"f\" x=\"800\" y=\"391\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"var(--brand-600)\">V</text>\n  <rect x=\"836\" y=\"354\" width=\"52\" height=\"52\" fill=\"var(--pl-carta)\" stroke=\"var(--brand-600)\" stroke-width=\"2\"/><text class=\"f\" x=\"862\" y=\"391\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"var(--brand-600)\">V</text>\n  <text x=\"675\" y=\"470\" text-anchor=\"middle\" font-size=\"24\" fill=\"var(--ink)\">vera in ogni riga: è una <tspan font-weight=\"700\">tautologia</tspan></text>\n </g>\n</svg>",
    "occhiello": "3.3 · Equivalenza logica"
   },
   {
@@ -273,7 +349,12 @@ window.AULA = {
    "num": "3.4",
    "titolo": "Le leggi della logica",
    "sotto": "Alcune equivalenze tornano sempre: si può trasformare una formula senza rifare la tavola?",
-   "icona": "tag"
+   "icona": "layers",
+   "foto": {
+    "src": "assets/foto-slide/cap-03-de-morgan.jpg",
+    "tit": "",
+    "alt": "Augustus De Morgan"
+   }
   },
   {
    "tipo": "definizione",
@@ -289,13 +370,11 @@ window.AULA = {
      "Al posto di p anche una formula intera, come s ∧ b"
     ]
    ],
-   "parafrasi": "**Servono a riscrivere e semplificare le formule** senza cambiarne il valore e senza rifare la tavola.",
    "occhiello": "3.4 · Le leggi della logica"
   },
   {
    "tipo": "tabella",
    "titolo": "Le leggi della logica",
-   "msg": "Ognuna si verifica con una tavola: le colonne finali delle due formule sono uguali",
    "fissa": 1,
    "righe": [
     [
@@ -369,7 +448,6 @@ window.AULA = {
   {
    "tipo": "tabella",
    "titolo": "Le leggi della logica",
-   "msg": "Le leggi di **De Morgan** sono quelle che si sbagliano più spesso",
    "fissa": 1,
    "righe": [
     [
@@ -400,20 +478,14 @@ window.AULA = {
   },
   {
    "tipo": "widget",
-   "titolo": "Verifica la legge",
+   "titolo": "Ogni legge si verifica con una tavola",
    "w": "leggi",
-   "msg": "Negando un AND si ottiene un OR delle negazioni, negando un OR un AND delle negazioni",
    "occhiello": "3.4 · Le leggi della logica"
   },
   {
    "tipo": "domanda",
    "testo": "“Non è vero che hai studiato storia e geografia”: quindi non hai studiato né l’una né l’altra?",
    "risposta": "No. Vuol dire che almeno una delle due non l’hai studiata (magari storia sì e geografia no): per De Morgan ¬(p ∧ q) ≡ ¬p ∨ ¬q."
-  },
-  {
-   "tipo": "errore",
-   "no": "«¬(p ∨ q) ≡ ¬p ∨ ¬q»",
-   "si": "Negando un OR si ottiene un **AND** delle negazioni: **¬(p ∨ q) ≡ ¬p ∧ ¬q**. «Non è vero che piove o nevica» vuol dire «non piove **e** non nevica»."
   },
   {
    "tipo": "flusso",
@@ -433,17 +505,21 @@ window.AULA = {
      "titolo": "¬s ∨ ¬b ∨ l",
      "testo": "«non è sera, o fuori non è buio, o serve la luce»",
      "icona": "circle-check",
-     "tono": "fine",
-     "riga": "Solo ¬ e ∨, e lo stesso unico caso escluso. È la forma che usa la **risoluzione** (capitolo 8)."
+     "tono": "fine"
     }
    ],
    "frecce": [
     "implicazione",
     "De Morgan"
    ],
-   "msg": "Le leggi si applicano una dopo l’altra, come i passaggi di un’espressione",
-   "occhiello": "3.4 · Esempio"
+   "occhiello": "3.4 · Esempio",
+   "sotto": [
+    "solo ¬ e ∨, e lo stesso unico caso escluso",
+    "è la forma che usa la **risoluzione** (capitolo 8)"
+   ]
   }
  ],
- "stile": "schema"
+ "stile": "tema",
+ "supporto": "quadretti",
+ "carattere": "STIX Two Text"
 };

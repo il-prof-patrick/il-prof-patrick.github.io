@@ -8,7 +8,7 @@ window.AULA = {
    "titolo": "Che cos’è il machine learning e come impara",
    "sotto": "Che cosa vuol dire che un programma impara, e in quali modi lo fa.",
    "foto": {
-    "src": "../../../assets/immagini/modulo-machine-learning.jpg",
+    "src": "https://www.ibm.com/content/dam/connectedassets-adobe-cms/worldwide-content/arc/cf/ul/g/7d/e9/1959_ibm7090_as_checkers.jpg/_jcr_content/renditions/cq5dam.medium.1584.1584.jpeg",
     "tit": "",
     "alt": ""
    }
@@ -18,7 +18,12 @@ window.AULA = {
    "num": "1.1",
    "titolo": "Definizione di machine learning",
    "sotto": "Che cosa vuol dire, con precisione, che un programma «impara»?",
-   "icona": "graduation-cap"
+   "icona": "graduation-cap",
+   "foto": {
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/ASSA%202025%20-%20Tom%20Mitchell%2001.jpg?width=500",
+    "tit": "Tom Mitchell",
+    "alt": "Tom Mitchell"
+   }
   },
   {
    "tipo": "domanda",
@@ -26,78 +31,61 @@ window.AULA = {
    "risposta": "No, il programma è lo stesso. Sono cambiati i suoi suggerimenti, perché tiene conto di ciò che avete scritto in quest’anno: ha imparato dall’uso."
   },
   {
-   "tipo": "definizione",
-   "titolo": "Il *machine learning* in simboli",
-   "frase": "**⟨T, P, E⟩**<br>**E₁ ⊂ E₂ ⟹ p(E₂) &gt; p(E₁)**",
-   "msg": "La definizione di Tom Mitchell (1997), che si usa ancora oggi",
-   "ruolo": "formula",
-   "occhiello": "1.1 · La definizione"
-  },
-  {
-   "tipo": "gettoni",
-   "titolo": "I tre pezzi: ⟨T, P, E⟩",
-   "gettoni": [],
-   "perche": [
+   "tipo": "anatomia",
+   "titolo": "Il machine learning in simboli",
+   "codice": "⟨T, P, E⟩",
+   "parti": [
     [
-     "target",
+     "T",
      "T · il compito",
      "ciò che il programma deve fare"
     ],
     [
-     "gauge",
+     "P",
      "P · la misura di prestazione",
      "dice con un numero quanto bene il programma svolge T"
     ],
     [
-     "database",
+     "E",
      "E · l’esperienza",
      "gli esempi o le prove su cui il programma si esercita"
     ]
    ],
-   "foto": {
-    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/ASSA%202025%20-%20Tom%20Mitchell%2001.jpg?width=500",
-    "tit": "Tom Mitchell",
-    "alt": "Tom Mitchell"
-   },
-   "msg": "⟨T, P, E⟩ è la terna che descrive un **problema di apprendimento**",
+   "effetto": "la terna ⟨T, P, E⟩ descrive un problema di apprendimento (Tom Mitchell, 1997)",
    "occhiello": "1.1 · La definizione"
   },
   {
-   "tipo": "gettoni",
-   "titolo": "Come si legge la formula",
-   "gettoni": [],
-   "perche": [
+   "tipo": "anatomia",
+   "titolo": "Quando un programma impara",
+   "codice": "E₁ ⊂ E₂ ⟹ p(E₂) &gt; p(E₁)",
+   "parti": [
     [
-     "ruler",
-     "p(E)",
-     "il valore che la misura P assegna al programma nel compito T dopo l’esperienza E"
-    ],
-    [
-     "layers",
      "E₁ ⊂ E₂",
+     "più esperienza",
      "l’esperienza E₂ comprende tutta E₁ e qualcosa in più"
     ],
     [
-     "arrow-right",
      "⟹",
-     "si legge «allora»: il programma **impara** se, quando l’esperienza cresce, il valore della prestazione cresce"
+     "allora",
+     "si legge «allora»"
+    ],
+    [
+     "p(E₂) &gt; p(E₁)",
+     "la prestazione cresce",
+     "p(E) è il valore che la misura P assegna al programma nel compito T dopo l’esperienza E"
     ]
    ],
-   "ruolo": "simboli",
    "occhiello": "1.1 · La definizione"
   },
   {
    "tipo": "definizione",
    "titolo": "Il *machine learning*",
-   "frase": "Un programma **impara dall’esperienza E**, rispetto a un **compito T** e a una **misura di prestazione P**, se la sua prestazione nel compito T, misurata da P, **migliora con l’esperienza E**.",
-   "nota": "Il *machine learning* (apprendimento automatico) è il settore dell’IA che studia i programmi capaci di migliorare la propria prestazione attraverso l’esperienza.",
-   "parafrasi": "Per dire che un programma ha imparato bisogna saper indicare il compito, l’esperienza e la prestazione. Se una delle tre manca, non si può parlare di apprendimento.",
+   "frase": "Il *machine learning* (apprendimento automatico) è il settore dell’IA che studia i programmi capaci di **migliorare la propria prestazione attraverso l’esperienza**.\n\nUn programma **impara dall’esperienza E**, rispetto a un **compito T** e a una **misura di prestazione P**, se la sua prestazione nel compito T, misurata da P, **migliora con l’esperienza E**.",
    "occhiello": "1.1 · La definizione"
   },
   {
    "tipo": "tabella",
    "titolo": "I tre pezzi della definizione",
-   "msg": "La prestazione è **un numero**: il programma ha imparato se, dopo l’esperienza, quel numero è migliore di prima",
    "righe": [
     [
      "",
@@ -132,18 +120,18 @@ window.AULA = {
    "gettoni": [],
    "perche": [
     [
-     "gamepad-2",
      "1952",
-     "Arthur Samuel, ingegnere dell’IBM, comincia un programma che gioca a dama e **migliora giocando**"
+     "Un programma che gioca a dama",
+     "Arthur Samuel, ingegnere dell’IBM, comincia a scriverlo: **migliora giocando**"
     ],
     [
-     "tag",
      "1959",
+     "Il nome",
      "il termine *machine learning* compare nel titolo di un suo articolo"
     ],
     [
-     "trophy",
      "1962",
+     "La sfida",
      "il programma vince una partita contro Robert Nealey, un forte giocatore del Connecticut"
     ]
    ],
@@ -152,7 +140,6 @@ window.AULA = {
     "tit": "Arthur Samuel e un IBM 7090 (1959)",
     "alt": "Arthur Samuel e un IBM 7090 (1959)"
    },
-   "msg": "Dopo qualche anno il programma batteva regolarmente il suo autore",
    "occhiello": "1.1 · Nella storia"
   },
   {
@@ -160,7 +147,12 @@ window.AULA = {
    "num": "1.2",
    "titolo": "Dalle regole ai dati: il ponte con la logica",
    "sotto": "Le regole le può scrivere una persona. E se le eccezioni non finiscono mai?",
-   "icona": "bird"
+   "icona": "bird",
+   "foto": {
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Struthio%20camelus%20portrait%20Whipsnade%20Zoo.jpg?width=960",
+    "tit": "",
+    "alt": "Uno struzzo: un uccello che non vola"
+   }
   },
   {
    "tipo": "gettoni",
@@ -180,23 +172,20 @@ window.AULA = {
     [
      "hourglass",
      "Il collo di bottiglia",
-     "ogni eccezione deve essere prevista e scritta da una persona"
+     "ogni eccezione deve essere prevista e scritta da una persona: tutto ciò che il programma sa passa da qualcuno che lo scrive"
     ]
    ],
-   "msg": "È il collo di bottiglia dell’acquisizione della conoscenza: tutto ciò che il programma sa passa da qualcuno che lo scrive",
    "occhiello": "1.2 · Dalle regole ai dati"
   },
   {
    "tipo": "anim",
    "titolo": "Chi scrive le regole?",
    "id": "f-regole",
-   "msg": "Il machine learning rovescia il procedimento: **le regole non si scrivono, si ricavano dagli esempi**",
    "occhiello": "1.2 · Dalle regole ai dati"
   },
   {
    "tipo": "tabella",
    "titolo": "Il cambio ha un prezzo",
-   "msg": "Ciò che il programma ricava dagli esempi si chiama **modello** (1.4). Un modello dà **la risposta più probabile**, e spesso non sa dire perché",
    "righe": [
     [
      "",
@@ -236,7 +225,12 @@ window.AULA = {
    "num": "1.3",
    "titolo": "Quando serve il machine learning e quando no",
    "sotto": "Conviene sempre far imparare la macchina?",
-   "icona": "scale"
+   "icona": "scale",
+   "foto": {
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Sharp%20Scientific%20Calculator.jpg?width=960",
+    "tit": "",
+    "alt": "Una calcolatrice scientifica"
+   }
   },
   {
    "tipo": "errore",
@@ -300,45 +294,40 @@ window.AULA = {
    "num": "1.4",
    "titolo": "Apprendimento supervisionato",
    "sotto": "Come si impara da esempi che hanno già la risposta giusta?",
-   "icona": "tag"
+   "icona": "tag",
+   "foto": {
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/EnglishFlashCardsSample.jpg?width=960",
+    "tit": "",
+    "alt": "Schede con la domanda e la risposta"
+   }
   },
   {
-   "tipo": "definizione",
+   "tipo": "anatomia",
    "titolo": "Il modello in simboli",
-   "frase": "**D = {(x₁, y₁), (x₂, y₂), …, (xₙ, yₙ)}**<br>**f : X → Y,  f(xᵢ) ≈ yᵢ**<br>**ŷₙ₊₁ = f(xₙ₊₁)**",
-   "msg": "Dagli esempi con la risposta giusta il programma ricava un modello. Che cos’è, con precisione?",
-   "ruolo": "formula",
-   "occhiello": "1.4 · Supervisionato"
-  },
-  {
-   "tipo": "gettoni",
-   "titolo": "Come si legge",
-   "gettoni": [],
-   "perche": [
+   "codice": "D = {(x₁, y₁), …, (xₙ, yₙ)}\nf : X → Y,  f(xᵢ) ≈ yᵢ\nŷₙ₊₁ = f(xₙ₊₁)",
+   "parti": [
     [
-     "database",
      "D = {(x₁, y₁), …, (xₙ, yₙ)}",
-     "i **dati**: n esempi, ciascuno un ingresso xᵢ con la sua risposta giusta yᵢ"
+     "D · i dati",
+     "n esempi, ciascuno un ingresso xᵢ con la sua risposta giusta yᵢ"
     ],
     [
-     "function-square",
      "f : X → Y,  f(xᵢ) ≈ yᵢ",
-     "il **modello**: una funzione dagli ingressi possibili X alle risposte possibili Y, scelta perché sugli esempi dia la risposta giusta il più spesso possibile"
+     "f · il modello",
+     "una funzione dagli ingressi possibili X alle risposte possibili Y, scelta perché sugli esempi dia la risposta giusta il più spesso possibile"
     ],
     [
-     "wand",
      "ŷₙ₊₁ = f(xₙ₊₁)",
-     "la **risposta del modello** per un ingresso nuovo, il numero n + 1, che in D non c’è. Il cappello dice che è calcolata, e può essere sbagliata"
+     "la risposta del modello",
+     "per un ingresso nuovo, il numero n + 1, che in D non c’è: il cappello dice che è calcolata, e può essere sbagliata"
     ]
    ],
-   "ruolo": "simboli",
    "occhiello": "1.4 · Supervisionato"
   },
   {
    "tipo": "definizione",
    "titolo": "Modello",
    "frase": "Un **modello** è una **funzione f : X → Y ricavata da un insieme di esempi D**, scelta in modo da dare sugli esempi la risposta giusta il più spesso possibile, che si usa per ottenere la risposta **ŷₙ₊₁ = f(xₙ₊₁)** per un ingresso nuovo xₙ₊₁.",
-   "parafrasi": "È ciò che resta al programma dopo aver esaminato gli esempi, e che userà per rispondere sui casi nuovi.",
    "occhiello": "1.4 · Supervisionato"
   },
   {
@@ -364,8 +353,8 @@ window.AULA = {
      "etichetta": "Un uccello nuovo"
     }
    ],
-   "msg": "Una risposta che nessuno aveva scritto, calcolata dalla funzione",
-   "occhiello": "1.4 · Esempio"
+   "occhiello": "1.4 · Esempio",
+   "aClic": true
   },
   {
    "tipo": "definizione",
@@ -381,7 +370,6 @@ window.AULA = {
      "Predizione: applicare il modello a un esempio nuovo xₙ₊₁, senza etichetta, per ottenere ŷₙ₊₁ = f(xₙ₊₁)"
     ]
    ],
-   "parafrasi": "È studiare su un eserciziario con le soluzioni: qualcuno, prima, ha scritto la soluzione di ogni esercizio.",
    "occhiello": "1.4 · Supervisionato"
   },
   {
@@ -389,12 +377,16 @@ window.AULA = {
    "num": "1.5",
    "titolo": "Differenza tra classificazione e regressione",
    "sotto": "La risposta da predire è una categoria o un numero?",
-   "icona": "binary"
+   "icona": "binary",
+   "foto": {
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Mail%20Room%20Crew%20Sorts%20Letters%20%28BOND%200603%29.jpg?width=960",
+    "tit": "",
+    "alt": "Persone che smistano le lettere in categorie"
+   }
   },
   {
    "tipo": "tabella",
    "titolo": "Classificazione e regressione",
-   "msg": "La differenza sta **solo nel tipo di etichetta**",
    "righe": [
     [
      "",
@@ -446,14 +438,13 @@ window.AULA = {
      "etichetta": "Multiclasse"
     }
    ],
-   "msg": "Le categorie di una classificazione si chiamano **classi**",
+   "aClic": true,
    "occhiello": "1.5 · Classificazione e regressione"
   },
   {
    "tipo": "anim",
    "titolo": "Il confine di decisione",
    "id": "f-confine",
-   "msg": "Il **confine di decisione** è la linea che divide il piano nelle regioni a cui il modello assegna **classi diverse**",
    "occhiello": "1.5 · Classificazione e regressione"
   },
   {
@@ -476,7 +467,6 @@ window.AULA = {
    "tipo": "anim",
    "titolo": "La retta di regressione",
    "id": "f-retta",
-   "msg": "Regressione: non c’è un confine, il modello cerca **una linea che passi il più vicino possibile ai punti**",
    "occhiello": "1.5 · Classificazione e regressione"
   },
   {
@@ -489,13 +479,17 @@ window.AULA = {
    "num": "1.6",
    "titolo": "Apprendimento non supervisionato",
    "sotto": "Le etichette costano, e spesso non ci sono. Che cosa si può imparare senza?",
-   "icona": "shapes"
+   "icona": "shapes",
+   "foto": {
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Plastic%20buttons%2020190306.jpg?width=960",
+    "tit": "",
+    "alt": "Bottoni di forme e colori diversi"
+   }
   },
   {
    "tipo": "anim",
    "titolo": "Gruppi senza etichette",
    "id": "f-gruppi",
-   "msg": "Un servizio di musica sa che cosa ascolta ogni utente, ma nessuno ha scritto «che tipo di ascoltatore è»",
    "occhiello": "1.6 · Non supervisionato"
   },
   {
@@ -508,7 +502,6 @@ window.AULA = {
      "*Clustering*: dividere gli esempi in gruppi (*cluster*) di esempi simili tra loro e diversi dagli altri"
     ]
    ],
-   "parafrasi": "È riordinare un cassetto senza che nessuno abbia detto quali categorie usare: si mettono insieme le cose che si somigliano.",
    "occhiello": "1.6 · Non supervisionato"
   },
   {
@@ -521,13 +514,17 @@ window.AULA = {
    "num": "1.7",
    "titolo": "Apprendimento per rinforzo",
    "sotto": "Come si impara quando nessuno sa dire qual è la mossa giusta?",
-   "icona": "gamepad-2"
+   "icona": "gamepad-2",
+   "foto": {
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Checkers%20%28Draughts%29%20Board.jpg?width=960",
+    "tit": "",
+    "alt": "Una scacchiera con le pedine della dama"
+   }
   },
   {
    "tipo": "anim",
    "titolo": "Il ciclo agente–ambiente",
    "id": "f-labirinto",
-   "msg": "Il programma di Samuel sapeva solo, a fine partita, se aveva vinto o perso",
    "occhiello": "1.7 · Per rinforzo"
   },
   {
@@ -552,7 +549,6 @@ window.AULA = {
      "Ricompensa (*reward*): il numero con cui l’ambiente valuta l’effetto di un’azione"
     ]
    ],
-   "parafrasi": "È imparare per tentativi, come si impara ad andare in bicicletta: si prova, si cade, e si ripete ciò che ha funzionato.",
    "occhiello": "1.7 · Per rinforzo"
   },
   {
@@ -583,13 +579,17 @@ window.AULA = {
    "num": "1.8",
    "titolo": "Quale tipo di apprendimento?",
    "sotto": "Davanti a un problema, come si riconosce il tipo di apprendimento?",
-   "icona": "git-branch"
+   "icona": "git-branch",
+   "foto": {
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/Crossroads%20Signpost%20-%20geograph.org.uk%20-%205217734.jpg?width=960",
+    "tit": "",
+    "alt": "Un cartello a un incrocio"
+   }
   },
   {
    "tipo": "schema",
    "titolo": "Due domande per scegliere",
    "sel": "#s-albero",
-   "msg": "Gli esempi hanno la risposta giusta? C’è un agente che riceve ricompense?",
    "occhiello": "1.8 · Quale tipo?"
   },
   {
@@ -640,13 +640,17 @@ window.AULA = {
    "num": "1.9",
    "titolo": "La pipeline del machine learning",
    "sotto": "Dai dati al modello in uso: per quali fasi si passa?",
-   "icona": "workflow"
+   "icona": "workflow",
+   "foto": {
+    "src": "https://commons.wikimedia.org/wiki/Special:FilePath/001%20Car%20factory%20assembly%20line%20-%20Opel%20factory%20in%20Gliwice%2C%20Poland.jpg?width=960",
+    "tit": "",
+    "alt": "Una catena di montaggio"
+   }
   },
   {
    "tipo": "schema",
    "titolo": "Le sei fasi della pipeline",
    "sel": "#d-pipeline",
-   "msg": "Sono le fasi dell’apprendimento supervisionato, sempre nello stesso ordine",
    "occhiello": "1.9 · La pipeline"
   },
   {
@@ -695,9 +699,10 @@ window.AULA = {
    "tipo": "definizione",
    "titolo": "*Pipeline*",
    "frase": "Una ***pipeline*** di machine learning è la **sequenza ordinata delle fasi** che portano dai dati grezzi a un modello in uso, nella quale **il risultato di ogni fase è l’ingresso della successiva**.",
-   "parafrasi": "È una catena di montaggio: a un capo entrano i dati così come sono stati raccolti, all’altro esce un modello che risponde sui casi nuovi.",
    "occhiello": "1.9 · La pipeline"
   }
  ],
- "stile": "schema"
+ "stile": "tema",
+ "supporto": "quadretti",
+ "carattere": "STIX Two Text"
 };

@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Slide: forme da Logica</title>
+<style>body{margin:0;padding:24px 16px;background:#e7ecf2;font-family:Inter,system-ui,sans-serif;color:#0e161f}h2{max-width:980px;margin:0 auto 6px}.subtitle{max-width:980px;margin:0 auto 18px;color:#46566a}.mockup-header{font-size:12px;color:#46566a;margin-bottom:6px}</style></head><body>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap");
+.griglia{display:grid;grid-template-columns:repeat(2,1fr);gap:16px;margin-top:10px}
+@media (max-width:900px){.griglia{grid-template-columns:1fr}}
+.cap{font-size:13px;line-height:18px;color:#46566a;margin:6px 2px 0}
+.sl{--ink:#0e161f;--mut:#46566a;--brand:#0a6f66;--bink:#075c54;--bbg:#ddf0ed;--line:#c9d3dd;--ok:#0a6f66;--okbg:#ddf0ed;--no:#a62a20;--nobg:#fbe5e3;--amb:#845403;--ambbg:#fcf0d6;
+ container-type:inline-size;aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:4px;background:#f4f7fa;color:var(--ink);border:1px solid var(--line);font-family:Inter,sans-serif;text-align:left;line-height:1.3}
+.sl .T{position:absolute;left:5.5cqw;top:4.4cqw;right:5.5cqw;margin:0;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-stretch:94%;font-size:4cqw;line-height:1.05;letter-spacing:-.01em}
+.sl .M{position:absolute;left:5.5cqw;top:10.4cqw;right:5.5cqw;margin:0;font-size:2.1cqw;color:var(--mut);font-weight:500}
+.sl .M b{color:var(--ink)}
+.ic{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nd{background:#fff;border:1px solid var(--line);border-radius:1.2cqw;padding:1.8cqw 2cqw;box-shadow:0 .3cqw 1cqw rgba(14,22,31,.06);font-size:2.3cqw;line-height:1.35}
+.nd .h{display:flex;align-items:center;gap:1cqw;font-weight:700;font-size:2.5cqw;margin-bottom:1cqw}
+.ib{width:3.2cqw;height:3.2cqw;border-radius:.8cqw;background:var(--bbg);color:var(--bink);display:flex;align-items:center;justify-content:center;flex:none}
+.ib svg{width:1.9cqw;height:1.9cqw}
+.nd ul{margin:0;padding:0;list-style:none}.nd li{padding:.35cqw 0;border-top:1px solid #e7ecf2}.nd li:first-child{border-top:0}
+.nd.ok{border:.25cqw solid var(--ok)}.nd.no{border:.25cqw solid var(--no)}.nd.q{border:.25cqw dashed var(--amb)}
+.ar{color:#78889a;display:flex;align-items:center;justify-content:center}.ar svg{width:3.2cqw;height:3.2cqw}
+.tag{display:inline-block;font-size:1.9cqw;font-weight:700;padding:.2cqw 1cqw;border-radius:.6cqw}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.no{background:var(--nobg);color:var(--no)}.tag.amb{background:var(--ambbg);color:var(--amb)}
+.arg div{padding:.25cqw 0}.arg .r{border-top:.2cqw solid var(--ink);margin:.6cqw 0}
+.mono{font-family:"JetBrains Mono",monospace;font-weight:600}
+.corpo{position:absolute;left:5.5cqw;right:5.5cqw;top:17cqw;bottom:4.5cqw}
+.piede{position:absolute;left:5.5cqw;right:5.5cqw;bottom:3.6cqw;font-size:1.8cqw;color:var(--mut)}
+.piede b{color:var(--ink)}
+table.tv{border-collapse:separate;border-spacing:.5cqw;font-family:"JetBrains Mono",monospace;font-size:2cqw;font-weight:600}
+table.tv th{font-weight:700;padding:.4cqw 1.6cqw;text-align:center}
+table.tv td{width:7cqw;text-align:center;padding:.5cqw 0;border-radius:.6cqw}
+table.tv td.v{background:var(--okbg);color:var(--ok)}table.tv td.f{background:var(--nobg);color:var(--no)}
+table.tv tr.ev td{outline:.25cqw solid var(--ink)}
+</style>
+
+<h2>Schema geometrico: più contenuto</h2>
+<p class="subtitle">Sei slide da capitoli diversi, nello stile C ma con più sostanza: un sottotitolo che dice il concetto (non una frase a effetto), testo vero dentro gli schemi, esempi concreti. Ogni schema può comparire un pezzo alla volta.</p>
+
+<div class="griglia">
+
+<div><div class="sl"><p class="T">Un sistema a regole</p><p class="M">La conclusione di una regola diventa <b>un fatto nuovo</b>, che può farne scattare altre.</p>
+ <div class="corpo" style="display:grid;grid-template-columns:1fr 3.2cqw 1fr 3.2cqw 1fr;align-items:center;gap:1cqw">
+  <div class="nd"><div class="h"><span class="ib"><svg class="ic" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg></span>Fatti</div><ul><li>sono le 19</li><li>fuori è buio</li><li>Marco è in casa</li></ul></div>
+  <div class="ar"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+  <div class="nd"><div class="h"><span class="ib"><svg class="ic" viewBox="0 0 24 24"><path d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18"/></svg></span>Regola</div><span class="mono" style="font-size:2cqw">SE</span> è sera <b>e</b> qualcuno è in casa<br><span class="mono" style="font-size:2cqw">ALLORA</span> accendi la luce</div>
+  <div class="ar"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+  <div class="nd ok"><div class="h"><span class="ib"><svg class="ic" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span>Fatto nuovo</div>la luce è accesa</div>
+ </div></div>
+<p class="cap">Cap. 1 · Processo in tre passi, con i fatti veri dentro. Compare da sinistra a destra.</p></div>
+
+<div><div class="sl"><p class="T">Una frase, due significati</p><p class="M">Chi ascolta sceglie con il <b>contesto</b>. Il computer non ce l'ha.</p>
+ <div class="corpo" style="display:grid;grid-template-columns:1fr 4cqw 1fr;align-items:center;gap:1cqw">
+  <div class="nd" style="font-size:2.4cqw;font-family:'Bricolage Grotesque';font-weight:700;line-height:1.2;text-align:center;padding:3cqw 2cqw">«Ho visto un uomo col binocolo»</div>
+  <div class="ar" style="flex-direction:column;gap:5cqw"><svg class="ic" viewBox="0 0 24 24" style="transform:rotate(-30deg)"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg><svg class="ic" viewBox="0 0 24 24" style="transform:rotate(30deg)"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+  <div style="display:grid;gap:2cqw">
+   <div class="nd"><div class="h"><span class="ib">1</span>Il binocolo ce l'ho io</div>l'ho usato per guardarlo</div>
+   <div class="nd"><div class="h"><span class="ib">2</span>Il binocolo ce l'ha lui</div>ho visto un uomo che lo teneva</div>
+  </div>
+ </div></div>
+<p class="cap">Cap. 1 · Ambiguità come bivio: una frase, due rami.</p></div>
+
+<div><div class="sl"><p class="T">Valido o no?</p><p class="M">Stesse premesse vere, ma solo a sinistra la conclusione <b>segue per forza</b>.</p>
+ <div class="corpo" style="display:grid;grid-template-columns:1fr 1fr;gap:2.4cqw;align-items:start">
+  <div class="nd ok arg"><div class="h"><span class="tag ok">✓ valido</span></div><div>Tutti i gatti hanno quattro zampe</div><div>Tom è un gatto</div><div class="r"></div><div><b>Tom ha quattro zampe</b></div></div>
+  <div class="nd no arg"><div class="h"><span class="tag no">✗ non valido</span></div><div>Tutti i gatti hanno quattro zampe</div><div>Fido ha quattro zampe</div><div class="r"></div><div><b>Fido è un gatto</b></div><div style="margin-top:.8cqw;color:#a62a20;font-size:2cqw">Fido è un cane: premesse vere, conclusione falsa</div></div>
+ </div></div>
+<p class="cap">Cap. 1 · Confronto vero: due ragionamenti affiancati, con il controesempio scritto.</p></div>
+
+<div><div class="sl"><p class="T">Dall'italiano alla logica</p><p class="M">Formalizzare: ogni frase semplice diventa una <b>lettera</b>, ogni parola-chiave un <b>connettivo</b>.</p>
+ <div class="corpo" style="display:grid;grid-template-rows:auto auto auto;gap:1.4cqw;align-content:start">
+  <div class="nd" style="font-size:2.2cqw;text-align:center"><span style="border-bottom:.3cqw solid #0a6f66">piove</span> <b>e</b> <span style="border-bottom:.3cqw solid #845403">fa freddo</span>, <b>quindi</b> <span style="border-bottom:.3cqw solid #33404f">resto a casa</span></div>
+  <div class="ar"><svg class="ic" viewBox="0 0 24 24" style="transform:rotate(90deg)"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1.4fr;gap:1.4cqw">
+   <div class="nd" style="text-align:center"><span class="mono" style="font-size:2.6cqw;color:#0a6f66">p</span><br>piove</div>
+   <div class="nd" style="text-align:center"><span class="mono" style="font-size:2.6cqw;color:#845403">q</span><br>fa freddo</div>
+   <div class="nd" style="text-align:center"><span class="mono" style="font-size:2.6cqw">r</span><br>resto a casa</div>
+   <div class="nd ok" style="text-align:center;display:flex;align-items:center;justify-content:center"><span class="mono" style="font-size:3cqw">(p ∧ q) → r</span></div>
+  </div>
+ </div></div>
+<p class="cap">Cap. 2 · Traduzione passo per passo: sottolineo, estraggo le lettere, scrivo la formula.</p></div>
+
+<div><div class="sl"><p class="T">La tavola di «e»</p><p class="M"><b>p ∧ q</b> è vera in un solo caso: quando lo sono entrambe.</p>
+ <div class="corpo" style="display:grid;grid-template-columns:auto 1fr;gap:4cqw;align-items:center">
+  <table class="tv"><tr><th>p</th><th>q</th><th>p ∧ q</th></tr>
+   <tr class="ev"><td class="v">V</td><td class="v">V</td><td class="v">V</td></tr>
+   <tr><td class="v">V</td><td class="f">F</td><td class="f">F</td></tr>
+   <tr><td class="f">F</td><td class="v">V</td><td class="f">F</td></tr>
+   <tr><td class="f">F</td><td class="f">F</td><td class="f">F</td></tr></table>
+  <div class="nd"><div class="h"><span class="ib"><svg class="ic" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></svg></span>Esempio</div>«Esco se ho finito i compiti <b>e</b> non piove»: basta che una delle due manchi e resto a casa.</div>
+ </div></div>
+<p class="cap">Cap. 3 · Tavola grande e leggibile, riga chiave cerchiata, accanto l'esempio che la rende concreta.</p></div>
+
+<div><div class="sl"><p class="T">Abduzione: dal fatto alle ipotesi</p><p class="M">Si cerca la <b>spiegazione più probabile</b>, che poi va verificata.</p>
+ <div class="corpo" style="display:grid;grid-template-columns:1fr 3.2cqw 1.25fr 3.2cqw 1fr;align-items:center;gap:1cqw">
+  <div class="nd"><div class="h"><span class="ib"><svg class="ic" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></svg></span>Vedo</div>febbre e mal di gola</div>
+  <div class="ar"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+  <div class="nd q"><div class="h"><span class="ib" style="background:#fcf0d6;color:#845403"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg></span>Possibili cause</div><ul><li><b>influenza</b> <span class="tag amb">la più probabile</span></li><li>raffreddore</li><li>mal di gola batterico</li></ul></div>
+  <div class="ar"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></div>
+  <div class="nd"><div class="h"><span class="ib"><svg class="ic" viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>Verifico</div>con un tampone, una visita</div>
+ </div>
+ <p class="piede">Stessa forma dell'<b>affermazione del conseguente</b>: non dimostra, sceglie da dove partire.</p></div>
+<p class="cap">Cap. 4 · Più ricca di prima: le ipotesi alternative si vedono, e c'è il passo della verifica.</p></div>
+
+</div>
+
+</body></html>

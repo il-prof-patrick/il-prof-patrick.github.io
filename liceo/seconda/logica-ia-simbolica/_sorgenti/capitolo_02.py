@@ -45,7 +45,6 @@ IC = {
     'Connettivi nascosti': 'search',
     'Precedenza e parentesi': 'parentheses',
     'Le formule ben formate': 'code',
-    'Le regole della casa in formule': 'house',
     'Prova tu: tradurre': 'languages',
 }
 

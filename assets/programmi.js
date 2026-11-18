@@ -150,7 +150,7 @@ window.MODULI = {
       descr: 'Come si descrive un calcolo: linguaggi formali, grammatiche e automi, fino a capire che cosa significa davvero "calcolabile" per un computer.',
       link: '#',
       stato: 'in arrivo',
-      immagine: 'assets/immagini/modulo-linguaggi-computazione.jpg'
+      immagine: 'assets/immagini/modulo-linguaggi-paradigmi.jpg'
     },
     {
       titolo: 'Machine Learning',

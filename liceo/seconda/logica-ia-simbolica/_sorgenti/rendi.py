@@ -1,4 +1,4 @@
-"""Rende una pagina del sito dal contenuto del Word (contenuto.json, da leggi_word.py) con sitolib.
+"""Rende una pagina del sito dal testo del capitolo (testi/cap-NN.md, letto da leggi_md.py) con sitolib.
 Ogni capitolo ha il suo file capitolo_NN.py con le scelte che il Word non dice:
   ANIM   = {id_word: dict(id, titolo, inizio, vb, aria[, passi])}      animazioni a passi (scene in assets/capitolo-NN.js)
   SCHEMI = {id_word: dict(id, titolo, svg)}                              schemi statici
@@ -12,11 +12,54 @@ e i blocchi di codice (quote) hanno i colori."""
 import json, os, re, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from sitolib import *
-from webconv import T
+from webconv import T, Tmd
 
 QUI = os.path.dirname(os.path.abspath(__file__))
-CONT = json.load(open(os.path.join(QUI, 'contenuto.json'), encoding='utf8'))
-def cap_json(n): return next(c for c in CONT['chapters'] if c['n'] == n)
+from leggi_md import leggi_capitolo
+_CAP = {}
+AVVISI = []      # cose da sistemare che non fermano la costruzione (figure da realizzare)
+
+
+def cap_json(n):
+    """Il capitolo n, letto da testi/cap-NN.md (una volta per esecuzione)."""
+    if n not in _CAP: _CAP[n] = leggi_capitolo(n)
+    return _CAP[n]
+
+
+def controlla_nomi(n, C, conf):
+    """Errori che non devono passare in silenzio: nomi di figura doppi o inesistenti, icone di sotto-titoli che non ci sono più."""
+    ids = [b['id'] for S in C['sezioni'] for b in S['blocchi'] if b['t'] == 'figura' and b.get('id')]
+    doppi = sorted({x for x in ids if ids.count(x) > 1})
+    if doppi: raise ValueError('cap-%02d.md: due figure con lo stesso nome: %s' % (n, ', '.join(doppi)))
+    for d in ('ANIM', 'SCHEMI', 'WIDGET', 'FOTO'):
+        fuori = [k for k in conf.get(d, {}) if k not in ids and not str(k).startswith('box')]
+        if fuori: raise ValueError('capitolo_%02d.py, %s: figure che in cap-%02d.md non ci sono: %s' % (n, d, n, ', '.join(fuori)))
+    h3 = {b['x'] for S in C['sezioni'] for b in S['blocchi'] if b['t'] == 'h3'}
+    orfane = [k for k in conf.get('IC', {}) if k not in h3]
+    if orfane: raise ValueError('capitolo_%02d.py, IC: icone di sotto-titoli che in cap-%02d.md non ci sono (più): %s' % (n, n, ' · '.join(orfane)))
+
+
+def semplice(s):
+    """Testo del capitolo → testo semplice (per gli attributi e i widget): via grassetti e corsivi, apostrofi e virgolette tipografici."""
+    return Tmd(s.replace('**', '').replace('*', '')).strip()
+
+
+def dati_widget(b):
+    """Le carte di un [WIDGET] e il messaggio finale, come li legge il JS (js_aiuti.js, widgetCarte/widgetScrivi)."""
+    if 'carte' not in b: return None
+    return {'carte': [{k: (v if k == 'giusta' else semplice(v)) for k, v in c.items()} for c in b['carte']], 'fine': semplice(b.get('fine', ''))}
+
+
+def con_descr(js, n, descr):
+    """modulo.js con la descrizione del capitolo n (quella dell'indice del modulo) = il sottotitolo di cap-NN.md."""
+    d = descr.replace('\\', '\\\\').replace("'", "\\'")
+    nuovo, k = re.subn(r"(\{ n: %d, [^\n]*?descr: ')((?:[^'\\]|\\.)*)(')" % n, lambda m: m.group(1) + d + m.group(3), js, count=1)
+    return nuovo
+
+
+def da_realizzare(n, b):
+    AVVISI.append('cap-%02d.md: figura da realizzare: [%s%s] «%s»' % (n, b['tipo'].upper(), ' ' + b['id'] if b.get('id') else '', b.get('titolo', '')))
+    return schema(html(virgolette(b.get('titolo', ''))), '      <svg viewBox="0 0 720 200" role="img" aria-label="Figura da realizzare"></svg>', '')
 
 
 def html(s):
@@ -60,13 +103,7 @@ def tit_breve(x):
 
 def capitolo(n, conf, out):
     C = cap_json(n)
-    corr = conf.get('CORREZIONI', [])      # rimandi e piccoli errori del Word da sistemare prima di rendere
-    if corr:
-        j = json.dumps(C, ensure_ascii=False)
-        for x, y in corr:
-            assert x in j, 'correzione non trovata: ' + x
-            j = j.replace(x, y)
-        C = json.loads(j)
+    controlla_nomi(n, C, conf)
     ANIM, SCHEMI, FOTO = conf.get('ANIM', {}), conf.get('SCHEMI', {}), conf.get('FOTO', {})
     DOPO, FORMULE, PRIMA = conf.get('DOPO', {}), conf.get('FORMULE', []), conf.get('PRIMA', {})
     TOGLI = conf.get('TOGLI', [])
@@ -103,7 +140,9 @@ def capitolo(n, conf, out):
                     elif modo == 'box':
                         el.append(('fotobox', (ch, f.get('tit') or tit_breve(b['x']), alt.replace('"', '’')), f.get('dove', 'prima'), fid))
                     k += 1; continue
-                if b['tipo'] == 'animazione':
+                if fid not in {'animazione': ANIM, 'schema': SCHEMI, 'widget': conf.get('WIDGET', {})}[b['tipo']]:
+                    el.append(('fig', da_realizzare(n, b), None, fid))
+                elif b['tipo'] == 'animazione':
                     a = ANIM[fid]
                     passi = a.get('passi') or [html(p) for p in b['passi']]
                     el.append(('fig', anim(a['id'], a['titolo'], a['inizio'], a['vb'], a['aria'], passi), None, fid))
@@ -112,7 +151,7 @@ def capitolo(n, conf, out):
                     if 'html' in s: el.append(('blk', s['html'], None, fid))       # schema in una riga (forma)
                     else: el.append(('fig', schema(s['titolo'], s['svg'], s['id']), None, fid))
                 elif b['tipo'] == 'widget':
-                    el.append(('fig', widget(conf['WIDGET'][fid]), None, fid))
+                    el.append(('fig', widget(conf['WIDGET'][fid], semplice(b['titolo']), dati_widget(b)), None, fid))
                 k += 1; continue
             if t == 'p':
                 x = b['x']
@@ -137,6 +176,9 @@ def capitolo(n, conf, out):
                 nw = [i for i, c in enumerate(b['rows'][0]) if c.strip() in ('Formula', 'Legge', 'Schema')]
                 def cella(c, i, r0):
                     if c.strip() in ('V', 'F'): return {'V': '<span class="vv">V</span>', 'F': '<span class="ff">F</span>'}[c.strip()]
+                    if not r0 and i in nw and '∴' in c:     # «p → q, p ∴ q» = stampo: premesse sopra la riga, conclusione sotto
+                        pr, co = c.split('∴')
+                        return '<span class="stampo">' + ''.join(f'<span>{html(x.strip())}</span>' for x in pr.split(',') if x.strip()) + f'<span class="concl">{html(co.strip())}</span></span>'
                     if r0 or ('<br>' not in c and i not in nw): return html(c)
                     return ''.join(f'<span class="fa{" nw" if i in nw else ""}">{html(x.strip())}</span>' for x in c.split('<br>'))
                 rows = [[cella(c, i, j == 0) for i, c in enumerate(r)] for j, r in enumerate(b['rows']) if any(c.strip() for c in r)]
@@ -218,6 +260,13 @@ def capitolo(n, conf, out):
         corpo += ricorda([html(i) for i in ric if i.strip()])
     titolo = conf.get('TITOLO', C['titolo'])
     scrivi(os.path.join(out, 'capitolo-%02d.html' % n), pagina(n, html(titolo), corpo, 'capitolo-%02d.js' % n))
+    # il sottotitolo in corsivo di cap-NN.md è la descrizione del capitolo nell'indice del modulo
+    mj = os.path.join(out, 'assets', 'modulo.js')
+    if C.get('intro') and os.path.exists(mj):
+        vecchio = open(mj, encoding='utf8').read()
+        nuovo = con_descr(vecchio, n, semplice(C['intro']))
+        if nuovo != vecchio: open(mj, 'w', encoding='utf8', newline='').write(nuovo); print('aggiornata la descrizione del capitolo %d in assets/modulo.js' % n)
+    for a in AVVISI: print('AVVISO', a)
     return C
 
 
@@ -240,7 +289,9 @@ def virgolette(s):
 
 
 def figura_md(n, fid):
-    return next(b for S in cap_json(n)['sezioni'] for b in S['blocchi'] if b.get('id') == fid)
+    b = next((b for S in cap_json(n)['sezioni'] for b in S['blocchi'] if b.get('id') == fid), None)
+    if b is None: raise ValueError('capitolo_%02d.py usa la figura %s, che in cap-%02d.md non c’è (nome cambiato o tolto?)' % (n, fid, n))
+    return b
 
 
 def anim_md(n, fid, id, vb, aria, titolo=None):

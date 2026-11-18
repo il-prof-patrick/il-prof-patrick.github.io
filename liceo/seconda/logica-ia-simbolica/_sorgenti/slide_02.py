@@ -6,7 +6,6 @@
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from slidelib import *
-from traduzioni import TRADUCI, LEGGI
 configura(modulo='Logica e IA simbolica')
 c = Capitolo(2)
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(QUI, '..')
@@ -16,11 +15,16 @@ R4 = [['F', 'F'], ['F', 'V'], ['V', 'F'], ['V', 'V']]
 def col(*v): return [r + [x] for r, x in zip(R4, v)]
 
 
+def carte(fid):
+    if 'carte' not in c.fig[fid]: raise ValueError('cap-02.md: il widget %s non ha carte (righe numerate nel blocco [WIDGET])' % fid)
+    return c.fig[fid]['carte']
+
+
 def esercizi(titolo, carte, w):
     """Le carte di un widget «Prova tu» in slide da sei, da fare insieme: testo, legenda e soluzione a clic.
     w = il widget della pagina che queste slide sostituiscono in aula."""
     return [{'tipo': 'esercizi', 'titolo': '%s (%d/%d)' % (titolo, k // 6 + 1, (len(carte) + 5) // 6), 'occhiello': 'Esercizi', 'w': w,
-             'voci': [[t, l, s] for t, l, s, _ in carte[k:k + 6]]} for k in range(0, len(carte), 6)]
+             'voci': [[x['testo'], x['legenda'], x['sol']] for x in carte[k:k + 6]]} for k in range(0, len(carte), 6)]
 
 
 S = [
@@ -156,8 +160,8 @@ S = [
    nd('Formula ben formata', '(s ∧ b) → l', 'code'),
    nd('Valore di verità', 'V o F, dalle tavole', 'toggle-left', tono='fine')],
    frecce=['sintassi', 'semantica']),
- *esercizi('Dall’italiano alla formula', TRADUCI, 'traduci'),
- *esercizi('Dalla formula all’italiano', LEGGI, 'leggi'),
+ *esercizi('Dall’italiano alla formula', carte('F2.5.3'), 'traduci'),
+ *esercizi('Dalla formula all’italiano', carte('F2.5.4'), 'leggi'),
 ]
 
 # occhiello: il paragrafo (numero · titolo) sulle slide che non ne hanno uno proprio

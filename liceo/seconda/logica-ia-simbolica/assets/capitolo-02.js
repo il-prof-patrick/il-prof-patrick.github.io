@@ -80,20 +80,20 @@
   /* ---------- altri aiuti comuni: tavole di verità, frasi a pezzi, testo a capo, widget a carte ---------- */
   var ROSSO = 'var(--errore-ink)';
 
-  /* In Presenta in aula un widget deve stare tutto nel palco: parte da uno zoom di 1,5 (si legge da lontano)
-     e scende finché tutto sta nello spazio; si ricalcola quando il contenuto cambia (come nel modulo CSS). */
+  /* In Presenta in aula un widget deve stare tutto nel palco e occupare lo spazio (le figure sono grandi): parte da uno zoom di 2,2
+     e scende finché tutto sta nello spazio, in altezza e in larghezza; si ricalcola quando il contenuto cambia (come nel modulo CSS). */
   var registraOrig = W.registra;
   W.registra = function (nome, fn) { registraOrig(nome, function (el) { fn(el); adattaAula(el); }); };
   function adattaAula(el) {
     var fig = el.closest && el.closest('.pl-figura'); if (!fig) return;
     var t = 0;
     function fit() {
-      var z = 1.5;
+      var z = 2.2;
       for (var k = 0; k < 8; k++) {
         el.style.zoom = z.toFixed(3);
-        var sh = fig.scrollHeight, ch = fig.clientHeight;
-        if (sh <= ch + 1 || ch < 100) break;
-        z = Math.max(0.4, z * (ch / sh) * 0.99);
+        var sh = fig.scrollHeight, ch = fig.clientHeight, sw = fig.scrollWidth, cw = fig.clientWidth;
+        if ((sh <= ch + 1 && sw <= cw + 1) || ch < 100) break;
+        z = Math.max(0.4, z * Math.min(ch / sh, cw / sw) * 0.99);
       }
     }
     requestAnimationFrame(fit);
@@ -120,7 +120,8 @@
     A.box(x, y, tot, h + righe.length * h, 'nodo', {}, g).style.fill = 'var(--surface-000)';
     [].concat(o.finale == null ? [] : o.finale).forEach(function (fc) { var f = A.box(X[fc], y + h, larg[fc], righe.length * h, 'fondo', o.finaleP || {}, g); f.style.fill = { no: 'var(--errore-bg)', att: 'var(--accent-100)' }[o.finaleTono] || 'var(--brand-100)'; });
     A.box(x, y, tot, h, 'fondo', {}, g);
-    intest.forEach(function (t, c) { var tt = A.txt(X[c] + larg[c] / 2, y + h / 2 + 5, t, 't', {}, 'middle', g); tt.style.fontFamily = 'var(--font-mono)'; });
+    // intestP: il passo in cui compare l'intestazione di ogni colonna (se la tavola si riempie per colonne, anche l'intestazione arriva con la sua colonna)
+    intest.forEach(function (t, c) { var tt = A.txt(X[c] + larg[c] / 2, y + h / 2 + 5, t, 't', (o.intestP && o.intestP[c]) || {}, 'middle', g); tt.style.fontFamily = 'var(--font-mono)'; });
     for (var c = 1; c < larg.length; c++) A.path('M' + X[c] + ' ' + y + ' V' + (y + h + righe.length * h), 'lin', {}, null, g).style.strokeWidth = 1;
     for (var r = 0; r <= righe.length; r++) A.path('M' + x + ' ' + (y + h + r * h) + ' H' + (x + tot), 'lin', {}, null, g).style.strokeWidth = r === 0 ? 2 : 1;
     righe.forEach(function (riga_, r) {
@@ -191,6 +192,9 @@
      carte: [{ testo, giusta: chiave, spiega, nome? }]; scelte: [[chiave, etichetta]] */
   function widgetCarte(nome, titolo, scelte, carte, fineTesto) {
     W.registra(nome, function (el) {
+      var d = W.dati(el);   // carte e messaggio finale dal testo del capitolo (testi/cap-NN.md)
+      if (d) { carte = d.carte; fineTesto = d.fine || fineTesto; }
+      if (!carte || !carte.length) { el.textContent = 'Mancano le carte di questo widget: vanno scritte come righe numerate nel blocco [WIDGET] di testi/cap-NN.md.'; return; }
       var b = W.base(el, titolo, 'carta 1 di ' + carte.length);
       var badge = el.querySelector('.wid-badge');
       var n = 0, punti = 0, risposto = false;
@@ -270,6 +274,9 @@
   }
   function widgetScrivi(nome, titolo, carte, formula, fineTesto) {
     W.registra(nome, function (el) {
+      var d = W.dati(el);   // carte e messaggio finale dal testo del capitolo (testi/cap-NN.md)
+      if (d) { carte = d.carte; fineTesto = d.fine || fineTesto; }
+      if (!carte || !carte.length) { el.textContent = 'Mancano le carte di questo widget: vanno scritte come righe numerate nel blocco [WIDGET] di testi/cap-NN.md.'; return; }
       var b = W.base(el, titolo, 'carta 1 di ' + carte.length);
       var badge = el.querySelector('.wid-badge');
       var n = 0, punti = 0, fatto = false;
@@ -339,14 +346,7 @@
 /* Capitolo 2 · La logica proposizionale — schemi, animazioni a passi e widget */
 
   /* ===================== 2.1 · è una proposizione? ===================== */
-  widgetCarte('proposizione', 'Prova tu · è una proposizione?', [['si', 'Sì, è una proposizione'], ['no', 'No']], [
-    { testo: '«Roma è la capitale d’Italia»', giusta: 'si', spiega: 'sì, ed è vera.' },
-    { testo: '«7 è un numero pari»', giusta: 'si', spiega: 'sì, ed è falsa: anche le frasi false sono proposizioni.' },
-    { testo: '«Che ore sono?»', giusta: 'no', spiega: 'no: è una domanda, non afferma niente.' },
-    { testo: '«Chiudi la porta!»', giusta: 'no', spiega: 'no: è un ordine.' },
-    { testo: '«La pizza è il cibo più buono»', giusta: 'no', spiega: 'no: è un giudizio personale, il valore cambia da persona a persona.' },
-    { testo: '«Questa frase è falsa»', giusta: 'no', spiega: 'no: se fosse vera sarebbe falsa e viceversa, quindi non può avere un valore di verità.' }
-  ], 'Una proposizione afferma qualcosa e ha un solo valore di verità, uguale per tutti: vero o falso.');
+  widgetCarte('proposizione', '', [['si', 'Sì, è una proposizione'], ['no', 'No']], null);
 
   /* ===================== 2.2 · smontare una frase ===================== */
   costruisci('s-smonta', function (svg, A) {
@@ -541,23 +541,25 @@
   /* ===================== 2.5 · traduci la frase ===================== */
   costruisci('f-traduci', function (svg, A) {
     // passo 0–1: la frase normale; dal passo 2 i connettivi diventano ambra
-    var pezzi = [['Se ', ''], ['è sera', ''], [' ', ''], ['e', ''], [' ', ''], ['non c’è nessuno in casa', ''], [', ', ''], ['la luce resta spenta', '']];
+    // il connettivo è un pezzo a sé: si evidenzia solo la parola («non», «spenta»), non tutta la frase
+    var pezzi = [['Se', ''], [' ', ''], ['è sera', ''], [' ', ''], ['e', ''], [' ', ''], ['non', ''], [' ', ''], ['c’è nessuno in casa', ''], [', ', ''], ['la luce resta', ''], [' ', ''], ['spenta', '']];
     var F = frase(svg, 360, 44, pezzi, {}, 20);
     var P = F.pezzi;
     // dal passo 2 i connettivi hanno lo sfondo ambra
-    [0, 3, 5, 7].forEach(function (i) { var b = A.box(P[i].x0 - 3, 22, P[i].x1 - P[i].x0 + 6, 30, 'nodo', { p: 2 }); b.setAttribute('style', 'fill:var(--accent-100);stroke:var(--accent-500)'); svg.insertBefore(b, F.g); });
+    [0, 4, 6, 12].forEach(function (i) { var b = A.box(P[i].x0 - 1, 22, P[i].x1 - P[i].x0 + 2, 30, 'nodo', { p: 2 }); b.setAttribute('style', 'fill:var(--accent-100);stroke:var(--accent-500)'); svg.insertBefore(b, F.g); });
     // passo 1: le atomiche, in forma affermativa, con la loro lettera
-    var at = [[1, 's', 'è sera'], [5, 'm', 'c’è qualcuno in casa'], [7, 'a', 'la luce è accesa']];
+    var at = [[2, 2, 's', 'è sera'], [8, 8, 'm', 'c’è qualcuno in casa'], [10, 12, 'a', 'la luce è accesa']];
     var xs = [150, 360, 570];
     at.forEach(function (a, i) {
-      var z = P[a[0]];
+      var z = { x0: P[a[0]].x0, x1: P[a[1]].x1 }; z.c = (z.x0 + z.x1) / 2;
+      a = a.slice(1);
       S(svg, 'path', Object.assign({ d: 'M' + z.x0 + ' 52 H' + z.x1, stroke: 'var(--brand-600)', 'stroke-width': 3 }, K.pa({ p: 1 })));
       A.path('M' + z.c + ' 58 L' + xs[i] + ' 112', 'lin', { p: 1 }).style.strokeDasharray = '3 4';
       var b = A.box(xs[i] - 92, 112, 184, 34, 'nodo evid', { p: 1 }); b.setAttribute('rx', 17);
       riga(svg, xs[i], 134, [[a[1], 'b'], [' = ' + a[2], '']], { p: 1 }, 'middle');
     });
     // passo 2: i connettivi con il loro simbolo, sotto la frase
-    [[0, '→'], [3, '∧'], [5, '¬m'], [7, '¬a']].forEach(function (k) {
+    [[0, '→'], [4, '∧'], [6, '¬'], [12, '¬']].forEach(function (k) {
       var z = P[k[0]];
       var t = A.txt(z.c, 82, k[1], 't-a', { p: 2 }); t.style.fontSize = '20px'; t.style.fontFamily = 'var(--font-mono)';
     });
@@ -569,34 +571,8 @@
     [0, 2].forEach(function (i) { var b = A.box(par[i].x0 - 4, 234, par[i].x1 - par[i].x0 + 8, 44, 'nodo', { p: 4 }); b.setAttribute('style', 'fill:var(--accent-100);stroke:none'); svg.insertBefore(b, fo.g); });
   });
 
-  /* ===================== 2.5 · tradurre nelle due direzioni (carte generate da traduzioni.py) ===================== */
-  widgetScrivi("traduci", "Prova tu · dall’italiano alla formula", [
-    { testo: "«Piove e fa freddo»", legenda: "p = «piove», f = «fa freddo»", sol: "p ∧ f", spiega: "«e» è la congiunzione: la frase è vera solo se sono vere tutte e due." },
-    { testo: "«Non piove, ma fa freddo»", legenda: "p = «piove», f = «fa freddo»", sol: "¬p ∧ f", spiega: "«ma» è un ∧ con una sfumatura di contrasto, che in logica si perde. Il «non» vale solo per «piove»." },
-    { testo: "«Né studio né ascolto musica»", legenda: "s = «studio», m = «ascolto musica»", sol: "¬s ∧ ¬m", spiega: "«né… né…» vuol dire «non… e non…»: non studio e non ascolto musica." },
-    { testo: "«Non è vero che studio e ascolto musica»", legenda: "s = «studio», m = «ascolto musica»", sol: "¬(s ∧ m)", spiega: "«non è vero che» vale per tutta la frase: servono le parentesi. Senza, ¬s ∧ m direbbe «non studio e ascolto musica»." },
-    { testo: "«O prendi il bus o vai a piedi»", legenda: "b = «prendi il bus», a = «vai a piedi»", sol: "b ⊕ a", spiega: "«o… o…» indica che si fa una cosa sola delle due: è lo XOR." },
-    { testo: "«Esci solo se hai finito i compiti»", legenda: "e = «esci», c = «hai finito i compiti»", sol: "e → c", spiega: "«p solo se q» è p → q: finire i compiti serve per uscire, ma non basta. c → e direbbe «se hai finito i compiti, esci»." },
-    { testo: "«Hai lo sconto se hai meno di 18 anni o sei studente»", legenda: "s = «hai lo sconto», m = «hai meno di 18 anni», t = «sei studente»", sol: "(m ∨ t) → s", spiega: "la condizione, dopo il «se», è tutta «m o t»: le parentesi la tengono insieme. È un OR inclusivo: chi ha 16 anni ed è studente ha lo sconto." },
-    { testo: "«Vado al mare, a meno che piova»", legenda: "m = «vado al mare», p = «piove»", sol: "¬p → m", spiega: "«a meno che piova» vuol dire «se non piove»: ¬p → m." },
-    { testo: "«Se suona la sveglia e non è domenica, mi alzo»", legenda: "s = «suona la sveglia», d = «è domenica», a = «mi alzo»", sol: "(s ∧ ¬d) → a", spiega: "la condizione è tutta «s e non d»: le parentesi la racchiudono, e la conclusione è a." },
-    { testo: "«Se non studi, non passi la verifica»", legenda: "s = «studi», v = «passi la verifica»", sol: "¬s → ¬v", spiega: "ogni «non» vale per la sua proposizione: ¬s nella condizione, ¬v nella conclusione. ¬(s → v) negherebbe tutta la regola." },
-    { testo: "«Il telefono si sblocca se e solo se l’impronta è giusta»", legenda: "t = «il telefono si sblocca», i = «l’impronta è giusta»", sol: "t ↔ i", spiega: "«se e solo se» è la doppia implicazione: l’impronta giusta basta e serve." },
-    { testo: "«Esco anche se piove»", legenda: "e = «esco», p = «piove»", sol: "e ∧ p", spiega: "come «ma», «anche se» afferma tutte e due le cose: esco, e piove. È un ∧." }
-  ], true, "Atomiche con la loro lettera, connettivi anche nascosti, parentesi dove servono.");
-  widgetScrivi("leggi", "Prova tu · dalla formula all’italiano", [
-    { testo: "p ∧ ¬o", legenda: "p = «piove», o = «prendo l’ombrello»", sol: "«Piove e non prendo l’ombrello»", spiega: "∧ si legge «e», e il ¬ vale solo per o." },
-    { testo: "¬(p ∧ f)", legenda: "p = «piove», f = «fa freddo»", sol: "«Non è vero che piove e fa freddo»", spiega: "il ¬ davanti alla parentesi nega tutto «piove e fa freddo»: si legge «non è vero che…». Va bene anche «non è vero che piove e insieme fa freddo»." },
-    { testo: "¬p ∧ ¬f", legenda: "p = «piove», f = «fa freddo»", sol: "«Né piove né fa freddo»", spiega: "«non p e non f» si dice, in italiano, «né… né…»." },
-    { testo: "s → v", legenda: "s = «studi», v = «passi la verifica»", sol: "«Se studi, passi la verifica»", spiega: "s è l’antecedente, quello dopo il «se»; v è il conseguente. Va bene anche «quando studi, passi la verifica»." },
-    { testo: "v → s", legenda: "s = «studi», v = «passi la verifica»", sol: "«Passi la verifica solo se studi»", spiega: "p → q si legge anche «p solo se q»: studiare serve per passare la verifica. «Passi la verifica se studi» sarebbe s → v." },
-    { testo: "b ⊕ a", legenda: "b = «prendo il bus», a = «vado a piedi»", sol: "«O prendo il bus o vado a piedi»", spiega: "lo XOR si dice «o… o…»: una cosa sola delle due. Va bene anche «prendo il bus oppure vado a piedi, ma non tutte e due»." },
-    { testo: "t ∨ d", legenda: "t = «hai la tessera», d = «hai un documento»", sol: "«Hai la tessera o un documento, anche tutti e due»", spiega: "l’OR è inclusivo: basta una delle due, ma vanno bene anche tutte e due." },
-    { testo: "¬p → m", legenda: "p = «piove», m = «vado al mare»", sol: "«Vado al mare, a meno che piova»", spiega: "«se non piove, vado al mare» va bene così com’è; si dice anche «vado al mare, a meno che piova»." },
-    { testo: "(a ∧ p) → u", legenda: "a = «hai l’autorizzazione dei genitori», p = «hai il permesso della presidenza», u = «puoi uscire prima»", sol: "«Se hai l’autorizzazione dei genitori e il permesso della presidenza, puoi uscire prima»", spiega: "la parentesi dice che la condizione è tutta «a e p»: servono tutte e due." },
-    { testo: "t ↔ i", legenda: "t = «il telefono si sblocca», i = «l’impronta è giusta»", sol: "«Il telefono si sblocca se e solo se l’impronta è giusta»", spiega: "↔ si legge «se e solo se»: vale nei due sensi. «Se l’impronta è giusta, il telefono si sblocca» è solo i → t." },
-    { testo: "¬(s ∨ g)", legenda: "s = «guardo una serie», g = «gioco ai videogiochi»", sol: "«Non è vero che guardo una serie o gioco ai videogiochi»", spiega: "il ¬ davanti alla parentesi nega tutto l’OR. «Non guardo una serie, oppure gioco ai videogiochi» sarebbe ¬s ∨ g, l’altra ¬s ∨ ¬g." },
-    { testo: "p → ¬e", legenda: "p = «piove», e = «esco»", sol: "«Se piove, non esco»", spiega: "il ¬ vale solo per e, nella conclusione. Va bene anche «quando piove, non esco»." }
-  ], false, "Ogni connettivo ha il suo modo di dirlo in italiano; il ¬ davanti a una parentesi nega tutto ciò che c’è dentro.");
+  /* ===================== 2.5 · tradurre nelle due direzioni (le carte sono in testi/cap-02.md) ===================== */
+  widgetScrivi('traduci', '', null, true);
+  widgetScrivi('leggi', '', null, false);
 
 })();

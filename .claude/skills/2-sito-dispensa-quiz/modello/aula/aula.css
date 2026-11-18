@@ -1,0 +1,673 @@
+/* Informatica con il Prof. Patrick — Presenta in aula (palco 1280×720 scalato a tutto schermo).
+   Prende colori, caratteri di lettura e icone dal modulo che lo apre (--brand-*, --accent-*, --ink-*, --surface-*);
+   per i titoli usa Bricolage Grotesque, come la home. Niente schede e niente cornici: composizioni a tutta pagina. */
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,200..800&display=swap");
+
+body.presenta{overflow:hidden}
+/* la pagina sotto il palco non si disegna (barra con backdrop-filter, foto sfocate, animazioni) */
+body.presenta>:not(#palco):not(#zoom-foto){visibility:hidden}
+/* nel palco nessuna sfocatura né ombra-filtro (blur, drop-shadow, backdrop-filter, anche nelle figure clonate dalla pagina):
+   ingrandite a schermo intero sul monitor di classe mandavano in blocco la scheda video (11 e 18/11/2026). Resta solo il grigio, che non sfoca. */
+#palco,#palco *,#palco *::before,#palco *::after{filter:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#palco .w4c-carta.fuori{filter:grayscale(1)!important}
+#palco .pl-cornice::before,.pl-gt-foto>img.sf{display:none}
+#palco{display:none}
+body.presenta #palco{
+  --pl-disp:"Bricolage Grotesque",var(--font-sans);
+  --pl-fondo:var(--surface-000); --pl-ink:var(--ink); --pl-mut:var(--ink-muted); --pl-soft:var(--ink-soft);
+  --pl-campo:var(--brand-600); --pl-su:var(--on-brand); --pl-linea:var(--border); --pl-ev:var(--accent-500);
+  --pl-ease:cubic-bezier(.16,1,.3,1);
+  display:block;position:fixed;inset:0;z-index:100;overflow:hidden;background:var(--pl-fondo);color:var(--pl-ink);
+  transition:background-color .5s var(--pl-ease);
+}
+#palco *{box-sizing:border-box}
+#palco.campo{background:var(--pl-campo)}
+#palco.quieto{cursor:none}
+#palco ::selection{background:var(--pl-ev);color:var(--on-accent,#1d0d00)}
+#palco.nera::after{content:"";position:absolute;inset:0;background:#000;z-index:50}
+
+.pl-scena{position:absolute;inset:0;overflow:hidden}
+.pl-tela{position:absolute;left:50%;top:50%;width:1280px;height:720px;transform-origin:center}
+
+/* ---------- la slide ---------- */
+.pl{position:absolute;inset:0;overflow:hidden;background:var(--pl-fondo);color:var(--pl-ink);font-family:var(--font-sans);font-size:30px;line-height:1.3;font-kerning:normal}
+.pl b{font-weight:700;color:var(--brand-ink)}
+.pl i{font-style:italic}
+.pl code{font-family:var(--font-mono);font-size:.84em;background:var(--surface-200);color:var(--ink);padding:.06em .32em;border-radius:3px;font-weight:500}
+.pl-tit{margin:0;font-family:var(--pl-disp);font-weight:800;font-stretch:94%;font-size:52px;line-height:1.05;letter-spacing:-.012em;text-wrap:balance;hyphens:manual;overflow-wrap:normal}   /* mai parole spezzate nei titoli: il testo si rimpicciolisce */
+.pl-tit b,.pl-tit i{color:inherit}
+/* sottotitolo: il concetto della slide, sotto il titolo-argomento */
+.pl-msg{margin:12px 0 0;font-size:29px;line-height:1.25;font-weight:600;color:var(--brand-600);text-wrap:balance}
+.pl-msg b{color:inherit;font-weight:800}
+.pl-lato .pl-msg{margin:-12px 0 0;font-size:27px;flex:none}
+.pl-st-testo .pl-msg{margin:6px 0 0;font-size:26px;flex:none}
+.pl-testa{position:absolute;left:72px;right:72px;top:50px}
+.pl-corpo{position:absolute;left:72px;right:72px;top:158px;bottom:66px;overflow:hidden}
+.pl-ic{flex:none;display:inline-grid;place-items:center;color:var(--brand-600)}
+#palco .pl-ic .ic{width:1.15em;height:1.15em;stroke-width:1.7}
+.pl-piede{position:absolute;left:72px;right:72px;bottom:24px;z-index:1;display:flex;justify-content:space-between;gap:24px;font-size:16px;line-height:20px;font-weight:600;letter-spacing:.01em;color:var(--pl-soft)}
+.pl-pag{font-variant-numeric:tabular-nums;white-space:nowrap}
+/* ruolo della slide (campo «ruolo» nel file delle slide): concetto chiave o esempio, con un'etichetta in alto */
+.pl-r-concetto::before,.pl-r-esempio::before{position:absolute;top:14px;left:72px;z-index:2;padding:3px 12px;border-radius:999px;font-size:15px;line-height:20px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.pl-r-concetto::before{content:"Concetto chiave";background:var(--brand-600);color:var(--on-brand)}
+.pl-r-concetto{box-shadow:inset 12px 0 0 var(--brand-600)}
+.pl-r-esempio::before{content:"Esempio";background:var(--surface-200);color:var(--ink-muted)}
+.pl-piede b{color:inherit;font-weight:700}
+
+/* ---------- arrivo e uscita: la slide nuova scivola dal lato in cui si va, i blocchi salgono uno dopo l'altro ---------- */
+.pl.av{animation:pl-arriva .7s var(--pl-ease) both}
+.pl.ind{animation:pl-torna .7s var(--pl-ease) both}
+.pl.fuori{pointer-events:none;animation:pl-esce .45s ease-in both}
+.pl.av .en{animation:pl-su .8s var(--pl-ease) both;animation-delay:calc(.12s + var(--i,0)*.08s)}
+.pl.av .en:nth-child(2){--i:1}.pl.av .en:nth-child(3){--i:2}.pl.av .en:nth-child(4){--i:3}
+@keyframes pl-arriva{from{opacity:0;transform:translate3d(70px,0,0)}}
+@keyframes pl-torna{from{opacity:0;transform:translate3d(-70px,0,0)}}
+@keyframes pl-esce{to{opacity:0;transform:translate3d(-44px,0,0)}}
+@keyframes pl-su{from{opacity:0;transform:translate3d(0,26px,0)}}
+/* la sezione è il momento forte: una tenda del colore del capitolo attraversa lo schermo */
+.pl-t-sezione.av{animation:pl-tenda .85s cubic-bezier(.76,0,.2,1) both}
+.pl-t-sezione.av .pl-sez-num{animation:pl-su 1s var(--pl-ease) .35s both}
+.pl-t-sezione.av .pl-sez-foto img{animation:pl-zoom 1.6s var(--pl-ease) .2s both}
+.pl-t-sezione.ind{animation:pl-torna .7s var(--pl-ease) both}
+@keyframes pl-tenda{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0 0 0 0)}}
+@keyframes pl-zoom{from{transform:scale(1.12)}}
+
+/* ---------- ciò che si svela a ogni clic ---------- */
+/* niente filter:blur sugli elementi a comparsa: decine di livelli sfocati per slide, ridisegnati al passaggio a schermo intero, bloccavano la scheda video */
+.rv{opacity:0;transform:translate3d(0,18px,0);transition:opacity .5s var(--pl-ease),transform .7s var(--pl-ease)}
+.rv.visto{opacity:1;transform:none}
+.pl-lista li.rv.visto:not(.ult){opacity:.72}
+
+/* ---------- copertina ---------- */
+.pl-t-copertina{background:var(--pl-fondo)}
+.pl-cop-sx{position:absolute;left:0;top:0;bottom:0;width:760px;padding:54px 0 56px 72px;display:flex;flex-direction:column}
+.pl-marchio{font-family:var(--pl-disp);font-weight:700;font-stretch:88%;font-size:24px;line-height:1;color:var(--brand-ink);letter-spacing:-.005em;display:flex;align-items:center;gap:14px}
+.pl-marchio::before{content:"";width:34px;height:6px;background:var(--pl-ev)}
+.pl-cop-sx h1{margin:auto 0 0;max-width:580px;font-size:82px;line-height:.98;letter-spacing:-.03em}
+.pl-cop-sotto{margin:22px 0 0;max-width:560px;font-size:28px;line-height:1.3;color:var(--pl-mut)}
+.pl-indice{list-style:none;margin:auto 0 0;padding:0;max-width:540px;display:grid;grid-template-columns:1fr 1fr;gap:8px 28px;font-size:18px;line-height:1.25;color:var(--pl-mut)}
+.pl-indice li{display:grid;grid-template-columns:auto 1fr;gap:10px}
+.pl-indice span{font-family:var(--font-mono);font-weight:500;color:var(--brand-ink)}
+.pl-cop-dx{position:absolute;right:0;top:0;bottom:0;width:520px;background:var(--surface-200)}
+.pl-cop-dx .pl-foto{height:100%;display:block}
+.pl-cop-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.pl-cop-n{position:absolute;left:-92px;bottom:54px;width:216px;height:216px;display:grid;place-items:center;background:var(--pl-campo);color:var(--pl-su)}
+.pl-cop-n span{font-family:var(--pl-disp);font-weight:800;font-size:164px;line-height:1;letter-spacing:-.04em;font-variant-numeric:lining-nums;transform:translate(-4px,-6px)}
+
+/* ---------- sezione ---------- */
+.pl-t-sezione{background:var(--pl-campo);color:var(--pl-su)}
+.pl-sez-num{position:absolute;left:66px;top:34px;font-family:var(--pl-disp);font-weight:800;font-stretch:80%;font-size:250px;line-height:1;letter-spacing:-.05em}
+.pl-sez-testo{position:absolute;left:72px;bottom:70px;width:700px}
+.pl-sez-testo .pl-tit{font-size:80px;line-height:.98;letter-spacing:-.03em}
+.pl-sez-testo p{margin:20px 0 0;font-size:30px;line-height:1.28;max-width:620px}
+.pl-sez-testo b{color:inherit}
+.pl-foto.pl-sez-foto{position:absolute;right:0;top:0;bottom:0;width:430px;margin:0;isolation:isolate;background:var(--pl-campo);display:block}
+.pl-sez-foto img{width:100%;height:100%;object-fit:cover;display:block;mix-blend-mode:luminosity;opacity:.9}
+.pl-t-sezione .pl-piede{color:var(--pl-su);opacity:.8}
+.pl-sez-icona{position:absolute;right:-60px;bottom:-60px;width:520px;height:520px;display:grid;place-items:center;color:var(--pl-su);opacity:.14}
+.pl-sez-icona .ic{width:100%;height:100%;stroke-width:.7}
+
+/* ---------- punti: il titolo a sinistra, i punti a destra, uno alla volta ---------- */
+.pl-punti{top:0;bottom:0;left:0;right:0;padding:62px 72px 68px;display:grid;overflow:hidden;
+  grid-template-columns:420px minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;grid-template-areas:"lato lista" "nota lista";column-gap:64px}
+.pl-lato{grid-area:lato;display:flex;flex-direction:column;gap:30px;min-height:0}
+.pl-lato .pl-tit{font-size:56px;flex:none}
+.pl-punti:not(.con-foto) .pl-lato{justify-content:center}
+.pl-punti:not(.con-foto) .pl-lato .pl-tit{font-size:62px}
+.pl-lato .pl-foto{flex:1}
+.pl-cella{grid-area:lista;display:flex;align-items:center;min-height:0;overflow:hidden;font-size:36px}
+.pl-lista{list-style:none;margin:0;padding:0;width:100%;display:grid}
+.pl-lista li{display:grid;grid-template-columns:1.5em minmax(0,1fr);gap:.5em;align-items:start;padding:.52em 0;border-top:2px solid var(--pl-linea);line-height:1.24}
+.pl-lista li:first-child{border-top:0}
+.pl-lista li .pl-ic{height:1.24em}
+.pl-lista.piccola{font-size:.78em}
+.pl-nota{grid-area:nota;align-self:end;margin:26px 0 0;display:flex;gap:16px;align-items:flex-start;padding:18px 24px;border-radius:6px;background:var(--accent-100);color:var(--accent-ink);font-size:25px;line-height:1.28;font-weight:600}
+.pl-nota .ic{flex:none;width:30px;height:30px;stroke-width:1.8;margin-top:1px}
+.pl-nota b{color:inherit}
+.pl-punti:not(.con-foto) .pl-nota{margin-top:30px}
+
+/* ---------- tessere: colonne con una riga in testa ---------- */
+.pl-t-tessere .pl-corpo{display:flex;flex-direction:column;justify-content:center;font-size:36px}
+.pl-tessere{display:grid;gap:0 48px;grid-template-columns:repeat(3,minmax(0,1fr));align-content:start}
+.pl-tessere.n1{grid-template-columns:minmax(0,640px)}
+.pl-tessere.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pl-tessere.n4{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}
+.pl-tessere.n5,.pl-tessere.n6{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:34px}
+.pl-tessere.n5 .pl-tessera{grid-column:span 2}.pl-tessere.n5 .pl-tessera:nth-child(n+4){grid-column:span 3}
+.pl-tessere.n6 .pl-tessera{grid-column:span 2}
+.pl-tessera{display:grid;align-content:start;gap:.4em;padding-top:.8em;border-top:4px solid var(--pl-ink)}
+.pl-tessera .pl-ic{font-size:1.5em;margin-bottom:.1em;justify-self:start}
+.pl-tessera b{font-family:var(--pl-disp);font-stretch:90%;font-weight:800;font-size:1.28em;line-height:1.08;letter-spacing:-.015em;color:var(--pl-ink)}
+.pl-tessera span:last-child{font-size:.88em;line-height:1.28;color:var(--pl-mut)}
+.pl-corpo>.pl-nota{margin-top:34px}
+.pl-corpo>.pl-tessere+.pl-nota{display:flex}
+
+/* ---------- confronto: due metà a tutta larghezza ---------- */
+.pl-confronto{position:absolute;left:0;right:0;top:158px;bottom:66px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden;font-size:30px}
+.pl-confronto:has(~ .pl-verdetto){bottom:152px}
+.pl-col{padding:34px 54px 28px 72px;display:grid;align-content:start;gap:.55em;background:var(--surface-100)}
+.pl-col+.pl-col{padding:34px 72px 28px 54px;background:var(--surface-200)}
+.pl-col.buono{background:var(--pl-campo);color:var(--pl-su)}
+.pl-col.vecchio{background:var(--surface-200)}
+.pl-col-t{display:flex;align-items:center;gap:.5em}
+.pl-col-t .pl-ic{font-size:1.25em;color:inherit}
+.pl-col-t b{font-family:var(--pl-disp);font-stretch:90%;font-weight:800;font-size:1.22em;line-height:1.1;letter-spacing:-.015em;color:inherit}
+.pl-col ul{list-style:none;margin:.2em 0 0;padding:0;display:grid;gap:.5em}
+.pl-col li{display:grid;grid-template-columns:1.2em minmax(0,1fr);gap:.4em;font-size:.88em;line-height:1.26}
+.pl-col li .ic{width:1.1em;height:1.1em;margin-top:.1em;stroke-width:1.9}
+.pl-col li.si .ic{color:var(--brand-600)}
+.pl-col li.no .ic{color:var(--errore-ink)}
+.pl-col.buono li .ic{color:currentColor}
+.pl-col li i{width:.42em;height:.42em;border-radius:50%;background:currentColor;opacity:.55;margin:.5em 0 0 .3em}
+.pl-col b{color:inherit}
+.pl-col-p{margin:.3em 0 0;font-size:.74em;line-height:1.3;font-style:italic;opacity:.85}
+.pl-verdetto{position:absolute;left:0;right:0;bottom:56px;height:86px;margin:0;padding:0 72px;display:flex;align-items:center;justify-content:center;text-align:center;background:var(--ink);color:var(--surface-000);font-family:var(--pl-disp);font-stretch:90%;font-weight:700;font-size:33px;line-height:1.15;letter-spacing:-.01em}
+.pl-verdetto b{color:inherit}
+
+/* ---------- animazioni, schemi e widget presi dal capitolo ---------- */
+.pl-figura{display:grid;align-content:start;justify-items:center;padding-top:2px}
+.pl-figura>*{width:100%;max-width:1136px;margin:0}
+.pl-figura .tela{border:none;padding:0;background:none}
+.pl-figura .passi-anim{gap:14px}
+.pl-figura .passi-titolo{display:none}
+.pl-figura .stato.passi-desc{font-size:23px;line-height:32px;min-height:0;padding:10px 20px}
+.pl-figura .tela svg:not(.ic){max-height:320px}
+.pl-figura .passi-com .tasto{font-size:15px}
+.pl-figura .schema svg{max-height:400px}
+.pl-t-widget .pl-corpo{overflow:hidden}
+.pl-t-widget .tela svg:not(.ic){max-height:250px}
+.pl-t-widget .wid-ling iframe{height:330px}
+
+/* ---------- foto ---------- */
+.pl-foto{margin:0;display:flex;flex-direction:column;gap:10px;min-height:0;position:relative}
+.pl-foto figcaption{font-size:19px;line-height:1.3;color:var(--pl-mut);font-weight:500}
+.pl-cornice{position:relative;overflow:hidden;border-radius:8px;background:var(--surface-200);flex:1;min-height:0}
+.pl-cornice img{position:relative;width:100%;height:100%;object-fit:cover;object-position:center;display:block;cursor:zoom-in}
+.pl-lato .pl-foto{opacity:0;transform:translateY(14px);transition:opacity .6s var(--pl-ease),transform .8s var(--pl-ease)}
+.pl-punti:has(.rv.visto) .pl-foto{opacity:1;transform:none}
+.pl-galleria{display:grid;gap:30px;grid-template-columns:repeat(3,minmax(0,1fr));height:100%}
+.pl-galleria.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pl-galleria.n1{grid-template-columns:minmax(0,1fr)}
+.pl-galleria figcaption{font-size:22px;font-weight:600;color:var(--pl-ink)}
+
+/* ---------- storia: foto a tutta altezza, l'anno come titolo ---------- */
+.pl-st-foto{position:absolute;left:0;top:0;bottom:0;width:500px;background:var(--surface-200)}
+.pl-st-foto .pl-foto{height:100%;gap:0}
+.pl-st-foto .pl-cornice{border-radius:0}
+.pl-st-foto figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 28px 22px;background:linear-gradient(transparent,rgba(0,0,0,.62));color:#fff;font-size:18px}
+.pl-st-icona{height:100%;display:grid;place-items:center;background:var(--brand-100);color:var(--brand-600)}
+.pl-st-icona .ic{width:200px;height:200px;stroke-width:1.1}
+.pl-st-testo{position:absolute;left:566px;right:72px;top:54px;bottom:66px;display:flex;flex-direction:column;min-height:0}
+.pl-st-testo .pl-tit{font-size:38px;color:var(--pl-mut);flex:none}
+.pl-anno{font-family:var(--pl-disp);font-weight:800;font-stretch:78%;font-size:190px;line-height:.92;letter-spacing:-.045em;color:var(--brand-600);margin:4px 0 22px;font-variant-numeric:lining-nums;flex:none}
+.pl-st-testo .pl-cella{flex:1;grid-area:auto;align-items:flex-start;font-size:32px}
+
+/* ---------- formula ---------- */
+.pl-formula{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:40px}
+.pl-f{max-width:100%;font-family:var(--font-mono);font-weight:500;line-height:1.2;padding:.45em .85em;background:var(--ink);color:var(--surface-000);border-radius:6px;white-space:nowrap;letter-spacing:-.02em}
+.pl-f b{color:var(--pl-ev)}
+.pl-f-righe{margin:0;display:grid;gap:0;width:100%;max-width:1040px}
+.pl-f-righe div{display:grid;grid-template-columns:330px minmax(0,1fr);gap:28px;align-items:baseline;padding:13px 0;border-top:2px solid var(--pl-linea)}
+.pl-f-righe dt{margin:0;font-family:var(--font-mono);font-size:22px;font-weight:500;color:var(--brand-ink)}
+.pl-f-righe dd{margin:0;font-size:29px;line-height:1.25}
+
+/* ---------- tabella ---------- */
+.pl-t-tabella .pl-corpo{font-size:29px;display:flex;align-items:flex-start}
+.pl-tab{border-collapse:collapse;width:100%;font-size:1em;line-height:1.24}
+.pl-tab th{text-align:left;font-size:.56em;line-height:1.2;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--pl-soft);padding:.4em .75em .5em;border-bottom:4px solid var(--pl-ink)}
+.pl-tab td{padding:.5em .75em;border-bottom:2px solid var(--pl-linea);vertical-align:top}
+.pl-tab td:first-child,.pl-tab th:first-child{padding-left:0}
+.pl-tab td:first-child{font-weight:700;color:var(--brand-ink)}
+.pl-tab tbody tr:last-child td{border-bottom:0}
+.pl-tab .pl-fa{display:block}.pl-tab td.nw{white-space:nowrap}.pl-tab .pl-fa+.pl-fa{margin-top:.3em}
+
+/* ---------- codice ---------- */
+.pl-codice{display:grid;grid-template-rows:minmax(0,1fr);gap:30px;align-items:center;font-size:26px}
+.pl-codice.con-note{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+.pl-codice.sopra{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;align-content:start}
+.pl-cod-cella{overflow:hidden;max-height:100%;font-size:26px;border-radius:6px}
+.pl-codice.sopra .pl-cod-cella{max-height:250px}
+.pl-cod-cella pre.codice{margin:0;font-size:1em;line-height:1.55;padding:.8em 1.1em;overflow:visible;border-radius:0}
+.pl-cod-note{font-size:30px}
+.pl-codice.sopra .pl-cod-note{grid-template-columns:1fr 1fr;gap:0 40px}
+/* codice con il suo risultato (s.ris): codice a sinistra, a destra il risultato (al primo clic) e le note; righe lunghe: il risultato sotto */
+.pl-codice.con-ris{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center}
+.pl-cod-dx{display:grid;gap:24px;align-content:center;min-height:0;min-width:0}
+.pl-cod-ris{min-width:0}
+
+/* ---------- domanda: un campo di colore, la risposta sale dal basso ---------- */
+.pl-t-domanda{background:var(--pl-campo);color:var(--pl-su)}
+.pl-dom{position:absolute;left:72px;right:72px;top:0;bottom:200px;display:flex;flex-direction:column;justify-content:center;gap:26px}
+.pl-dom>.ic{width:92px;height:92px;stroke-width:1.5;color:var(--pl-ev);flex:none}
+.pl-dom p{margin:0;max-width:1060px;font-family:var(--pl-disp);font-weight:800;font-stretch:88%;line-height:1.06;letter-spacing:-.025em;text-wrap:balance}
+.pl-dom b{color:inherit;text-decoration:underline;text-decoration-thickness:.07em;text-underline-offset:.12em;text-decoration-color:var(--pl-ev)}
+.pl-t-domanda .pl-piede{color:var(--pl-su);opacity:.85}
+.pl-dom-r{position:absolute;left:0;right:0;bottom:0;z-index:2;display:flex;align-items:flex-start;gap:24px;padding:34px 72px 62px;background:var(--pl-fondo);color:var(--pl-ink);font-size:32px;line-height:1.25;font-weight:500;filter:none;opacity:1;transform:translate3d(0,102%,0);transition:transform .8s var(--pl-ease)}
+.pl-dom-r.visto{transform:none}
+.pl-dom-r .ic{flex:none;width:44px;height:44px;color:var(--brand-600);stroke-width:1.9;margin-top:2px}
+.pl-dom-r b{color:var(--brand-ink)}
+
+/* ---------- trova l'errore: l'affermazione sbagliata si segna, quella giusta arriva sotto ---------- */
+.pl-err{position:absolute;left:0;right:0;top:158px;bottom:66px;display:grid;grid-template-rows:1fr 1fr}
+.pl-err>div{display:flex;gap:30px;align-items:center;padding:0 72px;overflow:hidden;font-size:38px;line-height:1.22}
+.pl-err>div>.ic{flex:none;width:1.5em;height:1.5em;stroke-width:1.4}
+.pl-err p{margin:.2em 0 0}
+.pl-err span{display:block;font-size:.42em;line-height:1.2;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.pl-err-no{background:var(--surface-100);transition:background-color .6s var(--pl-ease),color .6s}
+.pl-err-no>.ic{color:var(--brand-600)}
+.pl-err-no .e2,.pl-err-no>.ic:nth-of-type(2){display:none}
+.pl-err-no span{color:var(--pl-soft)}
+.pl-err-no p b{color:inherit}
+.pl-err-si{background:var(--brand-100);filter:none}
+.pl-err-si>.ic{color:var(--brand-600)}
+.pl-err-si span{color:var(--brand-ink)}
+.pl-err-si p b{color:var(--brand-ink);background:none}
+.pl-err:has(.pl-err-si.visto) .pl-err-no{background:var(--errore-bg);color:var(--errore-ink)}
+.pl-err:has(.pl-err-si.visto) .pl-err-no span{color:var(--errore-ink)}
+.pl-err:has(.pl-err-si.visto) .pl-err-no .e1,.pl-err:has(.pl-err-si.visto) .pl-err-no>.ic:first-of-type{display:none}
+.pl-err:has(.pl-err-si.visto) .pl-err-no .e2{display:block}
+.pl-err:has(.pl-err-si.visto) .pl-err-no>.ic:nth-of-type(2){display:block;color:var(--errore-ink)}
+.pl-err:has(.pl-err-si.visto) .pl-err-no p{text-decoration:line-through;text-decoration-thickness:.07em;text-decoration-color:var(--errore-ink)}
+
+/* ---------- comandi e avanzamento: spariscono da soli ---------- */
+.pl-binario{position:absolute;left:0;right:0;bottom:0;height:6px;z-index:5;background:var(--surface-200);pointer-events:none}
+.pl-binario i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--brand-600);transition:width .7s var(--pl-ease)}
+.pl-binario b{position:absolute;top:0;bottom:0;width:3px;margin-left:-1px;background:var(--pl-fondo)}
+#palco.campo .pl-binario{background:rgba(0,0,0,.28)}
+#palco.campo .pl-binario i{background:var(--pl-ev)}
+#palco.campo .pl-binario b{background:var(--pl-campo)}
+.pl-com{position:absolute;left:50%;bottom:26px;z-index:10;display:flex;align-items:center;gap:4px;padding:6px;border-radius:12px;background:#10161d;color:#e8eef4;box-shadow:0 10px 30px rgba(0,0,0,.35),0 2px 6px rgba(0,0,0,.3);transform:translateX(-50%);transition:opacity .35s var(--pl-ease),transform .5s var(--pl-ease)}
+.pl-com.nascosta{opacity:0;pointer-events:none;transform:translate(-50%,14px)}
+.pl-b{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-width:44px;height:44px;padding:0 10px;border:0;border-radius:8px;background:transparent;color:inherit;font:600 15px/1 var(--font-sans);cursor:pointer;transition:background-color .15s}
+.pl-b:hover{background:#25303b}
+.pl-b:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+#palco .pl-b .ic{width:20px;height:20px}
+.pl-esci{color:#ffb4a8}
+.pl-sep{width:1px;height:26px;background:#2c3945;margin:0 4px}
+.pl-conta{display:flex;align-items:center;gap:7px;padding:0 6px;font:500 14px/1 var(--font-mono);color:#9fb0bf}
+#pl-vai{width:46px;height:34px;text-align:center;font:600 16px var(--font-mono);background:#1a232c;border:1px solid #2c3945;color:#fff;border-radius:6px}
+#pl-vai:focus{outline:2px solid #fff;outline-offset:1px}
+
+/* =====================================================================
+   Forme «schema geometrico» (2 novembre 2026): definizione, flusso, casi, bivio, linea, cifra, gettoni, anatomia.
+   Blocchi bianchi con bordo sottile e ombra leggera, icone in un quadratino verde acqua chiaro;
+   rosso solo per errori e rischi, ambra per domande e incertezze.
+   ===================================================================== */
+#palco.st-schema{--pl-fondo:var(--surface-100)}
+.pl-occ{font-size:20px;line-height:24px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--brand-600);margin:0 0 12px}
+.pl-occ.r{color:var(--errore-ink)}
+.pl-occ.amb{color:var(--accent-ink)}
+.pl-occ b{color:inherit}
+.pl-riga{position:absolute;left:72px;right:200px;bottom:58px;margin:0;font-size:25px;line-height:1.3;color:var(--ink-muted);z-index:1;min-height:1.3em}
+.pl-riga b{color:var(--ink)}
+.pl:has(.pl-riga) .pl-corpo{bottom:118px}
+.pl-nd{background:var(--surface-000);border:1px solid var(--border);border-radius:16px;padding:22px 26px;box-shadow:0 4px 14px rgba(14,22,31,.06);font-size:1em;line-height:1.32;min-width:0}
+.pl-nd-t{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.pl-nd-t b{font-weight:700;font-size:1.06em;line-height:1.15;color:var(--ink)}
+.pl-nd p{margin:0}
+.pl-nd p+p{margin-top:.4em}
+.pl-nd ul{margin:0;padding:0;list-style:none}
+.pl-nd li{padding:.28em 0;border-top:1px solid var(--surface-200)}
+.pl-nd li:first-child{border-top:0}
+.pl-nd pre.codice{margin:.5em 0 0;font-size:.82em;line-height:1.5;padding:.6em .8em;border-radius:8px;white-space:pre;overflow:visible;width:max-content;min-width:100%}
+.pl-nd-nota{margin-top:.6em!important;font-size:.82em;color:var(--ink-muted)}
+.pl-nd.si{border:3px solid var(--brand-600)}
+.pl-nd.no{border:3px solid var(--errore-ink)}
+.pl-nd.no .pl-nd-nota{color:var(--errore-ink)}
+.pl-nd-para{margin-top:.8em;background:var(--brand-100);border-radius:var(--radius-sm,4px);padding:.5em .8em .6em}
+.pl-nd-para>span{display:block;font-size:.62em;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-ink);margin-bottom:.2em}
+.pl-nd-para p{font-size:.9em;line-height:1.34}
+.pl-nd.forse{border:3px dashed var(--accent-ink)}
+/* tono «fine» (risultato): azzera le regole di .fine del sito (navigazione a fondo pagina), che lo spostavano 48px più in basso */
+.pl-nd.fine{border:3px solid var(--ink);margin-top:0;padding-top:22px;display:block}
+.pl-casi .pl-nd.fine{display:flex}
+.pl-ib{flex:none;width:46px;height:46px;border-radius:11px;background:var(--brand-100);color:var(--brand-ink);display:inline-grid;place-items:center;font-weight:800;font-size:22px}
+#palco .pl-ib .ic{width:27px;height:27px;stroke-width:1.8}
+.pl-nd.no .pl-ib{background:var(--errore-bg);color:var(--errore-ink)}
+.pl-nd.forse .pl-ib{background:var(--accent-100);color:var(--accent-ink)}
+.pl-tag{display:inline-block;align-self:start;justify-self:start;font-size:22px;line-height:1.2;font-weight:700;padding:4px 14px;border-radius:8px;background:var(--surface-200);color:var(--ink-muted);margin-bottom:14px}
+.pl-tag.si{background:var(--brand-100);color:var(--brand-ink)}
+.pl-tag.no{background:var(--errore-bg);color:var(--errore-ink)}
+.pl-tag.forse{background:var(--accent-100);color:var(--accent-ink)}
+
+/* definizione */
+.pl-def{display:flex;flex-direction:column;justify-content:center;gap:30px}
+.pl-def-frase{margin:0;font-size:38px;line-height:1.36;font-weight:500;max-width:1080px;overflow:hidden;flex:0 1 auto;min-height:0}
+.pl-def-frase b{color:var(--brand-ink)}
+.pl-def-frase+.pl-def-frase{margin-top:8px}
+.pl-def-giu{margin-top:30px;flex:none}
+.pl-def-parti{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px}
+.pl-def-parti.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pl-def-parti.n4{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.pl-def-parti>div{border-top:4px solid var(--brand-600);padding-top:16px;display:flex;align-items:center;gap:16px;font-weight:700;font-size:28px;line-height:1.2}
+.pl-def-parti.n4>div{font-size:24px}
+#palco .pl-def-parti .ic{width:50px;height:50px;flex:none;color:var(--brand-ink);stroke-width:1.6}
+.pl-def-nota{margin:20px 0 0;font-size:24px;color:var(--ink-muted)}
+.pl-def-para{flex:none;background:var(--brand-100);border-radius:var(--radius-sm,4px);padding:14px 22px 16px}
+.pl-def-para>span{display:block;font-size:16px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--brand-ink);margin-bottom:4px}
+.pl-def-para p{margin:0;font-size:24px;line-height:1.36}
+.pl-def:has(.pl-def-para){gap:20px}
+.pl-def:has(.pl-def-para) .pl-def-nota{margin-top:12px;font-size:22px}
+.pl-def-para+.pl-def-giu{margin-top:0}
+
+/* flusso */
+.pl-flusso{display:grid;align-items:center;column-gap:70px;font-size:27px}
+.pl-flusso.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pl-flusso.n3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pl-flusso.n4{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:60px;font-size:24px}
+.pl-flusso.n5{grid-template-columns:repeat(5,minmax(0,1fr));column-gap:52px;font-size:21px}
+.pl-flusso.con-nomi{column-gap:120px}
+.pl-fl-c{position:relative;min-width:0}
+.pl-fr{position:absolute;right:100%;top:50%;width:70px;transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;color:var(--border-strong)}
+.pl-flusso.n4 .pl-fr{width:60px}
+.pl-flusso.n5 .pl-fr{width:52px}
+.con-nomi .pl-fr,.pl-flusso.con-nomi .pl-fr{width:120px}
+.pl-flusso.n4.con-nomi{column-gap:92px}
+.pl-flusso.n4.con-nomi .pl-fr{width:92px}
+#palco .pl-fr .ic{width:40px;height:40px;stroke-width:1.8}
+.pl-fr small{font-size:19px;line-height:1.15;color:var(--ink-muted);font-style:italic;text-align:center;margin-top:2px}
+.pl-flusso .pl-nd pre.codice{font-size:.74em}
+
+/* casi */
+.pl-casi{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px;align-items:start;align-content:center;font-size:29px}
+.pl-casi.n3{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.pl-casi.n1{grid-template-columns:minmax(0,900px)}
+.pl-casi .pl-nd{display:flex;flex-direction:column}
+.pl-cs-t{font-weight:700;margin-bottom:8px;color:var(--ink)}
+
+/* bivio */
+.pl-bivio{display:grid;grid-template-columns:minmax(0,1fr) 90px minmax(0,1fr);align-items:center;gap:16px;font-size:27px}
+/* tavola di verità: grande, V verdi e F rosse, righe chiave cerchiate, esempi accanto */
+.pl-tavola{display:grid;grid-template-columns:auto minmax(0,1fr);gap:64px;align-items:center;font-size:27px}
+.pl-tavola.sola{grid-template-columns:auto;justify-content:center}
+.pl-tv{border-collapse:separate;border-spacing:10px;font-family:var(--font-mono);font-size:1.45em;font-weight:700}
+.pl-tv th,.pl-tv td{font:inherit;letter-spacing:0;text-transform:none;border:0;line-height:1.3}
+.pl-tv th{padding:.15em .6em;text-align:center;color:var(--ink);white-space:nowrap;background:none}
+.pl-tv td{min-width:2.8em;text-align:center;padding:.2em 0;border-radius:12px;background:var(--surface-100)}
+.pl-tv td.v{background:var(--brand-100);color:var(--brand-ink)}
+.pl-tv td.f{background:var(--errore-bg);color:var(--errore-ink)}
+.pl-tv tr.ch td{outline:4px solid var(--ink);outline-offset:-2px}
+.pl-tv tr.ch.no td{outline-color:var(--errore-ink)}
+.pl-tv-es{display:flex;flex-direction:column;gap:20px;min-width:0;font-size:25px}
+.pl-tv-regola{margin:0;font-size:29px;line-height:1.3;font-weight:600;color:var(--ink);border-top:4px solid var(--brand-600);padding-top:14px}
+.pl-tv-regola b{color:var(--brand-ink)}
+/* esercizi da fare insieme: griglia di carte numerate, soluzione a clic */
+.pl-eserc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:minmax(min-content,1fr);gap:20px;font-size:26px}
+.pl-eserc.n4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pl-es-v{display:flex;gap:14px;align-items:flex-start;background:var(--surface-000,#fff);border:2px solid var(--surface-200);border-radius:var(--radius-sm,4px);padding:16px 18px;min-height:0}
+.pl-es-n{flex:none;display:grid;place-items:center;width:1.6em;height:1.6em;border-radius:50%;background:var(--brand-600);color:#fff;font-weight:700;font-size:.8em}
+.pl-es-v p{margin:0}
+.pl-es-t{font-weight:600;line-height:1.28}
+.pl-es-l{margin-top:.35em!important;font-size:.68em;line-height:1.3;color:var(--ink-muted)}
+.pl-es-s{margin-top:.5em!important;font-weight:700;color:var(--brand-ink)}
+.pl-bv-frase{font-family:var(--pl-disp);font-weight:700;font-size:1.25em;line-height:1.2;text-align:center;padding:40px 30px}
+.pl-bv-fr{display:flex;flex-direction:column;align-items:center;gap:70px;color:var(--border-strong)}
+#palco .pl-bv-fr .ic{width:44px;height:44px;stroke-width:1.8}
+#palco .pl-bv-fr .ic:first-child{transform:rotate(-30deg)}
+#palco .pl-bv-fr .ic:last-child{transform:rotate(30deg)}
+.pl-bv-rami{display:grid;gap:26px}
+
+/* linea del tempo */
+.pl-linea{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);column-gap:34px;align-content:start;padding-top:40px}
+.pl-ln{position:absolute;left:0;right:0;top:60px;height:4px;background:var(--ink)}
+.pl-ln-p::before{content:"";display:block;width:44px;height:44px;border-radius:50%;background:var(--surface-000);border:5px solid var(--brand-600);box-sizing:border-box}
+.pl-ln-anno{display:block;font-family:var(--pl-disp);font-weight:800;font-size:56px;line-height:1;margin:24px 0 14px;color:var(--brand-600);font-variant-numeric:lining-nums}
+.pl-ln-p p{margin:0;font-size:25px;line-height:1.36;color:var(--ink)}
+
+/* cifra */
+.pl-cf-due{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.pl-cf-col{display:grid;grid-template-columns:90px 1fr;gap:26px;align-items:center}
+.pl-tondo{width:90px;height:90px;border-radius:50%;display:grid;place-items:center;background:var(--surface-200);color:var(--ink-muted)}
+.pl-tondo.b{background:var(--brand-100);color:var(--brand-ink)}
+#palco .pl-tondo .ic{width:46px;height:46px;stroke-width:1.6}
+.pl-cf-col b{display:block;font-size:31px;margin-bottom:4px;color:var(--ink)}
+.pl-cf-col p{margin:0;font-size:26px;color:var(--ink-muted)}
+.pl-cf-num{margin-top:44px;border-top:1px solid var(--border);padding-top:30px}
+.pl-cf-num .g{font-family:var(--pl-disp);font-weight:800;font-size:82px;line-height:1;color:var(--brand-600)}
+.pl-cf-num p{margin:10px 0 0;font-size:28px}
+.pl-cf-num small{display:block;margin-top:8px;font-size:22px;color:var(--ink-muted)}
+
+/* gettoni */
+.pl-gt-foto{position:absolute;left:0;top:0;bottom:0;width:40%;overflow:hidden;background:var(--ink)}
+/* (la copia sfocata della foto non si disegna più: vedi in cima) */
+.pl-gt-foto .pl-cornice{background:transparent}
+.pl-gt-foto .pl-foto{height:100%;gap:0}
+.pl-gt-foto .pl-cornice{border-radius:0;isolation:isolate}
+.pl-gt-foto .pl-cornice img{object-fit:contain}
+.pl-t-gettoni:has(.pl-gt-foto) .pl-piede span:first-child{visibility:hidden}
+.pl-gt-foto figcaption{position:absolute;left:0;right:0;bottom:0;padding:40px 24px 20px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff;font-size:18px}
+.pl-gt-dx{position:absolute;left:44%;right:56px;top:50px;bottom:70px;display:flex;flex-direction:column;min-height:0}
+.pl-gt-dx.pieno{left:72px;right:72px}
+.pl-gt-dx .pl-tit{font-size:46px;flex:none}
+.pl-gt-chips{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 26px;flex:none}
+.pl-chip{display:flex;align-items:center;gap:8px;font-size:22px;font-weight:600;background:var(--surface-000);border:1px solid var(--border);border-radius:12px;padding:7px 13px}
+#palco .pl-chip .ic{width:25px;height:25px;color:var(--brand-ink)}
+.pl-gt-perche{display:grid;gap:16px;align-content:start;font-size:26px;flex:1;min-height:0;overflow:hidden}
+.pl-gt-perche>div{display:grid;grid-template-columns:56px 1fr;gap:18px;align-items:start}
+.pl-gt-perche .pl-ib{width:56px;height:56px;border-radius:15px}
+.pl-gt-perche>div>div>b{display:block;font-size:1.05em;color:var(--ink)}
+.pl-gt-perche p{margin:2px 0 0;font-size:.88em;color:var(--ink-muted)}
+.pl-gt-dx.pieno .pl-gt-perche{font-size:31px;gap:.75em}
+.pl-gt-dx.pieno .pl-gt-chips:empty{display:none}
+.pl-gt-dx .pl-gt-chips:empty+.pl-gt-perche{margin-top:44px}
+.pl-gt-dx.pieno .pl-tit{font-size:52px}
+
+/* anatomia */
+.pl-anat{overflow:visible}
+.pl-an-cod{position:absolute;margin:0;font-family:var(--font-mono);font-weight:500;line-height:1.5;color:var(--ink);background:var(--surface-000);border:1px solid var(--border);border-radius:14px;padding:.5em .8em;box-shadow:0 4px 14px rgba(14,22,31,.06);white-space:pre;font-variant-ligatures:none}
+.pl-anat.riga1 .pl-an-cod{left:50%;top:50%;transform:translate(-50%,-50%)}
+.pl-anat.riga1.con-eff .pl-an-cod{top:40%}
+.pl-anat.lato .pl-an-cod{left:0;top:50%;transform:translateY(-50%)}
+.an-pz{border-radius:5px;transition:background-color .35s,color .35s,box-shadow .35s}
+.an-pz.vis{background:var(--brand-100);box-shadow:inset 0 -3px 0 var(--brand-600)}
+.an-pz.on{background:var(--brand-600);color:var(--on-brand);box-shadow:none}
+.an-pz.on .an-pz{background:transparent;color:inherit;box-shadow:none}
+.pl-an-ln{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.pl-an-ln path{fill:none;stroke:var(--brand-600);stroke-width:2.5;opacity:0;transition:opacity .4s}
+.pl-an-ln path.vis{opacity:.55}
+.pl-an-ln path.on{opacity:1}
+.pl-an-et{position:absolute;max-width:330px;font-size:24px;line-height:1.25;padding:10px 16px;background:var(--surface-000);border:1px solid var(--border);border-left:4px solid var(--brand-600);border-radius:10px}
+.pl-an-et>b{display:block;color:var(--ink);font-size:1.04em}
+.pl-an-et span{display:block;color:var(--ink-muted);font-size:.86em;margin-top:2px}
+.pl-an-et.rv.visto:not(.ult){opacity:.75}
+.pl-an-eff{position:absolute;left:0;right:0;bottom:0;margin:0;text-align:center;white-space:pre-line;font-size:27px;font-weight:600;color:var(--brand-ink)}
+
+/* domanda e errore nello stile schema */
+.st-schema .pl-t-domanda{background:var(--pl-fondo);color:var(--ink)}
+.st-schema .pl-dom{justify-content:flex-start;padding-top:66px;gap:0}
+.st-schema .pl-dom-ic{display:grid;place-items:center;width:84px;height:84px;border-radius:22px;background:var(--accent-100);color:var(--accent-ink);margin-bottom:-60px}
+#palco.st-schema .pl-dom-ic .ic{width:48px;height:48px;stroke-width:1.7;color:inherit}
+.st-schema .pl-dom-k{display:block;margin:0 0 70px 110px;font-size:21px;line-height:24px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-ink)}
+.st-schema .pl-dom p{font-weight:700;font-stretch:94%;line-height:1.14;letter-spacing:-.012em;max-width:1100px}
+.st-schema .pl-dom b{text-decoration:none;color:var(--brand-ink)}
+.st-schema .pl-t-domanda .pl-piede{color:var(--pl-soft);opacity:1}
+.st-schema .pl-dom-r{background:var(--surface-000);border-top:1px solid var(--border);box-shadow:0 -6px 20px rgba(14,22,31,.06)}
+.pl-err2{position:absolute;left:72px;right:110px;top:110px;bottom:80px;display:flex;flex-direction:column;gap:34px}
+.pl-err2>div{display:flex;gap:26px;align-items:flex-start;min-height:0;overflow:hidden}
+.pl-e2-no{font-size:46px;flex:0 1 auto}
+.pl-e2-no p{margin:0;font-family:var(--pl-disp);font-weight:700;font-stretch:94%;line-height:1.16;letter-spacing:-.01em}
+.pl-e2-si{font-size:31px;border-top:1px solid var(--border);padding-top:30px;flex:1 1 auto}
+.pl-e2-si p{margin:0;line-height:1.38}
+.pl-e2-si b{color:var(--brand-ink)}
+.pl-x{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;font-size:34px;font-weight:800;background:var(--errore-bg);color:var(--errore-ink);font-family:var(--font-sans)}
+.pl-x.ok{background:var(--brand-100);color:var(--brand-ink)}
+.pl-e2-no .pl-x{margin-top:4px}
+
+/* ---------- stile «tema» (13 novembre 2026): la grafica nasce dal mondo del modulo ----------
+   Regole in .claude/skills/2-sito-dispensa-quiz/references/linguaggio-visivo.md. Il modulo sceglie il supporto
+   (AULA.supporto → classe sup-*) e il carattere dei titoli (AULA.carattere → --pl-disp); i colori sono quelli del modulo. */
+/* colori del tema: tutti presi dai colori del modulo, così funzionano anche con la modalità scura */
+#palco.st-tema{--pl-fondo:var(--surface-000);--pl-carta:var(--surface-000);--pl-tinta:var(--brand-100);
+  --pl-filo:color-mix(in srgb,var(--brand-600) 45%,var(--pl-fondo));--pl-quadretto:color-mix(in srgb,var(--brand-600) 9%,transparent);
+  --pl-chiaro:#fff;--pl-su-tenue:color-mix(in srgb,#fff 82%,var(--pl-campo));--pl-cornice:#fff;--pl-ombra:rgba(0,0,0,.2);--pl-k:var(--brand-ink)}
+/* modalità scura: fondo scuro, riquadri un tono più chiari del fondo, colore del modulo profondo (il testo bianco ci si legge),
+   linee e quadretti più evidenti, cornici delle foto non bianche (abbaglierebbero) */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #palco.st-tema{--pl-fondo:var(--surface-100);--pl-carta:var(--surface-200);
+  --pl-campo:color-mix(in srgb,var(--brand-600) 34%,#071012);--pl-filo:color-mix(in srgb,var(--brand-500) 55%,var(--pl-fondo));
+  --pl-quadretto:color-mix(in srgb,var(--brand-500) 13%,transparent);--pl-cornice:#c9d6df;--pl-ombra:rgba(0,0,0,.55)}}
+:root[data-theme="dark"] #palco.st-tema{--pl-fondo:var(--surface-100);--pl-carta:var(--surface-200);
+  --pl-campo:color-mix(in srgb,var(--brand-600) 34%,#071012);--pl-filo:color-mix(in srgb,var(--brand-500) 55%,var(--pl-fondo));
+  --pl-quadretto:color-mix(in srgb,var(--brand-500) 13%,transparent);--pl-cornice:#c9d6df;--pl-ombra:rgba(0,0,0,.55)}
+/* il supporto: quadretti (Logica), righe… sulle slide chiare */
+.st-tema.sup-quadretti .pl:not(.pl-t-copertina):not(.pl-t-sezione){background-image:linear-gradient(var(--pl-quadretto) 1px,transparent 1px),linear-gradient(90deg,var(--pl-quadretto) 1px,transparent 1px);background-size:32px 32px;background-position:-1px -1px}
+.st-tema.sup-righe .pl:not(.pl-t-copertina):not(.pl-t-sezione){background-image:linear-gradient(color-mix(in srgb,var(--brand-600) 12%,transparent) 1px,transparent 1px);background-size:100% 40px}
+.st-tema .pl-tit{font-weight:600;font-stretch:100%;letter-spacing:-.005em}
+.st-tema .pl-testa .pl-tit{font-size:54px}
+.st-tema .pl b{color:var(--pl-k)}
+.st-tema .pl-tit b{color:inherit}
+
+/* copertina: il titolo sul colore del modulo, la foto del capitolo a tutta altezza e a colori */
+.st-tema .pl-t-copertina{background:var(--pl-campo);color:var(--pl-chiaro)}
+.st-tema .pl-cop-sx{width:620px;padding:0 56px 0 84px;justify-content:center}
+.st-tema .pl-cop-sx h1{margin:22px 0 0;font-size:66px;line-height:1.06;letter-spacing:-.01em;color:var(--pl-chiaro)}
+.st-tema .pl-marchio{order:-1;font-family:var(--font-sans);font-size:16px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--pl-su-tenue)}
+.st-tema .pl-marchio::before{display:none}
+.st-tema .pl-cop-sotto{font-family:var(--pl-disp);font-style:italic;font-size:30px;color:var(--pl-su-tenue)}
+.st-tema .pl-cop-dx{width:660px;background:none}
+.st-tema .pl-cop-n{display:none}
+
+/* sezione: medaglione a sinistra, numero accanto al titolo */
+.st-tema .pl-sez-med{position:absolute;left:84px;top:150px;width:420px;height:420px;border-radius:50%;overflow:hidden;border:7px solid var(--pl-cornice);box-shadow:0 0 0 2px var(--pl-filo),0 14px 34px var(--pl-ombra)}
+.st-tema .pl-sez-med img{width:100%;height:100%;object-fit:cover;display:block}
+.st-tema .pl-t-sezione.av .pl-sez-med img{animation:pl-zoom 1.6s var(--pl-ease) .2s both}
+.st-tema .pl-sez-testo{left:580px;right:84px;width:auto;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center}
+.st-tema .pl-sez-testo.solo{left:120px;right:120px}
+.st-tema .pl-sez-testo .pl-tit{font-size:66px;line-height:1.08;letter-spacing:-.005em}
+.st-tema .pl-sez-n{font-weight:400;color:var(--pl-su-tenue)}
+.st-tema .pl-sez-testo p{font-family:var(--pl-disp);font-style:italic;font-size:32px;line-height:1.4;color:var(--pl-su-tenue);margin-top:30px}
+
+/* definizione: la frase grande; se resta spazio, un'immagine a destra */
+.st-tema .pl-def-frase{font-family:var(--pl-disp);font-weight:400;font-size:40px;line-height:1.42}
+.st-tema .pl-def.con-foto{right:520px}
+.st-tema .pl-def-foto{position:absolute;right:72px;top:150px;bottom:70px;width:400px;margin:0;border-radius:8px;overflow:hidden;box-shadow:0 12px 30px var(--pl-ombra)}
+.st-tema .pl-def-foto img{width:100%;height:100%;object-fit:cover;display:block}
+.st-tema .pl-def-parti>div{border-top:3px solid var(--pl-filo);font-weight:600;font-size:26px}
+
+/* blocchi, casi, flussi: niente ombre, angoli piccoli, filo del colore del modulo */
+.st-tema .pl-nd{border-radius:6px;box-shadow:none;border:2px solid var(--pl-filo)}
+.st-tema .pl-nd.si{border:3px solid var(--brand-600)}
+.st-tema .pl-nd.no{border:3px solid var(--errore-ink)}
+.st-tema .pl-nd.forse{border:3px dashed var(--accent-ink)}
+.st-tema .pl-nd.fine{background:var(--pl-tinta);border:3px solid var(--brand-600)}
+.st-tema .pl-nd-t b{font-family:var(--pl-disp);font-weight:600;font-size:1.12em}
+.st-tema .pl-ib{border-radius:50%}
+
+/* formule, tavole, tabelle: il carattere dei libri di matematica */
+.st-tema .pl-f{font-family:var(--pl-disp);font-weight:600;background:none;color:var(--ink);padding:0;letter-spacing:0}
+.st-tema .pl-f-righe dt{font-family:var(--pl-disp)}
+.st-tema .pl-tv{font-family:var(--pl-disp)}
+.st-tema .pl-tv td{border-radius:0;background:var(--pl-carta);box-shadow:inset 0 0 0 2px var(--pl-filo)}
+.st-tema .pl-tv td.v{background:var(--pl-carta);color:var(--pl-k)}
+.st-tema .pl-tv td.f{background:var(--pl-carta);color:var(--errore-ink)}
+.st-tema .pl-tab td.nw{font-family:var(--pl-disp);font-size:1.08em;white-space:nowrap}
+.st-tema .pl-tab th{border-bottom:3px solid var(--brand-600)}
+.st-tema .pl-an-cod{font-family:var(--pl-disp);font-weight:600;background:none;border:0;box-shadow:none;padding:0}
+.st-tema .pl-an-et{border-radius:6px;border:2px solid var(--pl-filo);border-left-width:2px;background:var(--pl-carta)}
+.st-tema .pl-an-et>b{font-family:var(--pl-disp)}
+
+/* domanda ed errore: la domanda scritta come una citazione */
+.st-tema .pl-dom p{font-family:var(--pl-disp);font-style:italic;font-weight:400;font-stretch:100%;letter-spacing:0;line-height:1.28}
+.st-tema .pl-dom-ic{border-radius:50%}
+.st-tema .pl-e2-no p{font-family:var(--pl-disp);font-weight:600;font-stretch:100%;letter-spacing:0}
+
+/* storia con il protagonista nel medaglione */
+.st-tema .pl-gt-med{position:absolute;left:84px;top:170px;width:380px;text-align:center}
+.st-tema .pl-gt-med img{width:380px;height:380px;border-radius:50%;object-fit:cover;object-position:50% 22%;display:block;border:7px solid var(--pl-cornice);box-shadow:0 0 0 2px var(--pl-filo),0 14px 34px var(--pl-ombra)}
+.st-tema .pl-gt-med span{display:block;margin-top:18px;font-family:var(--pl-disp);font-size:24px;color:var(--ink-muted)}
+.st-tema .pl-gt-dx.med{left:540px;right:72px}
+.st-tema .pl-gt-perche .pl-ib{border-radius:50%;background:var(--pl-tinta)}
+
+/* disegno fatto apposta: centrato, i pezzi .rv arrivano a clic */
+.pl-disegno{display:grid;place-items:center}
+.pl-disegno>svg{width:100%;height:100%;overflow:visible}
+.pl-disegno text{font-family:var(--font-sans)}
+.pl-disegno .f{font-family:var(--pl-disp)}
+
+/* 13/11 sera (correzioni di Patrick sul cap. 3 di Logica) */
+/* il supporto copre tutto lo schermo, anche le bande fuori dal 16:9 */
+#palco.st-tema.sup-quadretti:not(.campo){background-image:linear-gradient(var(--pl-quadretto) 1px,transparent 1px),linear-gradient(90deg,var(--pl-quadretto) 1px,transparent 1px);background-size:32px 32px;background-position:center}
+#palco.st-tema.sup-righe:not(.campo){background-image:linear-gradient(color-mix(in srgb,var(--brand-600) 12%,transparent) 1px,transparent 1px);background-size:100% 40px}
+/* equilibrio: i casi occupano lo spazio, centrati, tutti alti uguali */
+.st-tema .pl-casi{align-content:center;align-items:stretch;font-size:31px}
+.st-tema .pl-casi .pl-nd{justify-content:center;padding:28px 30px}
+/* le figure della pagina usano tutto lo spazio della slide */
+.st-tema .pl-figura{align-content:center}
+.st-tema .pl-figura:has(.passi-anim){align-content:stretch;bottom:22px}
+.st-tema .pl-figura .tela svg:not(.ic){max-height:370px}
+/* animazione: niente si sposta mentre si avanza. Descrizione alta due righe, disegno ad altezza fissa, pulsanti sotto, al centro */
+/* i comandi occupano il minimo: il disegno prende tutta l'altezza che resta, i pulsanti piccoli subito sotto, vicino al bordo */
+.st-tema .pl-figura .passi-anim{height:100%;grid-template-rows:auto minmax(0,1fr) auto;gap:6px}
+.st-tema .pl-figura .passi-anim .stato.passi-desc{height:84px;min-height:0;overflow:hidden;display:flex;align-items:center;margin:0}
+/* nelle slide il contatore «passo n di m» non serve (c'è già il numero della slide) e copriva il numero di pagina */
+.st-tema .pl-figura .passi-conta{display:none}
+.st-tema .pl-figura .passi-anim>svg{height:100%;max-height:none;width:100%;min-height:0}
+.st-tema .pl-figura .passi-com{justify-content:center;gap:8px;margin:0}
+.st-tema .pl-figura .passi-com .tasto{padding:2px 12px;font-size:14px;min-height:0}
+.st-tema .pl-figura .schema svg{max-height:480px}
+.st-tema .pl-figura .schema svg:not(.ic){max-height:480px}
+/* definizione con un esempio accanto (una tavola di verità) */
+.st-tema .pl-def-es{position:absolute;right:72px;top:150px;bottom:70px;width:440px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:16px}
+.st-tema .pl-def-es .pl-tv{font-size:24px;border-spacing:6px}
+.st-tema .pl-def-es p{margin:0;font-size:20px;line-height:1.3;color:var(--ink-muted);text-align:center}
+
+/* 13/11 notte (terze correzioni): le regole valgono per TUTTI i tipi di slide, non solo per quello corretto */
+.pl .nw{white-space:nowrap}
+/* equilibrio anche nei flussi: blocchi alti uguali, al centro della slide */
+.st-tema .pl-flusso{align-items:stretch;align-content:center}
+.st-tema .pl-fl-c{display:flex}
+.st-tema .pl-fl-c>.pl-nd{flex:1;display:flex;flex-direction:column;justify-content:center}
+/* equilibrio negli errori e nelle domande: il contenuto al centro dello spazio, più grande */
+.st-tema .pl-err2{top:120px;bottom:84px;justify-content:center;gap:46px}
+.st-tema .pl-e2-no{font-size:54px}
+.st-tema .pl-e2-si{font-size:34px;flex:0 1 auto}
+.st-tema .pl-dom p{margin:auto 0}
+/* equilibrio nelle tabelle: al centro dell'altezza libera */
+.st-tema .pl-corpo:has(>.pl-tab){display:flex;flex-direction:column;justify-content:center}
+/* respiro: tra il testo e l'esempio accanto almeno 100 px */
+.st-tema .pl-def.con-foto{right:600px}
+.st-tema .pl-def-es{width:420px}
+/* immagine dentro un riquadro che avrebbe spazio vuoto */
+.pl-nd.con-foto{display:flex;flex-direction:column}
+.st-tema .pl-casi .pl-nd.con-foto{justify-content:flex-start}
+.pl-nd-foto{flex:1 1 0;min-height:110px;margin:18px 0 0;border-radius:4px;overflow:hidden}
+.pl-nd-foto img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* flussi: il testo usa lo spazio dei blocchi (più grande, al centro), le formule nei titoli più grandi */
+.st-tema .pl-flusso{font-size:31px}
+/* una formula non va mai a capo: se non ci sta, il flusso si rimpicciolisce (data-fit) */
+.st-tema .pl-flusso .pl-nd-t b{font-size:1.15em}
+
+.pl-flusso:has(+.pl-fl-sotto){bottom:150px}
+.pl-fl-sotto{position:absolute;left:72px;right:72px;bottom:66px;margin:0;padding:18px 0 0;list-style:none;display:flex;gap:48px;justify-content:center;font-size:26px;border-top:2px solid var(--border)}
+.st-tema .pl-fl-sotto{border-top-color:var(--pl-filo)}
+.pl-fl-sotto li::before{content:"✓ ";color:var(--brand-600);font-weight:700}
+
+/* modalità scura: i riquadri staccano dal fondo, il testo colorato usa la tinta chiara del modulo */
+.st-tema .pl-nd,.st-tema .pl-an-et,.st-tema .pl-dom-r{background:var(--pl-carta)}
+.st-tema .pl-nd.fine{background:var(--pl-tinta)}
+.st-tema .pl-occ,.st-tema .pl-fl-sotto li::before{color:var(--pl-k)}
+.st-tema .pl-nd-t b,.st-tema .pl-def-frase b,.st-tema .pl-tab td:first-child{color:var(--pl-k)}
+
+/* sulle slide a fondo pieno (copertina, sezione) il testo è sempre chiaro: il colore del modulo è profondo anche nel tema scuro */
+.st-tema .pl-t-sezione,.st-tema .pl-t-sezione .pl-tit,.st-tema .pl-t-copertina .pl-tit{color:var(--pl-chiaro)}
+
+/* modalità scura, per tutti gli stili: le slide a fondo pieno usano il colore del modulo in versione profonda e il testo chiaro
+   (il verde acqua chiaro del tema scuro a tutto schermo abbagliava e il testo scuro sopra si leggeva male) */
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body.presenta #palco{--pl-campo:color-mix(in srgb,var(--brand-600) 34%,#071012);--pl-su:#fff}}
+:root[data-theme="dark"] body.presenta #palco{--pl-campo:color-mix(in srgb,var(--brand-600) 34%,#071012);--pl-su:#fff}
+
+/* 15/11/2026 (Logica cap. 4) */
+/* stampo nelle tabelle, come nel sito: premesse una sotto l'altra, la riga, la conclusione */
+.pl-stampo{display:inline-flex;flex-direction:column;align-items:center;min-width:5.2em;white-space:nowrap;line-height:1.25}
+.pl-stampo .prem{display:flex;gap:1.1em;justify-content:center}
+.pl-stampo .concl{align-self:stretch;text-align:center;border-top:2px solid currentColor;margin-top:3px;padding-top:2px;font-weight:700}
+/* una parte sola sotto la definizione: tutta la larghezza, non un terzo */
+.pl-def-parti.n1{grid-template-columns:minmax(0,1fr)}
+/* storie: la data nel cerchio al posto dell'icona */
+.pl-gt-perche>div:has(>.pl-data){grid-template-columns:104px 1fr;align-items:center}
+.pl-data{width:104px;height:104px;border-radius:50%;border:3px solid var(--brand-600);display:grid;place-items:center;align-content:center;font-family:var(--pl-disp,inherit);font-size:27px;line-height:1.08;font-weight:600;text-align:center;color:var(--pl-k,var(--brand-ink));background:var(--pl-carta,var(--surface-000))}
+
+@media (prefers-reduced-motion:reduce){
+  .pl,.pl *{animation:none!important}
+  .rv,.pl-dom-r,.pl-binario i,.pl-com,.pl-err-no{transition-duration:.01ms!important}
+}

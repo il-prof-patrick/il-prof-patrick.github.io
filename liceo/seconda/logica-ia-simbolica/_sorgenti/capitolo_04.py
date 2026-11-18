@@ -18,16 +18,16 @@ ANIM = {
 SCHEMI = {
     'F4.1.1': schema_js(4, 'F4.1.1', 's-roma', '0 0 720 320',
                         'Cartina dell’Italia con Roma e Milano. Essere a Roma è sufficiente per essere in Italia; essere in Italia è necessario per essere a Roma, ma non basta: si può essere a Milano. In formula: Roma → Italia.'),
-    'F4.2.1': schema_js(4, 'F4.2.1', 's-quadrato', '0 0 720 420',
-                        'Le quattro frasi da «se un animale è un gatto, ha quattro zampe»: originale vera, inversa falsa (un cane), contraria falsa (un cane), contronominale vera. Nella tavola p → q e ¬q → ¬p hanno la stessa colonna: sono equivalenti.'),
-    'F4.3.1': schema_js(4, 'F4.3.1', 's-mp', '0 0 720 210',
-                        'La tavola di p → q: le premesse p → q e p sono vere insieme solo nella quarta riga, p vero e q vero, e lì anche la conclusione q è vera.'),
-    'F4.3.2': schema_js(4, 'F4.3.2', 's-stampi', '0 0 960 420',
-                        'Sette regole di inferenza scritte come stampi, premesse sopra e conclusione sotto, ciascuna con un esempio: modus ponens, modus tollens, sillogismo ipotetico, sillogismo disgiuntivo, introduzione ed eliminazione della congiunzione, introduzione della disgiunzione.'),
-    'F4.5.1': schema_js(4, 'F4.5.1', 's-contro', '0 0 720 210',
-                        'La tavola di p → q: nella seconda riga, p falso e q vero, le premesse p → q e q sono vere e la conclusione p è falsa. È un controesempio all’affermazione del conseguente.'),
+    'F4.2.1': schema_js(4, 'F4.2.1', 's-quadrato', '0 0 720 474',
+                        'Le quattro frasi da «se un animale è un gatto, ha quattro zampe»: originale vera, inversa falsa (un cane), contraria falsa (un cane), contronominale vera. Nella tavola p → q e ¬q → ¬p hanno la stessa colonna: sono equivalenti; q → p e ¬p → ¬q hanno una colonna diversa.'),
+    'F4.3.1': schema_js(4, 'F4.3.1', 's-mp', '0 0 720 216',
+                        'Tavola con le colonne p, q, le premesse p → q e p e la conclusione q. Le premesse sono vere insieme solo nella quarta riga, p vero e q vero, e lì anche la conclusione q è vera; le altre righe non contano.'),
+    'F4.3.3': schema_js(4, 'F4.3.3', 's-dsill', '0 0 720 216',
+                        'Tavola con le colonne p, q, le premesse p ∨ q e ¬p e la conclusione q. Le premesse sono vere insieme solo nella seconda riga, p falso e q vero, e lì anche la conclusione q è vera.'),
+    'F4.5.1': schema_js(4, 'F4.5.1', 's-contro', '0 0 720 216',
+                        'Tavola con le colonne p, q, le premesse p → q e q e la conclusione p. Le premesse sono vere insieme nella seconda e nella quarta riga; nella seconda, p falso e q vero, la conclusione p è falsa: è un controesempio.'),
 }
-WIDGET = {'F4.5.2': 'fallacie'}
+WIDGET = {'F4.4.2': 'regole', 'F4.5.2': 'fallacie'}
 
 IC = {
     'Che cosa basta e che cosa serve': 'key-round',
@@ -35,11 +35,14 @@ IC = {
     "Tre frasi che somigliano a un'implicazione": 'shuffle',
     'Solo la contronominale': 'equal',
     'La conseguenza logica': 'table',
+    'Il controesempio': 'circle-x',
+    'Con qualunque connettivo': 'blend',
     'Gli stampi sempre validi': 'stamp',
     'Una catena di regole': 'link',
     'Ragionamenti che sembrano validi': 'triangle-alert',
     'Le fallacie formali': 'shapes',
     'Le fallacie informali': 'message-circle-warning',
+    "Le fallacie e l'IA": 'bot',
     'Tre tipi di inferenza': 'split',
     "Il limite dell'induzione": 'bird',
     'I tre ragionamenti a confronto': 'columns-3',

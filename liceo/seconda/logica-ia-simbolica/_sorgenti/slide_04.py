@@ -1,141 +1,282 @@
 # Slide di Presenta in aula · Capitolo 4 · Implicazione e ragionamenti
-# Rifatte il 07/11/2026 con le forme «schema geometrico» (scrittura-e-forma.md, parte 2), come i cap. 1–3: contenuto = quello del sito.
-# Ogni paragrafo è un discorso: domanda → esempio o dimostrazione → nome (definizione formale) → domanda successiva.
-# Le tavole del modus ponens e del controesempio sono il tipo «tavola» del motore (al posto degli schemi della pagina).
+# 15/11/2026: rifatte con lo stile «tema» come il cap. 3 (references/linguaggio-visivo.md della skill 2): fondo a quadretti,
+# titoli nel carattere dei libri di matematica, fili con un verso, protagonisti e oggetti nel medaglione.
+# Regole: niente msg/riga/nota né «In altre parole»; un elemento per clic; tabelle una riga per clic; domande-richiamo prima;
+# schema solo dove mostra ciò che le parole non mostrano (il verso di basta/serve, le righe che contano nella tavola,
+# il ritorno sbarrato della strada bagnata, certezza e potenza in direzioni opposte). Contenuto = testi/cap-04.md, stesso ordine.
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from slidelib import *
 configura(modulo='Logica e IA simbolica')
 c = Capitolo(4)
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(QUI, '..')
-c.usati['fig'].update({'F4.3.1', 'F4.5.1'})     # le due tavole della pagina sono le slide «tavola» qui sotto
+c.usati['fig'].update({'F4.3.1', 'F4.5.1', 'F4.3.3'})     # le tre tavole della pagina sono le slide tavola_pc qui sotto
 
-PQ = ['p', 'q', 'p → q']
-IMP = [['F', 'F', 'V'], ['F', 'V', 'V'], ['V', 'F', 'F'], ['V', 'V', 'V']]
+
+# foto delle slide: copie da 960 px in assets/foto-slide/ (originali su Wikimedia Commons, licenza nella pagina)
+def FS(nome, pagina, alt):
+    return F('local:assets/foto-slide/cap-04-%s.jpg|https://commons.wikimedia.org/wiki/File:%s' % (nome, pagina), '', alt)
+
+
+def sez(num, sotto, nome, pagina, alt):
+    """Apertura di sezione: il numero accanto al titolo, nel medaglione la foto del concetto della sezione (a colori)."""
+    return dict(c.SEZ(num, sotto, 'layers'), foto=FS(nome, pagina, alt))
+
+
+FRECCIA = '<marker id="%s" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="%s"/></marker>'
+
+# 4.1 · basta e serve: la stessa coppia percorsa nei due versi
+BASTA_SERVE = '''<svg viewBox="0 0 1136 440" role="img" aria-label="Divisibile per 2 e pari. Da divisibile per 2 a pari: basta, ogni numero divisibile per 2 è pari. Da pari a divisibile per 2: serve, ogni numero pari è divisibile per 2. Insieme: un numero è pari se e solo se è divisibile per 2.">
+ <defs>''' + FRECCIA % ('bs-fr', 'var(--brand-600)') + '''</defs>
+ <text x="568" y="82" text-anchor="middle" font-size="25" fill="var(--ink-muted)">ogni numero divisibile per 2 è pari</text>
+ <rect x="60" y="120" width="340" height="110" rx="55" fill="var(--pl-carta)" stroke="var(--brand-600)" stroke-width="3"/>
+ <text class="f" x="230" y="187" text-anchor="middle" font-size="38" font-weight="600" fill="var(--ink)">divisibile per 2</text>
+ <rect x="736" y="120" width="340" height="110" rx="55" fill="var(--pl-carta)" stroke="var(--brand-600)" stroke-width="3"/>
+ <text class="f" x="906" y="187" text-anchor="middle" font-size="38" font-weight="600" fill="var(--ink)">pari</text>
+ <path d="M404 152 H726" stroke="var(--brand-600)" stroke-width="4" marker-end="url(#bs-fr)"/>
+ <text x="568" y="138" text-anchor="middle" font-size="27" font-weight="700" fill="var(--pl-k)">basta</text>
+ <g class="rv">
+  <path d="M732 198 H410" stroke="var(--brand-600)" stroke-width="4" marker-end="url(#bs-fr)"/>
+  <text x="568" y="232" text-anchor="middle" font-size="27" font-weight="700" fill="var(--pl-k)">serve</text>
+  <text x="568" y="286" text-anchor="middle" font-size="25" fill="var(--ink-muted)">ogni numero pari è divisibile per 2</text>
+ </g>
+ <g class="rv">
+  <text class="f" x="568" y="374" text-anchor="middle" font-size="36" fill="var(--ink)">Un numero è pari <tspan font-weight="700" fill="var(--pl-k)">se e solo se</tspan> è divisibile per 2</text>
+  <text x="568" y="420" text-anchor="middle" font-size="24" fill="var(--ink-muted)">l’implicazione nei due sensi: la <tspan font-weight="700" fill="var(--pl-k)">doppia implicazione</tspan> del capitolo 2</text>
+ </g>
+</svg>'''
+
+# 4.5 · certezza e potenza vanno in direzioni opposte
+CERTEZZA = '''<svg viewBox="0 0 1136 440" role="img" aria-label="Deduzione, induzione, abduzione. La conclusione è certa, probabile, probabile: la certezza cala. La potenza è poca, molta, moltissima: cresce. Più un ragionamento dice di nuovo, meno è sicuro.">
+ <defs>''' + FRECCIA % ('cp-fr1', 'var(--brand-600)') + FRECCIA % ('cp-fr2', 'var(--accent-ink)') + '''</defs>
+ <text class="f" x="330" y="50" text-anchor="middle" font-size="34" font-weight="700" fill="var(--ink)">Deduzione</text>
+ <text class="f" x="630" y="50" text-anchor="middle" font-size="34" font-weight="700" fill="var(--ink)">Induzione</text>
+ <text class="f" x="930" y="50" text-anchor="middle" font-size="34" font-weight="700" fill="var(--ink)">Abduzione</text>
+ <text x="40" y="132" font-size="18" font-weight="700" letter-spacing="2" fill="var(--pl-k)">CERTEZZA</text>
+ <rect x="240" y="92" width="180" height="62" rx="6" fill="var(--pl-tinta)" stroke="var(--brand-600)" stroke-width="3"/>
+ <text x="330" y="133" text-anchor="middle" font-size="28" font-weight="700" fill="var(--pl-k)">certa</text>
+ <rect x="540" y="92" width="180" height="62" rx="6" fill="var(--pl-carta)" stroke="var(--accent-ink)" stroke-width="3" stroke-dasharray="9 7"/>
+ <text x="630" y="133" text-anchor="middle" font-size="28" fill="var(--ink)">probabile</text>
+ <rect x="840" y="92" width="180" height="62" rx="6" fill="var(--pl-carta)" stroke="var(--accent-ink)" stroke-width="3" stroke-dasharray="9 7"/>
+ <text x="930" y="133" text-anchor="middle" font-size="28" fill="var(--ink)">probabile</text>
+ <path d="M1010 186 H262" stroke="var(--brand-600)" stroke-width="4" marker-end="url(#cp-fr1)"/>
+ <text x="636" y="176" text-anchor="middle" font-size="22" fill="var(--pl-k)">più sicuro</text>
+ <g class="rv">
+  <text x="40" y="284" font-size="18" font-weight="700" letter-spacing="2" fill="var(--accent-ink)">POTENZA</text>
+  <text x="330" y="288" text-anchor="middle" font-size="24" fill="var(--ink)">poco</text>
+  <text x="630" y="291" text-anchor="middle" font-size="33" fill="var(--ink)">molto</text>
+  <text x="930" y="295" text-anchor="middle" font-size="44" font-weight="700" fill="var(--ink)">moltissimo</text>
+  <path d="M262 330 H1010" stroke="var(--accent-ink)" stroke-width="4" marker-end="url(#cp-fr2)"/>
+  <text x="636" y="320" text-anchor="middle" font-size="22" fill="var(--accent-ink)">dice di più</text>
+ </g>
+ <g class="rv">
+  <text class="f" x="568" y="410" text-anchor="middle" font-size="36" font-style="italic" fill="var(--ink)">più un ragionamento dice di nuovo, <tspan font-weight="700" fill="var(--pl-k)">meno è sicuro</tspan></text>
+ </g>
+</svg>'''
+
+# 4.6 · la domanda della strada bagnata: il filo va avanti, all'indietro non porta (il modello approvato da Patrick, 13/11)
+STRADA = '''<svg viewBox="0 0 1136 440" role="img" aria-label="Piove porta a strada bagnata. All'indietro no: la strada bagnata non porta per forza a piove, perché può essere passata la macchina che lava le strade o si è rotto un tubo. È un'affermazione del conseguente.">
+ <defs>''' + FRECCIA % ('sb-fr', 'var(--brand-600)') + FRECCIA % ('sb-fr2', 'var(--errore-ink)') + '''</defs>
+ <rect x="40" y="160" width="260" height="100" rx="50" fill="var(--pl-carta)" stroke="var(--brand-600)" stroke-width="3"/>
+ <text class="f" x="170" y="222" text-anchor="middle" font-size="38" font-weight="600" fill="var(--ink)">piove</text>
+ <rect x="780" y="160" width="330" height="100" rx="50" fill="var(--pl-campo)"/>
+ <text class="f" x="945" y="222" text-anchor="middle" font-size="38" font-weight="600" fill="var(--pl-chiaro)">strada bagnata</text>
+ <path d="M300 210 H770" stroke="var(--brand-600)" stroke-width="5" marker-end="url(#sb-fr)"/>
+ <g class="rv">
+  <path d="M840 160 C720 40 420 40 278 154" stroke="var(--errore-ink)" stroke-width="4" stroke-dasharray="10 9" fill="none" marker-end="url(#sb-fr2)"/>
+  <circle cx="565" cy="70" r="26" fill="var(--pl-carta)" stroke="var(--errore-ink)" stroke-width="3"/>
+  <text x="565" y="81" text-anchor="middle" font-size="30" font-weight="700" fill="var(--errore-ink)">✗</text>
+  <text x="608" y="40" font-size="24" fill="var(--errore-ink)">non necessariamente</text>
+ </g>
+ <g class="rv">
+  <rect x="440" y="340" width="380" height="72" rx="36" fill="var(--pl-carta)" stroke="var(--pl-filo)" stroke-width="2"/>
+  <text x="630" y="384" text-anchor="middle" font-size="23" fill="var(--ink)">la macchina che lava le strade</text>
+  <rect x="870" y="340" width="240" height="72" rx="36" fill="var(--pl-carta)" stroke="var(--pl-filo)" stroke-width="2"/>
+  <text x="990" y="384" text-anchor="middle" font-size="23" fill="var(--ink)">un tubo rotto</text>
+  <path d="M700 340 L880 270" stroke="var(--ink-muted)" stroke-width="3" marker-end="url(#sb-fr)"/>
+  <path d="M990 340 V272" stroke="var(--ink-muted)" stroke-width="3" marker-end="url(#sb-fr)"/>
+ </g>
+ <g class="rv">
+  <text class="f" x="40" y="370" font-size="30" fill="var(--ink)">È un’<tspan font-weight="700" fill="var(--pl-k)">affermazione</tspan></text>
+  <text class="f" x="40" y="408" font-size="30" font-weight="700" fill="var(--pl-k)">del conseguente</text>
+ </g>
+</svg>'''
 
 S = [
  c.COP('Ragionamenti validi e ragionamenti che ingannano'),
 
- # ------------------------------------------------ 4.1 · domanda: che cosa basta e che cosa serve?
- c.SEZ('4.1', '«Se hai almeno 18 anni, puoi giustificarti da solo»: che cosa basta, e che cosa serve?', 'key-round'),
- definizione('Condizione sufficiente e condizione necessaria', 'In un’implicazione vera p → q, l’antecedente p è **condizione sufficiente** per q: la verità di p **garantisce** quella di q. Il conseguente q è **condizione necessaria** per p: se q è falsa, **p non può essere vera**.',
-   [['circle-check', 'Sufficiente: **basta**. Se c’è p, c’è anche q'], ['lock', 'Necessaria: **serve**. Senza q niente p, ma q da sola non basta']],
-   parafrasi='Roma → Italia: Roma è sufficiente per l’Italia, l’Italia è necessaria per Roma.',
-   msg='Il regolamento della scuola è pieno di implicazioni: per leggerle bene servono due parole'),
- dict(c.SC('F4.1.1', 'Roma e l’Italia'), msg='Essere a Roma **basta** per essere in Italia; essere in Italia **serve** per essere a Roma'),
- casi('Necessaria e sufficiente insieme', [
-   caso('si', 'Basta', titolo='divisibile per 2 → pari', testo='ogni numero divisibile per 2 è pari'),
-   caso('si', 'Serve', titolo='pari → divisibile per 2', testo='ogni numero pari è divisibile per 2')],
-   msg='Vale l’implicazione nei due sensi: è la **doppia implicazione** del capitolo 2, «se e solo se»',
-   riga='«Un numero è pari **se e solo se** è divisibile per 2»: essere divisibile per 2 basta e serve.'),
+ # ------------------------------------------------ 4.1 · che cosa basta e che cosa serve
+ sez('4.1', 'In un’implicazione, che cosa basta e che cosa serve?', 'colosseo', 'Colosseum-Rome-May-2009.jpg', 'Il Colosseo, a Roma'),
+ anatomia('Il regolamento della scuola', '«se hai almeno 18 anni, puoi giustificarti da solo»', [
+   ['se', 'un’implicazione', 'p → q'],
+   ['hai almeno 18 anni', 'p', 'l’antecedente'],
+   ['puoi giustificarti da solo', 'q', 'il conseguente']]),
+ definizione('Condizione sufficiente e condizione necessaria',
+   'In un’implicazione vera p → q, l’antecedente p è **condizione sufficiente** per q: la verità di p **garantisce** quella di q.\n\n'
+   'Il conseguente q è **condizione necessaria** per p: se q è falsa, **p non può essere vera**.'),
+ c.SC('F4.1.1', 'Roma e l’Italia'),
+ {'tipo': 'disegno', 'titolo': 'Necessaria e sufficiente insieme', 'svg': BASTA_SERVE},
  c.DOM(0),
  c.ERR(0),
 
- # ------------------------------------------------ 4.2 · domanda: le frasi che somigliano a un'implicazione dicono la stessa cosa?
- c.SEZ('4.2', 'Da «se è un gatto, ha quattro zampe» si costruiscono altre tre frasi: dicono la stessa cosa?', 'shuffle'),
- definizione('Inversa, contraria, contronominale', 'Data un’implicazione p → q, si chiamano **inversa** l’implicazione **q → p**, **contraria** l’implicazione **¬p → ¬q** e **contronominale** l’implicazione **¬q → ¬p**.',
-   [['arrow-left-right', 'Inversa: scambia antecedente e conseguente'], ['circle-slash', 'Contraria: li nega'], ['repeat', 'Contronominale: li scambia e li nega']],
-   parafrasi='Tre modi di rimescolare le stesse due parti: si somigliano tanto da sembrare la stessa frase, ma non lo sono.'),
- dict(c.SC('F4.2.1', 'Il quadrato delle quattro frasi'), msg='**Solo la contronominale è equivalente** all’originale: ha la stessa colonna nella tavola'),
+ # ------------------------------------------------ 4.2 · tre frasi che somigliano a un'implicazione
+ sez('4.2', 'Da un’implicazione si costruiscono altre tre frasi: dicono la stessa cosa?', 'gatto', 'Cat_November_2010-1a.jpg', 'Un gatto seduto, con le sue quattro zampe'),
+ definizione('Inversa, contraria, contronominale',
+   'Data un’implicazione p → q, si chiama **inversa** l’implicazione **q → p**, che scambia antecedente e conseguente.\n\n'
+   'La **contraria** è l’implicazione **¬p → ¬q**, che li nega.\n\n'
+   'La **contronominale** è l’implicazione **¬q → ¬p**, che li scambia e li nega.'),
+ c.SC('F4.2.1', 'Solo la contronominale'),
  c.DOM(1),
 
- # ------------------------------------------------ 4.3 · domanda: come si controlla una volta per tutte che uno schema è valido?
- c.SEZ('4.3', 'Come si controlla, una volta per tutte, che uno schema di ragionamento è valido?', 'stamp'),
+ # ------------------------------------------------ 4.3 · le regole di inferenza
+ sez('4.3', 'Come si controlla che una conclusione segue dalle premesse?', 'timbro', 'Wood_stamp_with_imprint.jpg', 'Un timbro di legno e la sua impronta'),
  definizione('La conseguenza logica', 'Una formula C è **conseguenza logica** di alcune formule, le premesse, se **in ogni riga** della tavola di verità in cui **le premesse sono tutte vere** è vera anche C.',
-   [['table', 'Si guardano solo le righe con le premesse vere'], ['circle-check', 'In nessuna la conclusione è falsa: il ragionamento è valido']],
-   parafrasi='È la validità del capitolo 1, controllata con la tavola.'),
- tavola('Il *modus ponens* con la tavola', PQ, IMP, chiave=[3],
-   esempi=[nd('Premesse p → q e p', 'vere tutte e due in **una sola riga**', 'list'),
-           nd('Conclusione q', 'in quella riga è **vera**', 'circle-check', tono='si')],
-   msg='Premesse p → q e p: in quali righe sono vere tutte e due?'),
- definizione('Le regole di inferenza', 'Una **regola di inferenza** è uno **schema di argomento** in cui la conclusione è **conseguenza logica** delle premesse **qualunque formula si metta al posto delle lettere**.',
-   [['stamp', 'Gli «stampi» validi del capitolo 1'], ['cog', 'Gli strumenti del *motore inferenziale* (capitolo 8)']],
-   parafrasi='Basta controllarle una volta con la tavola, e poi valgono per sempre, qualunque cosa ci sia al posto di p e di q.'),
- dict(c.SC('F4.3.2', 'Le regole come stampi'), msg='Premesse sopra, conclusione sotto; ∴ si legge «quindi»'),
- casi('Due regole già viste all’opera', [
-   caso('si', '*Modus ponens*', titolo='p → q, p ∴ q', testo='è ciò che fa la **casa smart** quando una regola scatta'),
-   caso('si', 'Sillogismo ipotetico', titolo='p → q, q → r ∴ p → r', testo='è il **ragionamento a catena** del capitolo 1: dalla sera alle luci accese')]),
-
- # ------------------------------------------------ 4.4 · domanda: c'è una strada più corta della tavola?
- c.SEZ('4.4', 'Con 10 variabili la tavola ha 1024 righe: c’è un’altra strada per arrivare alla conclusione?', 'link'),
- casi('Due strade per la stessa domanda', [
-   caso('forse', 'La tavola', icona='table', testo='prova **tutti i casi**: sicura, ma le righe sono **2ⁿ**'),
-   caso('si', 'La derivazione', icona='link', testo='applica le **regole di inferenza**, un passo alla volta')],
-   msg='La conclusione segue dalle premesse?'),
- definizione('La derivazione', 'Una **derivazione** (o **dimostrazione**) di una conclusione da certe premesse è una **sequenza finita di formule** in cui ognuna è **una premessa** oppure è **ottenuta dalle precedenti con una regola di inferenza**, e l’ultima è la conclusione.',
-   [['link', 'Una catena di passi, ciascuno giustificato da una regola'], ['graduation-cap', '«Dimostrazione» è la parola dei matematici']],
-   parafrasi='È così che ragiona un motore inferenziale: non prova tutti i casi, applica regole.'),
- c.AN('F4.4.1', 'L’indagine del detective'),
-
- # ------------------------------------------------ 4.5 · domanda: e i ragionamenti che sembrano validi ma non lo sono?
- c.SEZ('4.5', 'Alcuni ragionamenti «suonano» giusti ma non lo sono: come si smascherano?', 'triangle-alert'),
- c.DOM(2, risposta=''),
- definizione('Le fallacie', 'Una **fallacia** è un **argomento non valido** che **ha l’apparenza di un argomento valido**. È **formale** se l’errore sta nella **forma**, **informale** se sta nel **contenuto**.',
-   [['shapes', 'Formale: lo schema somiglia a una regola di inferenza, ma non è valido'], ['message-circle-warning', 'Informale: premesse false, che non c’entrano o che non bastano']],
-   parafrasi='Una fallacia «suona» giusta, ed è per questo che inganna.'),
- {'tipo': 'tabella', 'titolo': 'Le fallacie formali', 'msg': 'La forma di una regola valida, ma «storta»', 'fissa': 1, 'righe': [
-   ['Fallacia', 'Schema', 'Somiglia a', 'Esempio'],
-   ['**affermazione del conseguente**', 'p → q, q ∴ p', 'il *modus ponens*, ma parte dal conseguente', '«Se piove la strada è bagnata; è bagnata; quindi piove»'],
-   ['**negazione dell’antecedente**', 'p → q, ¬p ∴ ¬q', 'il *modus tollens*, ma nega l’antecedente', '«Se studi passi la verifica; non hai studiato; quindi non la passi»'],
-   ['**affermazione di un disgiunto**', 'p ∨ q, p ∴ ¬q', 'il sillogismo disgiuntivo, ma legge l’OR come uno XOR', '«Serve la tessera o un documento; ho la tessera; quindi non ho un documento»']]},
+   [['history', 'È la validità del capitolo 1: è impossibile che le premesse siano vere e la conclusione falsa'],
+    ['table-2', 'Con le tavole di verità del capitolo 3 si controlla caso per caso']]),
+ flusso('Il controllo con la tavola', [
+   nd('Le colonne', 'una per ogni **premessa** e una per la **conclusione proposta**', 'columns-3'),
+   nd('Le righe che contano', 'solo quelle con **le premesse tutte vere**: nelle altre il ragionamento non parte nemmeno', 'filter'),
+   nd('Il verdetto', 'se in tutte queste righe la conclusione è vera, la conclusione **segue** dalle premesse', 'circle-check', tono='fine')]),
+ {'tipo': 'disegno', 'titolo': 'Il *modus ponens* con la tavola', 'svg': tavola_pc(
+   [('p', 'FFVV', ''), ('q', 'FVFV', ''), ('p → q', 'VVFV', 'p'), ('p', 'FFVV', 'p'), ('q', 'FVFV', 'c')],
+   [('Premesse **p → q** e **p**, conclusione proposta **q**.', ''),
+    ('Le premesse sono vere insieme in **una sola riga**, quella con p vero e q vero.', 'spegni'),
+    ('Lì anche **q è vera**: q è conseguenza logica delle premesse. Lo schema è **valido**, qualunque cosa ci sia al posto di p e di q.', 'ok'),
+    ('In quella riga è vera anche p, ma p è già una premessa: la conclusione utile è quella che **prima non si sapeva**, cioè q.', '')],
+   ok=[3])},
  definizione('Il controesempio', 'Un **controesempio** a un argomento è un **caso** in cui **le premesse sono tutte vere** e **la conclusione è falsa**. Ne basta **uno** per dimostrare che l’argomento non è valido.',
-   [['history', 'L’affermazione del conseguente è lo stampo non valido del capitolo 1 (Fido ha quattro zampe, quindi è un gatto): ora ha un nome']],
-   parafrasi='Nella tavola un controesempio è una riga con le premesse vere e la conclusione falsa: se uno schema ne ha anche una sola, non è una regola di inferenza.'),
- tavola('La riga che smonta l’affermazione del conseguente', PQ, IMP, chiave=[1], tonoChiave='no',
-   esempi=[nd('Premesse vere', 'p → q (vera a vuoto) e q', 'list', tono='si', riga='A parole: non piove, ma la strada è bagnata perché è passata la macchina che lava le strade.'),
-           nd('Conclusione falsa', 'p', 'circle-x', tono='no')],
-   msg='Premesse p → q e q, conclusione p'),
- {'tipo': 'tabella', 'titolo': 'Le fallacie informali', 'msg': 'La forma sembra a posto: a non reggere è il contenuto', 'righe': [
-   ['Fallacia', 'Esempio', 'Perché non regge'],
-   ['**falso dilemma**', '«O sei con me o sei contro di me»', 'come uno XOR con due sole possibilità, quando ce ne sono altre'],
-   ['**generalizzazione affrettata**', '«Due ragazzi dell’altra classe copiano, quindi copiano tutti»', 'un’induzione fatta con pochissimi esempi'],
-   ['***post hoc*** (falsa causa)', '«Da quando ho il braccialetto portafortuna prendo voti migliori»', 'scambia la correlazione per una causa']]},
- {'tipo': 'tabella', 'titolo': 'Le fallacie informali', 'msg': 'Anche un modello che impara dai dati trova **correlazioni, non cause**', 'righe': [
-   ['Fallacia', 'Esempio', 'Perché non regge'],
-   ['***ad hominem***', '«Cosa ne sai tu di matematica, che hai 5?»', 'attacca la persona invece dell’argomento'],
-   ['**uomo di paglia**', '«Vuoi meno compiti? Allora vuoi che non si studi più niente»', 'deforma la tesi dell’altro per attaccarla meglio'],
-   ['**appello alla maggioranza e all’autorità**', '«Lo fanno tutti», «l’ha detto un influencer»', 'che molti lo facciano, o che lo dica uno famoso, non lo rende vero']]},
- dict(c.WG('fallacie', 'Valido o fallacia?'), msg='Per ogni ragionamento: valido o fallacia? Poi il nome e il controesempio'),
- c.ERR(1),
+   [['search-x', 'Lo stesso controllo dice anche quando una conclusione **non** segue: basta **una sola riga sbagliata**']]),
+ {'tipo': 'disegno', 'titolo': 'Perché da p → q e q non si ricava p', 'svg': tavola_pc(
+   [('p', 'FFVV', ''), ('q', 'FVFV', ''), ('p → q', 'VVFV', 'p'), ('q', 'FVFV', 'p'), ('p', 'FFVV', 'c')],
+   [('Premesse **p → q** e **q**, conclusione proposta **p**.', ''),
+    ('Le premesse sono vere insieme in **due righe**.', 'spegni'),
+    ('Nella riga con p vero e q vero anche p è vera…', 'ok'),
+    ('…ma nella riga con p falso e q vero (p → q è vera a vuoto) **p è falsa**: è un **controesempio**, quindi p non segue.', 'no'),
+    ('A parole: **Fido** ha quattro zampe (q vera), ma è un cane: non è un gatto (p falsa).', '')],
+   ok=[3], no=[1])},
+ {'tipo': 'disegno', 'titolo': 'Con qualunque connettivo', 'svg': tavola_pc(
+   [('p', 'FFVV', ''), ('q', 'FVFV', ''), ('p ∨ q', 'FVVV', 'p'), ('¬p', 'VVFF', 'p'), ('q', 'FVFV', 'c')],
+   [('Il controllo funziona con **qualunque connettivo**: ogni premessa ha la sua colonna. Premesse **p ∨ q** e **¬p**, conclusione proposta **q**.', ''),
+    ('¬p è vera solo con p falso; di queste righe, p ∨ q è vera solo in quella con q vero.', 'spegni'),
+    ('Le premesse sono vere insieme in **una sola riga**, e lì **q è vera**: q è conseguenza logica di p ∨ q e ¬p.', 'ok')],
+   ok=[1])},
+ definizione('Gli stampi sempre validi', 'Uno schema in cui la conclusione è **conseguenza logica** delle premesse **qualunque formula si metta al posto delle lettere** si chiama **regola di inferenza**.\n\n'
+   'Basta controllarlo **una volta** con la tavola, e poi vale **per sempre**.',
+   [['stamp', 'Sono gli «stampi» validi del capitolo 1'], ['cog', 'Sono gli strumenti del *motore inferenziale* (capitolo 8)']]),
+ {'tipo': 'tabella', 'titolo': 'Le regole di inferenza', 'fissa': 1, 'righe': [
+   ['Regola', 'Schema', 'Esempio'],
+   ['***modus ponens***', 'p → q, p ∴ q', '«Se è sera e fuori è buio serve la luce; è sera e fuori è buio; quindi serve la luce»'],
+   ['***modus tollens***', 'p → q, ¬q ∴ ¬p', '«Se fosse entrato dalla porta, la serratura sarebbe rotta; la serratura è intatta; quindi non è entrato dalla porta»'],
+   ['**sillogismo ipotetico**', 'p → q, q → r ∴ p → r', '«Se piove prendo l’ombrello; se prendo l’ombrello non mi bagno; quindi se piove non mi bagno»'],
+   ['**sillogismo disgiuntivo**', 'p ∨ q, ¬p ∴ q', '«Il ladro è entrato dalla porta o dalla finestra; non dalla porta; quindi dalla finestra»']]},
+ {'tipo': 'tabella', 'titolo': 'Le regole di inferenza', 'fissa': 1, 'righe': [
+   ['Regola', 'Schema', 'Esempio'],
+   ['**introduzione della congiunzione**', 'p, q ∴ p ∧ q', '«È sera; fuori è buio; quindi è sera e fuori è buio»'],
+   ['**eliminazione della congiunzione**', 'p ∧ q ∴ p', '«È sera e fuori è buio; quindi è sera»'],
+   ['**introduzione della disgiunzione**', 'p ∴ p ∨ q', '«Ho la tessera; quindi ho la tessera o un documento»']]},
+ casi('Due regole già viste all’opera', [
+   caso('si', '*Modus ponens*', titolo='p → q, p ∴ q', testo='è proprio ciò che fa la **casa smart** quando una regola scatta: c’è la regola, ci sono i fatti, e la casa ricava la conclusione'),
+   caso('si', 'Sillogismo ipotetico', titolo='p → q, q → r ∴ p → r', testo='è il **ragionamento a catena** del capitolo 1: da «sera e buio → serve la luce» e «serve la luce e qualcuno in casa → accendi», dalla sera alle luci accese')],
+   aClic=True),
 
- # ------------------------------------------------ 4.6 · domanda: perché il medico usa uno schema non valido?
- c.SEZ('4.6', 'Non tutti i ragionamenti sono deduzioni: il medico e il detective come ragionano?', 'split'),
- definizione('Deduzione, induzione, abduzione', 'Sono tre tipi di **inferenza**: nella **deduzione** la conclusione è **conseguenza logica** delle premesse; l’**induzione** ricava una **regola generale** da **casi osservati**; l’**abduzione** ricava, da una regola e da un fatto, l’**ipotesi che meglio lo spiega**.',
-   [['circle-check', 'Deduzione: se le premesse sono vere, conclusione **certa**'], ['circle-help', 'Induzione e abduzione: conclusione solo **probabile**']],
-   parafrasi='L’induzione va dai casi alla regola; l’abduzione cerca la spiegazione più probabile di ciò che si vede: è il ragionamento del medico e del detective.'),
- c.AN('F4.6.1', 'I fagioli di Peirce'),
+ # ------------------------------------------------ 4.4 · la derivazione
+ sez('4.4', 'C’è un’altra strada, oltre a provare tutte le righe della tavola?', 'lente', 'Magnifying_glass_on_the_page_of_a_book.jpg', 'Una lente d’ingrandimento sulla pagina di un libro'),
+ casi('Due strade per la stessa domanda', [
+   caso('forse', 'La tavola', icona='table-2', testo='controlla la conseguenza logica in modo sicuro, ma **le righe sono 2ⁿ**: con molte variabili diventano troppe'),
+   caso('si', 'La derivazione', icona='link', testo='invece di provare tutti i casi, **applica le regole di inferenza** una dopo l’altra')],
+   aClic=True),
+ definizione('La derivazione', 'Una **derivazione** (o **dimostrazione**) di una conclusione da certe premesse è una **sequenza finita di formule** in cui ognuna è **una premessa** oppure è **ottenuta dalle formule precedenti con una regola di inferenza**, e l’ultima è la conclusione.'),
+ c.AN('F4.4.1', 'L’indagine del detective'),
+ c.WG('regole', 'Quale regola?'),
+
+ # ------------------------------------------------ 4.5 · deduzione, induzione e abduzione
+ sez('4.5', 'Non tutti i ragionamenti sono deduzioni: in quali altri modi si ragiona?', 'fagioli', 'Phaseolus_vulgaris_white_beans,_witte_boon.jpg', 'Una manciata di fagioli bianchi'),
  gettoni('Peirce e i fagioli', [], [
-   ['split', 'Tre tipi di ragionamento', 'il primo a distinguerli con chiarezza'],
-   ['newspaper', 'Un articolo del 1878', 'con proprio l’esempio del sacco di fagioli']],
-   foto=c.FOBOX('4.6', 'Charles S. Peirce'), occhiello='Nella storia', msg='Charles S. Peirce (1839–1914), filosofo e logico americano'),
+   ['1839–1914', 'Il filosofo e logico americano Charles S. Peirce', ''],
+   ['1878', 'Un articolo con l’esempio del sacco di fagioli', 'il primo a distinguere con chiarezza i tre tipi di ragionamento']],
+   foto=c.FOBOX('4.5', 'Charles S. Peirce'), occhiello='Nella storia'),
+ casi('Regola, caso, risultato', [
+   caso('', 'Regola · p → q', icona='scroll-text', testo='un’affermazione generale: «tutti i fagioli di questo sacco sono bianchi»'),
+   caso('', 'Caso · p', icona='package-open', testo='un oggetto particolare rientra nella regola: «questi fagioli vengono da questo sacco»'),
+   caso('', 'Risultato · q', icona='bean', testo='la proprietà che quell’oggetto ha: «questi fagioli sono bianchi»')],
+   aClic=True),
+ definizione('Deduzione, induzione e abduzione', 'Deduzione, induzione e abduzione sono tre tipi di **inferenza**, che si distinguono per il pezzo che ricavano.\n\n'
+   'La **deduzione** ricava il **risultato** dalla regola e dal caso.\n\n'
+   'L’**induzione** ricava la **regola generale** da tanti casi di cui si conosce il risultato.\n\n'
+   'L’**abduzione** ricava il **caso**, cioè l’**ipotesi che meglio spiega** un risultato osservato, dalla regola e dal risultato.'),
+ c.AN('F4.6.1', 'I fagioli di Peirce'),
  c.AN('F4.6.2', 'Il tacchino induttivista'),
- gettoni('Da un pollo a un tacchino', [], [
-   ['egg', 'Bertrand Russell, 1912', 'un pollo nutrito ogni giorno, finché il fattore gli tira il collo'],
-   ['book-open', 'Alan Chalmers, 1976', 'il «tacchino induttivista» nel libro *Che cos’è questa scienza?*'],
-   ['flask-conical', 'Il metodo scientifico', 'il libro spiega come funziona']],
-   foto=c.FOBOX('4.6', 'Alan Chalmers', i=1), occhiello='Nella storia', msg='Il limite dell’induzione in una storia famosa'),
+ casi('Un solo esempio, tre pezzi', [
+   caso('', 'Regola · p → q', icona='scroll-text', testo='«chi nasce a Roma è italiano»'),
+   caso('', 'Caso · p', icona='map-pin', testo='«Mario è nato a Roma»'),
+   caso('', 'Risultato · q', icona='id-card', testo='«Mario è italiano»')],
+   aClic=True),
  {'tipo': 'tabella', 'titolo': 'I tre ragionamenti a confronto', 'righe': [
    ['', 'Deduzione', 'Induzione', 'Abduzione'],
-   ['Parte da', 'una regola e un caso', 'tanti casi osservati', 'una regola e un fatto osservato'],
-   ['Arriva a', 'un risultato', 'una regola generale', 'la spiegazione più probabile'],
-   ['La conclusione è', '**certa**', '**probabile**', '**probabile**'],
-   ['Esempio', '«Tutti gli abbonati entrano gratis; Anna è abbonata; quindi Anna entra gratis»', 'il tacchino', 'il medico: «febbre e mal di gola: probabilmente è influenza»'],
+   ['Parte da', 'una regola e un caso: «chi nasce a Roma è italiano» e «Mario è nato a Roma»', 'tanti casi e i loro risultati: «Mario è nato a Roma ed è italiano», «Giulia è nata a Roma ed è italiana», …', 'una regola e un risultato osservato: «chi nasce a Roma è italiano» e «Mario è italiano»'],
+   ['Arriva a', 'un risultato: «Mario è italiano»', 'una regola generale: «chi nasce a Roma è italiano»', 'un caso, la spiegazione più probabile: «Mario è nato a Roma»'],
    ['Nell’IA', 'l’IA simbolica, che applica regole', 'l’apprendimento automatico, che ricava regole dagli esempi', 'i sistemi di diagnosi']]},
- casi('L’abduzione ha la forma di una fallacia', [
-   caso('no', 'Non è valida', titolo='influenza → febbre, febbre ∴ influenza', testo='è un’**affermazione del conseguente**: la febbre può avere tante altre cause'),
-   caso('forse', 'Ma è utile', icona='stethoscope', testo='**usata con prudenza**, sceglie l’ipotesi da verificare: medici e detective')]),
- c.DOM(3),
+ {'tipo': 'tabella', 'titolo': 'I tre ragionamenti a confronto', 'righe': [
+   ['', 'Deduzione', 'Induzione', 'Abduzione'],
+   ['La conclusione è', '**certa**: il risultato è conseguenza logica della regola e del caso, quindi, se queste premesse sono vere, non può essere falso', '**probabile**: basta un caso che non rispetta la regola per smentirla (una persona nata a Roma da genitori stranieri, che non è italiana)', '**probabile**: basta scoprire un’altra spiegazione dello stesso risultato per smentirla (Mario è nato a Milano)'],
+   ['Quanto è potente', 'poco: non dice niente che non fosse già nelle premesse', 'molto: una regola che vale anche per i casi mai visti', 'moltissimo: un’idea nuova, che prima non c’era, per spiegare il fatto']]},
+ {'tipo': 'disegno', 'titolo': 'Certezza e potenza', 'svg': CERTEZZA},
+ casi('L’abduzione e lo schema non valido', [
+   caso('no', 'Non è valida', titolo='p → q, q ∴ p', testo='lo **schema non valido** del 4.3: «chi ha l’influenza ha la febbre; ho la febbre; quindi ho l’influenza». La febbre può avere tante altre cause'),
+   caso('forse', 'Ma è utile', icona='stethoscope', testo='**usata con prudenza**, è il modo in cui medici e detective scelgono l’ipotesi da verificare')],
+   aClic=True),
+ c.DOM(2),
+ c.ERR(1),
+
+ # ------------------------------------------------ 4.6 · le fallacie
+ sez('4.6', 'Come si riconosce un ragionamento che sembra valido ma non lo è?', 'strada', 'Free_photo_of_Amsterdam_picture_of_the_Plantage_Middenlaan_with_light_rain,_in_Fall%27,_The_Netherlands_(31160452445).png', 'Una strada bagnata dalla pioggia'),
+ c.DOM(3, risposta=''),       # la risposta è il disegno subito dopo
+ {'tipo': 'disegno', 'titolo': 'La strada è bagnata: quindi piove?', 'svg': STRADA},
+ definizione('Le fallacie', 'Una **fallacia** è un **argomento non valido** che **ha l’apparenza di un argomento valido**.\n\n'
+   'È **formale** se l’errore sta nella **forma**: lo schema non è valido, ma somiglia a una regola di inferenza.\n\n'
+   'È **informale** se l’errore sta nel **contenuto**: le premesse sono false, non c’entrano con la conclusione o non bastano a sostenerla.'),
+ {'tipo': 'tabella', 'titolo': 'Le fallacie formali', 'fissa': 1, 'righe': [
+   ['Fallacia', 'Schema', 'Somiglia a', 'Esempio'],
+   ['**affermazione del conseguente**', 'p → q, q ∴ p', 'il *modus ponens*, ma parte dal conseguente', '«Se piove la strada è bagnata; la strada è bagnata; quindi piove»'],
+   ['**negazione dell’antecedente**', 'p → q, ¬p ∴ ¬q', 'il *modus tollens*, ma nega l’antecedente', '«Se studi passi la verifica; non hai studiato; quindi non la passi» (magari la passi lo stesso)'],
+   ['**affermazione di un disgiunto**', 'p ∨ q, p ∴ ¬q', 'il sillogismo disgiuntivo, ma legge l’OR come uno XOR (capitolo 2)', '«Per entrare serve la tessera o un documento; ho la tessera; quindi non ho un documento»']]},
+ casi('Si smontano con un controesempio', [
+   caso('no', 'Affermazione del conseguente', titolo='p → q, q ∴ p', testo='è lo schema smontato nel 4.3 (Fido ha quattro zampe, quindi è un gatto) ed è la forma dell’abduzione (4.5): **ora ha un nome**'),
+   caso('no', 'Le altre due', icona='search-x', testo='si smontano allo stesso modo, con un **controesempio**: una riga della tavola in cui le premesse sono vere e la conclusione è falsa')],
+   aClic=True),
+ {'tipo': 'tabella', 'titolo': 'Le fallacie informali', 'righe': [
+   ['Fallacia', 'Esempio', 'Perché non regge'],
+   ['**falso dilemma**', '«O mi passi i compiti o non sei un vero amico»', 'presenta come uno XOR due sole possibilità, quando ce ne sono altre: si può essere amici e dire di no'],
+   ['**generalizzazione affrettata**', '«Ho perso tre partite con questo personaggio: è il più scarso del gioco»', 'è un’induzione fatta con pochissimi esempi: tre partite dicono poco, magari erano avversari forti'],
+   ['***post hoc*** (falsa causa)', '«Ho guardato la partita con la maglia fortunata e abbiamo vinto: domenica la rimetto»', 'scambia la correlazione per una causa: che due cose capitino insieme non vuol dire che una causi l’altra']]},
+ {'tipo': 'tabella', 'titolo': 'Le fallacie informali', 'righe': [
+   ['Fallacia', 'Esempio', 'Perché non regge'],
+   ['**bias del sopravvissuto**', '«Tanti miliardari hanno lasciato l’università: lasciarla aiuta ad avere successo»', 'guarda solo chi ce l’ha fatta: i tantissimi che hanno lasciato e non sono diventati ricchi non finiscono sui giornali'],
+   ['**euristica della disponibilità**', '«Meglio andare in macchina che in aereo: al telegiornale parlano sempre di incidenti aerei»', 'giudica quanto è probabile una cosa da quanto è facile ricordarne un esempio: un incidente aereo fa notizia per giorni, i tanti incidenti stradali no, eppure in auto il rischio è molto più alto']]},
+ c.WG('fallacie', 'Valido o fallacia?'),
  c.ERR(2),
+ casi('Le fallacie e l’IA', [
+   caso('si', 'Niente fallacie formali', titolo='Un sistema a regole', testo='applica solo regole di inferenza valide; ma se una regola scritta da una persona nasce da una **generalizzazione affrettata**, la applica senza mai dubitarne'),
+   caso('no', 'Correlazioni, non cause', titolo='L’apprendimento automatico', testo='ricava le regole da tanti esempi: è un’**induzione**. Un modello che impara dai dati trova **correlazioni, non cause**: è il *post hoc* fatto da una macchina')],
+   aClic=True),
+ # le foto intere (il motore non le taglia): l'husky e il lupo sulla neve sono proprio la cosa di cui si parla
+ {'tipo': 'foto', 'titolo': 'Lupi e husky (2016)', 'aClic': True, 'foto': [
+   dict(FS('husky', 'Juvenile_Siberian_Husky.jpg', 'Un giovane husky'), tit='Un modello addestrato a distinguere lupi e husky **sembrava funzionare bene**…'),
+   dict(FS('lupo', 'Gray_Wolf_Standing_in_the_Snow_(23707637993).jpg', 'Un lupo sulla neve'), tit='…ma **guardava lo sfondo**: nelle foto con cui aveva imparato, i lupi stavano quasi sempre sulla neve')]},
+ casi('Esempi pochi o scelti male', [
+   caso('no', 'Generalizzazione affrettata', icona='users', testo='con **pochi esempi**, o esempi tutti simili tra loro, il modello fa una generalizzazione affrettata'),
+   caso('no', 'Bias del sopravvissuto', icona='landmark', testo='con esempi presi solo dai casi «rimasti»: un modello che decide a chi concedere un prestito, se impara solo dai **prestiti concessi**, non ha mai visto che cosa sarebbe successo con le persone a cui era stato rifiutato')],
+   aClic=True),
 ]
 
 # occhiello: il paragrafo (numero · titolo) sulle slide che non ne hanno uno proprio
 BREVE = {'4.1': 'Necessaria e sufficiente', '4.2': 'Inversa, contraria, contronominale', '4.3': 'Le regole di inferenza',
-         '4.4': 'La derivazione', '4.5': 'Le fallacie', '4.6': 'Deduzione, induzione, abduzione'}
-sez = None
+         '4.4': 'La derivazione', '4.5': 'Deduzione, induzione, abduzione', '4.6': 'Le fallacie'}
+sezione = None
 for s in S:
-    if s['tipo'] == 'sezione': sez = s['num']; continue
-    if sez and s['tipo'] not in ('domanda', 'errore', 'copertina'):
-        s['occhiello'] = sez + ' · ' + s.get('occhiello', BREVE[sez])
+    if s['tipo'] == 'sezione': sezione = s['num']; continue
+    if sezione and s['tipo'] not in ('domanda', 'errore', 'copertina'):
+        s['occhiello'] = sezione + ' · ' + s.get('occhiello', BREVE[sezione])
 
 if __name__ == '__main__':
-    c.scrivi(OUT, S, stile='schema')
+    c.scrivi(OUT, S, stile='tema', supporto='quadretti', carattere='STIX Two Text')

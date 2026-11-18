@@ -2,6 +2,19 @@
    Campi: data (AAAA-MM-GG), dataVisibile, titolo, piattaforma (targhetta sull'immagine, es. YouTube), immagine, testo (elenco di paragrafi), fonte (link), etichettaFonte, consigliata. */
 var NOTIZIE = [
   {
+    data: "2026-11-17",
+    dataVisibile: "17 novembre 2026",
+    titolo: "Dietro lo schermo: quante opinioni online sono davvero umane?",
+    piattaforma: "Instagram",
+    immagine: "https://dimages2.corriereobjects.it/files/main_image_mobile/files/fp/uploads/2026/11/15/6af973a14048e.r_d.888-1809-3692.jpeg",
+    testo: [
+      "Sotto un post di Salvini sull’anniversario del Bataclan (13 novembre) sono comparse decine di commenti in inglese con la frase “Non posso scrivere un messaggio volto a insultare uno specifico partito politico”. Secondo il reel, qualcuno usava un’intelligenza artificiale per far commentare dei profili falsi. L’AI ha rifiutato e il sistema ha pubblicato il rifiuto così com’era. Non si sa chi ci sia dietro.",
+      "Questa volta il trucco si è visto per un errore. Ma i bot che non sbagliano restano invisibili, e li leggiamo ogni giorno, magari litigandoci pure. Quanto di ciò che vediamo online come opinione diffusa è davvero frutto di persone, e quanto è costruito per farci credere che lo sia? Imparare a farsi questa domanda, e a verificare prima di reagire, è una competenza di cittadinanza digitale."
+    ],
+    fonte: "https://www.instagram.com/p/DfzXcpbtsmv/",
+    etichettaFonte: "Guarda il video su Instagram"
+  },
+  {
     data: "2026-11-01",
     dataVisibile: "1 novembre 2026",
     titolo: "Google abbatte (forse illegalmente) 400 mila alberi in Finlandia per i data center dell’IA",

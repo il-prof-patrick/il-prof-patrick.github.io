@@ -152,9 +152,12 @@ def schema(titolo, svg, id):
     return f'  <figure>\n    <div class="tela schema" id="{id}"><p class="passi-titolo">{titolo}</p>\n{svg}\n    </div>\n  </figure>\n'
 
 
-def widget(nome):
-    """Widget «Prova tu» registrato in assets/capitolo-NN.js con WIDGET.registra(nome, fn)."""
-    return f'  <figure>\n    <div class="tela" data-widget="{nome}"></div>\n  </figure>\n'
+def widget(nome, titolo=None, dati=None):
+    """Widget «Prova tu» registrato in assets/capitolo-NN.js con WIDGET.registra(nome, fn).
+    titolo e dati (le carte, dal testo del capitolo) stanno negli attributi: restano anche quando le slide copiano il widget."""
+    at = f' data-titolo="{_html.escape(titolo)}"' if titolo else ''
+    if dati: at += f' data-carte="{_html.escape(json.dumps(dati, ensure_ascii=False))}"'
+    return f'  <figure>\n    <div class="tela" data-widget="{nome}"{at}></div>\n  </figure>\n'
 
 
 # ---------------------------------------------------------------- pagina

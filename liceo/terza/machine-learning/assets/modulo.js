@@ -3,7 +3,7 @@ window.MODULO = {
   titolo: 'Modulo · Machine learning',
   capitoli: [
     { n: 1, titolo: 'Che cos’è il machine learning e come impara', file: 'capitolo-01.html', descr: 'Che cosa vuol dire, con precisione, che un programma impara, perché non bastano le regole scritte a mano e i tre modi in cui una macchina impara.' },
-    { n: 2, titolo: 'I dati', descr: 'Come sono fatti i dati da cui un algoritmo impara, quanto valgono e come si preparano.' },
+    { n: 2, titolo: 'I dati', file: 'capitolo-02.html', descr: 'Come sono fatti i dati da cui un algoritmo impara, quanto valgono e come si preparano.' },
     { n: 3, titolo: 'Gli strumenti: Python e scikit-learn' },
     { n: 4, titolo: 'Che cosa significa imparare' },
     { n: 5, titolo: 'Valutare un modello' },

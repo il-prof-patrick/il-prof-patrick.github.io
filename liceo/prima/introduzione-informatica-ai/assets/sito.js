@@ -258,6 +258,7 @@
   var REG = {};
   var W = {
     registra: function (nome, fn) { REG[nome] = fn; },
+    dati: function (el) { try { return el.dataset.carte ? JSON.parse(el.dataset.carte) : null; } catch (e) { return null; } },   // carte scritte nel testo del capitolo
     h: function (tag, att, figli) {
       var n = document.createElement(tag); att = att || {};
       Object.keys(att).forEach(function (k) { if (k === 'testo') n.textContent = att[k]; else if (k === 'html') n.innerHTML = att[k]; else n.setAttribute(k, att[k]); });
@@ -271,7 +272,7 @@
     },
     base: function (el, titolo, badge) {
       el.classList.add('wid');
-      var testa = W.h('div', { 'class': 'wid-testa' }, [W.h('span', { 'class': 'wid-titolo', testo: titolo })]);
+      var testa = W.h('div', { 'class': 'wid-testa' }, [W.h('span', { 'class': 'wid-titolo', testo: el.dataset.titolo || titolo })]);   // titolo dal testo del capitolo
       if (badge) testa.appendChild(W.h('span', { 'class': 'wid-badge', testo: badge }));
       var ctrl = W.h('div', { 'class': 'wid-comandi' });
       var st = W.h('div', { 'class': 'stato', 'aria-live': 'polite' });
@@ -317,7 +318,9 @@
   function avviaWidget(el) {
     if (el._wid) return; el._wid = true;
     var f = REG[el.getAttribute('data-widget')];
-    if (f) f(el); else el.textContent = 'Widget «' + el.getAttribute('data-widget') + '» non trovato';
+    // un widget rotto non deve fermare gli altri della pagina
+    if (f) { try { f(el); } catch (e) { el.textContent = 'Widget «' + el.getAttribute('data-widget') + '»: non funziona (' + e.message + ')'; if (window.console) console.error(e); } }
+    else el.textContent = 'Widget «' + el.getAttribute('data-widget') + '» non trovato';
   }
   /* ---------- Animazione a passi: un clic, un passo ---------- */
   function avviaPassi(el) {
@@ -368,7 +371,7 @@
       if (hook.passo) hook.passo(i, anim && !W.ridotto, attivi);
       bI.disabled = i === 0; bA.disabled = i === n; conta.textContent = 'passo ' + i + ' di ' + n;
       st.innerHTML = i === 0 ? (el.getAttribute('data-inizio') || 'Premi «Avanti» per far partire l’animazione.') : testi[i - 1];
-      st.className = 'stato passi-desc' + (i === n ? ' ok' : '');
+      st.className = 'stato passi-desc' + (i === n && !el.hasAttribute('data-pari') ? ' ok' : '');   // data-pari: passi alla pari, l'ultimo non è una conclusione
     }
     svg.querySelectorAll('[data-passo]').forEach(function (e) { if (!e.hasAttribute('data-rotta')) e.classList.add('fx'); });
     vai(0, false);
