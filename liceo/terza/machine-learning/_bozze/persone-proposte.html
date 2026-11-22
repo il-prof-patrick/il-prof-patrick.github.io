@@ -1,0 +1,69 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Persone: proposte fumetto</title>
+<style>
+body{margin:0;background:#fbfaf6;color:#1c2b2a;font-family:Inter,system-ui,sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:20px}
+h1{font-size:20px;margin:0 0 16px}
+.grid{display:grid;grid-template-columns:1fr;gap:16px}
+.p{background:#fff;border:1px solid #dfe5e3;border-radius:12px;padding:12px}
+.p h2{font-size:15px;margin:0 0 4px;color:#0a6f66}.p p{font-size:13px;margin:0 0 8px;color:#4b5f5d}
+svg{width:100%;height:auto;display:block;border-radius:8px;background:linear-gradient(#eef2f0,#f4f1e8)}
+</style></head><body><div class="wrap">
+<h1>Persone a fumetto, piatte (ragazzo, uomo adulto, ragazza, ragazzo che scrive)</h1>
+<div class="grid">
+<div class="p"><h2>Fumetto piatto</h2><p>Senza contorno, di fronte; occhiali e barba solo all’uomo adulto.</p><svg id="s2" viewBox="0 0 560 250"></svg></div>
+</div></div>
+<script>
+var INK='#2c3b3a',PELLE='#f2b896',PELLE2='#e19d7c';
+function persona(o){
+ // o: {contorno, tipo: 'ragazzo'|'ragazza'|'uomo', scrive}; piedi in 0,0; FRONTALE, simmetrica
+ var k=o.contorno?' stroke="'+INK+'" stroke-width="2" stroke-linejoin="round"':'';
+ var F=o.tipo==='ragazza',U=o.tipo==='uomo';
+ var MAGLIA=F?'#e9a313':U?'#4f8a5b':'#5a8fb5',MAGLIA2=F?'#cf8f0c':U?'#3f7449':'#4a7ea0',PANT=F?'#5b4a7a':U?'#4a4f57':'#3d5a80',CAP=F?'#7a3f22':U?'#6b5440':'#3a2a22';
+ var sp=F?16:19,s='';
+ function braccio(a,g,m,col){var w=F?10:12,p='M'+a.join(' ')+'L'+g.join(' '),f='M'+g.join(' ')+'L'+m.join(' '),r='';
+  r+='<path d="'+f+'" stroke="'+PELLE+'" stroke-width="'+(w-2)+'" stroke-linecap="round" fill="none"/><circle cx="'+m[0]+'" cy="'+m[1]+'" r="'+(w/2+.5)+'" fill="'+PELLE+'"/>';
+  // bordino solo sulla manica, verso l'interno: il braccio resta largo com'era e si stacca dal busto
+  r+='<path d="'+p+'" stroke="'+MAGLIA2+'" stroke-width="'+w+'" stroke-linecap="round" fill="none"/><path d="'+p+'" stroke="'+col+'" stroke-width="'+(w-3)+'" stroke-linecap="round" fill="none"/>';return r;}
+ // capelli lunghi della ragazza, dietro la testa
+ if(F)s+='<path d="M-25 -126Q-28 -92 -18 -90L18 -90Q28 -92 25 -126Q25 -157 0 -157Q-25 -157 -25 -126Z" fill="'+CAP+'"'+k+'/>';
+ // scarpe e gambe
+ s+='<path d="M-19 0Q-20 -9 -10 -9Q-1 -9 -1 0Z" fill="'+INK+'"'+k+'/><path d="M1 0Q1 -9 10 -9Q20 -9 19 0Z" fill="'+INK+'"'+k+'/>';
+ s+=F?'<path d="M-13 -54L-12 -8L-3 -8L-1 -54Z" fill="'+PANT+'"'+k+'/><path d="M1 -54L3 -8L12 -8L13 -54Z" fill="'+PANT+'"'+k+'/>'
+     :'<path d="M-16 -54L-14 -8L-3 -8L-1 -54Z" fill="'+PANT+'"'+k+'/><path d="M1 -54L3 -8L14 -8L16 -54Z" fill="'+PANT+'"'+k+'/>';
+ // braccio sinistro (sempre lungo il fianco)
+ s+=braccio([-sp,-86],[-sp-5,-66],[-sp-4,-48],MAGLIA);
+ // busto
+ s+=F?'<path d="M-17 -50Q-14 -70 -16 -86Q-10 -95 0 -95Q10 -95 16 -86Q14 -70 17 -50Z" fill="'+MAGLIA+'"'+k+'/>'
+     :'<path d="M-20 -50L-21 -84Q-20 -94 -8 -95L8 -95Q20 -94 21 -84L20 -50Z" fill="'+MAGLIA+'"'+k+'/>';
+ s+=U?'<path d="M-7 -95L0 -86L7 -95" stroke="'+(o.contorno?INK:MAGLIA2)+'" stroke-width="2.2" fill="none" stroke-linejoin="round"/>'
+     :'<path d="M-6 -94Q0 -89 6 -94" stroke="'+(o.contorno?INK:MAGLIA2)+'" stroke-width="2" fill="none" stroke-linecap="round"/>';
+ // collo, orecchie, testa
+ s+='<rect x="'+(F?-5:-6)+'" y="-102" width="'+(F?10:12)+'" height="10" rx="3" fill="'+PELLE2+'"'+k+'/>';
+ s+='<ellipse cx="-21" cy="-124" rx="4" ry="6" fill="'+PELLE2+'"'+k+'/><ellipse cx="21" cy="-124" rx="4" ry="6" fill="'+PELLE2+'"'+k+'/>';
+ s+=F?'<path d="M-20 -128Q-20 -152 0 -152Q20 -152 20 -128Q20 -110 12 -103Q6 -99 0 -99Q-6 -99 -12 -103Q-20 -110 -20 -128Z" fill="'+PELLE+'"'+k+'/>'
+     :'<path d="M-21 -128Q-21 -153 0 -153Q21 -153 21 -128Q21 -110 15 -103Q9 -98 0 -98Q-9 -98 -15 -103Q-21 -110 -21 -128Z" fill="'+PELLE+'"'+k+'/>';
+ if(U)s+='<path fill-rule="evenodd" d="M-20 -118Q-20 -95 0 -94Q20 -95 20 -118Q15 -110 8 -110Q0 -112 -8 -110Q-15 -110 -20 -118ZM-8 -105A8 4.6 0 1 0 8 -105A8 4.6 0 1 0 -8 -105Z" fill="'+CAP+'"'+k+'/>';
+ // capelli davanti
+ s+=F?'<path d="M-21 -124Q-22 -153 0 -154Q22 -153 21 -124Q18 -137 6 -142Q-6 -135 -21 -124Z" fill="'+CAP+'"'+k+'/>'
+     :'<path d="M-22 -124Q-24 -152 -2 -157Q19 -158 23 -140Q24 -132 22 -124Q20 -134 14 -139Q4 -141 -6 -139Q-15 -137 -19 -131Q-21 -128 -22 -124Z" fill="'+CAP+'"'+k+'/>';
+ // faccia: occhi, sopracciglia, naso, bocca
+ s+='<ellipse cx="-8" cy="-123" rx="2.4" ry="3" fill="'+INK+'"/><ellipse cx="8" cy="-123" rx="2.4" ry="3" fill="'+INK+'"/>';
+ if(U)s+='<g fill="none" stroke="'+INK+'" stroke-width="1.8"><rect x="-14.5" y="-128.5" width="12" height="10" rx="3.5"/><rect x="2.5" y="-128.5" width="12" height="10" rx="3.5"/></g><path d="M-2.5 -124.5Q0 -126.5 2.5 -124.5M-14.5 -125L-19.5 -126M14.5 -125L19.5 -126" stroke="'+INK+'" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+ if(F){s+='<path d="M-11 -125L-12.5 -127M11 -125L12.5 -127" stroke="'+INK+'" stroke-width="1.3" stroke-linecap="round"/>';
+  s+='<path d="M-12 -130Q-8 -132 -4 -130M4 -130Q8 -132 12 -130" stroke="'+CAP+'" stroke-width="1.7" fill="none" stroke-linecap="round"/>';}
+ else s+='<path d="M-13 -130.5Q-8.5 -132.5 -4 -131M4 -131Q8.5 -132.5 13 -130.5" stroke="'+CAP+'" stroke-width="2.8" fill="none" stroke-linecap="round"/>';
+ s+='<path d="M0 -120Q2.5 -115 -1 -113" stroke="'+PELLE2+'" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+ s+=U?'<path d="M-9 -109Q0 -114 9 -109Q4 -108.5 0 -110.5Q-4 -108.5 -9 -109Z" fill="'+CAP+'"/><path d="M-4 -104.5Q0 -102 4 -104.5" stroke="#8a4a3a" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+     :'<path d="M-5 -107Q0 -104 5 -107" stroke="#8a4a3a" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+ // braccio destro: lungo il fianco o che scrive
+ s+=o.scrive?braccio([sp,-86],[sp+20,-84],[sp+38,-100],MAGLIA)+'<path d="M'+(sp+39)+' -102L'+(sp+46)+' -116" stroke="'+INK+'" stroke-width="3" stroke-linecap="round"/>'
+            :braccio([sp,-86],[sp+5,-66],[sp+4,-48],MAGLIA);
+ return s;}
+function scena(id,c){var svg=document.getElementById(id),om=function(x){return '<ellipse cx="'+x+'" cy="234" rx="30" ry="5" fill="#cdbd9c" opacity=".7"/>';},
+  fig=function(x,o){o.contorno=c;return om(x)+'<g transform="translate('+x+' 234)">'+persona(o)+'</g>';};
+ svg.innerHTML='<rect y="233" width="560" height="17" fill="#e3d6bc"/>'+fig(60,{tipo:'ragazzo'})+fig(150,{tipo:'uomo'})+fig(240,{tipo:'ragazza'})+
+  '<rect x="430" y="96" width="86" height="104" rx="3" fill="#fff" stroke="#b8c4c0" stroke-width="1.5"/><g fill="#cfd8d5"><rect x="442" y="112" width="58" height="5" rx="2.5"/><rect x="442" y="128" width="44" height="5" rx="2.5"/><rect x="442" y="144" width="50" height="5" rx="2.5"/></g>'+
+  fig(380,{tipo:'ragazzo',scrive:true});}
+scena('s2',false);
+</script></body></html>

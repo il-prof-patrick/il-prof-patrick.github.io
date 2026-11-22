@@ -214,7 +214,7 @@ def leggi_testo(testo):
             j = i + 1
             while j < len(L) and not L[j].startswith('```'): j += 1
             if j == len(L): raise ValueError('riga %d: blocco di codice ``` non chiuso' % (i + 1))
-            agg({'t': 'quote', 'righe': L[i + 1:j]}); i = j + 1; continue
+            agg({'t': 'quote', 'righe': L[i + 1:j], 'lingua': r[3:].strip().lower()}); i = j + 1; continue
         if r.startswith('|'):
             j = i
             while j < len(L) and L[j].startswith('|'): j += 1

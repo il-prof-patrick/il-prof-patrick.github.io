@@ -71,7 +71,7 @@ Blocco (`nd` in Python): `{titolo, testo, icona, righe: [...], html (codice colo
 |---|---|---|
 | `definizione` | `frase` (la definizione formale, grande), `parafrasi` (testo di «In altre parole»), `parti: [[icona, testo]…]` (1–4), `nota` | la parafrasi, poi ingredienti e nota insieme |
 | `flusso` | `blocchi: [nd…]` (2–5), `frecce: [nome del passaggio…]` facoltative | un blocco per clic (il primo c'è già) |
-| `casi` | `casi: [nd + etichetta…]` (1–4; 4 = due righe), `aClic` | — (con `aClic` dal secondo) |
+| `casi` | `casi: [nd + etichetta…]` (1–4; 4 = due righe), `aClic`; nel nodo `concetto` = l’idea generale in un riquadrino colorato, e allora `testo` è l’esempio (Logica 4.6, 18/11/2026) | — (con `aClic` dal secondo) |
 | `bivio` | `frase`, `rami: [nd, nd]` | un ramo per clic |
 | `tavola` | `intest`, `righe` (V/F), `chiave`: indici delle righe da cerchiare (`tonoChiave: 'no'` le cerchia in rosso), `esempi: [nd…]` accanto | un esempio per clic |
 | `linea` | `punti: [[anno, testo]…]`, in ordine cronologico | una data per clic |

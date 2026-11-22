@@ -310,6 +310,7 @@ body.presenta #palco{
 .pl-nd li{padding:.28em 0;border-top:1px solid var(--surface-200)}
 .pl-nd li:first-child{border-top:0}
 .pl-nd pre.codice{margin:.5em 0 0;font-size:.82em;line-height:1.5;padding:.6em .8em;border-radius:8px;white-space:pre;overflow:visible;width:max-content;min-width:100%}
+.pl-nd .pl-nd-con{margin:.5em 0 .7em;padding:.45em .7em .5em;border-radius:4px;background:var(--pl-tinta,var(--brand-100));font-weight:600;line-height:1.3}
 .pl-nd-nota{margin-top:.6em!important;font-size:.82em;color:var(--ink-muted)}
 .pl-nd.si{border:3px solid var(--brand-600)}
 .pl-nd.no{border:3px solid var(--errore-ink)}
@@ -579,6 +580,7 @@ body.presenta #palco{
 
 /* disegno fatto apposta: centrato, i pezzi .rv arrivano a clic */
 .pl-disegno{display:grid;place-items:center}
+.pl-disegno.con-risp{padding-bottom:95px;grid-template-rows:minmax(0,1fr)}   /* lo spazio per la fascia della risposta; il disegno si rimpicciolisce */
 .pl-disegno>svg{width:100%;height:100%;overflow:visible}
 .pl-disegno text{font-family:var(--font-sans)}
 .pl-disegno .f{font-family:var(--pl-disp)}

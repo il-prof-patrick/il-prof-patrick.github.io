@@ -130,9 +130,10 @@ def _d(tipo, titolo, **k):
     return d
 
 
-def nd(titolo=None, testo=None, icona=None, righe=None, tono=None, nota=None, riga=None, parafrasi=None):
-    """Blocco di flusso/bivio/casi; tono: si (verde), no (rosso), forse (ambra), fine (risultato)."""
-    b = {'titolo': titolo, 'testo': testo, 'icona': icona, 'righe': righe, 'tono': tono, 'nota': nota, 'riga': riga, 'parafrasi': parafrasi}
+def nd(titolo=None, testo=None, icona=None, righe=None, tono=None, nota=None, riga=None, parafrasi=None, concetto=None):
+    """Blocco di flusso/bivio/casi; tono: si (verde), no (rosso), forse (ambra), fine (risultato).
+    concetto: l'idea generale in un riquadrino sopra il testo (che allora è l'esempio)."""
+    b = {'concetto': concetto, 'titolo': titolo, 'testo': testo, 'icona': icona, 'righe': righe, 'tono': tono, 'nota': nota, 'riga': riga, 'parafrasi': parafrasi}
     return {a: v for a, v in b.items() if v is not None}
 
 

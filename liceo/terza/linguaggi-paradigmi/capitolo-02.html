@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2. Dal programma all’esecuzione · Python e linguaggi di programmazione</title>
+<link rel="stylesheet" href="assets/sito.css">
+</head>
+<body data-capitolo="2">
+<div class="corpo">
+<nav class="menu" id="menu" aria-label="Capitoli del modulo"></nav>
+<main class="lezione" lang="it">
+  <div class="meta"><span><i data-ic="layers" class="ic-16"></i> Python e linguaggi di programmazione · Capitolo 02</span></div>
+  <h1>Dal programma all’esecuzione</h1>
+
+  <div class="contenuto">
+
+  <!-- ===================== 2.1 ===================== -->
+  <section class="sez">
+  <h2 id="p1"><span class="num">2.1</span>Dentro il traduttore</h2>
+  <p>Compilatore e interprete non si limitano a sostituire ogni parola del sorgente con un’altra: prima di produrre qualsiasi istruzione devono <b>capire che cosa dice il programma</b>. Lo fanno per fasi, e ogni fase parte dal risultato della precedente.</p>
+  <p>Per vederle seguiamo una riga sola, <code>z = x + y * 2</code>.</p>
+  <figure>
+    <div class="tela passi-anim" id="f-fasi" data-titolo="Una riga attraversa le fasi della traduzione" data-inizio="Una riga del programma, ancora solo testo.">
+      <svg viewBox="0 0 720 360" role="img" aria-label="Una riga, z = x + y * 2, attraversa le quattro fasi della traduzione. Analisi lessicale: il testo è spezzato in sette token. Analisi sintattica: i token diventano un albero, con la moltiplicazione sotto la somma. Analisi semantica: si controlla che x e y esistano, che i tipi siano compatibili e che z possa ricevere il valore. Generazione del codice: dall’albero si ricavano sei istruzioni in forma di bytecode."></svg>
+      <ol class="passi-testo">
+        <li>Analisi lessicale: il testo è spezzato in token, le parole del linguaggio. Ogni token ha un tipo: nome, simbolo, operatore, numero.</li>
+        <li>Analisi sintattica: i token diventano un albero. La moltiplicazione sta più in basso della somma: si fa prima, anche se nel testo non ci sono parentesi.</li>
+        <li>Analisi semantica: si controlla che il programma abbia senso. Se manca qualcosa, qui nasce l’errore.</li>
+        <li>Generazione del codice: dall’albero si ricavano le istruzioni di arrivo, qui scritte come bytecode semplificato. Si fa prima la moltiplicazione, poi la somma.</li>
+      </ol>
+    </div>
+  </figure>
+  <p>Il traduttore lavora quindi in quattro fasi, una dopo l’altra:</p>
+  <ul>
+    <li>l’<b>analisi lessicale</b> spezza il testo in <b>token</b>, le «parole» del linguaggio (nomi, numeri, operatori, parole riservate), e scarta spazi e commenti;</li>
+    <li>l’<b>analisi sintattica</b> controlla che i token siano in un ordine permesso dalla <b>grammatica</b> del linguaggio e ne ricava la struttura del programma, l’<b>albero sintattico</b>;</li>
+    <li>l’<b>analisi semantica</b> controlla che il programma abbia senso: per esempio che le variabili usate esistano e che le operazioni siano possibili sui loro tipi;</li>
+    <li>la <b>generazione del codice</b> percorre l’albero e produce le istruzioni di arrivo, in linguaggio macchina o in bytecode; prima, molti compilatori <b>ottimizzano</b> il programma, cioè lo riscrivono in una forma più veloce che dice la stessa cosa.</li>
+  </ul>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Albero sintattico</h3>
+    <p>L’<b>albero sintattico</b> è <b>la rappresentazione ad albero della struttura grammaticale di un programma: ogni nodo è un costrutto del linguaggio (un’istruzione, un’espressione, un operatore) e i suoi figli sono i costrutti di cui è composto</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Dice quali operazioni ci sono e in che ordine vanno fatte; per <code>x + y * 2</code> dice che la moltiplicazione va prima della somma, senza che il testo lo scriva.</p></div></div>
+  <p>Ogni fase può accorgersi di un errore, e il tipo di errore dipende da quale fase lo trova. Ne esistono quattro tipi.</p>
+  <div class="tab"><table>
+    <thead><tr><th>Errore</th><th>Che cosa non va</th><th>Esempio</th><th>Quando emerge</th></tr></thead>
+    <tbody>
+      <tr><td><b>Di sintassi</b></td><td>il testo non rispetta la grammatica del linguaggio</td><td><code>print(“ciao”</code> (manca la parentesi)</td><td>prima dell’esecuzione, nelle fasi di analisi</td></tr>
+      <tr><td><b>Semantico</b></td><td>la riga è scritta bene ma non ha senso</td><td>usare una variabile che non esiste</td><td>dipende dal linguaggio: prima dell’esecuzione in C e in Java, quando la riga viene eseguita in Python</td></tr>
+      <tr><td><b>A tempo di esecuzione</b></td><td>il programma è corretto, ma incontra una situazione impossibile</td><td><code>10 / 0</code>; leggere il settimo voto di un elenco di cinque</td><td>solo durante l’esecuzione</td></tr>
+      <tr><td><b>Logico</b></td><td>il programma gira, ma fa una cosa diversa da quella voluta</td><td><code>voto &lt; massimo</code> al posto di <code>voto &gt; massimo</code>: trova il voto più basso</td><td>mai da solo: lo scopre chi controlla il risultato</td></tr>
+    </tbody></table></div>
+  <p class="domanda">In un programma Python c’è <code>voti = [6, 8, 7]</code> e poi <code>print(voti[3])</code>. Di che tipo è l’errore e quale fase lo trova?</p>
+  <p>Superate le analisi, il traduttore ha il programma nella forma che serve alla macchina. Per un linguaggio compilato questo ancora non basta per avviarlo.</p>
+
+  <!-- ===================== 2.2 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p2"><span class="num">2.2</span>Dal file al processo</h2>
+  <p>Il compilatore ha tradotto il sorgente in <b>codice oggetto</b>, ma il codice oggetto non è ancora un programma che si può avviare. Un programma quasi mai fa tutto da solo: per stampare chiama <code>printf</code>, scritta da altri e già compilata in una <b>libreria</b>, e può essere diviso in più file sorgente, ciascuno tradotto per conto suo. Qualcuno deve mettere insieme i pezzi.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Collegamento</h3>
+    <p>Il <b>collegamento</b> (<i>linking</i>) è <b>la fase in cui un programma chiamato collegatore (<i>linker</i>) unisce i file oggetto e le librerie in un unico eseguibile, sostituendo a ogni chiamata a una funzione esterna l’indirizzo in cui quella funzione si trova</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>È il lavoro di mettere insieme i pezzi e far sì che ogni «chiamo la funzione X» punti davvero a X.</p></div></div>
+  <p>Una libreria può essere copiata dentro l’eseguibile oppure restare in un file a parte, condiviso da più programmi (le <i>DLL</i> di Windows, i file <i>.so</i> di Linux): in questo caso il collegamento si completa quando il programma parte.</p>
+  <p>Il risultato è un file <b>eseguibile</b>, che però sta ancora sul disco, e un file fermo non fa niente. Per farlo girare deve caricarlo in memoria il <b>sistema operativo</b>: quando avviamo il programma (con un doppio clic o scrivendone il nome in un terminale) il sistema copia il codice nella memoria, prepara l’area di cui il programma ha bisogno e dice alla CPU di partire dalla sua prima istruzione.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Processo</h3>
+    <p>Un <b>processo</b> è <b>un programma in esecuzione: l’eseguibile caricato in memoria insieme alle risorse che il sistema operativo gli assegna (un’area di memoria, i file aperti, il tempo di CPU)</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Il programma è il file che sta fermo sul disco, il processo è quel programma mentre gira; dallo stesso programma si possono avviare più processi, per esempio due finestre dello stesso editor di testo.</p></div></div>
+  <div class="forma"><span>Sorgente<small>somma.c</small></span><span class="fr"><i>⟶</i>si compila</span><span>Codice oggetto<small>somma.o</small></span><span class="fr"><i>⟶</i>si collega</span><span>Eseguibile<small>somma</small></span><span class="fr"><i>⟶</i>si carica</span><span class="out">Processo<small>in memoria, in esecuzione</small></span></div>
+  <p class="domanda">Apro due volte lo stesso editor di testo e ho due finestre. Quanti programmi e quanti processi ci sono?</p>
+  <p>Ogni processo, appena nasce, riceve una memoria tutta sua. Com’è organizzata?</p>
+
+  <!-- ===================== 2.3 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p3"><span class="num">2.3</span>Il programma in memoria</h2>
+  <p>Il sistema operativo assegna a ogni processo uno <b>spazio di memoria</b> che gli altri processi non possono toccare. Il processo lo divide in quattro aree:</p>
+  <ul>
+    <li>il <b>codice</b>: le istruzioni del programma, copiate dall’eseguibile;</li>
+    <li>i <b>dati</b>: le variabili globali, che esistono per tutta la durata del programma;</li>
+    <li>lo <b>stack</b> (<i>pila</i>): quello che serve a ogni funzione finché è in esecuzione, cioè variabili locali e punto in cui tornare;</li>
+    <li>l’<b>heap</b>: la memoria che il programma chiede mentre gira, quando non sa in anticipo quanta ne servirà.</li>
+  </ul>
+  <figure>
+    <div class="tela schema" id="s-memoria"><p class="passi-titolo">Le aree di memoria di un processo</p>
+      <svg viewBox="0 0 720 320" role="img" aria-label="Le aree di memoria di un processo, dall’alto: lo stack, che cresce verso il basso; lo spazio libero; l’heap, che cresce verso l’alto; i dati; il codice."><rect class="nodo evid" x="20" y="8" width="440" height="52" rx="4"/><text class="t" x="38" y="30" font-weight="700" text-anchor="start">stack</text><text class="t-s" x="38" y="48" text-anchor="start">variabili locali e chiamate di funzione</text><path class="lin ok" d="M490 16 V42"/><polygon points="490,52 483,40 497,40" fill="var(--brand-600)"/><text class="t-m" x="508" y="39" text-anchor="start">cresce verso il basso</text><rect class="nodo" x="20" y="66" width="440" height="52" rx="4" style="fill:none;stroke-dasharray:6 5"/><text class="t-m" x="240" y="97" text-anchor="middle">spazio libero</text><rect class="nodo evid" x="20" y="124" width="440" height="52" rx="4"/><text class="t" x="38" y="146" font-weight="700" text-anchor="start">heap</text><text class="t-s" x="38" y="164" text-anchor="start">la memoria chiesta durante l’esecuzione</text><path class="lin ok" d="M490 168 V142"/><polygon points="490,132 483,144 497,144" fill="var(--brand-600)"/><text class="t-m" x="508" y="155" text-anchor="start">cresce verso l’alto</text><rect class="nodo" x="20" y="182" width="440" height="52" rx="4"/><text class="t" x="38" y="204" font-weight="700" text-anchor="start">dati</text><text class="t-s" x="38" y="222" text-anchor="start">le variabili globali</text><rect class="nodo" x="20" y="240" width="440" height="52" rx="4"/><text class="t" x="38" y="262" font-weight="700" text-anchor="start">codice</text><text class="t-s" x="38" y="280" text-anchor="start">le istruzioni del programma</text></svg>
+    </div>
+  </figure>
+  <p>Cominciamo dallo stack, perché lo usa ogni funzione.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Stack</h3>
+    <p>Lo <b>stack</b> è <b>l’area di memoria in cui il processo conserva, per ogni funzione in esecuzione, un blocco (il <i>frame</i>) con i parametri, le variabili locali e l’indirizzo a cui tornare; i frame si impilano a ogni chiamata e si tolgono a ogni ritorno, e l’ultimo arrivato è il primo a uscire</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>È la pila di «promemoria» delle funzioni chiamate e non ancora finite; in cima c’è quella che sta girando adesso.</p></div></div>
+  <div class="ese"><b>Esempio · Tre funzioni che si chiamano a catena</b><p>Il programma calcola la somma dei quadrati di 3 e di 4: <code>main</code> chiama <code>somma_quadrati</code>, che chiama due volte <code>quadrato</code>.</p>    <pre class="codice"><code><span class="k">#include</span> &lt;stdio.h&gt;
+
+<span class="k">int</span> quadrato(<span class="k">int</span> n) {
+    <span class="k">return</span> n * n;
+}
+
+<span class="k">int</span> somma_quadrati(<span class="k">int</span> a, <span class="k">int</span> b) {
+    <span class="k">return</span> quadrato(a) + quadrato(b);
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">printf</span>(<span class="s">"%d\n"</span>, somma_quadrati(<span class="a">3</span>, <span class="a">4</span>));
+    <span class="k">return</span> <span class="a">0</span>;
+}</code></pre>
+  </div>
+  <figure>
+    <div class="tela passi-anim" id="f-pila" data-titolo="La pila durante le chiamate" data-inizio="Il programma sta per partire: lo stack è vuoto.">
+      <svg viewBox="0 0 720 350" role="img" aria-label="La pila delle chiamate nel programma che calcola la somma dei quadrati di 3 e di 4. Parte main; chiama somma_quadrati, che chiama quadrato con n uguale a 3 e poi con n uguale a 4. Ogni chiamata aggiunge un blocco in cima allo stack e ogni ritorno lo toglie; alla fine main stampa 25."></svg>
+      <ol class="passi-testo">
+        <li>Parte main: sullo stack c’è il suo blocco.</li>
+        <li>main chiama somma_quadrati(3, 4): nuovo blocco in cima, con i suoi parametri.</li>
+        <li>somma_quadrati chiama quadrato(3): lo stack ha tre blocchi, quello in cima è l’unico che lavora.</li>
+        <li>quadrato restituisce 9 e il suo blocco viene tolto: la sua variabile n non esiste più.</li>
+        <li>somma_quadrati chiama quadrato(4): lo spazio appena liberato viene riusato.</li>
+        <li>quadrato restituisce 16; somma_quadrati ha tutto quello che serve: 9 + 16 = 25.</li>
+        <li>somma_quadrati restituisce 25 e il suo blocco viene tolto: main può stampare il risultato.</li>
+      </ol>
+    </div>
+  </figure>
+  <p>Ogni chiamata aggiunge un blocco in cima e ogni ritorno lo toglie: la funzione che finisce per prima è sempre l’ultima che era stata chiamata. Per questo le variabili locali «vivono» solo quanto la funzione che le possiede.</p>
+  <p class="domanda">Che cosa succede se una funzione richiama sé stessa senza mai fermarsi?</p>
+  <p>Lo stack va bene per ciò che vive quanto una chiamata. Un elenco che cresce mentre il programma gira, o un dato che deve restare dopo il ritorno della funzione che lo ha creato, non ci sta: per questo esiste l’heap.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Heap</h3>
+    <p>L’<b>heap</b> è <b>l’area di memoria da cui il programma ottiene, durante l’esecuzione, blocchi di dimensione e durata scelte da lui, che restano occupati finché non vengono liberati</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Lo stack si svuota da solo a ogni ritorno di funzione; sull’heap si mette ciò che deve sopravvivere alla funzione che lo ha creato, o di cui non si conosce in anticipo la dimensione.</p></div></div>
+  <p>Lo stack si libera da solo, l’heap no. Chi libera la memoria che non serve più dipende dal linguaggio.</p>
+  <p>In <b>C</b> la libera il programmatore: chiede un blocco con <code>malloc</code> e lo restituisce con <code>free</code>. Se dimentica di restituirlo, la memoria resta occupata fino alla fine del programma (<i>memory leak</i>, «perdita di memoria»); se lo usa dopo averlo restituito, il programma può comportarsi in modo imprevedibile.</p>
+  <p>In <b>Java</b> e in <b>Python</b> se ne occupa il linguaggio: un <b>garbage collector</b> («raccoglitore di spazzatura») libera da solo gli oggetti che nessuna parte del programma può più raggiungere. In questi linguaggi gli oggetti, gli elenchi compresi, stanno nell’heap, e le variabili nello stack contengono solo riferimenti a essi.</p>
+  <p>È uno dei «dettagli della macchina» di cui parlava il 1.3: un linguaggio di alto livello nasconde la gestione della memoria, il C la lascia a chi programma.</p>
+
+  <!-- ===================== 2.4 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p4"><span class="num">2.4</span>Lo stesso programma in C, Java e Python</h2>
+  <p>Rimettiamo insieme i pezzi con un problema solo, risolto in tre linguaggi: la <b>somma dei numeri da 1 a n</b>, con n = 10, che stampa <b>55</b>.</p>
+  <figure>
+    <div class="tela schema" id="s-somma"><p class="passi-titolo">Somma da 1 a n in tre linguaggi</p>
+<div class="fuori-file"><div class="tre-codici"><div><p class="etich"><b>Python</b><span>6 righe</span></p><pre class="codice"><code><span class="k">def</span> somma(n):
+    s = <span class="a">0</span>
+    <span class="k">for</span> i <span class="k">in</span> <span class="k">range</span>(<span class="a">1</span>, n + <span class="a">1</span>):
+        s += i
+    <span class="k">return</span> s
+
+<span class="k">print</span>(somma(<span class="a">10</span>))</code></pre></div><div><p class="etich"><b>C</b><span>12 righe</span></p><pre class="codice"><code><span class="k">#include</span> &lt;stdio.h&gt;
+
+<span class="k">int</span> somma(<span class="k">int</span> n) {
+    <span class="k">int</span> s = <span class="a">0</span>;
+    <span class="k">for</span> (<span class="k">int</span> i = <span class="a">1</span>; i &lt;= n; i++) {
+        s += i;
+    }
+    <span class="k">return</span> s;
+}
+
+<span class="k">int</span> main(<span class="k">void</span>) {
+    <span class="k">printf</span>(<span class="s">"%d\n"</span>, somma(<span class="a">10</span>));
+    <span class="k">return</span> <span class="a">0</span>;
+}</code></pre></div><div><p class="etich"><b>Java</b><span>12 righe</span></p><pre class="codice"><code><span class="k">public</span> <span class="k">class</span> Somma {
+    <span class="k">static</span> <span class="k">int</span> somma(<span class="k">int</span> n) {
+        <span class="k">int</span> s = <span class="a">0</span>;
+        <span class="k">for</span> (<span class="k">int</span> i = <span class="a">1</span>; i &lt;= n; i++) {
+            s += i;
+        }
+        <span class="k">return</span> s;
+    }
+
+    <span class="k">public</span> <span class="k">static</span> <span class="k">void</span> main(<span class="k">String</span>[] args) {
+        <span class="k">System</span>.out.println(somma(<span class="a">10</span>));
+    }
+}</code></pre></div></div></div>
+    </div>
+  </figure>
+  <p>La logica è la stessa; cambia ciò che succede dal sorgente al processo, perché i tre linguaggi seguono le tre strade del 1.4.</p>
+  <div class="tab"><table>
+    <thead><tr><th></th><th>C</th><th>Java</th><th>Python</th></tr></thead>
+    <tbody>
+      <tr><td><b>Come si avvia</b></td><td><code>gcc somma.c -o somma</code>, poi <code>./somma</code></td><td><code>javac Somma.java</code>, poi <code>java Somma</code></td><td><code>python somma.py</code></td></tr>
+      <tr><td><b>Che cosa produce la traduzione</b></td><td>un <b>eseguibile nativo</b>, in linguaggio macchina</td><td>un file di <b>bytecode</b> (<code>Somma.class</code>)</td><td><b>bytecode</b>, in memoria, a ogni avvio</td></tr>
+      <tr><td><b>Processo che parte</b></td><td>il programma stesso</td><td>la <b>macchina virtuale</b> Java (JVM), che esegue il bytecode</td><td>l’<b>interprete</b> Python (CPython), che esegue il bytecode</td></tr>
+      <tr><td><b>Memoria dell’heap</b></td><td>liberata dal programmatore</td><td>liberata dal garbage collector</td><td>liberata dal garbage collector</td></tr>
+    </tbody></table></div>
+  <p class="domanda">Nel sorgente cambi n da 10 a 20. Che cosa devi fare, in C e in Python, per vedere il nuovo risultato?</p>
+  <div class="box nota"><h3><i data-ic="lightbulb" class="ic-20"></i> Ricorda</h3>
+    <ul>
+      <li>Il traduttore lavora per <b>fasi</b>: analisi <b>lessicale</b> (i token), <b>sintattica</b> (l’albero sintattico), <b>semantica</b> (il senso) e <b>generazione del codice</b>.</li>
+      <li>Gli errori sono di quattro tipi: di <b>sintassi</b>, <b>semantici</b>, <b>a tempo di esecuzione</b> e <b>logici</b>; i logici non li trova mai il traduttore, quelli a tempo di esecuzione solo l’esecuzione.</li>
+      <li>Il compilatore produce il <b>codice oggetto</b>, il <b>collegatore</b> lo unisce alle librerie in un <b>eseguibile</b>, il <b>sistema operativo</b> lo carica in memoria: nasce un <b>processo</b>, cioè un programma in esecuzione.</li>
+      <li>Un processo ha quattro aree di memoria: <b>codice</b>, <b>dati</b>, <b>stack</b> e <b>heap</b>. Lo stack contiene un blocco per ogni funzione chiamata e non finita; l’heap contiene ciò che il programma chiede mentre gira.</li>
+      <li>L’heap in C si libera <b>a mano</b>; in Java e in Python se ne occupa il <b>garbage collector</b>.</li>
+      <li>Lo stesso programma in C, Java e Python ha la stessa logica ma strade diverse dal sorgente al processo: <b>eseguibile nativo</b>, oppure <b>bytecode</b> eseguito dalla <b>JVM</b> o dall’<b>interprete</b> Python.</li>
+    </ul></div>
+  </section>
+
+  </div>
+  <nav class="fine" data-auto aria-label="Capitoli vicini"></nav>
+</main>
+</div>
+<script src="assets/modulo.js"></script>
+<script src="assets/icone.js"></script>
+<script src="assets/sito.js"></script>
+<script src="assets/scena.js"></script>
+<script src="assets/capitolo-02.js"></script>
+<script src="assets/capitolo-02-aula.js"></script>
+</body>
+</html>

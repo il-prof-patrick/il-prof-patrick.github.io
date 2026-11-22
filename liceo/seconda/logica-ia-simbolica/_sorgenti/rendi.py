@@ -259,7 +259,10 @@ def capitolo(n, conf, out):
     if ric:
         corpo += ricorda([html(i) for i in ric if i.strip()])
     titolo = conf.get('TITOLO', C['titolo'])
-    scrivi(os.path.join(out, 'capitolo-%02d.html' % n), pagina(n, html(titolo), corpo, 'capitolo-%02d.js' % n))
+    pag = pagina(n, html(titolo), corpo, 'capitolo-%02d.js' % n)
+    if conf.get('GSAP'):     # animazioni con GSAP (stile-animazioni.md §5): versione fissata, prima delle scene
+        pag = pag.replace('<script src="assets/scena.js"></script>', '<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>\n<script src="assets/scena.js"></script>', 1)
+    scrivi(os.path.join(out, 'capitolo-%02d.html' % n), pag)
     # il sottotitolo in corsivo di cap-NN.md è la descrizione del capitolo nell'indice del modulo
     mj = os.path.join(out, 'assets', 'modulo.js')
     if C.get('intro') and os.path.exists(mj):

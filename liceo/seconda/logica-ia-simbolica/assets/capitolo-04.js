@@ -343,245 +343,362 @@
     });
   }
 
-/* Capitolo 4 · Implicazione e ragionamenti — schemi, animazioni a passi e widget */
-
-  /* ===================== 4.1 · Roma e l’Italia ===================== */
-  costruisci('s-roma', function (svg, A) {
-    // cartina: Italy location map (Wikimedia Commons, NordNordWest), limiti 47,4–35,3 N e 6,2–19,0 E
-    var X0 = 20, Y0 = 14, LW = 220, LH = LW * 1294.52 / 1030.462;
-    A.img('https://upload.wikimedia.org/wikipedia/commons/thumb/b/be/Italy_location_map.svg/500px-Italy_location_map.svg.png', X0, Y0, LW, LH);
-    S(svg, 'rect', { x: X0, y: Y0, width: LW, height: LH, fill: 'none', stroke: 'var(--border-strong)', 'stroke-width': 1 });
-    function punto(lat, lon) { return [X0 + (lon - 6.2) / 12.8 * LW, Y0 + (47.4 - lat) / 12.1 * LH]; }
-    var roma = punto(41.9, 12.5), mi = punto(45.46, 9.19);
-    S(svg, 'circle', { cx: roma[0], cy: roma[1], r: 7, fill: 'var(--brand-600)', stroke: '#fff', 'stroke-width': 2 });
-    A.txt(roma[0] + 12, roma[1] + 5, 'Roma', 't-b', {}, 'start');
-    S(svg, 'circle', { cx: mi[0], cy: mi[1], r: 5, fill: 'var(--ink-muted)', stroke: '#fff', 'stroke-width': 2 });
-    A.txt(mi[0] + 10, mi[1] - 6, 'Milano', 't', {}, 'start');
-    A.txt(X0 + LW / 2, Y0 + LH + 16, 'cartina: Wikimedia Commons', 't-s');
-    // le due frasi
-    function scheda(y, parti, sotto, tono) {
-      var b = A.box(268, y, 432, 92, tono === 'ok' ? 'nodo evid' : 'nodo'); if (tono === 'att') b.setAttribute('style', 'fill:var(--accent-100);stroke:var(--accent-500)');
-      riga(svg, 286, y + 34, parti).style.fontSize = '16px';
-      righe(A, 286, y + 60, sotto, 52, 't-m');
+  /* ===================== kit delle animazioni GSAP (stile infografica della pipeline di ML) =====================
+     Colori fissi su un fondo bianco proprio, come gli schemi: si leggono uguali nel tema chiaro e in quello scuro.
+     Ogni scena disegna nel markup il passo 0 (i pezzi dei passi dopo hanno opacity="0" e un data-k) e registra in
+     ANIM_HOOK una timeline GSAP con un'etichetta per passo (s0, s1, …): «Avanti» suona il tratto tra due etichette,
+     «Indietro» e «Ricomincia» saltano. Regole: un pezzo con data-k non ha transform nel markup (lo gestisce GSAP);
+     gli attributi (width, fill) si animano solo con fromTo, perché la copia delle slide eredita lo stato del momento. */
+  var GC = { navy: '#1e2a4a', ink: '#111827', muted: '#374151', grigio: '#6b7280',
+    blu: ['#dbeafe', '#93c5fd', '#2563eb', '#1d4ed8'], verde: ['#dcfce7', '#86efac', '#22c55e', '#15803d'],
+    rosso: ['#fee2e2', '#fca5a5', '#ef4444', '#b91c1c'], arancio: ['#ffedd5', '#fdba74', '#f97316', '#c2410c'],
+    viola: ['#ede9fe', '#c4b5fd', '#7c3aed', '#6d28d9'], sabbia: ['#fef3c7', '#fcd34d', '#d97706', '#92400e'] };
+  function gT(x, y, s, size, w, fill, anchor, extra) {
+    return '<text x="' + x + '" y="' + y + '" font-size="' + (size || 16) + '" font-weight="' + (w || 400) + '" fill="' + (fill || GC.ink) +
+      '" text-anchor="' + (anchor || 'middle') + '"' + (extra || '') + '>' + s + '</text>';
+  }
+  function gR(x, y, w, h, r, fill, stroke, sw, extra) {
+    return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" rx="' + r + '" fill="' + fill + '"' +
+      (stroke ? ' stroke="' + stroke + '" stroke-width="' + (sw || 2) + '"' : '') + (extra || '') + '/>';
+  }
+  // pezzo animato: lo trova la timeline con data-k; nascosto al passo 0 se vis è falso
+  function gG(k, html, vis) { return '<g data-k="' + k + '"' + (vis ? '' : ' opacity="0"') + '>' + html + '</g>'; }
+  function gIc(nome, x, y, s, col) {
+    return '<g transform="translate(' + (x - s / 2) + ' ' + (y - s / 2) + ') scale(' + (s / 24) + ')" fill="none" stroke="' + col +
+      '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + ((window.ICONE || {})[nome] || '') + '</g>';
+  }
+  function gPill(cx, cy, testo, tinta, size) {
+    size = size || 15; var w = testo.length * size * 0.62 + 30;
+    return gR(cx - w / 2, cy - 15, w, 30, 15, tinta[2]) + gT(cx, cy + size * 0.36, testo, size, 700, '#ffffff');
+  }
+  // freccia che si disegna: tratto con pathLength 1 (dash 1, offset 1 = nascosto) e punta che compare alla fine
+  function gFreccia(k, d, punta, col, tratt) {
+    return '<path data-k="' + k + '" d="' + d + '" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" fill="none" stroke="' + col + '" stroke-width="3"/>' +
+      '<path data-k="' + k + 'p" d="' + punta + '" fill="' + col + '" opacity="0"/>';
+  }
+  function gTela(svg, w, h, corpo) {
+    svg.setAttribute('style', "font-family:Inter,'Segoe UI',system-ui,sans-serif");
+    svg.innerHTML = '<rect width="' + w + '" height="' + h + '" rx="20" fill="#ffffff"/>' + corpo;
+  }
+  // collega la timeline della scena al motore dei passi di sito.js (un hook per ogni copia: pagina e slide)
+  function passiGsap(id, prepara) {
+    window.ANIM_HOOK = window.ANIM_HOOK || {};
+    window.ANIM_HOOK[id] = function (el, svg) {
+      var gsap = window.gsap; if (!gsap) return {};       // senza GSAP resta disegnato il passo 0
+      function k() { var a = []; [].forEach.call(arguments, function (n) { a = a.concat([].slice.call(svg.querySelectorAll('[data-k="' + n + '"]'))); }); return a; }
+      gsap.set(svg.querySelectorAll('[data-k]'), { clearProps: 'all' });   // la copia delle slide eredita gli stili del momento in cui è stata clonata
+      var tl = gsap.timeline({ paused: true, defaults: { duration: 0.5, ease: 'power2.inOut' } });
+      tl.addLabel('s0', 0);
+      prepara(k, tl, gsap, svg);
+      var corsa = null;
+      return {
+        passo: function (i, anim, lista) {
+          if (corsa) { corsa.kill(); corsa = null; }
+          if (anim && i > 0) {
+            tl.seek('s' + (i - 1), false);
+            corsa = tl.tweenFromTo('s' + (i - 1), 's' + i);
+            lista.push({ stop: function () { if (corsa) { corsa.kill(); corsa = null; } } });
+          } else tl.seek('s' + i, false);
+        }
+      };
+    };
+  }
+  // persona a fumetto, piatta, di fronte (examples/animazioni-riferimento/persone-fumetto.html): piedi in 0,0
+  function personaFumetto(tipo) {
+    var INK = '#2c3b3a', PE = '#f2b896', PE2 = '#e19d7c', F = tipo === 'ragazza', U = tipo === 'uomo';
+    var MAGLIA = F ? '#e9a313' : U ? '#4f8a5b' : '#5a8fb5', MAGLIA2 = F ? '#cf8f0c' : U ? '#3f7449' : '#4a7ea0', PANT = F ? '#5b4a7a' : U ? '#4a4f57' : '#3d5a80', CAP = F ? '#7a3f22' : U ? '#6b5440' : '#3a2a22';
+    var sp = F ? 16 : 19, s = '';
+    function braccio(a, g, m) {
+      var w = F ? 10 : 12, p = 'M' + a.join(' ') + 'L' + g.join(' '), f = 'M' + g.join(' ') + 'L' + m.join(' ');
+      return '<path d="' + f + '" stroke="' + PE + '" stroke-width="' + (w - 2) + '" stroke-linecap="round" fill="none"/><circle cx="' + m[0] + '" cy="' + m[1] + '" r="' + (w / 2 + 0.5) + '" fill="' + PE + '"/>' +
+        '<path d="' + p + '" stroke="' + MAGLIA2 + '" stroke-width="' + w + '" stroke-linecap="round" fill="none"/><path d="' + p + '" stroke="' + MAGLIA + '" stroke-width="' + (w - 3) + '" stroke-linecap="round" fill="none"/>';
     }
-    scheda(24, [['Essere a Roma è ', ''], ['sufficiente', 'b'], [' per essere in Italia', '']], 'se sei a Roma, sei per forza in Italia', 'ok');
-    scheda(132, [['Essere in Italia è ', ''], ['necessario', 'a'], [' per essere a Roma', '']], 'non puoi essere a Roma senza essere in Italia, ma puoi essere in Italia senza essere a Roma: a Milano', 'att');
-    var F = frase(svg, 484, 272, [['Roma', 'b'], [' → ', 'm'], ['Italia', 'a']], {}, 30);
-    A.txt(F.pezzi[0].c, 300, 'sufficiente', 't-b'); A.txt(F.pezzi[2].c, 300, 'necessaria', 't-a');
-  });
+    if (F) s += '<path d="M-25 -126Q-28 -92 -18 -90L18 -90Q28 -92 25 -126Q25 -157 0 -157Q-25 -157 -25 -126Z" fill="' + CAP + '"/>';
+    s += '<path d="M-19 0Q-20 -9 -10 -9Q-1 -9 -1 0Z" fill="' + INK + '"/><path d="M1 0Q1 -9 10 -9Q20 -9 19 0Z" fill="' + INK + '"/>';
+    s += F ? '<path d="M-13 -54L-12 -8L-3 -8L-1 -54Z" fill="' + PANT + '"/><path d="M1 -54L3 -8L12 -8L13 -54Z" fill="' + PANT + '"/>'
+      : '<path d="M-16 -54L-14 -8L-3 -8L-1 -54Z" fill="' + PANT + '"/><path d="M1 -54L3 -8L14 -8L16 -54Z" fill="' + PANT + '"/>';
+    s += braccio([-sp, -86], [-sp - 5, -66], [-sp - 4, -48]);
+    s += F ? '<path d="M-17 -50Q-14 -70 -16 -86Q-10 -95 0 -95Q10 -95 16 -86Q14 -70 17 -50Z" fill="' + MAGLIA + '"/>'
+      : '<path d="M-20 -50L-21 -84Q-20 -94 -8 -95L8 -95Q20 -94 21 -84L20 -50Z" fill="' + MAGLIA + '"/>';
+    s += U ? '<path d="M-7 -95L0 -86L7 -95" stroke="' + MAGLIA2 + '" stroke-width="2.2" fill="none" stroke-linejoin="round"/>'
+      : '<path d="M-6 -94Q0 -89 6 -94" stroke="' + MAGLIA2 + '" stroke-width="2" fill="none" stroke-linecap="round"/>';
+    s += '<rect x="' + (F ? -5 : -6) + '" y="-102" width="' + (F ? 10 : 12) + '" height="10" rx="3" fill="' + PE2 + '"/>';
+    s += '<ellipse cx="-21" cy="-124" rx="4" ry="6" fill="' + PE2 + '"/><ellipse cx="21" cy="-124" rx="4" ry="6" fill="' + PE2 + '"/>';
+    s += F ? '<path d="M-20 -128Q-20 -152 0 -152Q20 -152 20 -128Q20 -110 12 -103Q6 -99 0 -99Q-6 -99 -12 -103Q-20 -110 -20 -128Z" fill="' + PE + '"/>'
+      : '<path d="M-21 -128Q-21 -153 0 -153Q21 -153 21 -128Q21 -110 15 -103Q9 -98 0 -98Q-9 -98 -15 -103Q-21 -110 -21 -128Z" fill="' + PE + '"/>';
+    if (U) s += '<path fill-rule="evenodd" d="M-20 -118Q-20 -95 0 -94Q20 -95 20 -118Q15 -110 8 -110Q0 -112 -8 -110Q-15 -110 -20 -118ZM-8 -105A8 4.6 0 1 0 8 -105A8 4.6 0 1 0 -8 -105Z" fill="' + CAP + '"/>';
+    s += F ? '<path d="M-21 -124Q-22 -153 0 -154Q22 -153 21 -124Q18 -137 6 -142Q-6 -135 -21 -124Z" fill="' + CAP + '"/>'
+      : '<path d="M-22 -124Q-24 -152 -2 -157Q19 -158 23 -140Q24 -132 22 -124Q20 -134 14 -139Q4 -141 -6 -139Q-15 -137 -19 -131Q-21 -128 -22 -124Z" fill="' + CAP + '"/>';
+    s += '<ellipse cx="-8" cy="-123" rx="2.4" ry="3" fill="' + INK + '"/><ellipse cx="8" cy="-123" rx="2.4" ry="3" fill="' + INK + '"/>';
+    if (U) s += '<g fill="none" stroke="' + INK + '" stroke-width="1.8"><rect x="-14.5" y="-128.5" width="12" height="10" rx="3.5"/><rect x="2.5" y="-128.5" width="12" height="10" rx="3.5"/></g><path d="M-2.5 -124.5Q0 -126.5 2.5 -124.5M-14.5 -125L-19.5 -126M14.5 -125L19.5 -126" stroke="' + INK + '" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+    if (F) s += '<path d="M-11 -125L-12.5 -127M11 -125L12.5 -127" stroke="' + INK + '" stroke-width="1.3" stroke-linecap="round"/><path d="M-12 -130Q-8 -132 -4 -130M4 -130Q8 -132 12 -130" stroke="' + CAP + '" stroke-width="1.7" fill="none" stroke-linecap="round"/>';
+    else s += '<path d="M-13 -130.5Q-8.5 -132.5 -4 -131M4 -131Q8.5 -132.5 13 -130.5" stroke="' + CAP + '" stroke-width="2.8" fill="none" stroke-linecap="round"/>';
+    s += '<path d="M0 -120Q2.5 -115 -1 -113" stroke="' + PE2 + '" stroke-width="1.8" fill="none" stroke-linecap="round"/>';
+    s += U ? '<path d="M-9 -109Q0 -114 9 -109Q4 -108.5 0 -110.5Q-4 -108.5 -9 -109Z" fill="' + CAP + '"/><path d="M-4 -104.5Q0 -102 4 -104.5" stroke="#8a4a3a" stroke-width="2.2" fill="none" stroke-linecap="round"/>'
+      : '<path d="M-5 -107Q0 -104 5 -107" stroke="#8a4a3a" stroke-width="2.2" fill="none" stroke-linecap="round"/>';
+    s += braccio([sp, -86], [sp + 5, -66], [sp + 4, -48]);
+    return s;
+  }
 
-  /* ===================== 4.2 · il quadrato delle quattro frasi ===================== */
-  costruisci('s-quadrato', function (svg, A) {
-    function scheda(x, y, nome, formula, frase_, vera, perche) {
-      A.box(x, y, 330, 104, vera ? 'nodo evid' : 'nodo guasto');
-      A.txt(x + 16, y + 24, nome, 't-eti', {}, 'start');
-      var f = A.txt(x + 314, y + 24, formula, 't-mono', {}, 'end'); f.style.fontSize = '15px';
-      righe(A, x + 16, y + 52, frase_, 44, 't-n');
-      pillola(A, x + 274, y + 84, vera ? 'vera' : 'falsa', vera ? 'ok' : 'no', {}, 64);
-      if (perche) A.txt(x + 236, y + 89, perche, 't-e', {}, 'end');
-    }
-    scheda(20, 16, 'ORIGINALE', 'p → q', '«Se un animale è un gatto, allora ha quattro zampe»', true);
-    scheda(370, 16, 'INVERSA', 'q → p', '«Se ha quattro zampe, è un gatto»', false, 'un cane');
-    scheda(20, 140, 'CONTRARIA', '¬p → ¬q', '«Se non è un gatto, non ha quattro zampe»', false, 'un cane');
-    scheda(370, 140, 'CONTRONOMINALE', '¬q → ¬p', '«Se non ha quattro zampe, non è un gatto»', true);
-    // originale ≡ contronominale
-    var d = A.path('M300 122 L390 138', 'lin ok'); d.style.strokeDasharray = '5 4';
-    var e = A.box(330, 114, 30, 30, 'nodo evid'); e.setAttribute('rx', 15);
-    A.txt(345, 135, '≡', 't-b').style.fontSize = '20px';
-    // la tavola con tutte e quattro le frasi: in verde le due colonne uguali, in rosso le celle in cui inversa e contraria cambiano
-    var R = [['F', 'F', 'V', 'V', 'V', 'V'], ['F', 'V', 'V', 'F', 'F', 'V'], ['V', 'F', 'F', 'V', 'V', 'F'], ['V', 'V', 'V', 'V', 'V', 'V']];
-    var L = [50, 50, 120, 120, 130, 130];
-    var T = tavola(svg, A, 60, 282, L, ['p', 'q', 'p → q', 'q → p', '¬p → ¬q', '¬q → ¬p'], R, { alt: 26, finale: [2, 5], cella: function () { return null; } });
-    ['originale', 'inversa', 'contraria', 'contronominale'].forEach(function (n, k) { A.txt(T.X[k + 2] + L[k + 2] / 2, 274, n, k === 0 || k === 3 ? 't-b' : 't-e'); });
-    R.forEach(function (r, i) {
-      r.forEach(function (v, c) {
-        if ((c === 3 || c === 4) && v !== r[2]) { var b = A.box(T.X[c] + 2, T.riga(i) + 2, L[c] - 4, T.h - 4, 'fondo'); b.setAttribute('style', 'fill:var(--errore-bg);stroke:var(--errore-ink);stroke-width:1.5'); }
-        vf(A, T.X[c] + L[c] / 2, T.riga(i) + 18, v, {});
-      });
-    });
-    A.txt(360, 440, 'originale e contronominale: stessa colonna, sono equivalenti', 't-b');
-    A.txt(360, 462, 'inversa e contraria: la colonna cambia in due righe, non dicono la stessa cosa', 't-e');
-  });
+/* Capitolo 4 · Implicazione e ragionamenti — animazioni a passi (GSAP) e widget.
+   Gli schemi (4.1, 4.2, 4.3) sono SVG in linea scritti da disegni_cap04.py, nello stile infografica della pipeline di ML. */
 
-  /* ===================== 4.4 · quale regola? / 4.5 · valido o fallacia? ===================== */
+  /* ===================== 4.4 · quale regola? / 4.6 · valido o fallacia? ===================== */
   widgetCarte('regole', '', [['modus ponens', 'Modus ponens'], ['modus tollens', 'Modus tollens'], ['sillogismo ipotetico', 'Sillogismo ipotetico'],
     ['sillogismo disgiuntivo', 'Sillogismo disgiuntivo'], ['eliminazione della congiunzione', 'Eliminazione della ∧']], null);
   widgetCarte('fallacie', '', [['valido', 'Valido'], ['fallacia', 'Fallacia']], null);
 
-  /* ===================== 4.5 · l’indagine del detective ===================== */
-  costruisci('f-detective', function (svg, A) {
-    frecce(svg, 'dt');
-    A.box(14, 14, 330, 318, 'fondo'); A.txt(30, 38, 'INDIZI (PREMESSE)', 't-eti', {}, 'start');
-    A.box(376, 14, 330, 318, 'fondo'); A.txt(392, 38, 'DERIVAZIONE', 't-eti', {}, 'start');
-    function scheda(x, y, num, formula, testo, o) {
-      var g = A.g(o);
-      var b = A.box(x, y, 298, 60, 'nodo', {}, g); b.style.fill = 'var(--surface-000)';
-      var f = A.txt(x + 14, y + 24, num + '.  ' + formula, 't-mono', {}, 'start', g); f.style.fontSize = '15px';
-      A.txt(x + 14, y + 46, testo, 't-m', {}, 'start', g);
-      return g;
+  /* ===================== 4.4 · l’indagine del detective ===================== */
+  costruisci('f-detective', function (svg) {
+    var A = GC.arancio;
+    // scheda: base bianca, evidenza (sotto il testo), numero, formula, frase
+    function scheda(x, y, num, formula, frase, col, luci) {
+      return gR(x, y, 400, 80, 14, '#ffffff', '#e5e7eb', 1.5) + (luci || '') +
+        '<circle cx="' + (x + 32) + '" cy="' + (y + 40) + '" r="18" fill="' + col + '"/>' + gT(x + 32, y + 46, num, 17, 700, '#ffffff') +
+        gT(x + 64, y + 34, formula, 19, 700, GC.ink, 'start') + gT(x + 64, y + 60, frase, 15, 500, GC.muted, 'start');
     }
-    // evidenza sopra la scheda: bordo spesso e velo colorato
-    function luce(x, y, cls, o) { var b = A.box(x, y, 298, 60, 'nodo', o); b.setAttribute('style', cls === 'att' ? 'fill:var(--accent-500);fill-opacity:.14;stroke:var(--accent-500);stroke-width:3' : 'fill:var(--brand-500);fill-opacity:.14;stroke:var(--brand-600);stroke-width:3'); }
-    var I = [[54, '1', 'porta ∨ finestra', 'entrato dalla porta o dalla finestra'], [124, '2', 'porta → serratura rotta', 'se dalla porta, serratura rotta'],
-      [194, '3', '¬ serratura rotta', 'la serratura è intatta'], [264, '4', 'finestra → impronte', 'se dalla finestra, impronte in giardino']];
-    var D = [[54, '5', '¬ porta', 'modus tollens (2, 3)'], [124, '6', 'finestra', 'sillogismo disgiuntivo (1, 5)'], [194, '7', 'impronte in giardino', 'modus ponens (4, 6)']];
-    // evidenze ambra degli indizi usati a ogni passo (sotto le schede)
-    var uso = { 1: [[I, 1], [I, 2]], 2: [[I, 0], [D, 0]], 3: [[I, 3], [D, 1]] };
-    I.forEach(function (k) { scheda(30, k[0], k[1], k[2], k[3]); });
-    D.forEach(function (k, i) { scheda(392, k[0], k[1], k[2], k[3], { p: i + 1 }); });
-    Object.keys(uso).forEach(function (s) { uso[s].forEach(function (u) { luce(u[0] === I ? 30 : 392, u[0][u[1]][0], 'att', { p: +s, f: +s }); }); });
-    luce(392, 194, 'ok', { p: 4 });
-    // frecce dagli indizi usati alla scheda nuova
-    [[1, 'M330 154 C360 154 362 84 390 84'], [1, 'M330 224 C362 224 360 92 390 92'], [2, 'M330 84 C360 84 362 150 390 150'], [2, 'M540 114 V120'],
-     [3, 'M330 294 C362 294 360 222 390 222'], [3, 'M540 184 V190']].forEach(function (f) {
-      var p = A.path(f[1], 'lin att', { p: f[0], f: f[0] }); p.setAttribute('marker-end', 'url(#dt-att)');
+    function luce(k, x, y, t) { return gG(k, gR(x, y, 400, 80, 14, t[0], t[2], 3)); }
+    var I = [[72, '1', 'porta ∨ finestra', 'entrato dalla porta o dalla finestra'], [162, '2', 'porta → serratura rotta', 'se dalla porta, serratura rotta'],
+      [252, '3', '¬ serratura rotta', 'la serratura è intatta'], [342, '4', 'finestra → impronte', 'se dalla finestra, impronte in giardino']];
+    var D = [[72, '5', '¬ porta', '<tspan font-style="italic">modus tollens</tspan> (2, 3)'], [162, '6', 'finestra', 'sillogismo disgiuntivo (1, 5)'],
+      [252, '7', 'impronte in giardino', '<tspan font-style="italic">modus ponens</tspan> (4, 6)']];
+    var s = gR(20, 20, 440, 430, 18, GC.blu[0], GC.blu[1]) + gT(44, 52, 'INDIZI (PREMESSE)', 15, 800, GC.blu[3], 'start', ' letter-spacing="1.5"') +
+      gR(500, 20, 440, 430, 18, GC.viola[0], GC.viola[1]) + gT(524, 52, 'DERIVAZIONE', 15, 800, GC.viola[3], 'start', ' letter-spacing="1.5"');
+    I.forEach(function (c, i) { s += scheda(40, c[0], c[1], c[2], c[3], GC.navy, luce('li' + (i + 1), 40, c[0], A)); });
+    D.forEach(function (c, i) {
+      var n = i + 5, luci = luce('ld' + n, 520, c[0], A) + (n === 7 ? luce('v7', 520, c[0], GC.verde) : '');
+      s += gG('ph' + n, gR(520, c[0], 400, 80, 14, 'none', GC.viola[1], 2, ' stroke-dasharray="8 6"'), true);
+      s += gG('c' + n, scheda(520, c[0], c[1], c[2], c[3], GC.viola[2], luci));
     });
-    A.box(392, 272, 298, 46, 'nodo evid', { p: 4 });
-    A.txt(541, 300, 'Cercate in giardino!', 't-b', { p: 4 });
+    // frecce: da un indizio (bordo destro) alla scheda nuova (bordo sinistro); tra due schede della derivazione, a destra
+    function daSx(k, ys, yt) { return gFreccia(k, 'M440 ' + ys + ' C480 ' + ys + ' 476 ' + yt + ' 510 ' + yt, 'M507 ' + (yt - 7) + ' L520 ' + yt + ' L507 ' + (yt + 7) + ' Z', A[2]); }
+    function aDx(k, ys, yt) { return gFreccia(k, 'M920 ' + ys + ' C954 ' + ys + ' 954 ' + yt + ' 931 ' + yt, 'M933 ' + (yt - 7) + ' L920 ' + yt + ' L933 ' + (yt + 7) + ' Z', A[2]); }
+    s += daSx('a1', 202, 102) + daSx('a2', 292, 122) + daSx('b1', 112, 202) + aDx('b2', 112, 202) + daSx('e1', 382, 292) + aDx('e2', 202, 292);
+    s += gG('fine', gR(520, 352, 400, 80, 16, GC.verde[2]) + gIc('search', 566, 392, 32, '#ffffff') + gT(600, 400, 'Cercate in giardino!', 22, 800, '#ffffff', 'start'));
+    gTela(svg, 960, 470, s);
+  });
+  passiGsap('f-detective', function (k, tl, gsap) {
+    gsap.set(k('c5', 'c6', 'c7'), { x: -24 });
+    gsap.set(k('c7'), { svgOrigin: '720 292' });   // perni in coordinate dell'svg: il riquadro della bbox non c'è se la copia non è ancora a schermo
+    gsap.set(k('fine'), { y: 16 });
+    var P = [[['li2', 'li3'], ['a1', 'a2'], 5], [['li1', 'ld5'], ['b1', 'b2'], 6], [['li4', 'ld6'], ['e1', 'e2'], 7]], prima = [];
+    P.forEach(function (p, j) {
+      var luci = k.apply(null, p[0]), fr = k.apply(null, p[1]), punte = k(p[1][0] + 'p', p[1][1] + 'p');
+      if (prima.length) tl.to(prima, { opacity: 0, duration: 0.3 }, 's' + j);
+      tl.to(luci, { opacity: 1, duration: 0.35, stagger: 0.18 }, 's' + j + '+=0.2');
+      tl.to(fr, { strokeDashoffset: 0, duration: 0.6, stagger: 0.15 }, '>');
+      tl.to(punte, { opacity: 1, duration: 0.15 }, '>-0.1');
+      tl.to(k('ph' + p[2]), { opacity: 0, duration: 0.2 }, '<');
+      tl.to(k('c' + p[2]), { opacity: 1, x: 0, duration: 0.55, ease: 'back.out(1.6)' }, '<');
+      tl.to({}, { duration: 0.3 });
+      tl.addLabel('s' + (j + 1));
+      prima = luci.concat(fr, punte);
+    });
+    // passo 4: la conclusione si accende in verde e compare l'ordine al detective
+    tl.to(prima, { opacity: 0, duration: 0.3 }, 's3');
+    tl.to(k('v7'), { opacity: 1, duration: 0.4 }, 's3+=0.2');
+    tl.to(k('c7'), { scale: 1.04, duration: 0.18, yoyo: true, repeat: 1, ease: 'power1.inOut' }, '<');
+    tl.to(k('fine'), { opacity: 1, y: 0, duration: 0.55, ease: 'back.out(1.7)' }, '>');
+    tl.addLabel('s4');
   });
 
-  /* ===================== 4.6 · i fagioli di Peirce ===================== */
+  /* ===================== 4.5 · i fagioli di Peirce ===================== */
   // sacco di tela aperto, con i fagioli bianchi che si vedono dalla bocca; (x, y) = centro del fondo, k = scala
-  function sacco(svg, x, y, k, o, opac) {
-    // il gruppo esterno porta il passo (la sua opacità la decide il motore), quello interno la trasparenza del disegno
-    var g = S(S(svg, 'g', K.pa(o)), 'g', { transform: 'translate(' + x + ' ' + y + ') scale(' + (k || 1) + ')', opacity: opac || 1 });
-    S(g, 'path', { d: 'M-48 0 C-64 -46 -54 -100 -34 -124 L34 -124 C54 -100 64 -46 48 0 Z', fill: '#d8b98a', stroke: '#a07c46', 'stroke-width': 2, 'stroke-linejoin': 'round' });
-    S(g, 'path', { d: 'M-30 -96 q8 40 -4 84 M22 -100 q10 44 2 88', fill: 'none', stroke: '#c4a372', 'stroke-width': 2, 'stroke-linecap': 'round' });
-    S(g, 'ellipse', { cx: 0, cy: -124, rx: 38, ry: 11, fill: '#c49f6a', stroke: '#a07c46', 'stroke-width': 2 });
-    S(g, 'ellipse', { cx: 0, cy: -124, rx: 30, ry: 6.5, fill: '#6f5333' });
-    [[-16, -126, 20], [-4, -128, -30], [9, -126, 10], [20, -124, -15], [2, -122, 60]].forEach(function (f) { fagiolo(g, f[0], f[1], f[2]); });
-    return g;
+  function sacco(x, y, k) {
+    var s = '<g transform="translate(' + x + ' ' + y + ') scale(' + (k || 1) + ')">' +
+      '<path d="M-48 0 C-64 -46 -54 -100 -34 -124 L34 -124 C54 -100 64 -46 48 0 Z" fill="#d8b98a" stroke="#a07c46" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M-30 -96 q8 40 -4 84 M22 -100 q10 44 2 88" fill="none" stroke="#c4a372" stroke-width="2" stroke-linecap="round"/>' +
+      '<ellipse cx="0" cy="-124" rx="38" ry="11" fill="#c49f6a" stroke="#a07c46" stroke-width="2"/><ellipse cx="0" cy="-124" rx="30" ry="6.5" fill="#6f5333"/>';
+    [[-16, -126, 20], [-4, -128, -30], [9, -126, 10], [20, -124, -15], [2, -122, 60]].forEach(function (f) { s += fagiolo(f[0], f[1], f[2]); });
+    return s + '</g>';
   }
   // un fagiolo a forma di rene
-  function fagiolo(g, x, y, rot, colore) {
-    return S(g, 'path', { d: 'M-8 0 C-8 -6 8 -6 8 0 C8 5 3 5.5 0 3 C-3 5.5 -8 5 -8 0 Z', transform: 'translate(' + x + ' ' + y + ') rotate(' + rot + ')',
-      fill: colore || '#fbfaf3', stroke: colore ? '#2a211c' : '#b3a994', 'stroke-width': 1.2 });
+  function fagiolo(x, y, rot, colore) {
+    return '<path d="M-8 0 C-8 -6 8 -6 8 0 C8 5 3 5.5 0 3 C-3 5.5 -8 5 -8 0 Z" transform="translate(' + x + ' ' + y + ') rotate(' + rot + ')" fill="' + (colore || '#fbfaf3') +
+      '" stroke="' + (colore ? '#2a211c' : '#b3a994') + '" stroke-width="1.2"/>';
   }
-  costruisci('f-fagioli', function (svg, A) {
+  costruisci('f-fagioli', function (svg) {
     svg.parentNode.setAttribute('data-pari', '');   // i tre passi sono alla pari: l'ultimo non è una conclusione (niente descrizione verde)
-    frecce(svg, 'fg');
-    // il tavolo, il sacco e la manciata di fagioli bianchi
-    S(svg, 'rect', { x: 16, y: 270, width: 248, height: 12, rx: 3, fill: '#b98b5a' });
-    S(svg, 'path', { d: 'M40 282 V326 M240 282 V326', stroke: '#8d6640', 'stroke-width': 8, 'stroke-linecap': 'round' });
-    sacco(svg, 238, 270, 0.5, { p: 3, f: 3 }, 0.55);
-    A.txt(238, 194, 'un altro sacco?', 't-a', { p: 3, f: 3 });
-    sacco(svg, 92, 270, 1);
-    var mucchio = S(svg, 'g', {});
-    [[156, 262, 10], [171, 263, -20], [186, 262, 30], [200, 263, -5], [163, 254, -35], [178, 254, 15], [193, 255, -25], [178, 246, 40]].forEach(function (f) { fagiolo(mucchio, f[0], f[1], f[2]); });
-    // passo 1: il risultato ricavato riguarda la manciata
-    S(svg, 'ellipse', Object.assign({ cx: 178, cy: 255, rx: 36, ry: 21, fill: 'none', stroke: 'var(--brand-600)', 'stroke-width': 2.5 }, K.pa({ p: 1, f: 1 })));
-    // passo 2: la regola ricavata riguarda tutto il sacco, e in fondo potrebbe esserci un fagiolo nero
-    S(svg, 'ellipse', Object.assign({ cx: 92, cy: 206, rx: 66, ry: 80, fill: 'none', stroke: 'var(--accent-500)', 'stroke-width': 2.5, 'stroke-dasharray': '7 5' }, K.pa({ p: 2, f: 2 })));
-    var nero = fagiolo(S(svg, 'g', K.pa({ p: 2, f: 2 })), 86, 240, 20, '#3d302a'); nero.style.opacity = '.75';
-    A.txt(108, 246, '?', 't-a', { p: 2, f: 2 }).style.fontSize = '22px';
-    // il caso: i fagioli vengono dal sacco (dato nei passi 1 e 2, ipotesi nel passo 3)
-    var fr = A.path('M128 144 C168 144 186 190 182 234', 'lin', { p: 1, f: 2 }); fr.setAttribute('marker-end', 'url(#fg-n)');
-    var fr3 = A.path('M128 144 C168 144 186 190 182 234', 'lin att', { p: 3, f: 3 }); fr3.setAttribute('marker-end', 'url(#fg-att)'); fr3.style.strokeDasharray = '6 5';
-    pillola(A, 176, 172, '?', 'att', { p: 3, f: 3 }, 30);
-    // i tre ragionamenti, alla pari: si accende quello del passo
-    ['DEDUZIONE', 'INDUZIONE', 'ABDUZIONE'].forEach(function (n, i) {
-      var x = 290 + i * 140, b = A.box(x, 12, 128, 32, 'nodo'); b.setAttribute('rx', 16); b.style.fill = 'var(--surface-000)';
-      var on = A.box(x, 12, 128, 32, 'nodo', { p: i + 1, f: i + 1 }); on.setAttribute('rx', 16);
-      on.setAttribute('style', i ? 'fill:var(--accent-100);stroke:var(--accent-500);stroke-width:2' : 'fill:var(--brand-100);stroke:var(--brand-600);stroke-width:2');
-      A.txt(x + 64, 33, n, 't-m', { p: 0, f: i }); if (i < 2) A.txt(x + 64, 33, n, 't-m', { p: i + 2 });   // grigio quando non è il suo passo
-      A.txt(x + 64, 33, n, i ? 't-a' : 't-b', { p: i + 1, f: i + 1 });
-    });
+    var V = GC.verde, A = GC.arancio, s = '';
+    // il tavolo, il sacco, la manciata (disegno centrato nella colonna sinistra)
+    s += '<g transform="translate(-2 20)">';
+    s += gR(16, 270, 248, 12, 3, '#b98b5a') + '<path d="M40 282 V326 M240 282 V326" stroke="#8d6640" stroke-width="8" stroke-linecap="round"/>';
+    s += gG('altro', '<g opacity=".55">' + sacco(238, 270, 0.5) + '</g>' + gT(240, 182, 'un altro sacco?', 14, 700, A[3]));
+    s += sacco(92, 270, 1);
+    [[156, 262, 10], [171, 263, -20], [186, 262, 30], [200, 263, -5], [163, 254, -35], [178, 254, 15], [193, 255, -25], [178, 246, 40]].forEach(function (f) { s += fagiolo(f[0], f[1], f[2]); });
+    // passo 1: il risultato riguarda la manciata; passo 2: la regola riguarda tutto il sacco (e potrebbe esserci un fagiolo nero)
+    s += '<ellipse data-k="anello" cx="178" cy="255" rx="36" ry="21" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" fill="none" stroke="' + V[2] + '" stroke-width="3"/>';
+    s += gG('tutto', '<ellipse cx="92" cy="206" rx="66" ry="80" fill="none" stroke="' + A[2] + '" stroke-width="3" stroke-dasharray="8 6"/>');
+    s += gG('nero', '<g opacity=".8">' + fagiolo(86, 240, 20, '#3d302a') + '</g>' + gT(108, 248, '?', 22, 800, A[3]));
+    // il caso: i fagioli vengono dal sacco (dato nei passi 1 e 2, solo un'ipotesi nel passo 3)
+    s += gFreccia('fr', 'M128 144 C168 144 186 188 183 226', 'M176 224 L183 238 L190 224 Z', '#64748b');
+    s += gG('frd', '<path d="M128 144 C168 144 186 188 183 226" fill="none" stroke="' + A[2] + '" stroke-width="3" stroke-dasharray="7 5"/><path d="M176 224 L183 238 L190 224 Z" fill="' + A[2] + '"/>' +
+      '<circle cx="154" cy="151" r="14" fill="' + A[2] + '"/>' + gT(154, 158, '?', 18, 800, '#ffffff'));
+    s += '</g>';
+    // i tre ragionamenti, alla pari: l'indicatore scorre su quello del passo
+    var NOMI = ['DEDUZIONE', 'INDUZIONE', 'ABDUZIONE'];
+    NOMI.forEach(function (n, i) { s += gR(350 + i * 202, 18, 186, 40, 20, '#f8fafc', '#cbd5e1', 1.5) + gT(443 + i * 202, 44, n, 15, 800, GC.grigio, 'middle', ' letter-spacing="1.2"'); });
+    s += '<g data-k="ind" opacity="0"><rect data-k="indr" x="350" y="18" width="186" height="40" rx="20" fill="' + V[0] + '" stroke="' + V[2] + '" stroke-width="2.5"/></g>';
+    NOMI.forEach(function (n, i) { s += gG('tt' + (i + 1), gT(443 + i * 202, 44, n, 15, 800, i ? A[3] : V[3], 'middle', ' letter-spacing="1.2"')); });
     // le tre schede: in ogni passo due sono date e la terza si ricava
-    var SC = [['Regola', 'scroll-text', 'tutti i fagioli di questo sacco sono bianchi', 60], ['Caso', 'package-open', 'questi fagioli vengono da questo sacco', 152], ['Risultato', 'bean', 'questi fagioli sono bianchi', 244]];
-    var ricava = { 1: [2, 'certo', 'ok'], 2: [0, 'probabile', 'att'], 3: [1, 'probabile', 'att'] };
-    SC.forEach(function (s, i) {
-      var x = 290, y = s[3];
-      var b = A.box(x, y, 418, 78, 'nodo'); b.style.fill = 'var(--surface-000)';
-      [1, 2, 3].forEach(function (p) {
-        if (ricava[p][0] !== i) return;
-        A.box(x, y, 418, 78, 'nodo', { p: p, f: p }).setAttribute('style', ricava[p][2] === 'ok' ? 'fill:var(--brand-100);stroke:var(--brand-600);stroke-width:3' : 'fill:var(--accent-100);stroke:var(--accent-500);stroke-width:3');
-      });
-      var q = A.box(x + 14, y + 17, 44, 44, 'fondo'); q.setAttribute('rx', 10);
-      A.icona(s[1], x + 36, y + 39, { s: 26 });
-      A.txt(x + 72, y + 28, s[0].toUpperCase(), 't-eti', {}, 'start');
-      [1, 2, 3].forEach(function (p) {
-        var r = ricava[p], qui = r[0] === i;
-        var tt = A.txt(x + 72, y + 56, s[2], qui ? (r[2] === 'ok' ? 't-b' : 't-a') : 't-n', { p: p, f: p }, 'start'); tt.style.fontSize = '16px';
-        if (qui) pillola(A, x + 352, y + 23, r[1], r[2], { p: p, f: p }, 96);
-        else A.txt(x + 400, y + 28, 'dato', 't-m', { p: p, f: p }, 'end');
-      });
+    var SC = [['REGOLA', 'scroll-text', 'tutti i fagioli di questo sacco sono bianchi', GC.viola, A], ['CASO', 'package-open', 'questi fagioli vengono da questo sacco', GC.blu, A],
+      ['RISULTATO', 'bean', 'questi fagioli sono bianchi', GC.sabbia, V]];
+    SC.forEach(function (c, i) {
+      var y = 80 + i * 120, t = c[4];
+      s += gR(350, y, 590, 100, 18, '#ffffff', '#cbd5e1', 2) + gG('ov' + i, gR(350, y, 590, 100, 18, t[0], t[2], 3));
+      s += gR(370, y + 18, 64, 64, 14, c[3][0]) + gIc(c[1], 402, y + 50, 32, c[3][3]);
+      s += gT(454, y + 38, c[0], 14, 800, GC.grigio, 'start', ' letter-spacing="1.5"');
+      s += gG('tx' + i, gT(454, y + 72, c[2], 19, 600, GC.ink, 'start')) + gG('tc' + i, gT(454, y + 72, c[2], 19, 700, t[3], 'start'));
+      s += gG('dt' + i, gT(918, y + 38, 'dato', 14, 700, GC.grigio, 'end'));
+      s += gG('pl' + i, gPill(i === 2 ? 872 : 860, y + 33, i === 2 ? 'certo' : 'probabile', t));
     });
+    // frecce sul bordo sinistro delle schede: dalle due date a quella che si ricava (la più lontana gira più larga)
+    function arco(kk, ys, yt, off, col) {
+      var bx = 322 - Math.abs(ys - yt) * 0.1, ye = yt + off;
+      return gFreccia(kk, 'M349 ' + ys + ' C' + bx + ' ' + ys + ' ' + bx + ' ' + ye + ' 338 ' + ye, 'M336 ' + (ye - 7) + ' L349 ' + ye + ' L336 ' + (ye + 7) + ' Z', col);
+    }
+    s += arco('a1', 130, 370, 10, V[2]) + arco('a2', 250, 370, -10, V[2]) + arco('b1', 250, 130, 10, A[2]) + arco('b2', 370, 130, -10, A[2]) +
+      arco('c1', 130, 250, -10, A[2]) + arco('c2', 370, 250, 10, A[2]);
+    gTela(svg, 960, 440, s);
+  });
+  passiGsap('f-fagioli', function (k, tl, gsap) {
+    var V = GC.verde, A = GC.arancio;
+    gsap.set(k('ind'), { scale: 0.9, svgOrigin: '443 38' });
+    [['pl0', '860 113'], ['pl1', '860 233'], ['pl2', '872 353'], ['tutto', '90 226']].forEach(function (o) { gsap.set(k(o[0]), { scale: 0.6, svgOrigin: o[1] }); });
+    gsap.set(k('nero'), { y: -70 });
+    function ricava(c, frecce, t0) {   // la scheda c si ricava: frecce, evidenza, testo colorato, etichetta
+      tl.to(k.apply(null, frecce), { strokeDashoffset: 0, duration: 0.6, stagger: 0.15 }, t0);
+      tl.to(k(frecce[0] + 'p', frecce[1] + 'p'), { opacity: 1, duration: 0.15 }, '>-0.1');
+      tl.to(k('ov' + c, 'tc' + c), { opacity: 1, duration: 0.35 }, '>');
+      tl.to(k('pl' + c), { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(2)' }, '<+0.15');
+    }
+    function via(nomi, t0) { tl.to(k.apply(null, nomi), { opacity: 0, duration: 0.3 }, t0); }
+    // passo 1 · deduzione: regola e caso dati, il risultato è certo
+    tl.to(k('ind'), { opacity: 1, scale: 1, duration: 0.4, ease: 'back.out(1.7)' }, 's0');
+    tl.to(k('tt1'), { opacity: 1, duration: 0.3 }, '<');
+    tl.to(k('tx0', 'dt0', 'tx1', 'dt1'), { opacity: 1, duration: 0.35, stagger: 0.08 }, '>-0.1');
+    tl.to(k('fr'), { strokeDashoffset: 0, duration: 0.5 }, '<');
+    tl.to(k('frp'), { opacity: 1, duration: 0.15 }, '>-0.1');
+    ricava(2, ['a1', 'a2'], '>');
+    tl.to(k('anello'), { strokeDashoffset: 0, duration: 0.5 }, '<');
+    tl.to({}, { duration: 0.3 }); tl.addLabel('s1');
+    // passo 2 · induzione: caso e risultato dati, la regola è solo probabile
+    via(['a1', 'a1p', 'a2', 'a2p', 'ov2', 'tc2', 'pl2', 'tt1', 'dt0', 'tx0'], 's1');
+    tl.to(k('anello'), { opacity: 0, duration: 0.3 }, 's1');
+    tl.to(k('ind'), { x: 202, duration: 0.6 }, 's1');
+    tl.fromTo(k('indr'), { attr: { fill: V[0], stroke: V[2] } }, { attr: { fill: A[0], stroke: A[2] }, duration: 0.6, immediateRender: false }, 's1');
+    tl.to(k('tt2'), { opacity: 1, duration: 0.3 }, 's1+=0.3');
+    tl.to(k('tx2', 'dt2'), { opacity: 1, duration: 0.3 }, 's1');
+    ricava(0, ['b1', 'b2'], 's1+=0.6');
+    tl.to(k('tutto'), { opacity: 1, scale: 1, duration: 0.45, ease: 'back.out(1.6)' }, '<');
+    tl.to(k('nero'), { opacity: 1, y: 0, duration: 0.7, ease: 'bounce.out' }, '>-0.1');
+    tl.to({}, { duration: 0.3 }); tl.addLabel('s2');
+    // passo 3 · abduzione: regola e risultato dati, il caso è un'ipotesi (forse un altro sacco)
+    via(['b1', 'b1p', 'b2', 'b2p', 'ov0', 'tc0', 'pl0', 'tt2', 'tutto', 'nero', 'tx1', 'dt1', 'fr', 'frp'], 's2');
+    tl.to(k('tx0', 'dt0'), { opacity: 1, duration: 0.3 }, 's2');
+    tl.to(k('ind'), { x: 404, duration: 0.6 }, 's2');
+    tl.to(k('tt3'), { opacity: 1, duration: 0.3 }, 's2+=0.3');
+    ricava(1, ['c1', 'c2'], 's2+=0.6');
+    tl.to(k('frd'), { opacity: 1, duration: 0.4 }, '<');
+    tl.to(k('altro'), { opacity: 1, duration: 0.5 }, '>-0.1');
+    tl.to({}, { duration: 0.3 }); tl.addLabel('s3');
   });
 
-  /* ===================== 4.6 · il tacchino induttivista ===================== */
-  function tacchino(svg, x, y, o) {
-    var g = S(svg, 'g', K.pa(o));
+  /* ===================== 4.5 · il tacchino induttivista ===================== */
+  function tacchino(x, y) {
+    var s = '';
     [-50, -25, 0, 25, 50].forEach(function (a, i) {
       var r = a * Math.PI / 180, ex = x - 26 + Math.sin(r) * 46, ey = y - 46 - Math.cos(r) * 46;
-      S(g, 'path', { d: 'M' + (x - 26) + ' ' + (y - 40) + ' L' + ex.toFixed(1) + ' ' + ey.toFixed(1), stroke: i % 2 ? '#a4673a' : '#7a4a28', 'stroke-width': 16, 'stroke-linecap': 'round' });
+      s += '<path d="M' + (x - 26) + ' ' + (y - 40) + ' L' + ex.toFixed(1) + ' ' + ey.toFixed(1) + '" stroke="' + (i % 2 ? '#a4673a' : '#7a4a28') + '" stroke-width="16" stroke-linecap="round"/>';
     });
-    S(g, 'ellipse', { cx: x, cy: y - 34, rx: 34, ry: 26, fill: '#6b4226' });
-    S(g, 'path', { d: 'M' + (x - 6) + ' ' + y + ' v14 M' + (x + 10) + ' ' + y + ' v14', stroke: '#c98a2b', 'stroke-width': 4, 'stroke-linecap': 'round' });
-    S(g, 'path', { d: 'M' + (x + 22) + ' ' + (y - 50) + ' q14 -10 14 -30', stroke: '#6b4226', 'stroke-width': 10, fill: 'none', 'stroke-linecap': 'round' });
-    S(g, 'circle', { cx: x + 38, cy: y - 84, r: 11, fill: '#9fb3c8' });
-    S(g, 'circle', { cx: x + 41, cy: y - 87, r: 3, fill: '#fff' }); S(g, 'circle', { cx: x + 41.5, cy: y - 86.6, r: 1.6, fill: 'var(--ink)' });
-    S(g, 'path', { d: 'M' + (x + 48) + ' ' + (y - 84) + ' l9 3 l-9 3 z', fill: '#e2a33a' });
-    S(g, 'path', { d: 'M' + (x + 46) + ' ' + (y - 79) + ' q4 12 -2 16', stroke: '#c8352c', 'stroke-width': 5, fill: 'none', 'stroke-linecap': 'round' });
-    return g;
+    s += '<ellipse cx="' + x + '" cy="' + (y - 34) + '" rx="34" ry="26" fill="#6b4226"/>';
+    s += '<path d="M' + (x - 6) + ' ' + y + ' v14 M' + (x + 10) + ' ' + y + ' v14" stroke="#c98a2b" stroke-width="4" stroke-linecap="round"/>';
+    s += '<path d="M' + (x + 22) + ' ' + (y - 50) + ' q14 -10 14 -30" stroke="#6b4226" stroke-width="10" fill="none" stroke-linecap="round"/>';
+    s += '<circle cx="' + (x + 38) + '" cy="' + (y - 84) + '" r="11" fill="#9fb3c8"/>';
+    s += '<circle cx="' + (x + 41) + '" cy="' + (y - 87) + '" r="3" fill="#fff"/><circle cx="' + (x + 41.5) + '" cy="' + (y - 86.6) + '" r="1.6" fill="#111827"/>';
+    s += '<path d="M' + (x + 48) + ' ' + (y - 84) + ' l9 3 l-9 3 z" fill="#e2a33a"/>';
+    s += '<path d="M' + (x + 46) + ' ' + (y - 79) + ' q4 12 -2 16" stroke="#c8352c" stroke-width="5" fill="none" stroke-linecap="round"/>';
+    return s;
   }
-  costruisci('f-tacchino', function (svg, A) {
-    // recinto della fattoria
-    S(svg, 'rect', { x: 14, y: 272, width: 430, height: 54, fill: '#cfe0b0' });
-    [30, 110, 190, 270, 350, 430].forEach(function (x) { S(svg, 'rect', { x: x - 5, y: 180, width: 10, height: 100, rx: 2, fill: '#b98b5a' }); });
-    [200, 240].forEach(function (y) { S(svg, 'rect', { x: 24, y: y, width: 412, height: 8, rx: 2, fill: '#c99c69' }); });
-    tacchino(svg, 200, 290, { f: 3 });
+  costruisci('f-tacchino', function (svg) {
+    var R = GC.rosso, s = '';
+    // la fattoria: cielo, prato, recinto
+    s += gR(20, 20, 580, 400, 18, '#e0f2fe', '#bae6fd') + '<path d="M22 286 H598 V400 Q598 418 580 418 H40 Q22 418 22 400 Z" fill="#d9f99d"/>';
+    [50, 150, 250, 350, 450, 550].forEach(function (x) { s += gR(x - 6, 196, 12, 104, 3, '#b98b5a'); });
+    [218, 258].forEach(function (y) { s += gR(36, y, 528, 10, 3, '#c99c69'); });
+    s += gG('tac', '<g transform="translate(196 392) scale(1.3)">' + tacchino(0, 0) + '</g>', true);
     // la ciotola: piena quando arriva il cibo
-    S(svg, 'path', { d: 'M290 302 h60 l-8 18 h-44 z', fill: 'var(--ink-muted)' });
-    var cibo = S(svg, 'path', Object.assign({ d: 'M294 302 q26 -16 52 0 z', fill: '#e2a33a' }, K.pa({ p: 1, f: 3 })));
-    persona(svg, 392, 300, { p: 1, f: 3, maglia: 'var(--brand-600)' });
+    s += gG('cibo', '<path d="M326 388 q36 -22 72 0 z" fill="#e2a33a"/>') + '<path d="M318 386 h88 l-11 22 h-66 z" fill="#64748b"/>';
+    s += gG('cont', '<g transform="translate(462 410) scale(1.15)">' + personaFumetto('uomo') + '</g>');
+    // il fumetto del tacchino e il passo 4
+    s += gG('fum', gR(40, 150, 420, 56, 28, '#ffffff', '#94a3b8', 2) + '<path d="M226 204 L240 244 L252 204" fill="#ffffff" stroke="#94a3b8" stroke-width="2" stroke-linejoin="round"/>' +
+      '<path d="M226 203 H252" stroke="#ffffff" stroke-width="3"/>' + gT(250, 185, '«Ogni giorno alle 9 mi danno da mangiare»', 17, 600, GC.ink));
+    s += gG('niente', gR(160, 90, 300, 48, 24, R[2]) + gT(310, 121, 'ore 9: il cibo non arriva', 18, 800, '#ffffff'));
     // calendario e orologio
-    var cal = A.box(480, 20, 120, 112, 'nodo'); cal.style.fill = 'var(--surface-000)'; cal.setAttribute('rx', 6);
-    S(svg, 'rect', { x: 480, y: 20, width: 120, height: 28, rx: 6, fill: 'var(--errore-ink)' });
-    A.txt(540, 40, 'GIORNO', 't-on', {}, 'middle').style.fontSize = '13px';
-    var giorni = ['', '1', '50', '300', '24 dic'];
-    giorni.forEach(function (g, s) { if (!s) return; var t = A.txt(540, 104, g, s === 4 ? 't-e' : 't', { p: s, f: s }); t.style.fontSize = s === 4 ? '30px' : '40px'; t.style.fontWeight = '800'; });
-    A.icona('clock', 652, 62, { s: 40 }); A.txt(652, 108, 'ore 9:00', 't');
-    // passo 2: piove, c’è il sole, è domenica: il cibo arriva sempre
-    A.icona('cloud-rain', 506, 168, { s: 34, p: 2, f: 2 }); A.icona('sun', 566, 168, { s: 34, tono: 'accent', p: 2, f: 2 }); A.txt(640, 174, 'domenica', 't-m', { p: 2, f: 2 });
-    A.txt(590, 210, 'il cibo arriva sempre alle 9', 't-m', { p: 2, f: 2 });
-    // fumetto del tacchino
-    var fb = A.box(40, 40, 330, 50, 'nodo', { p: 3, f: 3 }); fb.setAttribute('rx', 24); fb.style.fill = 'var(--surface-000)';
-    S(svg, 'path', Object.assign({ d: 'M220 90 l14 22 l8 -22 z', fill: 'var(--surface-000)', stroke: 'var(--border-strong)', 'stroke-width': 2 }, K.pa({ p: 3, f: 3 })));
-    A.txt(205, 71, '«Ogni giorno alle 9 mi danno da mangiare»', 't', { p: 3, f: 3 });
+    s += gR(620, 20, 150, 140, 14, '#ffffff', '#cbd5e1') + '<path d="M620 54 V34 Q620 20 634 20 H756 Q770 20 770 34 V54 Z" fill="' + R[2] + '"/>' + gT(695, 43, 'GIORNO', 14, 800, '#ffffff', 'middle', ' letter-spacing="1.5"');
+    s += '<text data-k="num" x="695" y="126" font-size="46" font-weight="800" fill="' + GC.ink + '" text-anchor="middle"></text>';
+    s += gR(790, 20, 150, 140, 14, '#ffffff', '#cbd5e1') + '<circle cx="865" cy="76" r="38" fill="#f8fafc" stroke="' + GC.navy + '" stroke-width="3"/>';
+    for (var h = 0; h < 12; h++) { var a = h * Math.PI / 6; s += '<path d="M' + (865 + Math.sin(a) * 31).toFixed(1) + ' ' + (76 - Math.cos(a) * 31).toFixed(1) + ' L' + (865 + Math.sin(a) * 35).toFixed(1) + ' ' + (76 - Math.cos(a) * 35).toFixed(1) + '" stroke="' + GC.navy + '" stroke-width="2"/>'; }
+    s += '<path d="M865 76 H844 M865 76 V48" stroke="' + GC.navy + '" stroke-width="4" stroke-linecap="round"/><circle cx="865" cy="76" r="4" fill="' + GC.navy + '"/>' + gT(865, 144, 'ore 9:00', 16, 700, GC.muted);
+    // passo 2: con la pioggia, con il sole, di domenica, il cibo arriva sempre
+    s += gR(620, 176, 320, 110, 14, '#ffffff', '#cbd5e1');
+    s += gG('m1', gIc('cloud-rain', 670, 214, 36, GC.blu[2])) + gG('m2', gIc('sun', 732, 214, 36, '#f59e0b')) + gG('m3', gT(830, 221, 'domenica', 18, 700, GC.muted));
+    s += gG('m4', gT(780, 264, 'il cibo arriva sempre alle 9', 16, 500, GC.muted));
+    s += gG('nat', gR(620, 176, 320, 110, 14, R[0], R[2], 3) + gIc('utensils', 676, 231, 40, R[3]) + gT(718, 225, 'il pranzo', 20, 800, R[3], 'start') + gT(718, 251, 'di Natale', 20, 800, R[3], 'start'));
     // la barra: quanto è sicuro il tacchino
-    A.txt(480, 252, 'quanto è sicuro il tacchino', 't-eti', {}, 'start');
-    A.box(480, 262, 224, 24, 'nodo').setAttribute('rx', 12);
-    [[1, 22], [2, 124], [3, 214]].forEach(function (k) { var b = A.box(482, 264, k[1], 20, 'nodo attivo', { p: k[0], f: k[0] }); b.setAttribute('rx', 10); });
-    var crollo = A.box(482, 264, 6, 20, 'nodo', { p: 4 }); crollo.setAttribute('style', 'fill:var(--errore-ink);stroke:none'); crollo.setAttribute('rx', 3);
-    // passo 4: niente cibo, la tavola di Natale
-    A.txt(160, 140, 'ore 9: il cibo non arriva', 't-e', { p: 4 });
-    A.box(480, 146, 224, 80, 'nodo guasto', { p: 4 });
-    A.icona('utensils', 520, 186, { s: 36, p: 4 }); A.txt(560, 182, 'il pranzo', 't-e', { p: 4 }, 'start'); A.txt(560, 204, 'di Natale', 't-e', { p: 4 }, 'start');
+    s += gR(620, 302, 320, 118, 14, '#ffffff', '#cbd5e1') + gT(640, 336, 'QUANTO È SICURO IL TACCHINO', 13, 800, GC.grigio, 'start', ' letter-spacing="1"');
+    s += gR(640, 354, 280, 28, 14, '#f1f5f9', '#cbd5e1', 1.5) + '<rect data-k="barra" x="642" y="356" width="0" height="24" rx="12" fill="' + GC.verde[2] + '"/>';
+    s += gT(642, 404, 'poco', 13, 600, GC.grigio, 'start') + gT(918, 404, 'del tutto', 13, 600, GC.grigio, 'end');
+    gTela(svg, 960, 440, s);
   });
-
-  /* ===================== 4.3 · la conseguenza logica nella tavola (modus ponens, controesempio, sillogismo disgiuntivo) ===================== */
-  // col: le intestazioni delle tre colonne dopo p e q (due premesse e la conclusione); val(p, q) i loro valori.
-  // Contano solo le righe con le premesse vere: verdi se la conclusione è vera, rosse (controesempio) se è falsa; le altre sbiadite.
-  function tavolaArg(svg, A, col, val) {
-    var L = [56, 56, 112, 112, 120], X0 = 24, Y0 = 40, h = 34;
-    function vf_(b) { return b ? 'V' : 'F'; }
-    var R = [[0, 0], [0, 1], [1, 0], [1, 1]].map(function (pq) { return pq.concat(val(pq[0], pq[1])).map(vf_); });
-    var T = tavola(svg, A, X0, Y0, L, ['p', 'q'].concat(col), R, { alt: h, finale: 4, cella: function () { return null; } });
-    // sopra le colonne: premesse e conclusione
-    var xp0 = T.X[2] + 8, xp1 = T.X[4] - 8, xc0 = T.X[4] + 8, xc1 = T.X[5] - 8;
-    A.path('M' + xp0 + ' 30 V24 H' + xp1 + ' V30', 'lin').style.strokeWidth = 1.5; A.txt((xp0 + xp1) / 2, 18, 'premesse', 't-eti');
-    A.path('M' + xc0 + ' 30 V24 H' + xc1 + ' V30', 'lin').style.strokeWidth = 1.5; A.txt((xc0 + xc1) / 2, 18, 'conclusione', 't-eti');
-    A.path('M' + T.X[4] + ' ' + Y0 + ' V' + (Y0 + h * 5), 'lin').style.strokeWidth = 2.5;
-    R.forEach(function (r, i) {
-      var conta = r[2] === 'V' && r[3] === 'V', ok = r[4] === 'V', y = T.riga(i) + h / 2;
-      if (conta) evidRiga(A, T, i, ok ? 'evid' : 'guasto');
-      r.forEach(function (v, c) { var t_ = vf(A, T.X[c] + L[c] / 2, y + 5, v, {}); if (!conta) t_.style.opacity = '.35'; });
-      if (conta) pillola(A, 600, y, ok ? 'conclusione vera' : 'controesempio', ok ? 'ok' : 'no', {}, 170);
-      else A.txt(600, y + 5, 'premesse non tutte vere', 't-m').style.opacity = '.75';
-    });
-  }
-  costruisci('s-mp', function (svg, A) { tavolaArg(svg, A, ['p → q', 'p', 'q'], function (p, q) { return [!p || q, p, q]; }); });
-  costruisci('s-contro', function (svg, A) { tavolaArg(svg, A, ['p → q', 'q', 'p'], function (p, q) { return [!p || q, q, p]; }); });
-  costruisci('s-dsill', function (svg, A) { tavolaArg(svg, A, ['p ∨ q', '¬p', 'q'], function (p, q) { return [p || q, !p, q]; }); });
+  passiGsap('f-tacchino', function (k, tl, gsap) {
+    var num = k('num')[0], barra = k('barra'), giorno = { v: 0 };
+    function scrivi() {   // il calendario: vuoto, poi il giorno contato, poi il 24 dicembre in rosso
+      var v = giorno.v, natale = v > 300.5;
+      num.textContent = v < 0.5 ? '' : natale ? '24 dic' : Math.round(v);
+      num.setAttribute('font-size', natale ? 32 : 46); num.setAttribute('fill', natale ? GC.rosso[3] : GC.ink);
+    }
+    function conta(fino, dur, t0) { tl.fromTo(giorno, { v: giorno.fine || 0 }, { v: fino, duration: dur, ease: 'power1.inOut', onUpdate: scrivi, immediateRender: false }, t0); giorno.fine = fino; }
+    function riempi(da, a, t0, colore) {
+      tl.fromTo(barra, { attr: { width: da, fill: GC.verde[2] } }, { attr: { width: a, fill: colore || GC.verde[2] }, duration: colore ? 0.5 : 0.8, ease: colore ? 'power3.in' : 'power2.out', immediateRender: false }, t0);
+    }
+    gsap.set(k('cont'), { x: 110 });
+    gsap.set(k('cibo'), { scaleY: 0, svgOrigin: '362 388' });
+    [['m1', '670 214'], ['m2', '732 214'], ['m3', '830 215'], ['fum', '250 206'], ['nat', '780 231']].forEach(function (o) { gsap.set(k(o[0]), { scale: 0.6, svgOrigin: o[1] }); });
+    gsap.set(num, { svgOrigin: '695 110' });
+    gsap.set(k('niente'), { y: -10 });
+    // passo 1: giorno 1, alle 9 arriva il contadino con il cibo
+    conta(1, 0.01, 's0');
+    tl.fromTo(num, { scaleY: 0.2 }, { scaleY: 1, duration: 0.35, ease: 'back.out(2)', immediateRender: false }, 's0');
+    tl.to(k('cont'), { opacity: 1, x: 0, duration: 1.1, ease: 'power2.out' }, 's0+=0.2');
+    tl.to(k('cont'), { y: -4, duration: 0.14, repeat: 5, yoyo: true, ease: 'sine.inOut' }, '<');
+    tl.to(k('cibo'), { opacity: 1, scaleY: 1, duration: 0.4, ease: 'back.out(2)' }, '>');
+    riempi(0, 24, '<');
+    tl.to({}, { duration: 0.3 }); tl.addLabel('s1');
+    // passo 2: i giorni scorrono, con la pioggia, il sole, la domenica
+    conta(50, 2, 's1');
+    tl.to(k('m1', 'm2', 'm3'), { opacity: 1, scale: 1, duration: 0.4, stagger: 0.45, ease: 'back.out(2)' }, 's1+=0.2');
+    tl.to(k('m4'), { opacity: 1, duration: 0.4 }, '>');
+    tl.to(k('tac'), { y: -10, duration: 0.18, yoyo: true, repeat: 1, ease: 'power1.out' }, 's1+=1.2');
+    riempi(24, 128, 's1+=0.4');
+    tl.to({}, { duration: 0.3 }); tl.addLabel('s2');
+    // passo 3: giorno 300, la regola del tacchino
+    tl.to(k('m1', 'm2', 'm3', 'm4'), { opacity: 0, duration: 0.3 }, 's2');
+    conta(300, 1.4, 's2');
+    riempi(128, 236, 's2+=0.3');
+    tl.to(k('fum'), { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.7)' }, 's2+=1.1');
+    tl.to({}, { duration: 0.4 }); tl.addLabel('s3');
+    // passo 4: la vigilia di Natale il cibo non arriva
+    tl.to(k('fum'), { opacity: 0, duration: 0.3 }, 's3');
+    conta(301, 0.01, 's3+=0.3');
+    tl.fromTo(num, { scaleY: 0.2 }, { scaleY: 1, duration: 0.35, ease: 'back.out(2)', immediateRender: false }, 's3+=0.3');
+    tl.to(k('cont'), { opacity: 0, x: 110, duration: 0.8, ease: 'power2.in' }, 's3+=0.2');
+    tl.to(k('cibo'), { opacity: 0, scaleY: 0, duration: 0.3 }, '<');
+    tl.to(k('niente'), { opacity: 1, y: 0, duration: 0.4, ease: 'back.out(1.7)' }, 's3+=0.8');
+    riempi(236, 6, 's3+=1', GC.rosso[2]);
+    tl.to(k('tac'), { opacity: 0, y: 14, duration: 0.6 }, 's3+=1.5');
+    tl.to(k('nat'), { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.7)' }, '>-0.2');
+    tl.addLabel('s4');
+  });
 
 })();

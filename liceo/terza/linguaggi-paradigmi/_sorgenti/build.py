@@ -3,6 +3,7 @@ import subprocess, sys, os
 QUI = os.path.dirname(os.path.abspath(__file__))
 n = sys.argv[1]
 py = sys.executable
+os.environ['PYTHONIOENCODING'] = 'utf-8'   # su Windows gli script figli stampano in cp1252 e la lettura in utf8 si rompe
 def run(*a):
     r = subprocess.run([py, *a], cwd=QUI, capture_output=True, text=True, encoding='utf8')
     print(r.stdout.strip()); print(r.stderr.strip()) if r.returncode else None

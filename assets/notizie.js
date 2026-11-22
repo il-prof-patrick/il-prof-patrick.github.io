@@ -2,6 +2,22 @@
    Campi: data (AAAA-MM-GG), dataVisibile, titolo, piattaforma (targhetta sull'immagine, es. YouTube), immagine, testo (elenco di paragrafi), fonte (link), etichettaFonte, consigliata. */
 var NOTIZIE = [
   {
+    data: "2026-11-22",
+    dataVisibile: "22 novembre 2026",
+    titolo: "Un’IA ha dimostrato il problema di matematica più famoso del mondo? Cosa sappiamo (e cosa no)",
+    piattaforma: "TikTok",
+    immagine: "https://www.newscientist.com/wp-content/uploads/2026/11/SEI_321431557.jpg?w=840",
+    testo: [
+      "Il 20 novembre 2026 un matematico di Anthropic, Levent Alpöge, ha annunciato di aver dimostrato l’ipotesi di Riemann insieme a Claude. È uno dei sette problemi del Millennio, aperto da 167 anni, con un milione di dollari in palio.",
+      "Perché interessa anche a te? L’ipotesi riguarda i numeri primi, quelli che si dividono solo per 1 e per se stessi. La loro imprevedibilità è alla base della crittografia, cioè di ciò che protegge messaggi e pagamenti online: se qualcuno riuscisse a trovare i numeri primi sfruttando una funzione matematica, tutta la sicurezza online potrebbe essere a serio rischio.",
+      "Una dimostrazione di migliaia di passaggi è difficile da verificare anche per i migliori matematici. Per questo la prova è stata scritta in Lean, un “assistente di dimostrazioni”: un programma che accetta un passaggio solo se segue con rigore dalle regole della logica e dai risultati già dimostrati. È come un arbitro che non accetta nessun errore di regolamento. Secondo i video che circolano, Lean avrebbe dato il via libera a ogni riga, circa 17 milioni di righe di codice.",
+      "Questo però non chiude la questione. Lean garantisce che i passaggi siano corretti, ma non che l’enunciato tradotto nel programma sia davvero l’ipotesi di Riemann, e non spiega perché sia vera. Per ora nessun matematico ha letto e compreso la prova fino in fondo, e il premio da un milione di dollari non è stato assegnato.",
+      "Controllare è diverso da capire. Se una macchina ci dice che una cosa è vera, ma nessun essere umano sa spiegare perché, possiamo considerarla una vera scoperta? Stiamo passando da un ruolo attivo come umani nel progresso scientifico, ad esserne solamente spettatori?"
+    ],
+    fonte: "https://www.tiktok.com/@virginiabenzi/video/7710586386440752417",
+    etichettaFonte: "Guarda il video su TikTok"
+  },
+  {
     data: "2026-11-17",
     dataVisibile: "17 novembre 2026",
     titolo: "Dietro lo schermo: quante opinioni online sono davvero umane?",

@@ -1,16 +1,14 @@
-# Capitolo 1 · I linguaggi di programmazione — scelte della pagina (il testo è quello di testi/cap-01.md).
-# Filo: i linguaggi stanno tra le persone e la macchina → il gradino più basso (macchina, assembly) → si sale di livello
-# → come si traduce (compilatore, interprete) → quando si controllano i tipi → a che scopo serve un linguaggio → lo stesso programma in tre linguaggi.
+# Capitolo 1 · Dal problema al programma — scelte della pagina (il testo è quello di testi/cap-01.md).
+# Filo: dal problema all'algoritmo e al programma → il gradino più basso (macchina, assembly) → si sale di livello
+# → come si traduce (compilatore, interprete). Tipi e scopo (ex 1.5 e 1.6) e il «stesso programma in tre linguaggi» (ex 1.7, ora 2.4): vedi _bozze/.
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rendi import *
-configura(modulo='Linguaggi e paradigmi')
+configura(modulo='Python e linguaggi di programmazione')
 
 ANIM = {
     'F1.4.1': anim_md(1, 'F1.4.1', 'f-compila', '0 0 720 350',
                       'Lo stesso programma di cinque righe, con un errore alla riga 4, passato a un compilatore e a un interprete. Il compilatore legge tutto, trova l’errore e non produce nessun eseguibile. L’interprete esegue le righe 1, 2 e 3 e si ferma alla riga 4. Dopo la correzione i due danno lo stesso risultato, ma l’eseguibile del compilatore gira anche senza compilatore, mentre l’interprete serve a ogni esecuzione.'),
-    'F1.5.2': anim_md(1, 'F1.5.2', 'f-tipi', '0 0 720 330',
-                      'Un testo usato dove serve un numero in tre linguaggi. Java blocca l’errore prima dell’esecuzione. Python stampa «Inizio» e poi si ferma con un TypeError. JavaScript converte il numero in testo e stampa 35 senza errori.'),
 }
 
 
@@ -32,68 +30,6 @@ SVG_SCALA = ('      <svg viewBox="0 0 720 330" role="img" aria-label="Scala dei 
              + '<text class="t-m" x="672" y="34" text-anchor="end">più vicino</text><text class="t-m" x="672" y="52" text-anchor="end">alle persone</text>'
              + '<text class="t-m" x="672" y="292" text-anchor="end">più vicino</text><text class="t-m" x="672" y="310" text-anchor="end">alla macchina</text>'
              + '</svg>')
-
-
-def _cella(x, y, ling, codice, nota, evid=False):
-    cl = 'nodo evid' if evid else 'nodo'
-    return (f'<rect class="{cl}" x="{x}" y="{y}" width="262" height="116" rx="4"/>'
-            f'<text class="t" x="{x + 131}" y="{y + 30}" font-weight="700" text-anchor="middle">{ling}</text>'
-            f'<text class="t-s" x="{x + 131}" y="{y + 62}" text-anchor="middle">{codice}</text>'
-            f'<text class="t-m" x="{x + 131}" y="{y + 92}" text-anchor="middle">{nota}</text>')
-
-
-SVG_TIPI = ('      <svg viewBox="0 0 720 330" role="img" aria-label="Quadrato con due assi: quando si controllano i tipi (statica o dinamica) e quanto severamente (forte o debole). Statica e forte: Java. Dinamica e forte: Python. Statica e debole: C. Dinamica e debole: JavaScript.">'
-            '<text class="t-eti" x="420" y="16" text-anchor="middle">quando si controllano i tipi</text>'
-            '<text class="t" x="281" y="42" font-weight="700" text-anchor="middle">statica (prima)</text><text class="t" x="559" y="42" font-weight="700" text-anchor="middle">dinamica (durante)</text>'
-            '<text class="t-eti" x="22" y="170" text-anchor="middle" transform="rotate(-90 22 170)">quanto severamente</text>'
-            '<text class="t" x="138" y="116" text-anchor="end" font-weight="700">forte</text><text class="t" x="138" y="238" text-anchor="end" font-weight="700">debole</text>'
-            + _cella(150, 54, 'Java', 'int x = "3";', 'errore: non compila')
-            + _cella(428, 54, 'Python', '"3" + 5', 'TypeError', True)
-            + _cella(150, 176, 'C', 'int x = 3.7;', 'accetta e memorizza 3')
-            + _cella(428, 176, 'JavaScript', '"3" + 5', 'dà "35"')
-            + '</svg>')
-
-PY = '''def somma(n):
-    s = 0
-    for i in range(1, n + 1):
-        s += i
-    return s
-
-print(somma(10))'''
-C = '''#include <stdio.h>
-
-int somma(int n) {
-    int s = 0;
-    for (int i = 1; i <= n; i++) {
-        s += i;
-    }
-    return s;
-}
-
-int main(void) {
-    printf("%d\\n", somma(10));
-    return 0;
-}'''
-JAVA = '''public class Somma {
-    static int somma(int n) {
-        int s = 0;
-        for (int i = 1; i <= n; i++) {
-            s += i;
-        }
-        return s;
-    }
-
-    public static void main(String[] args) {
-        System.out.println(somma(10));
-    }
-}'''
-
-
-def tre_codici():
-    h = '<div class="tre-codici">'
-    for nome, lingua, righe, cod in (('Python', 'python', '6 righe', PY), ('C', 'c', '12 righe', C), ('Java', 'java', '12 righe', JAVA)):
-        h += f'<div><p class="etich"><b>{nome}</b><span>{righe}</span></p><pre class="codice"><code>{evidenzia_codice(lingua, cod)}</code></pre></div>'
-    return '<div class="fuori-file">' + h + '</div></div>'
 
 
 # ---------------------------------------------------------------- disegni aggiunti il 17/11/2026 (F1.2.2, F1.4.2, F1.6.1)
@@ -153,25 +89,11 @@ SVG_STRADE = ('      <svg viewBox="0 0 720 330" role="img" aria-label="Tre strad
               + '</svg>')
 
 
-SVG_INIEZIONE = ('      <svg viewBox="0 0 720 262" role="img" aria-label="Una richiesta SQL che cerca un utente per nome. Se il campo contiene Anna, la richiesta cerca l’utente Anna. Se il campo contiene il testo scritto da un malintenzionato, apice, OR, apice 1 apice uguale apice 1, la condizione diventa sempre vera e la base di dati restituisce tutti gli utenti: il dato è diventato codice.">'
-                 '<rect class="nodo" x="8" y="8" width="704" height="108" rx="4"/>'
-                 '<text class="t-eti" x="24" y="34">1 · IL CAMPO CONTIENE UN NOME</text>'
-                 '<text class="t-mono" x="24" y="66">SELECT * FROM utenti WHERE nome = \'<tspan class="t-b">Anna</tspan>\';</text>'
-                 '<text class="t-m" x="24" y="98">la base di dati cerca l’utente che si chiama Anna</text>'
-                 '<rect class="nodo guasto" x="8" y="132" width="704" height="122" rx="4"/>'
-                 '<text class="t-eti" x="24" y="158">2 · IL CAMPO CONTIENE UN PEZZO DI ISTRUZIONE</text>'
-                 '<text class="t-mono" x="24" y="190">SELECT * FROM utenti WHERE nome = \'<tspan class="t-e">\' OR \'1\'=\'1</tspan>\';</text>'
-                 '<text class="t-e" x="24" y="222">«\'1\'=\'1\'» è sempre vera: la base di dati restituisce tutti gli utenti</text>'
-                 '<text class="t-m" x="24" y="244">il dato scritto dall’utente è diventato codice</text>'
-                 '</svg>')
-
-
 SCHEMI = {
-    'F1.1.1': dict(html=forma('Problema|ordina questa lista', 'si descrive', 'Algoritmo|i passi da fare', 'si scrive', 'Programma|in un linguaggio', 'si traduce',
+    'F1.1.1': dict(html=forma('Problema|il voto più alto', 'si risolve', 'Algoritmo|i passi, in italiano', 'si formalizza', 'Programma|in un linguaggio', 'si traduce',
                               'Istruzioni macchina|sommare, spostare, confrontare')),
     'F1.2.2': dict(titolo='Dentro l’istruzione di 32 bit', svg=SVG_CAMPI, id='s-campi'),
     'F1.4.2': dict(titolo='Tre strade dal sorgente alla CPU', svg=SVG_STRADE, id='s-strade'),
-    'F1.6.1': dict(titolo='Quando i dati diventano codice', svg=SVG_INIEZIONE, id='s-iniezione'),
     'F1.2.1': dict(titolo='La stessa somma in tre forme', id='s-tre-forme', svg='<div class="fuori-file">' + tab([
         ['Forma', 'Come si scrive', 'Che cosa dice'],
         ['<b>Python</b> (alto livello)', '<code>z = x + y</code>', 'somma x e y e metti il risultato in z'],
@@ -180,12 +102,10 @@ SCHEMI = {
          'i campi, da sinistra: <i>funct7</i>, <i>rs2</i> (x7), <i>rs1</i> (x6), <i>funct3</i>, <i>rd</i> (x5), <i>opcode</i>'],
         ['<b>x86</b> (un’altra CPU)', '<code>add eax, ebx</code> → <code>01 D8</code>', 'la stessa operazione, con un’altra codifica']]) + '</div>'),
     'F1.3.1': dict(titolo='La scala dei livelli', svg=SVG_SCALA, id='s-scala'),
-    'F1.5.1': dict(titolo='Le due domande sui tipi', svg=SVG_TIPI, id='s-tipi'),
-    'F1.7.1': dict(titolo='Somma da 1 a n in tre linguaggi', svg=tre_codici(), id='s-somma'),
 }
 WIDGET = {}
 FOTO = {}
 
 if __name__ == '__main__':
     OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(QUI, '..')
-    capitolo(1, dict(ANIM=ANIM, SCHEMI=SCHEMI, FOTO=FOTO, ESE=True, IC={'Statica e dinamica': 'clock', 'Forte e debole': 'shield-check'}, WIDGET=WIDGET), OUT)
+    capitolo(1, dict(ANIM=ANIM, SCHEMI=SCHEMI, FOTO=FOTO, ESE=True, IC={}, WIDGET=WIDGET), OUT)

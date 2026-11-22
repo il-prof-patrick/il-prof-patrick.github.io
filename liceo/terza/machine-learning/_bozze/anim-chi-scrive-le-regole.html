@@ -1,0 +1,226 @@
+<!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chi scrive le regole? (prova GSAP)</title>
+<style>
+:root{--bg:#fbfaf6;--ink:#1c2b2a;--teal:#0a6f66;--ok:#1f7a4a}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:20px;display:grid;gap:12px}
+.tit{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--teal)}
+.cap{min-height:64px;font-size:20px;line-height:30px;max-width:860px}.cap b{font-weight:700;color:var(--teal)}
+.cap.fine{color:var(--ok)}.cap.fine b{color:var(--ok)}
+svg{width:100%;height:auto;display:block;border-radius:14px}
+.bar{display:flex;gap:10px;align-items:center;justify-content:center}
+button{font:600 15px Inter,system-ui,sans-serif;padding:8px 18px;border-radius:9px;border:1px solid var(--teal);background:var(--teal);color:#fff;cursor:pointer}
+button.s{background:transparent;color:var(--teal)}button:disabled{opacity:.35;cursor:default}
+.dots{display:flex;gap:7px;margin-left:6px}.dots i{width:8px;height:8px;border-radius:50%;background:#cfd6d3;transition:background .3s}.dots i.on{background:var(--teal)}
+text{font-family:Inter,system-ui,sans-serif}
+@media (prefers-reduced-motion:reduce){.dots i{transition:none}}
+</style></head><body><div class="wrap">
+<div class="tit">Chi scrive le regole?</div>
+<div class="cap" id="cap"></div>
+<svg viewBox="0 0 960 500" role="img" aria-label="A sinistra una persona scrive su un foglio le regole per riconoscere se un uccello vola; il foglio e la scheda di un uccello entrano in un computer, che risponde «vola». Poi nel computer entrano schede di uccelli con la risposta giusta, ed esce un modello che risponde da solo su un uccello nuovo.">
+<defs>
+ <filter id="ombra" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#0b2a2a" flood-opacity=".22"/></filter>
+ <linearGradient id="parete" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef2f0"/><stop offset="1" stop-color="#f4f1e8"/></linearGradient>
+ <marker id="punta" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="4" markerHeight="4" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#6b7f7c"/></marker>
+ <clipPath id="cl"><rect width="960" height="500" rx="14"/></clipPath>
+</defs>
+<g clip-path="url(#cl)">
+<rect width="960" height="500" fill="url(#parete)"/>
+<rect y="462" width="960" height="38" fill="#e3d6bc"/><rect y="462" width="960" height="3" fill="#d2c3a3"/>
+
+<text id="ttl1" x="480" y="44" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="3" style="fill:#6b5a38">SISTEMA A REGOLE</text>
+<text id="ttl2" x="480" y="44" text-anchor="middle" font-size="14" font-weight="700" letter-spacing="3" style="fill:#0a6f66" opacity="0">MACHINE LEARNING</text>
+
+<!-- lavagnetta con il foglio delle regole (prima del computer: il foglio gli passa dietro) -->
+<g><rect x="232" y="448" width="8" height="16" fill="#8a6a3a"/><rect x="380" y="448" width="8" height="16" fill="#8a6a3a"/>
+ <rect x="220" y="250" width="180" height="200" rx="6" fill="#a6804a"/><rect x="226" y="256" width="168" height="188" rx="3" fill="#c9a96f"/></g>
+<g id="gFoglio" filter="url(#ombra)">
+ <rect id="foglioR" x="232" y="262" width="156" height="88" rx="3" fill="#fff" stroke="#b8c4c0" stroke-width="1.5"/>
+ <g id="righe" font-size="15" style="fill:#1c2b2a"></g>
+</g>
+
+<!-- frecce -->
+<path id="aDati" d="M396 162L462 200" stroke="#6b7f7c" stroke-width="4" fill="none" stroke-linecap="round" marker-end="url(#punta)"/>
+<text id="lDati" x="424" y="150" text-anchor="middle" font-size="14" font-weight="600" style="fill:#4b5f5d">dati</text>
+<text id="lDati2" x="440" y="136" text-anchor="middle" font-size="14" font-weight="600" style="fill:#4b5f5d" opacity="0">dati + risposte</text>
+<path id="aRegole" d="M408 306L462 270" stroke="#6b7f7c" stroke-width="4" fill="none" stroke-linecap="round" marker-end="url(#punta)"/>
+<text id="lRegole" x="446" y="318" text-anchor="middle" font-size="14" font-weight="600" style="fill:#4b5f5d">regole</text>
+<path id="aRis" d="M662 225L728 225" stroke="#6b7f7c" stroke-width="4" fill="none" stroke-linecap="round" marker-end="url(#punta)"/>
+<text id="lRis" x="694" y="210" text-anchor="middle" font-size="14" font-weight="600" style="fill:#4b5f5d">risposta</text>
+
+<!-- computer sul tavolo -->
+<g><rect x="450" y="328" width="220" height="12" rx="3" fill="#a6804a"/><rect x="462" y="340" width="9" height="124" fill="#8a6a3a"/><rect x="649" y="340" width="9" height="124" fill="#8a6a3a"/></g>
+<g id="pc">
+ <rect x="548" y="290" width="24" height="30" fill="#5b6b7a"/><rect x="516" y="318" width="88" height="10" rx="4" fill="#4b5b6a"/>
+ <g filter="url(#ombra)"><rect x="470" y="150" width="180" height="140" rx="10" fill="#3b4a5a"/></g>
+ <rect x="482" y="162" width="156" height="106" rx="4" fill="#dff1ee"/>
+ <g id="schermo" fill="#9fcfc7"><rect x="496" y="180" width="100" height="8" rx="4"/><rect x="496" y="198" width="76" height="8" rx="4"/><rect x="496" y="216" width="118" height="8" rx="4"/><rect x="496" y="234" width="60" height="8" rx="4"/></g>
+ <circle id="led" cx="560" cy="280" r="3.5" fill="#86b673"/>
+</g>
+<text x="560" y="362" text-anchor="middle" font-size="14" font-weight="700" style="fill:#1c2b2a">computer</text>
+
+<!-- a destra: la risposta, poi il posto vuoto, poi il modello -->
+<g id="slot" opacity="0"><rect x="-70" y="-40" width="140" height="80" rx="10" fill="none" stroke="#9aa8a5" stroke-width="2" stroke-dasharray="6 5"/><text y="12" text-anchor="middle" font-size="32" font-weight="700" style="fill:#9aa8a5">?</text></g>
+<g id="modello" opacity="0">
+ <rect x="-78" y="-45" width="156" height="90" rx="12" fill="#0a6f66"/>
+ <g id="ingr"></g>
+ <text x="26" y="7" text-anchor="middle" font-size="20" font-weight="700" style="fill:#fff">modello</text>
+</g>
+<path id="aPred" d="M810 276L810 302" stroke="#6b7f7c" stroke-width="4" fill="none" stroke-linecap="round" marker-end="url(#punta)" opacity="0"/>
+<g id="pred" opacity="0"><rect x="-96" y="-23" width="192" height="46" rx="23" fill="#fff" stroke="#0a6f66" stroke-width="2"/><text y="7" text-anchor="middle" font-size="18" font-weight="700" style="fill:#1c2b2a">non vola (91%)</text></g>
+
+<g id="carte"></g>
+
+<!-- persona in piedi (stessa figura dei prototipi approvati) -->
+<g id="pers">
+ <ellipse cx="112" cy="463" rx="46" ry="6" fill="#cdbd9c" opacity=".7"/>
+ <rect x="92" y="414" width="16" height="50" rx="6" fill="#3b4a5a"/><rect x="114" y="414" width="16" height="50" rx="6" fill="#33424f"/><path d="M88 462H110V468H84Z" fill="#2c3b3a"/><path d="M112 462H134V468H108Z" fill="#2c3b3a"/>
+ <g id="tF"><path d="M84 420Q80 346 112 338Q146 346 142 420Z" fill="#5a8fb5"/>
+  <rect x="104" y="318" width="16" height="22" rx="6" fill="#e0a07f"/>
+  <g id="testaF"><circle cx="112" cy="302" r="21" fill="#e9a98a"/><path d="M91 298Q92 276 114 277Q134 278 133 298Q124 286 108 288Q98 289 91 298Z" fill="#3a2a22"/><ellipse cx="121" cy="304" rx="4.4" ry="4.8" fill="#fff"/><circle id="pF" cx="123" cy="304" r="2.1" fill="#2c3b3a"/><path id="boccaF" d="M115 314Q123 321 130 314" fill="none" stroke="#8a4a3a" stroke-width="2.2" stroke-linecap="round"/><path id="soprF" d="M116 296Q121 293 126 295" stroke="#3a2a22" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+   <g id="sudore" opacity="0" fill="#7fb3d6"><path id="g1" d="M138 284Q142 290 138 293Q134 290 138 284Z"/><path id="g2" d="M96 284Q100 290 96 293Q92 290 96 284Z"/></g></g>
+ </g>
+ <path id="bracF2" d="" fill="none" stroke="#4a7ea0" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle id="manF2" r="6.5" fill="#e9a98a"/>
+ <line id="penna" stroke="#2c3b3a" stroke-width="3" stroke-linecap="round" opacity="0"/>
+ <path id="bracF" d="" fill="none" stroke="#5a8fb5" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/><circle id="manF" r="6.5" fill="#e9a98a"/>
+</g>
+</g></svg>
+<div class="bar"><button id="b0" class="s">Da capo</button><button id="b1">Avanti</button><div class="dots" id="dots"><i></i><i></i><i></i><i></i></div></div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script>
+var NS='http://www.w3.org/2000/svg',$=function(s){return document.querySelector(s)};
+function el(n,a,p){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);(p||$('svg')).appendChild(e);return e;}
+var caps=['Una persona scrive <b>le regole</b>, il computer le applica ai dati.',
+ 'Ogni eccezione è <b>una riga in più</b>, scritta a mano.',
+ 'Ora nel computer entrano <b>i dati insieme alle risposte giuste</b>.',
+ 'Ciò che esce non è una risposta: è <b>il modello</b>, cioè le regole ricavate dagli esempi.',
+ 'Il modello si usa poi come un programma qualsiasi, <b>sui casi nuovi</b>.'];
+var seq=0,busy=false,cap=$('#cap'),b1=$('#b1'),dots=document.querySelectorAll('#dots i');
+function say(i){cap.innerHTML=caps[i];cap.classList.toggle('fine',i===caps.length-1);dots.forEach(function(x,k){x.className=k<i?'on':'';});}
+
+// ---------- uccelli (centrati in 0,0) ----------
+function uccello(par,tipo,s,dx){var g=el('g',{transform:'translate('+(dx||0)+' 0) scale('+s+')'},par),S=function(n,a){return el(n,a,g);};
+ if(tipo==='passero'){S('path',{d:'M-20 2L-34 -6L-32 6Z',fill:'#7a5a3a'});S('ellipse',{cx:-2,cy:4,rx:22,ry:15,fill:'#a87b4f'});S('ellipse',{cx:2,cy:9,rx:15,ry:9,fill:'#e8d3b0'});
+  S('path',{d:'M-14 0Q-2 -8 10 2Q0 10 -14 6Z',fill:'#7a5a3a'});S('circle',{cx:16,cy:-10,r:11,fill:'#a87b4f'});S('circle',{cx:19,cy:-6,r:4,fill:'#e8d3b0'});
+  S('circle',{cx:20,cy:-12,r:2,fill:'#2c3b3a'});S('path',{d:'M26 -11L34 -8L26 -5Z',fill:'#e9a313'});S('path',{d:'M-4 18V26M6 18V26',stroke:'#8a6a3a','stroke-width':2.2,'stroke-linecap':'round'});}
+ if(tipo==='pinguino'){S('ellipse',{cx:-6,cy:27,rx:6,ry:2.6,fill:'#e9a313'});S('ellipse',{cx:7,cy:27,rx:6,ry:2.6,fill:'#e9a313'});S('ellipse',{cx:0,cy:4,rx:15,ry:23,fill:'#2c3b3a'});
+  S('ellipse',{cx:3,cy:8,rx:9,ry:17,fill:'#fff'});S('circle',{cx:2,cy:-16,r:11,fill:'#2c3b3a'});S('circle',{cx:6,cy:-18,r:3.2,fill:'#fff'});S('circle',{cx:7,cy:-18,r:1.6,fill:'#1c2b2a'});
+  S('path',{d:'M12 -16L20 -13L12 -11Z',fill:'#e9a313'});S('path',{d:'M-12 0Q-20 12 -14 20Q-10 10 -10 2Z',fill:'#1c2b2a'});}
+ if(tipo==='gabbiano'){S('path',{d:'M-4 -2Q-16 -24 -34 -20Q-18 -10 -6 4Z',fill:'#aab4b8'});S('path',{d:'M-34 -20L-28 -21L-30 -17Z',fill:'#2c3b3a'});
+  S('ellipse',{cx:0,cy:2,rx:19,ry:8,fill:'#fff',stroke:'#c3ccca','stroke-width':1});S('path',{d:'M-18 0L-28 -4L-26 6Z',fill:'#fff',stroke:'#c3ccca','stroke-width':1});
+  S('circle',{cx:18,cy:-3,r:7,fill:'#fff',stroke:'#c3ccca','stroke-width':1});S('circle',{cx:20,cy:-4,r:1.6,fill:'#1c2b2a'});S('path',{d:'M24 -3L32 -1L24 1Z',fill:'#e9b313'});
+  S('path',{d:'M2 -2Q12 -26 32 -24Q16 -12 8 4Z',fill:'#c3ccd0'});S('path',{d:'M32 -24L26 -25L28 -21Z',fill:'#2c3b3a'});}
+ if(tipo==='struzzo'){S('path',{d:'M-4 8L-8 32M6 8L9 32',stroke:'#c98a6a','stroke-width':3,'stroke-linecap':'round'});S('path',{d:'M-20 -6Q-32 -12 -30 2Z',fill:'#f2f2f2',stroke:'#c3ccca','stroke-width':1});
+  S('ellipse',{cx:-2,cy:0,rx:20,ry:13,fill:'#3b3b3b'});S('path',{d:'M12 -6Q19 -22 16 -34',stroke:'#d9a68a','stroke-width':4,fill:'none','stroke-linecap':'round'});
+  S('ellipse',{cx:18,cy:-36,rx:6,ry:4.5,fill:'#d9a68a'});S('circle',{cx:20,cy:-37,r:1.4,fill:'#1c2b2a'});S('path',{d:'M23 -37L29 -35L23 -33Z',fill:'#e9a313'});}
+ if(tipo==='kiwi'){S('path',{d:'M-6 16V26M4 16V26',stroke:'#c9a46a','stroke-width':3,'stroke-linecap':'round'});S('ellipse',{cx:-2,cy:4,rx:21,ry:15,fill:'#8a6a45'});
+  S('path',{d:'M-14 0Q-6 -4 2 0M-12 8Q-4 4 4 8',stroke:'#6f5436','stroke-width':1.5,fill:'none','stroke-linecap':'round'});
+  S('circle',{cx:14,cy:-3,r:8,fill:'#8a6a45'});S('circle',{cx:16,cy:-5,r:1.6,fill:'#1c2b2a'});S('path',{d:'M21 -1Q32 5 38 16',stroke:'#d8c08a','stroke-width':2.6,fill:'none','stroke-linecap':'round'});}
+ return g;}
+// scheda: bordo in alto a -52, immagine 136×90, didascalia facoltativa (la scheda cresce verso il basso)
+function scheda(tipo,s,dx,did,tono,alta){var g=el('g',{opacity:0,filter:'url(#ombra)'},$('#carte'));
+ var r=el('rect',{x:-75,y:-52,width:150,height:alta?128:104,rx:8,fill:'#fff',stroke:'#c8d0cd','stroke-width':2},g);
+ el('rect',{x:-68,y:-45,width:136,height:90,rx:4,fill:'#e3eeec'},g);uccello(g,tipo,s,dx);
+ var t=el('text',{x:0,y:69,'text-anchor':'middle','font-size':17,'font-weight':700,style:'fill:'+(tono||'#0a6f66'),opacity:did?1:0},g);t.textContent=did||'';
+ g._r=r;g._t=t;return g;}
+
+// ---------- foglio delle regole ----------
+function riga(y,pezzi,clip){var t=el('text',{x:242,y:y},$('#righe'));if(clip)t.setAttribute('clip-path','url(#'+clip+')');
+ pezzi.forEach(function(p){var s=el('tspan',p[1]?{'font-weight':700,style:'fill:#0a6f66'}:{},t);s.textContent=p[0];});return t;}
+riga(284,[['SE ',1],['uccello',0]]);riga(308,[['E NON ',1],['pinguino',0]]);
+var allora=riga(332,[['ALLORA ',1],['vola',0]]);
+var nuove=['struzzo','kiwi','ferito','…'].map(function(w,i){var id='clR'+i,cp=el('clipPath',{id:id},$('#righe'));
+ var r=el('rect',{x:236,y:332+24*i-17,width:0,height:24},cp);return {t:riga(332+24*i,[['E NON ',1],[w,0]],id),r:r,y:332+24*i};});
+
+// ---------- schede, risposta, ingranaggio ----------
+var dati=scheda('passero',1.3,0,'',null,false);gsap.set(dati,{x:310,y:152,opacity:1});
+var altre=[['pinguino',1.25,0,'non vola','#4b5f5d'],['gabbiano',1.25,0,'vola'],['struzzo',1.1,-2,'non vola','#4b5f5d']].map(function(a){return scheda(a[0],a[1],a[2],a[3],a[4],true);});
+var ris=el('g',{filter:'url(#ombra)'},$('#carte'));el('rect',{x:-65,y:-34,width:130,height:68,rx:10,fill:'#fff',stroke:'#c8d0cd','stroke-width':2},ris);
+var rt=el('text',{y:9,'text-anchor':'middle','font-size':24,'font-weight':700,style:'fill:#0a6f66'},ris);rt.textContent='vola';gsap.set(ris,{x:810,y:225});
+var nuovo=scheda('kiwi',1.25,-7,'',null,false);
+gsap.set('#slot',{x:810,y:225});gsap.set('#modello',{x:810,y:225});gsap.set('#pred',{x:810,y:330});
+(function(){var d='',n=8,R1=15,R2=20;for(var i=0;i<n*4;i++){var a=Math.PI*2*i/(n*4)-Math.PI/2,r=(i%4<2)?R2:R1;d+=(i?"L":"M")+(-46+r*Math.cos(a)).toFixed(1)+' '+(r*Math.sin(a)).toFixed(1);}
+ el('path',{d:d+'Z',fill:'#fff'},$('#ingr'));el("circle",{cx:-46,cy:0,r:6,fill:'#0a6f66'},$('#ingr'));})();
+
+// ---------- braccia a due segmenti (coordinate della persona) ----------
+var OF={x:0};
+function Arm(path,hand,sh,l1,l2,dir,start,pen){var a={x:start[0],y:start[1]};
+ a.draw=function(){var dx=a.x-sh[0],dy=a.y-sh[1],d=Math.min(Math.hypot(dx,dy),l1+l2-.5),ang=Math.atan2(dy,dx),c=(l1*l1+d*d-l2*l2)/(2*l1*d),b=Math.acos(Math.max(-1,Math.min(1,c))),e1=ang+b,e2=ang-b,s1=sh[1]+l1*Math.sin(e1)+.25*dir*l1*Math.cos(e1),s2=sh[1]+l1*Math.sin(e2)+.25*dir*l1*Math.cos(e2),ea=(s1>s2)?e1:e2,
+  ex=sh[0]+l1*Math.cos(ea),ey=sh[1]+l1*Math.sin(ea),hx=sh[0]+d*Math.cos(ang),hy=sh[1]+d*Math.sin(ang);
+  $(path).setAttribute('d','M'+sh[0]+' '+sh[1]+'L'+ex+' '+ey+'L'+hx+' '+hy);$(hand).setAttribute('cx',hx);$(hand).setAttribute('cy',hy);
+  if(pen){var p=$(pen);p.setAttribute('x1',hx+1);p.setAttribute('y1',hy-2);p.setAttribute('x2',hx+9);p.setAttribute('y2',hy-15);}};
+ a.to=function(tl,x,y,dur,ease,at){tl.to(a,{x:x,y:y,duration:dur,ease:ease||'power2.inOut',onUpdate:a.draw},at);return tl;};a.draw();return a;}
+var AF=Arm('#bracF','#manF',[112,346],45,45,-1,[122,422],'#penna'),AF2=Arm('#bracF2','#manF2',[108,348],45,45,-1,[100,424]);
+function passo(tl,to,dur,at){tl.to(OF,{x:to,duration:dur,ease:'power2.inOut',onUpdate:function(){gsap.set('#pers',{x:OF.x});}},at);}
+gsap.to('#tF',{y:-1.5,duration:1.8,yoyo:true,repeat:-1,ease:'sine.inOut'});
+(function blink(){gsap.to('#pF',{scaleY:.1,transformOrigin:'center',duration:.08,yoyo:true,repeat:1,delay:2.5+Math.random()*3,onComplete:blink});})();
+var sudore;
+function fine(){busy=false;}
+
+// ---------- passi ----------
+function s1(){say(1);var tl=gsap.timeline({onComplete:fine});
+ passo(tl,70,.6);tl.to('#penna',{opacity:1,duration:.2},'<.3');
+ tl.to('#testaF',{rotation:4,transformOrigin:'50% 100%',duration:.4},'<');
+ nuove.forEach(function(n,i){var lx=168-0;// x della mano nel sistema della persona (spostata di 70)
+  tl.to(allora,{attr:{y:356+24*i},duration:.3,ease:'power2.inOut'},'+=.12');
+  tl.to('#foglioR',{attr:{height:112+24*i},duration:.3,ease:'power2.inOut'},'<');
+  AF.to(tl,lx,n.y-5,.28,'power2.inOut','<');
+  var rv={v:0},w=n.t.getComputedTextLength()+6,dur=i===3?.35:.6;
+  tl.to(rv,{v:1,duration:dur,ease:'none',onUpdate:function(){n.r.setAttribute('width',w*rv.v);AF.x=lx+rv.v*34;AF.y=n.y-5+Math.sin(rv.v*30)*1.5;AF.draw();}});
+  if(i===1){tl.to('#soprF',{attr:{d:'M116 293Q121 293 126 297'},duration:.3},'<');tl.to('#boccaF',{attr:{d:'M115 317Q123 312 130 317'},duration:.3},'<');
+   tl.to('#sudore',{opacity:1,duration:.3,onStart:function(){sudore=gsap.fromTo(['#g1','#g2'],{y:0,opacity:1},{y:12,opacity:0,duration:1.1,stagger:.45,repeat:-1,ease:'power1.in'});}},'<');}
+ });
+ // la mano lascia il foglio: le righe restano leggibili
+ AF.to(tl,124,418,.6,'power2.inOut','+=.15');tl.to('#penna',{opacity:0,duration:.2},'<.3');}
+function s2(){say(2);var tl=gsap.timeline({onComplete:fine});
+ tl.to('#ttl1',{opacity:0,duration:.4});tl.to('#ttl2',{opacity:1,duration:.4},'<.2');
+ // la persona si rilassa e torna al suo posto
+ if(sudore)sudore.kill();tl.to('#sudore',{opacity:0,duration:.3},0);
+ tl.to('#soprF',{attr:{d:'M116 296Q121 293 126 295'},duration:.3},0);tl.to('#boccaF',{attr:{d:'M115 314Q123 318 130 314'},duration:.3},0);
+ tl.to('#testaF',{rotation:0,duration:.4},0);passo(tl,0,.7,.1);
+ tl.to(['#aRegole','#lRegole','#lRis'],{opacity:0,duration:.4},.1);
+ // la risposta passa a sinistra e diventa la didascalia della scheda
+ tl.to(dati._r,{attr:{height:128},duration:.4,ease:'power2.inOut'},.4);
+ var P={t:0};tl.to(P,{t:1,duration:1.2,ease:'power2.inOut',onUpdate:function(){var t=P.t,x=810+(310-810)*t,y=(1-t)*(1-t)*225+2*(1-t)*t*40+t*t*218;gsap.set(ris,{x:x,y:y,scale:1-.55*t});}},.4);
+ tl.to(dati._t,{opacity:1,duration:.3,onStart:function(){dati._t.textContent='vola';}},'>-.1');tl.to(ris,{opacity:0,duration:.25},'<');
+ // il mucchio di schede: ogni uccello con la sua risposta
+ var fan=[[240,112,-3],[335,116,2],[244,198,2],[338,194,-2]];
+ tl.to(dati,{x:fan[0][0],y:fan[0][1],rotation:fan[0][2],scale:.6,duration:.5,ease:'power2.inOut'},'+=.15');
+ tl.to(['#lDati'],{opacity:0,duration:.3},'<');tl.to('#lDati2',{opacity:1,duration:.3},'<.2');
+ altre.forEach(function(c,k){gsap.set(c,{x:290,y:152,scale:.6,rotation:0});var f=fan[k+1];
+  tl.to(c,{opacity:1,x:f[0],y:f[1],rotation:f[2],duration:.45,ease:'back.out(1.6)'},'<.22');});
+ // il foglio delle regole passa dietro il computer ed esce a destra: lì ora c'è un posto vuoto
+ // arco che passa dietro lo schermo; si rimpicciolisce subito, così resta nascosto
+ var Q={t:0};gsap.set('#gFoglio',{transformOrigin:'50% 50%'});
+ tl.to(Q,{t:1,duration:1.4,ease:'power1.inOut',onUpdate:function(){var t=Q.t,u=1-t,x=u*u*310+2*u*t*560+t*t*810,y=u*u*354+2*u*t*130+t*t*225;gsap.set('#gFoglio',{x:x-310,y:y-354,scale:Math.max(.45,1-t*2)});}},'+=.3');
+ tl.to('#slot',{opacity:1,duration:.4},'>-.15');tl.to('#gFoglio',{opacity:0,duration:.35},'<');}
+function s3(){say(3);var tl=gsap.timeline({onComplete:fine});
+ // la persona non scrive più: guarda
+ tl.to('#testaF',{rotation:-4,transformOrigin:'50% 100%',duration:.4},0);tl.to('#pF',{x:1.5,y:-.5,duration:.3},0);
+ // il computer lavora sugli esempi
+ tl.to('#schermo rect',{scaleX:.3,transformOrigin:'0% 50%',duration:.22,yoyo:true,repeat:3,stagger:.08,ease:'sine.inOut'},.2);
+ tl.to('#led',{opacity:.2,duration:.12,yoyo:true,repeat:7},.2);
+ // ed esce il modello
+ gsap.set('#modello',{x:640,scale:.2});
+ tl.to('#modello',{opacity:1,x:810,scale:1,duration:.8,ease:'back.out(1.4)'},'>-.1');tl.to('#slot',{opacity:0,duration:.3},'<.2');
+ tl.to('#boccaF',{attr:{d:'M115 314Q123 322 130 314'},duration:.3},'<.3');}
+function s4(){say(4);var tl=gsap.timeline({onComplete:function(){busy=false;b1.disabled=true;}});
+ // un uccello che il modello non ha mai visto
+ gsap.set(nuovo,{x:810,y:40,scale:.72});
+ tl.to(nuovo,{opacity:1,y:104,duration:.6,ease:'power2.out'});
+ tl.to('#testaF',{rotation:-8,duration:.4},'<');
+ tl.to(nuovo,{y:208,scale:.22,opacity:0,duration:.55,ease:'power2.in'},'+=.35');
+ tl.to('#ingr',{rotation:120,transformOrigin:'50% 50%',duration:.8,ease:'power2.inOut'},'>-.1');
+ tl.to('#modello',{scale:1.05,duration:.2,yoyo:true,repeat:1,ease:'sine.inOut'},'<');
+ tl.to('#aPred',{opacity:1,duration:.25},'>');
+ gsap.set('#pred',{y:318,scale:.6});tl.to('#pred',{opacity:1,y:330,scale:1,duration:.5,ease:'back.out(1.8)'},'<.1');}
+b1.onclick=function(){if(busy)return;busy=true;seq++;[null,s1,s2,s3,s4][seq]();};
+$('#b0').onclick=function(){location.href=location.pathname;};
+say(0);
+// verifica a fotogrammi: #go=N&t=S esegue N-1 passi, avvia il passo N e avanza di S secondi
+var m=location.hash.match(/go=(\d)(?:&t=([\d.]+))?/);
+if(m){var n=+m[1],tt=m[2]!==undefined?+m[2]:null;gsap.ticker.lagSmoothing(0);
+ var adv=function(sec){for(var k=0;k<Math.round(sec*20);k++){gsap.globalTimeline.totalTime(gsap.globalTimeline.totalTime()+.05);}};
+ for(var i=0;i<n;i++){busy=false;b1.onclick();if(tt!==null&&i==n-1){adv(tt);}else{adv(14);}}if(tt!==null){gsap.globalTimeline.pause();}}
+</script></body></html>

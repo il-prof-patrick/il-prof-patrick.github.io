@@ -1,12 +1,12 @@
 window.AULA = {
- "modulo": "Linguaggi e paradigmi",
+ "modulo": "Python e linguaggi di programmazione",
  "n": "01",
- "titolo": "I linguaggi di programmazione",
+ "titolo": "Dal problema al programma",
  "slide": [
   {
    "tipo": "copertina",
-   "titolo": "I linguaggi di programmazione",
-   "sotto": "Perché esistono tanti linguaggi, in che cosa si distinguono e come si sceglie quello adatto.",
+   "titolo": "Dal problema al programma",
+   "sotto": "Da un problema a un programma: che cosa capisce la macchina e come si traduce un linguaggio di alto livello.",
    "foto": {
     "src": "assets/foto-slide/cap-01-copertina.svg",
     "tit": "",
@@ -16,83 +16,125 @@ window.AULA = {
   {
    "tipo": "sezione",
    "num": "1.1",
-   "titolo": "Di che cosa parliamo",
-   "sotto": "Che cosa sta tra il nostro modo di ragionare e le istruzioni della macchina?",
+   "titolo": "Dal problema al programma",
+   "sotto": "Come si passa da un problema a un programma?",
    "icona": "code"
   },
   {
+   "tipo": "definizione",
+   "titolo": "Problema",
+   "frase": "Un **problema** è **un obiettivo da raggiungere: ottenere un risultato in uscita** (*output*) **con determinate caratteristiche, a partire da certi dati in ingresso** (*input*).",
+   "parti": [
+    [
+     "list",
+     "**Input**: l’elenco dei voti di una classe"
+    ],
+    [
+     "award",
+     "**Output**: il voto più alto"
+    ],
+    [
+     "check",
+     "**Condizione**: nessun voto dell’elenco è maggiore di quello trovato"
+    ]
+   ],
+   "occhiello": "1.1 · Dal problema al programma"
+  },
+  {
+   "tipo": "definizione",
+   "titolo": "Algoritmo",
+   "frase": "Un **algoritmo** è un **procedimento finito**, formato da una **sequenza ordinata di passi elementari**, che **trasforma dati in ingresso** (*input*) **in dati in uscita** (*output*) per risolvere un problema.",
+   "occhiello": "1.1 · Dal problema al programma"
+  },
+  {
    "tipo": "flusso",
-   "titolo": "Tra le persone e la macchina",
+   "titolo": "L’algoritmo del voto più alto",
    "blocchi": [
     {
-     "titolo": "Noi",
-     "testo": "ragioniamo **per problemi**: «ordina questa lista», «trova il percorso più breve»",
-     "icona": "user"
+     "titolo": "1",
+     "testo": "prendi il primo voto e tienilo da parte come «il più alto finora»",
+     "icona": "hand"
     },
     {
-     "titolo": "Il linguaggio",
-     "testo": "di programmazione: il traduttore che sta **in mezzo**",
-     "icona": "code",
+     "titolo": "2",
+     "testo": "guarda uno per uno gli altri voti: se uno è maggiore, tieni da parte quello",
+     "icona": "search"
+    },
+    {
+     "titolo": "3",
+     "testo": "quando i voti sono finiti, quello che tieni da parte è il voto più alto",
+     "icona": "award",
      "tono": "fine"
-    },
-    {
-     "titolo": "La macchina",
-     "testo": "sa eseguire solo **istruzioni elementari**: sommare, spostare un dato, confrontare due valori",
-     "icona": "cpu"
     }
    ],
-   "occhiello": "1.1 · Di che cosa parliamo"
+   "sotto": [
+    "un **algoritmo generico**: in italiano, **non dipende da nessun linguaggio**; spesso si salta, ma c’è comunque"
+   ],
+   "occhiello": "1.1 · Dal problema al programma"
   },
   {
    "tipo": "definizione",
    "titolo": "Linguaggio di programmazione",
    "frase": "Un **linguaggio di programmazione** è **un linguaggio formale, con sintassi e semantica stabilite in modo esplicito, i cui enunciati descrivono un algoritmo in una forma che un computer può eseguire, direttamente o dopo una traduzione**.",
-   "occhiello": "1.1 · Di che cosa parliamo"
-  },
-  {
-   "tipo": "gettoni",
-   "titolo": "Perché conoscere le differenze",
-   "gettoni": [],
-   "perche": [
+   "parti": [
     [
-     "map-pin",
-     "Dove un programma gira",
-     "uno *script* Python funziona su Windows, Mac e Linux; un eseguibile per Windows non parte su un Mac"
+     "languages",
+     "**Formalizzare**: ogni istruzione ha una forma stabilita e **un solo significato**"
     ],
     [
-     "gauge",
-     "Quanto è veloce",
-     "dipende da come il linguaggio viene tradotto ed eseguito"
-    ],
-    [
-     "bug",
-     "Che errori si possono fare",
-     "alcuni si scoprono prima di partire, altri a metà esecuzione"
+     "file-code",
+     "un algoritmo scritto in un linguaggio di programmazione è un **programma**"
     ]
    ],
-   "occhiello": "1.1 · Di che cosa parliamo"
+   "occhiello": "1.1 · Dal problema al programma"
+  },
+  {
+   "tipo": "codice",
+   "titolo": "Il programma del voto più alto",
+   "html": "voti = [6, 8, 7, 9, 5]\nmassimo = voti[0]\nfor voto in voti:\n    if voto &gt; massimo:\n        massimo = voto\nprint(massimo)",
+   "note": [
+    [
+     "list",
+     "la prima riga è l’elenco dei voti (l’input)"
+    ],
+    [
+     "list-ordered",
+     "le altre seguono i tre passi dell’algoritmo"
+    ]
+   ],
+   "occhiello": "1.1 · Dal problema al programma"
   },
   {
    "tipo": "flusso",
-   "titolo": "Le tre tappe del modulo",
+   "titolo": "Dal problema alla macchina",
    "blocchi": [
     {
-     "titolo": "Capitolo 1",
-     "testo": "come si classificano i linguaggi: livello, esecuzione, tipi, scopo",
-     "icona": "layers"
+     "titolo": "Problema",
+     "testo": "il voto più alto"
     },
     {
-     "titolo": "Capitolo 2",
-     "testo": "come funziona **Python**, il linguaggio che useremo",
-     "icona": "file-code"
+     "titolo": "Algoritmo",
+     "testo": "i passi, in italiano"
     },
     {
-     "titolo": "Capitolo 3",
-     "testo": "i **paradigmi**: i diversi modi di pensare e organizzare un programma",
-     "icona": "git-branch"
+     "titolo": "Programma",
+     "testo": "in un linguaggio"
+    },
+    {
+     "titolo": "Macchina",
+     "testo": "istruzioni elementari: sommare, spostare, confrontare",
+     "tono": "fine"
     }
    ],
-   "occhiello": "1.1 · Di che cosa parliamo"
+   "frecce": [
+    "si risolve",
+    "si formalizza",
+    "si traduce"
+   ],
+   "sotto": [
+    "il programma **non è ancora eseguibile direttamente**: va **tradotto** nelle istruzioni elementari del processore"
+   ],
+   "occhiello": "1.1 · Dal problema al programma"
   },
   {
    "tipo": "sezione",
@@ -194,7 +236,7 @@ window.AULA = {
   {
    "tipo": "sezione",
    "num": "1.3",
-   "titolo": "Classificazione per livello",
+   "titolo": "I livelli dei linguaggi",
    "sotto": "Quanto un linguaggio nasconde della macchina?",
    "icona": "layers"
   },
@@ -212,13 +254,13 @@ window.AULA = {
      "**Basso livello**: vicino alla macchina, dà più controllo sull’hardware"
     ]
    ],
-   "occhiello": "1.3 · Per livello"
+   "occhiello": "1.3 · I livelli"
   },
   {
    "tipo": "schema",
    "titolo": "La scala dei livelli",
    "sel": "#s-scala",
-   "occhiello": "1.3 · Per livello"
+   "occhiello": "1.3 · I livelli"
   },
   {
    "tipo": "tabella",
@@ -255,7 +297,7 @@ window.AULA = {
      "poco"
     ]
    ],
-   "occhiello": "1.3 · Per livello"
+   "occhiello": "1.3 · I livelli"
   },
   {
    "tipo": "casi",
@@ -275,7 +317,7 @@ window.AULA = {
     }
    ],
    "aClic": true,
-   "occhiello": "1.3 · Per livello"
+   "occhiello": "1.3 · I livelli"
   },
   {
    "tipo": "sezione",
@@ -348,271 +390,6 @@ window.AULA = {
    "tipo": "domanda",
    "testo": "Il C è «compilato» e Python «interpretato»: è una proprietà del linguaggio?",
    "risposta": "No, è una proprietà dell’**implementazione**, cioè del programma che lo esegue. Per Python esiste CPython (la versione standard), ma anche PyPy, che compila durante l’esecuzione; per il C esistono anche interpreti. Si dice «Python è interpretato» per comodità, perché l’implementazione più usata lo è."
-  },
-  {
-   "tipo": "sezione",
-   "num": "1.5",
-   "titolo": "Classificazione per tipizzazione",
-   "sotto": "Che cosa controlla un linguaggio sui tipi, e quando?",
-   "icona": "shield-check"
-  },
-  {
-   "tipo": "definizione",
-   "titolo": "Tipizzazione",
-   "frase": "La **tipizzazione** di un linguaggio è **l’insieme delle regole con cui il linguaggio assegna i tipi ai valori e controlla che le operazioni siano compatibili con essi**.\n\nLe regole si descrivono con due domande indipendenti: **quando** si controllano i tipi e **quanto severamente**.",
-   "occhiello": "1.5 · Per tipizzazione"
-  },
-  {
-   "tipo": "casi",
-   "titolo": "Quando si controllano i tipi",
-   "casi": [
-    {
-     "testo": "**prima dell’esecuzione** (in compilazione); ogni variabile ha un tipo dichiarato",
-     "icona": "shield-check",
-     "tono": "si",
-     "etichetta": "Tipizzazione statica"
-    },
-    {
-     "testo": "**durante l’esecuzione**; a una variabile si possono assegnare di volta in volta valori di tipo diverso",
-     "icona": "clock",
-     "tono": "forse",
-     "etichetta": "Tipizzazione dinamica"
-    }
-   ],
-   "aClic": true,
-   "occhiello": "1.5 · Per tipizzazione"
-  },
-  {
-   "tipo": "casi",
-   "titolo": "Quanto severamente si controllano",
-   "casi": [
-    {
-     "testo": "un’operazione tra tipi incompatibili è un **errore**",
-     "icona": "shield-check",
-     "tono": "si",
-     "etichetta": "Tipizzazione forte"
-    },
-    {
-     "testo": "il linguaggio **converte i tipi da sé**, a volte con risultati sorprendenti",
-     "icona": "refresh-cw",
-     "tono": "forse",
-     "etichetta": "Tipizzazione debole"
-    }
-   ],
-   "aClic": true,
-   "occhiello": "1.5 · Per tipizzazione"
-  },
-  {
-   "tipo": "schema",
-   "titolo": "Le due domande sui tipi",
-   "sel": "#s-tipi",
-   "occhiello": "1.5 · Per tipizzazione"
-  },
-  {
-   "tipo": "domanda",
-   "testo": "Che cosa stampa `“3” + 5` in Python? E in JavaScript?",
-   "risposta": "In Python un errore (`TypeError`), in JavaScript `“35”`. Serve a far emergere l’idea di tipizzazione forte e debole prima di vedere l’animazione."
-  },
-  {
-   "tipo": "anim",
-   "titolo": "Un testo dove serve un numero",
-   "id": "f-tipi",
-   "occhiello": "1.5 · Per tipizzazione"
-  },
-  {
-   "tipo": "anatomia",
-   "titolo": "Tipi senza scriverli",
-   "codice": "var x = 5;",
-   "parti": [
-    [
-     "var",
-     "il tipo non è scritto",
-     "il compilatore lo **deduce** (*type inference*)"
-    ],
-    [
-     "x",
-     "la variabile",
-     "avrà un tipo fisso"
-    ],
-    [
-     "5",
-     "un numero intero",
-     "da qui il compilatore ricava che `x` è un intero"
-    ]
-   ],
-   "effetto": "in Java la tipizzazione resta statica: il tipo c’è ed è fisso, ma lo ha capito il compilatore",
-   "occhiello": "1.5 · Esempio"
-  },
-  {
-   "tipo": "gettoni",
-   "titolo": "TypeScript",
-   "gettoni": [],
-   "perche": [
-    [
-     "scroll-text",
-     "JavaScript",
-     "tipizzazione dinamica e debole: comodo per piccoli script, scomodo nei grandi progetti, dove gli errori di tipo emergono solo a programma avviato"
-    ],
-    [
-     "shield-check",
-     "TypeScript",
-     "il 1° ottobre 2012 Microsoft lo presenta: lo ha progettato Anders Hejlsberg. È JavaScript con **tipi facoltativi**, controllati prima dell’esecuzione e poi tradotti in JavaScript normale"
-    ],
-    [
-     "history",
-     "Il segno",
-     "i tipi statici servono anche dove non erano previsti"
-    ]
-   ],
-   "occhiello": "1.5 · Nella storia"
-  },
-  {
-   "tipo": "sezione",
-   "num": "1.6",
-   "titolo": "Classificazione per scopo",
-   "sotto": "Un linguaggio è fatto per tutto, o per un lavoro preciso?",
-   "icona": "target"
-  },
-  {
-   "tipo": "tabella",
-   "titolo": "Un linguaggio per ogni lavoro",
-   "righe": [
-    [
-     "Lavoro",
-     "Linguaggio",
-     "Esempio"
-    ],
-    [
-     "Descrivere la **struttura** di una pagina web",
-     "HTML",
-     "`&lt;h1&gt;Ciao&lt;/h1&gt;`"
-    ],
-    [
-     "Descrivere l’**aspetto** di una pagina",
-     "CSS",
-     "`h1 { color: teal; }`"
-    ],
-    [
-     "**Interrogare** una base di dati",
-     "SQL",
-     "`SELECT nome FROM studenti WHERE voto &gt; 6;`"
-    ],
-    [
-     "**Automatizzare** operazioni del sistema operativo",
-     "linguaggio di *scripting* (shell)",
-     "`mv *.txt archivio/`"
-    ],
-    [
-     "Fare **quasi qualsiasi cosa** (dati, web, automazione, intelligenza artificiale)",
-     "Python (uso generale)",
-     "`print(sum(range(1, 11)))`"
-    ]
-   ],
-   "occhiello": "1.6 · Per scopo"
-  },
-  {
-   "tipo": "schema",
-   "titolo": "Quando i dati diventano codice",
-   "sel": "#s-iniezione",
-   "occhiello": "1.6 · Per scopo"
-  },
-  {
-   "tipo": "gettoni",
-   "titolo": "Come si sceglie un linguaggio",
-   "gettoni": [],
-   "perche": [
-    [
-     "target",
-     "Il dominio",
-     "che cosa devo costruire"
-    ],
-    [
-     "gauge",
-     "Le prestazioni",
-     "quanto deve essere veloce il programma"
-    ],
-    [
-     "library",
-     "Le librerie",
-     "che cosa è già pronto da usare"
-    ],
-    [
-     "users",
-     "La comunità",
-     "chi può aiutare quando serve"
-    ]
-   ],
-   "occhiello": "1.6 · Per scopo"
-  },
-  {
-   "tipo": "casi",
-   "titolo": "Dal lavoro al linguaggio",
-   "casi": [
-    {
-     "testo": "**Swift**",
-     "icona": "smartphone",
-     "tono": "si",
-     "etichetta": "App per iPhone"
-    },
-    {
-     "testo": "**JavaScript**",
-     "icona": "globe",
-     "tono": "si",
-     "etichetta": "Pagina web interattiva"
-    },
-    {
-     "testo": "**Python**",
-     "icona": "chart-bar",
-     "tono": "si",
-     "etichetta": "Analisi di dati"
-    }
-   ],
-   "occhiello": "1.6 · Esempio",
-   "aClic": true
-  },
-  {
-   "tipo": "sezione",
-   "num": "1.7",
-   "titolo": "Lo stesso programma in C, Java e Python",
-   "sotto": "Che cosa cambia scrivendo lo stesso programma in tre linguaggi?",
-   "icona": "columns-3"
-  },
-  {
-   "tipo": "schema",
-   "titolo": "Somma da 1 a n in tre linguaggi",
-   "sel": "#s-somma",
-   "occhiello": "1.7 · C, Java e Python"
-  },
-  {
-   "tipo": "tabella",
-   "titolo": "Che cosa cambia da un linguaggio all’altro",
-   "righe": [
-    [
-     "",
-     "C",
-     "Java",
-     "Python"
-    ],
-    [
-     "**Tipi**",
-     "dichiarati (statici, deboli)",
-     "dichiarati (statici, forti)",
-     "non dichiarati (dinamici, forti)"
-    ],
-    [
-     "**Blocchi**",
-     "parentesi graffe",
-     "parentesi graffe",
-     "**rientro** (indentazione)"
-    ],
-    [
-     "**Esecuzione**",
-     "eseguibile nativo",
-     "bytecode e macchina virtuale (JVM)",
-     "bytecode e interprete CPython"
-    ]
-   ],
-   "occhiello": "1.7 · C, Java e Python"
   }
  ],
  "stile": "tema",

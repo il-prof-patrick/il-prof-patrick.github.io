@@ -73,7 +73,8 @@
     // parole che accompagnano un passo: stanno nella riga sotto la slide (data-riga sull'elemento che si svela)
     function riga(t) { return t ? ' data-riga="' + esc(md(t)) + '"' : ''; }
     function corpoNd(b) {
-      return (b.testo ? '<p>' + md(b.testo) + '</p>' : '') +
+      return (b.concetto ? '<p class="pl-nd-con">' + md(b.concetto) + '</p>' : '') +   // il concetto generale in un riquadrino, poi l'esempio (testo)
+        (b.testo ? '<p>' + md(b.testo) + '</p>' : '') +
         (b.righe ? '<ul>' + b.righe.map(function (r) { return '<li>' + md(r) + '</li>'; }).join('') + '</ul>' : '') +
         (b.html ? '<pre class="codice"><code>' + b.html + '</code></pre>' : '') +
         (b.nota ? '<p class="pl-nd-nota">' + md(b.nota) + '</p>' : '');   // «In altre parole» (parafrasi) sta solo nel sito, mai nelle slide
@@ -335,7 +336,9 @@
           '<div class="pl-gt-perche" data-fit data-min="16">' + (s.perche || []).map(function (p) {
             return '<div class="rv">' + (/^\d{3,4}/.test(p[0]) ? '<span class="pl-data">' + p[0].split('–').join('<br>') + '</span>' : '<span class="pl-ib">' + icona(p[0]) + '</span>') + '<div><b>' + md(p[1]) + '</b>' + (p[2] ? '<p>' + md(p[2]) + '</p>' : '') + '</div></div>'; }).join('') + '</div></div>';
       },
-      disegno: function (s) { return testa(s) + '<div class="pl-corpo pl-disegno en">' + s.svg + '</div>'; },
+      // risposta: un disegno che fa da domanda per la classe, con la risposta al clic nella solita fascia in basso
+      disegno: function (s) { return testa(s) + '<div class="pl-corpo pl-disegno en' + (s.risposta ? ' con-risp' : '') + '">' + s.svg + '</div>' +
+        (s.risposta ? '<div class="pl-dom-r rv">' + icona('circle-check') + '<span>' + md(s.risposta) + '</span></div>' : ''); },
       // com'è fatto: il codice (o l'oggetto) al centro, un'etichetta collegata da una linea per clic
       anatomia: function (s) {
         var rr = s.codice.split('\n'), largo = Math.max.apply(null, rr.map(function (r) { return r.length; })), lato = rr.length > 1;

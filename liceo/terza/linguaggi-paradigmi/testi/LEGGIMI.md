@@ -1,6 +1,6 @@
 # I testi dei capitoli
 
-Qui c'è **tutto il testo** delle pagine del modulo, un file per capitolo (`cap-01.md`, …). Per ora c'è il capitolo 1; i capitoli 2 e 3 sono ancora nel brainstorming (`_brainstorming/`) e passano qui quando si costruiscono.
+Qui c'è **tutto il testo** delle pagine del modulo, un file per capitolo (`cap-01.md`, …). Per ora ci sono i capitoli 1 e 2; i capitoli 3 (Classificazione dei linguaggi) e 4 (Python) non sono ancora scritti. In `_bozze/` c'è il materiale tolto dal capitolo 1 che servirà per il capitolo 3 (non viene letto dalla costruzione).
 Quello che scrivi qui compare **identico** sulla pagina; se una riga non può andarci (scritta in un modo che il programma non capisce), la costruzione si ferma e la fascia rossa dice file e riga.
 Non stanno qui, per ora: le scritte dentro i disegni e le scene delle animazioni (nel loro JS), il codice mostrato negli schemi *La stessa somma in tre forme* e *Somma da 1 a n in tre linguaggi*. Per cambiarli, chiedi.
 

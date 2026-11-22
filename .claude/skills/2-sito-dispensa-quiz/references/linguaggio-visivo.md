@@ -59,7 +59,7 @@ Funzionano (Patrick): la domanda disegnata come filo con il ritorno sbarrato; la
 - **definizione**: un paragrafo per clic; accanto `tavola={'intest', 'righe', 'chiave', 'did'}` (un esempio, la scelta giusta) oppure `foto`; niente parafrasi;
 - **gettoni** con foto (le storie) → ritratto nel medaglione con didascalia;
 - **anatomia** per le formule da formalizzare (ogni simbolo collegato al suo significato con un filo preciso), al posto di `formula` + legenda;
-- **disegno** (tipo nuovo): `{'tipo': 'disegno', 'titolo': …, 'svg': '<svg …>'}`, uno schema fatto apposta; i gruppi con `class="rv"` arrivano a clic; `class="f"` = carattere dei titoli. Usarlo solo dove vale la regola 3.
+- **disegno** (tipo nuovo): `{'tipo': 'disegno', 'titolo': …, 'svg': '<svg …>'}`, uno schema fatto apposta; i gruppi con `class="rv"` arrivano a clic; `class="f"` = carattere dei titoli. Usarlo solo dove vale la regola 3. Con `'risposta': …` il disegno fa da **domanda per la classe** (occhiello «Domanda per la classe», domanda nel titolo): la risposta arriva al clic nella **solita fascia in basso** delle domande, mai scritta dentro l'svg (Patrick, 18/11/2026, lupi e husky del cap. 4 di Logica).
 
 - **tabella**: una cella scritta `p → q, p ∴ q` diventa lo **stampo** come nel sito (premesse affiancate sopra la riga, conclusione sotto);
 - **gettoni** delle storie: al posto dell'icona una data (`['1839–1914', titolo, testo]`) → la data nel cerchio accanto al ritratto;

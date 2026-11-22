@@ -4,6 +4,8 @@
 
 > **Nota di impostazione** · Il modulo è **snello e centrato su Python**. Algoritmo, programma ed elementi del linguaggio (alfabeto, lessico, sintassi, semantica) sono già nel modulo di Prima «Introduzione a informatica ed AI»: qui compaiono solo come richiami di una frase. Computabilità e complessità sono nel modulo di Quarta.
 
+> **Nota sulla struttura attuale (18/11/2026)** · Il modulo sul sito è passato a quattro capitoli: **1. Dal problema al programma** (macchina, livelli, compilatore e interprete), **2. Dal programma all'esecuzione** (fasi della traduzione, collegamento e processo, memoria, C/Java/Python a confronto), **3. Classificazione dei linguaggi** (livelli richiamati, tipi, scopo, paradigmi, scelta del linguaggio; da scrivere), **4. Python** (da scrivere). Il vecchio capitolo 2 (Python) diventa il 4; il vecchio capitolo 3 (paradigmi) confluisce nel nuovo 3. I testi vivi stanno in `liceo/terza/linguaggi-paradigmi/testi/`; questo file resta come traccia delle idee. Il materiale tolto dal capitolo 1 per il 3 è in `_bozze/`.
+
 ---
 
 ## 1. I linguaggi di programmazione

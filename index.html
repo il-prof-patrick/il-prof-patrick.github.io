@@ -390,6 +390,8 @@ h2{margin-top:16px;font-size:clamp(32px,4.4vw,54px);line-height:1.06;letter-spac
 #novita{padding:clamp(28px,3.5vw,44px) 0}
 .giornale-testa{display:flex;align-items:flex-end;justify-content:space-between;gap:16px 32px;flex-wrap:wrap;margin-bottom:24px;padding-bottom:18px;border-bottom:2px solid var(--ink)}
 .giornale-testa h2{margin-top:10px;font-size:clamp(30px,3.6vw,44px)}
+#archivio-apri{align-self:flex-start;margin-top:14px}
+#archivio-titolo{padding-right:48px}
 .contatore{display:inline-flex;align-items:center;gap:8px;color:var(--ink-2);font-size:14.5px}
 .contatore b{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 7px;border-radius:999px;background:#e11d48;color:#fff;font:600 13px/1 var(--font)}
 .nuova{display:inline-flex;align-items:center;gap:6px;height:22px;padding:0 9px;border-radius:999px;background:#e11d48;color:#fff;font:600 11px/1 var(--font);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
@@ -787,6 +789,17 @@ body:has(.notizia-dlg[open]){overflow:hidden}
     </div>
   </dialog>
 
+<!-- ============ ARCHIVIO: TUTTE LE NOTIZIE ============ -->
+  <dialog class="notizia-dlg" id="archivio-dlg" aria-labelledby="archivio-titolo">
+    <div class="notizia-in">
+      <button class="notizia-x" id="archivio-x" type="button" aria-label="Chiudi"><svg class="i"><use href="#i-x"/></svg></button>
+      <div class="notizia-corpo">
+        <h3 id="archivio-titolo">Tutte le notizie</h3>
+        <div class="g-lista" id="archivio-lista"></div>
+      </div>
+    </div>
+  </dialog>
+
 </main>
 
 <!-- ============ PIÈ DI PAGINA ============ -->
@@ -1097,24 +1110,33 @@ body:has(.notizia-dlg[open]){overflow:hidden}
       const d = lista.filter(n => !letta(n)).length;
       conta.innerHTML = d ? `<b>${d}</b> ${d === 1 ? 'notizia che non hai ancora letto' : 'notizie che non hai ancora letto'}` : 'Le hai lette tutte';
     };
+    const voce = (n, i) => `
+        <button class="g-voce" type="button" data-i="${i}" aria-haspopup="dialog">
+          <span>${riga(n)}<h4>${n.titolo}</h4></span>
+          <span class="g-vis"><img src="${n.immagine}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
+        </button>`;
     const [p, ...altre] = lista;
     el.innerHTML = `
       <button class="g-grande" type="button" data-i="0" aria-haspopup="dialog">
         <span class="g-vis"><img src="${p.immagine}" alt="" referrerpolicy="no-referrer">${tag(p)}</span>
         ${riga(p)}<h3>${p.titolo}</h3><p>${p.testo[0]}</p>
       </button>
-      <div class="g-lista">${altre.map((n, i) => `
-        <button class="g-voce" type="button" data-i="${i + 1}" aria-haspopup="dialog">
-          <span>${riga(n)}<h4>${n.titolo}</h4></span>
-          <span class="g-vis"><img src="${n.immagine}" alt="" loading="lazy" referrerpolicy="no-referrer"></span>
-        </button>`).join('')}</div>`;
+      <div class="g-lista">${altre.map((n, i) => voce(n, i + 1)).join('')}${NOTIZIE.length > lista.length ? '<button class="btn btn-ghost btn-sm" id="archivio-apri" type="button" aria-haspopup="dialog">Tutte le notizie</button>' : ''}</div>`;
     contatore();
-    el.addEventListener('click', e => {
+    // archivio: tutte le notizie in una finestra; data-i è sempre l'indice in NOTIZIE
+    const arch = $('#archivio-dlg'), archApri = $('#archivio-apri');
+    if (arch && archApri) {
+      $('#archivio-lista').innerHTML = NOTIZIE.map(voce).join('');
+      archApri.addEventListener('click', () => { arch.showModal(); arch.scrollTop = 0; });
+      $('#archivio-x').addEventListener('click', () => arch.close());
+      arch.addEventListener('click', e => { if (e.target === arch) arch.close(); });
+    }
+    const apri = e => {
       const b = e.target.closest('[data-i]'); if (!b || !dlg) return;
-      const n = lista[+b.dataset.i];
+      const i = b.dataset.i, n = NOTIZIE[+i];
       if (!letta(n)) {
         lette.push(chiave(n)); try { localStorage.setItem('ip-notizie-lette', JSON.stringify(lette)); } catch (e) {}
-        const nb = b.querySelector('.nuova'); if (nb) nb.remove();
+        $$(`[data-i="${i}"] .nuova`).forEach(nb => nb.remove());
         contatore();
       }
       $('#notizia-img').src = n.immagine;
@@ -1126,7 +1148,9 @@ body:has(.notizia-dlg[open]){overflow:hidden}
       $('#notizia-da').hidden = !n.consigliata;
       const f = $('#notizia-fonte'); f.hidden = !n.fonte; if (n.fonte) { f.href = n.fonte; f.textContent = n.etichettaFonte || 'Apri la fonte'; }
       dlg.showModal(); dlg.scrollTop = 0;
-    });
+    };
+    el.addEventListener('click', apri);
+    if (arch) $('#archivio-lista').addEventListener('click', apri);
     if (dlg) {
       $('#notizia-x').addEventListener('click', () => dlg.close());
       dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });

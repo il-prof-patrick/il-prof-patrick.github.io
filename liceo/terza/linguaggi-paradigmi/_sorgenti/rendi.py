@@ -77,16 +77,18 @@ def termini(h):
 
 
 def corpo_md(x):
-    """Testo di un riquadro: paragrafi separati da una riga vuota, righe «- » come elenco."""
+    """Testo di un riquadro: paragrafi separati da una riga vuota, righe «- » come elenco, righe «1. » come elenco numerato."""
     out = []
     for par in re.split(r'\n\s*\n', x.strip()):
         righe = [r for r in par.split('\n') if r.strip()]
-        voci = [r[2:] for r in righe if r.startswith('- ')]
-        testo = [r for r in righe if not r.startswith('- ')]
+        voce = re.compile(r'(- |\d+\. )')
+        voci = [voce.sub('', r, 1) for r in righe if voce.match(r)]
+        testo = [r for r in righe if not voce.match(r)]
+        tag = 'ol' if any(re.match(r'\d+\. ', r) for r in righe) else 'ul'
         t_ = ' '.join(testo)
         if re.fullmatch(r'\$[^$]+\$', t_): out.append('<p class="formula">' + html(t_[1:-1]) + '</p>')   # riga in simboli: $…$
         elif testo: out.append('<p>' + html(t_) + '</p>')
-        if voci: out.append('<ul>\n' + ''.join(f'      <li>{html(v)}</li>\n' for v in voci) + '    </ul>')
+        if voci: out.append(f'<{tag}>\n' + ''.join(f'      <li>{html(v)}</li>\n' for v in voci) + f'    </{tag}>')
     return '\n    '.join(out)
 
 
@@ -218,7 +220,9 @@ def capitolo(n, conf, out):
             elif t == 'domanda':
                 el.append(('blk', dom(html(b['q'])), None, k))
             elif t == 'quote':
-                cod = f'  <pre class="codice"><code>{evidenzia_dlv(chr(10).join(b["righe"]))}</code></pre>\n'
+                testo = chr(10).join(b['righe'])
+                colora = evidenzia_codice(b['lingua'], testo) if b.get('lingua') in _KW_LINGUA else evidenzia_dlv(testo)
+                cod = f'  <pre class="codice"><code>{colora}</code></pre>\n'
                 if el and el[-1][0] == 'box' and B[k - 1].get('k') == 'esempio' and 'foto-lato' not in el[-1][1]:
                     # «Esempio svolto: …» seguito dal suo codice: il codice sta dentro il riquadro
                     h_ = el[-1][1]

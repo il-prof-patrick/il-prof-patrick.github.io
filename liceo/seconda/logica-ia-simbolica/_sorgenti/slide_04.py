@@ -11,6 +11,7 @@ configura(modulo='Logica e IA simbolica')
 c = Capitolo(4)
 OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(QUI, '..')
 c.usati['fig'].update({'F4.3.1', 'F4.5.1', 'F4.3.3'})     # le tre tavole della pagina sono le slide tavola_pc qui sotto
+c.usati['err'].add(1)     # 18/11 Patrick: l'errore del tacchino non va nelle slide (lo dice già l'animazione)
 
 
 # foto delle slide: copie da 960 px in assets/foto-slide/ (originali su Wikimedia Commons, licenza nella pagina)
@@ -75,7 +76,7 @@ CERTEZZA = '''<svg viewBox="0 0 1136 440" role="img" aria-label="Deduzione, indu
 </svg>'''
 
 # 4.6 · la domanda della strada bagnata: il filo va avanti, all'indietro non porta (il modello approvato da Patrick, 13/11)
-STRADA = '''<svg viewBox="0 0 1136 440" role="img" aria-label="Piove porta a strada bagnata. All'indietro no: la strada bagnata non porta per forza a piove, perché può essere passata la macchina che lava le strade o si è rotto un tubo. È un'affermazione del conseguente.">
+STRADA = '''<svg viewBox="0 0 1136 440" role="img" aria-label="Piove porta a strada bagnata. All'indietro no: la strada bagnata non porta per forza a piove, perché possono aver lavato la strada o si può essere rotto un tubo. È un'affermazione del conseguente.">
  <defs>''' + FRECCIA % ('sb-fr', 'var(--brand-600)') + FRECCIA % ('sb-fr2', 'var(--errore-ink)') + '''</defs>
  <rect x="40" y="160" width="260" height="100" rx="50" fill="var(--pl-carta)" stroke="var(--brand-600)" stroke-width="3"/>
  <text class="f" x="170" y="222" text-anchor="middle" font-size="38" font-weight="600" fill="var(--ink)">piove</text>
@@ -89,18 +90,39 @@ STRADA = '''<svg viewBox="0 0 1136 440" role="img" aria-label="Piove porta a str
   <text x="608" y="40" font-size="24" fill="var(--errore-ink)">non necessariamente</text>
  </g>
  <g class="rv">
-  <rect x="440" y="340" width="380" height="72" rx="36" fill="var(--pl-carta)" stroke="var(--pl-filo)" stroke-width="2"/>
-  <text x="630" y="384" text-anchor="middle" font-size="23" fill="var(--ink)">la macchina che lava le strade</text>
-  <rect x="870" y="340" width="240" height="72" rx="36" fill="var(--pl-carta)" stroke="var(--pl-filo)" stroke-width="2"/>
-  <text x="990" y="384" text-anchor="middle" font-size="23" fill="var(--ink)">un tubo rotto</text>
-  <path d="M700 340 L880 270" stroke="var(--ink-muted)" stroke-width="3" marker-end="url(#sb-fr)"/>
-  <path d="M990 340 V272" stroke="var(--ink-muted)" stroke-width="3" marker-end="url(#sb-fr)"/>
+  <rect x="470" y="340" width="320" height="72" rx="36" fill="var(--pl-carta)" stroke="var(--pl-filo)" stroke-width="2"/>
+  <text x="630" y="384" text-anchor="middle" font-size="23" fill="var(--ink)">hanno lavato la strada</text>
+  <rect x="830" y="340" width="280" height="72" rx="36" fill="var(--pl-carta)" stroke="var(--pl-filo)" stroke-width="2"/>
+  <text x="970" y="384" text-anchor="middle" font-size="23" fill="var(--ink)">si è rotto un tubo</text>
+  <path d="M690 340 L860 270" stroke="var(--ink-muted)" stroke-width="3" marker-end="url(#sb-fr)"/>
+  <path d="M970 340 V272" stroke="var(--ink-muted)" stroke-width="3" marker-end="url(#sb-fr)"/>
  </g>
  <g class="rv">
   <text class="f" x="40" y="370" font-size="30" fill="var(--ink)">È un’<tspan font-weight="700" fill="var(--pl-k)">affermazione</tspan></text>
   <text class="f" x="40" y="408" font-size="30" font-weight="700" fill="var(--pl-k)">del conseguente</text>
  </g>
 </svg>'''
+
+# 4.6 · domanda prima di «Quando un modello impara male»: lupi senza neve e husky sulla neve (Patrick, 18/11)
+LUPI = [('lupo-1', 'Iberian_Wolf_AdF_001.jpg'), ('lupo-2', 'Mexican_Wolf_2_yfb-edit_1.jpg'),
+        ('lupo-3', 'Scandinavian_grey_wolf_Canis_lupus.jpg'), ('lupo-4', 'Canis_lupus_Ernstbrunn.jpg')]
+HUSKY = [('husky-1', 'Siberian-husky-1291343_1920.jpg'), ('husky-2', 'Siberian_Husky_bi-eyed_Flickr.jpg'),
+         ('husky-3', 'Siberian_Husky_sable.jpg'), ('husky-4', 'Siberian_Husky_agouti.jpg')]
+
+
+def griglia(foto, x0, nome):
+    """Quattro foto 2×2 (intere: preserveAspectRatio meet), ognuna con il link alla sua pagina di Commons."""
+    g = '<text x="%d" y="34" text-anchor="middle" font-size="26" font-weight="700" letter-spacing="3" fill="var(--pl-k)">%s</text>' % (x0 + 255, nome)
+    for k, (f, pagina) in enumerate(foto):
+        x, y = x0 + (k % 2) * 260, 46 + (k // 2) * 177
+        g += ('<a href="https://commons.wikimedia.org/wiki/File:%s" target="_blank" rel="noopener"><image href="assets/foto-slide/cap-04-%s.jpg" '
+              'x="%d" y="%d" width="250" height="167" preserveAspectRatio="xMidYMid meet"/></a>') % (pagina, f, x, y)
+    return g
+
+
+LUPI_HUSKY = ('<svg viewBox="0 0 1060 390" role="img" aria-label="Quattro foto di lupi, su prati e boschi, e quattro foto di husky, tutti sulla neve.">'
+  + griglia(LUPI, 0, 'LUPI') + griglia(HUSKY, 550, 'HUSKY') +
+  '</svg>')
 
 S = [
  c.COP('Ragionamenti validi e ragionamenti che ingannano'),
@@ -212,21 +234,21 @@ S = [
    caso('', 'Risultato · q', icona='id-card', testo='«Mario è italiano»')],
    aClic=True),
  {'tipo': 'tabella', 'titolo': 'I tre ragionamenti a confronto', 'righe': [
-   ['', 'Deduzione', 'Induzione', 'Abduzione'],
-   ['Parte da', 'una regola e un caso: «chi nasce a Roma è italiano» e «Mario è nato a Roma»', 'tanti casi e i loro risultati: «Mario è nato a Roma ed è italiano», «Giulia è nata a Roma ed è italiana», …', 'una regola e un risultato osservato: «chi nasce a Roma è italiano» e «Mario è italiano»'],
-   ['Arriva a', 'un risultato: «Mario è italiano»', 'una regola generale: «chi nasce a Roma è italiano»', 'un caso, la spiegazione più probabile: «Mario è nato a Roma»'],
-   ['Nell’IA', 'l’IA simbolica, che applica regole', 'l’apprendimento automatico, che ricava regole dagli esempi', 'i sistemi di diagnosi']]},
+   ['', 'Parte da', 'Arriva a', 'Nell’IA'],
+   ['**Deduzione**', 'una regola e un caso: «chi nasce a Roma è italiano» e «Mario è nato a Roma»', 'un risultato: «Mario è italiano»', 'l’IA simbolica, che applica regole'],
+   ['**Induzione**', 'tanti casi e i loro risultati: «Mario è nato a Roma ed è italiano», «Giulia è nata a Roma ed è italiana», …', 'una regola generale: «chi nasce a Roma è italiano»', 'l’apprendimento automatico, che ricava regole dagli esempi'],
+   ['**Abduzione**', 'una regola e un risultato osservato: «chi nasce a Roma è italiano» e «Mario è italiano»', 'un caso, la spiegazione più probabile: «Mario è nato a Roma»', 'i sistemi di diagnosi']]},
  {'tipo': 'tabella', 'titolo': 'I tre ragionamenti a confronto', 'righe': [
    ['', 'Deduzione', 'Induzione', 'Abduzione'],
    ['La conclusione è', '**certa**: il risultato è conseguenza logica della regola e del caso, quindi, se queste premesse sono vere, non può essere falso', '**probabile**: basta un caso che non rispetta la regola per smentirla (una persona nata a Roma da genitori stranieri, che non è italiana)', '**probabile**: basta scoprire un’altra spiegazione dello stesso risultato per smentirla (Mario è nato a Milano)'],
    ['Quanto è potente', 'poco: non dice niente che non fosse già nelle premesse', 'molto: una regola che vale anche per i casi mai visti', 'moltissimo: un’idea nuova, che prima non c’era, per spiegare il fatto']]},
  {'tipo': 'disegno', 'titolo': 'Certezza e potenza', 'svg': CERTEZZA},
+ c.DOM(2, testo='«Il medico vede febbre e mal di gola e dice “è influenza”»: ha fatto un ragionamento valido?',
+   risposta='No: è un’abduzione. Ha scelto la spiegazione più probabile, che potrebbe essere sbagliata: per questo a volte servono altri esami.'),
  casi('L’abduzione e lo schema non valido', [
    caso('no', 'Non è valida', titolo='p → q, q ∴ p', testo='lo **schema non valido** del 4.3: «chi ha l’influenza ha la febbre; ho la febbre; quindi ho l’influenza». La febbre può avere tante altre cause'),
    caso('forse', 'Ma è utile', icona='stethoscope', testo='**usata con prudenza**, è il modo in cui medici e detective scelgono l’ipotesi da verificare')],
    aClic=True),
- c.DOM(2),
- c.ERR(1),
 
  # ------------------------------------------------ 4.6 · le fallacie
  sez('4.6', 'Come si riconosce un ragionamento che sembra valido ma non lo è?', 'strada', 'Free_photo_of_Amsterdam_picture_of_the_Plantage_Middenlaan_with_light_rain,_in_Fall%27,_The_Netherlands_(31160452445).png', 'Una strada bagnata dalla pioggia'),
@@ -255,17 +277,20 @@ S = [
    ['**euristica della disponibilità**', '«Meglio andare in macchina che in aereo: al telegiornale parlano sempre di incidenti aerei»', 'giudica quanto è probabile una cosa da quanto è facile ricordarne un esempio: un incidente aereo fa notizia per giorni, i tanti incidenti stradali no, eppure in auto il rischio è molto più alto']]},
  c.WG('fallacie', 'Valido o fallacia?'),
  c.ERR(2),
- casi('Le fallacie e l’IA', [
-   caso('si', 'Niente fallacie formali', titolo='Un sistema a regole', testo='applica solo regole di inferenza valide; ma se una regola scritta da una persona nasce da una **generalizzazione affrettata**, la applica senza mai dubitarne'),
-   caso('no', 'Correlazioni, non cause', titolo='L’apprendimento automatico', testo='ricava le regole da tanti esempi: è un’**induzione**. Un modello che impara dai dati trova **correlazioni, non cause**: è il *post hoc* fatto da una macchina')],
-   aClic=True),
- # le foto intere (il motore non le taglia): l'husky e il lupo sulla neve sono proprio la cosa di cui si parla
- {'tipo': 'foto', 'titolo': 'Lupi e husky (2016)', 'aClic': True, 'foto': [
-   dict(FS('husky', 'Juvenile_Siberian_Husky.jpg', 'Un giovane husky'), tit='Un modello addestrato a distinguere lupi e husky **sembrava funzionare bene**…'),
-   dict(FS('lupo', 'Gray_Wolf_Standing_in_the_Snow_(23707637993).jpg', 'Un lupo sulla neve'), tit='…ma **guardava lo sfondo**: nelle foto con cui aveva imparato, i lupi stavano quasi sempre sulla neve')]},
- casi('Esempi pochi o scelti male', [
-   caso('no', 'Generalizzazione affrettata', icona='users', testo='con **pochi esempi**, o esempi tutti simili tra loro, il modello fa una generalizzazione affrettata'),
-   caso('no', 'Bias del sopravvissuto', icona='landmark', testo='con esempi presi solo dai casi «rimasti»: un modello che decide a chi concedere un prestito, se impara solo dai **prestiti concessi**, non ha mai visto che cosa sarebbe successo con le persone a cui era stato rifiutato')],
+ # 18/11 Patrick: due slide, una per i sistemi a regole e una per l'apprendimento automatico (husky, poi gli altri due)
+ flusso('Le fallacie e i sistemi a regole', [
+   nd('La regola', 'la sceglie una persona, e può sceglierla **sbagliata**: «se nel testo c’è “gratis”, è spam»', 'pencil-line'),
+   nd('Il ragionamento', 'il sistema applica solo regole di inferenza valide: **niente fallacie formali**', 'cog'),
+   nd('L’errore', 'la regola non la mette mai in dubbio: scarta anche l’avviso della scuola sulla **visita gratuita al museo**', 'mail-x', tono='no')]),
+ {'tipo': 'disegno', 'titolo': 'Come distinguereste un lupo da un husky?', 'occhiello': 'Domanda per la classe', 'svg': LUPI_HUSKY,
+  'risposta': 'Un modello può guardare solo lo sfondo: **neve → husky**.'},
+ casi('Quando un modello impara male', [
+   caso('no', 'Correlazioni, non cause', concetto='Il modello collega due cose che negli esempi capitano spesso insieme, anche se una non è la causa dell’altra.',
+        testo='Nel 2016 un modello addestrato a distinguere lupi e husky sembrava funzionare bene, ma guardava lo **sfondo**: nelle foto con cui aveva imparato, i lupi stavano quasi sempre sulla **neve**.'),
+   caso('no', 'Generalizzazione affrettata', concetto='Il modello impara da pochi esempi, o da esempi tutti simili, e ne ricava una regola che non vale in generale.',
+        testo='Alcuni programmi che riconoscono i volti erano stati addestrati soprattutto con foto di **uomini dalla pelle chiara**: con le **donne dalla pelle scura** sbagliavano molto più spesso.'),
+   caso('no', 'Bias del sopravvissuto', concetto='Il modello impara solo dai casi «rimasti» e non vede quelli che sono stati scartati.',
+        testo='Un programma per scegliere chi assumere ha imparato dai colloqui passati, in cui si preferiva assumere **uomini**: così ha continuato a **scartare le donne**, anche quando erano preparate quanto loro.')],
    aClic=True),
 ]
 

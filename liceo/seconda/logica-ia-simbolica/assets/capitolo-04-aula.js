@@ -444,26 +444,26 @@ window.AULA = {
    "righe": [
     [
      "",
-     "Deduzione",
-     "Induzione",
-     "Abduzione"
-    ],
-    [
      "Parte da",
-     "una regola e un caso: «chi nasce a Roma è italiano» e «Mario è nato a Roma»",
-     "tanti casi e i loro risultati: «Mario è nato a Roma ed è italiano», «Giulia è nata a Roma ed è italiana», …",
-     "una regola e un risultato osservato: «chi nasce a Roma è italiano» e «Mario è italiano»"
-    ],
-    [
      "Arriva a",
-     "un risultato: «Mario è italiano»",
-     "una regola generale: «chi nasce a Roma è italiano»",
-     "un caso, la spiegazione più probabile: «Mario è nato a Roma»"
+     "Nell’IA"
     ],
     [
-     "Nell’IA",
-     "l’IA simbolica, che applica regole",
-     "l’apprendimento automatico, che ricava regole dagli esempi",
+     "**Deduzione**",
+     "una regola e un caso: «chi nasce a Roma è italiano» e «Mario è nato a Roma»",
+     "un risultato: «Mario è italiano»",
+     "l’IA simbolica, che applica regole"
+    ],
+    [
+     "**Induzione**",
+     "tanti casi e i loro risultati: «Mario è nato a Roma ed è italiano», «Giulia è nata a Roma ed è italiana», …",
+     "una regola generale: «chi nasce a Roma è italiano»",
+     "l’apprendimento automatico, che ricava regole dagli esempi"
+    ],
+    [
+     "**Abduzione**",
+     "una regola e un risultato osservato: «chi nasce a Roma è italiano» e «Mario è italiano»",
+     "un caso, la spiegazione più probabile: «Mario è nato a Roma»",
      "i sistemi di diagnosi"
     ]
    ],
@@ -501,6 +501,11 @@ window.AULA = {
    "occhiello": "4.5 · Deduzione, induzione, abduzione"
   },
   {
+   "tipo": "domanda",
+   "testo": "«Il medico vede febbre e mal di gola e dice “è influenza”»: ha fatto un ragionamento valido?",
+   "risposta": "No: è un’abduzione. Ha scelto la spiegazione più probabile, che potrebbe essere sbagliata: per questo a volte servono altri esami."
+  },
+  {
    "tipo": "casi",
    "titolo": "L’abduzione e lo schema non valido",
    "casi": [
@@ -519,16 +524,6 @@ window.AULA = {
    ],
    "aClic": true,
    "occhiello": "4.5 · Deduzione, induzione, abduzione"
-  },
-  {
-   "tipo": "domanda",
-   "testo": "Il medico vede febbre e mal di gola e dice “è influenza”: ha fatto una deduzione?",
-   "risposta": "No, un’abduzione: ha scelto la spiegazione più probabile, che potrebbe essere sbagliata. Per questo a volte servono altri esami."
-  },
-  {
-   "tipo": "errore",
-   "no": "«Il tacchino aveva visto il cibo arrivare per 300 giorni di fila: la sua regola era sicura.»",
-   "si": "Era un’**induzione**, quindi solo **probabile**: per quanti siano i casi osservati, il caso successivo può smentire la regola."
   },
   {
    "tipo": "sezione",
@@ -550,7 +545,7 @@ window.AULA = {
   {
    "tipo": "disegno",
    "titolo": "La strada è bagnata: quindi piove?",
-   "svg": "<svg viewBox=\"0 0 1136 440\" role=\"img\" aria-label=\"Piove porta a strada bagnata. All'indietro no: la strada bagnata non porta per forza a piove, perché può essere passata la macchina che lava le strade o si è rotto un tubo. È un'affermazione del conseguente.\">\n <defs><marker id=\"sb-fr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--brand-600)\"/></marker><marker id=\"sb-fr2\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--errore-ink)\"/></marker></defs>\n <rect x=\"40\" y=\"160\" width=\"260\" height=\"100\" rx=\"50\" fill=\"var(--pl-carta)\" stroke=\"var(--brand-600)\" stroke-width=\"3\"/>\n <text class=\"f\" x=\"170\" y=\"222\" text-anchor=\"middle\" font-size=\"38\" font-weight=\"600\" fill=\"var(--ink)\">piove</text>\n <rect x=\"780\" y=\"160\" width=\"330\" height=\"100\" rx=\"50\" fill=\"var(--pl-campo)\"/>\n <text class=\"f\" x=\"945\" y=\"222\" text-anchor=\"middle\" font-size=\"38\" font-weight=\"600\" fill=\"var(--pl-chiaro)\">strada bagnata</text>\n <path d=\"M300 210 H770\" stroke=\"var(--brand-600)\" stroke-width=\"5\" marker-end=\"url(#sb-fr)\"/>\n <g class=\"rv\">\n  <path d=\"M840 160 C720 40 420 40 278 154\" stroke=\"var(--errore-ink)\" stroke-width=\"4\" stroke-dasharray=\"10 9\" fill=\"none\" marker-end=\"url(#sb-fr2)\"/>\n  <circle cx=\"565\" cy=\"70\" r=\"26\" fill=\"var(--pl-carta)\" stroke=\"var(--errore-ink)\" stroke-width=\"3\"/>\n  <text x=\"565\" y=\"81\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"var(--errore-ink)\">✗</text>\n  <text x=\"608\" y=\"40\" font-size=\"24\" fill=\"var(--errore-ink)\">non necessariamente</text>\n </g>\n <g class=\"rv\">\n  <rect x=\"440\" y=\"340\" width=\"380\" height=\"72\" rx=\"36\" fill=\"var(--pl-carta)\" stroke=\"var(--pl-filo)\" stroke-width=\"2\"/>\n  <text x=\"630\" y=\"384\" text-anchor=\"middle\" font-size=\"23\" fill=\"var(--ink)\">la macchina che lava le strade</text>\n  <rect x=\"870\" y=\"340\" width=\"240\" height=\"72\" rx=\"36\" fill=\"var(--pl-carta)\" stroke=\"var(--pl-filo)\" stroke-width=\"2\"/>\n  <text x=\"990\" y=\"384\" text-anchor=\"middle\" font-size=\"23\" fill=\"var(--ink)\">un tubo rotto</text>\n  <path d=\"M700 340 L880 270\" stroke=\"var(--ink-muted)\" stroke-width=\"3\" marker-end=\"url(#sb-fr)\"/>\n  <path d=\"M990 340 V272\" stroke=\"var(--ink-muted)\" stroke-width=\"3\" marker-end=\"url(#sb-fr)\"/>\n </g>\n <g class=\"rv\">\n  <text class=\"f\" x=\"40\" y=\"370\" font-size=\"30\" fill=\"var(--ink)\">È un’<tspan font-weight=\"700\" fill=\"var(--pl-k)\">affermazione</tspan></text>\n  <text class=\"f\" x=\"40\" y=\"408\" font-size=\"30\" font-weight=\"700\" fill=\"var(--pl-k)\">del conseguente</text>\n </g>\n</svg>",
+   "svg": "<svg viewBox=\"0 0 1136 440\" role=\"img\" aria-label=\"Piove porta a strada bagnata. All'indietro no: la strada bagnata non porta per forza a piove, perché possono aver lavato la strada o si può essere rotto un tubo. È un'affermazione del conseguente.\">\n <defs><marker id=\"sb-fr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--brand-600)\"/></marker><marker id=\"sb-fr2\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--errore-ink)\"/></marker></defs>\n <rect x=\"40\" y=\"160\" width=\"260\" height=\"100\" rx=\"50\" fill=\"var(--pl-carta)\" stroke=\"var(--brand-600)\" stroke-width=\"3\"/>\n <text class=\"f\" x=\"170\" y=\"222\" text-anchor=\"middle\" font-size=\"38\" font-weight=\"600\" fill=\"var(--ink)\">piove</text>\n <rect x=\"780\" y=\"160\" width=\"330\" height=\"100\" rx=\"50\" fill=\"var(--pl-campo)\"/>\n <text class=\"f\" x=\"945\" y=\"222\" text-anchor=\"middle\" font-size=\"38\" font-weight=\"600\" fill=\"var(--pl-chiaro)\">strada bagnata</text>\n <path d=\"M300 210 H770\" stroke=\"var(--brand-600)\" stroke-width=\"5\" marker-end=\"url(#sb-fr)\"/>\n <g class=\"rv\">\n  <path d=\"M840 160 C720 40 420 40 278 154\" stroke=\"var(--errore-ink)\" stroke-width=\"4\" stroke-dasharray=\"10 9\" fill=\"none\" marker-end=\"url(#sb-fr2)\"/>\n  <circle cx=\"565\" cy=\"70\" r=\"26\" fill=\"var(--pl-carta)\" stroke=\"var(--errore-ink)\" stroke-width=\"3\"/>\n  <text x=\"565\" y=\"81\" text-anchor=\"middle\" font-size=\"30\" font-weight=\"700\" fill=\"var(--errore-ink)\">✗</text>\n  <text x=\"608\" y=\"40\" font-size=\"24\" fill=\"var(--errore-ink)\">non necessariamente</text>\n </g>\n <g class=\"rv\">\n  <rect x=\"470\" y=\"340\" width=\"320\" height=\"72\" rx=\"36\" fill=\"var(--pl-carta)\" stroke=\"var(--pl-filo)\" stroke-width=\"2\"/>\n  <text x=\"630\" y=\"384\" text-anchor=\"middle\" font-size=\"23\" fill=\"var(--ink)\">hanno lavato la strada</text>\n  <rect x=\"830\" y=\"340\" width=\"280\" height=\"72\" rx=\"36\" fill=\"var(--pl-carta)\" stroke=\"var(--pl-filo)\" stroke-width=\"2\"/>\n  <text x=\"970\" y=\"384\" text-anchor=\"middle\" font-size=\"23\" fill=\"var(--ink)\">si è rotto un tubo</text>\n  <path d=\"M690 340 L860 270\" stroke=\"var(--ink-muted)\" stroke-width=\"3\" marker-end=\"url(#sb-fr)\"/>\n  <path d=\"M970 340 V272\" stroke=\"var(--ink-muted)\" stroke-width=\"3\" marker-end=\"url(#sb-fr)\"/>\n </g>\n <g class=\"rv\">\n  <text class=\"f\" x=\"40\" y=\"370\" font-size=\"30\" fill=\"var(--ink)\">È un’<tspan font-weight=\"700\" fill=\"var(--pl-k)\">affermazione</tspan></text>\n  <text class=\"f\" x=\"40\" y=\"408\" font-size=\"30\" font-weight=\"700\" fill=\"var(--pl-k)\">del conseguente</text>\n </g>\n</svg>",
    "occhiello": "4.6 · Le fallacie"
   },
   {
@@ -672,56 +667,54 @@ window.AULA = {
    "si": "È un’**affermazione del conseguente** («campione → beve la bibita; bevo la bibita; quindi sono un campione») e insieme una **falsa causa**: la pubblicità fa passare per una causa del successo una cosa che, al massimo, lo accompagna."
   },
   {
-   "tipo": "casi",
-   "titolo": "Le fallacie e l’IA",
-   "casi": [
+   "tipo": "flusso",
+   "titolo": "Le fallacie e i sistemi a regole",
+   "blocchi": [
     {
-     "titolo": "Un sistema a regole",
-     "testo": "applica solo regole di inferenza valide; ma se una regola scritta da una persona nasce da una **generalizzazione affrettata**, la applica senza mai dubitarne",
-     "tono": "si",
-     "etichetta": "Niente fallacie formali"
+     "titolo": "La regola",
+     "testo": "la sceglie una persona, e può sceglierla **sbagliata**: «se nel testo c’è “gratis”, è spam»",
+     "icona": "pencil-line"
     },
     {
-     "titolo": "L’apprendimento automatico",
-     "testo": "ricava le regole da tanti esempi: è un’**induzione**. Un modello che impara dai dati trova **correlazioni, non cause**: è il *post hoc* fatto da una macchina",
+     "titolo": "Il ragionamento",
+     "testo": "il sistema applica solo regole di inferenza valide: **niente fallacie formali**",
+     "icona": "cog"
+    },
+    {
+     "titolo": "L’errore",
+     "testo": "la regola non la mette mai in dubbio: scarta anche l’avviso della scuola sulla **visita gratuita al museo**",
+     "icona": "mail-x",
+     "tono": "no"
+    }
+   ],
+   "occhiello": "4.6 · Le fallacie"
+  },
+  {
+   "tipo": "disegno",
+   "titolo": "Come distinguereste un lupo da un husky?",
+   "occhiello": "4.6 · Domanda per la classe",
+   "svg": "<svg viewBox=\"0 0 1060 390\" role=\"img\" aria-label=\"Quattro foto di lupi, su prati e boschi, e quattro foto di husky, tutti sulla neve.\"><text x=\"255\" y=\"34\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" letter-spacing=\"3\" fill=\"var(--pl-k)\">LUPI</text><a href=\"https://commons.wikimedia.org/wiki/File:Iberian_Wolf_AdF_001.jpg\" target=\"_blank\" rel=\"noopener\"><image href=\"assets/foto-slide/cap-04-lupo-1.jpg\" x=\"0\" y=\"46\" width=\"250\" height=\"167\" preserveAspectRatio=\"xMidYMid meet\"/></a><a href=\"https://commons.wikimedia.org/wiki/File:Mexican_Wolf_2_yfb-edit_1.jpg\" target=\"_blank\" rel=\"noopener\"><image href=\"assets/foto-slide/cap-04-lupo-2.jpg\" x=\"260\" y=\"46\" width=\"250\" height=\"167\" preserveAspectRatio=\"xMidYMid meet\"/></a><a href=\"https://commons.wikimedia.org/wiki/File:Scandinavian_grey_wolf_Canis_lupus.jpg\" target=\"_blank\" rel=\"noopener\"><image href=\"assets/foto-slide/cap-04-lupo-3.jpg\" x=\"0\" y=\"223\" width=\"250\" height=\"167\" preserveAspectRatio=\"xMidYMid meet\"/></a><a href=\"https://commons.wikimedia.org/wiki/File:Canis_lupus_Ernstbrunn.jpg\" target=\"_blank\" rel=\"noopener\"><image href=\"assets/foto-slide/cap-04-lupo-4.jpg\" x=\"260\" y=\"223\" width=\"250\" height=\"167\" preserveAspectRatio=\"xMidYMid meet\"/></a><text x=\"805\" y=\"34\" text-anchor=\"middle\" font-size=\"26\" font-weight=\"700\" letter-spacing=\"3\" fill=\"var(--pl-k)\">HUSKY</text><a href=\"https://commons.wikimedia.org/wiki/File:Siberian-husky-1291343_1920.jpg\" target=\"_blank\" rel=\"noopener\"><image href=\"assets/foto-slide/cap-04-husky-1.jpg\" x=\"550\" y=\"46\" width=\"250\" height=\"167\" preserveAspectRatio=\"xMidYMid meet\"/></a><a href=\"https://commons.wikimedia.org/wiki/File:Siberian_Husky_bi-eyed_Flickr.jpg\" target=\"_blank\" rel=\"noopener\"><image href=\"assets/foto-slide/cap-04-husky-2.jpg\" x=\"810\" y=\"46\" width=\"250\" height=\"167\" preserveAspectRatio=\"xMidYMid meet\"/></a><a href=\"https://commons.wikimedia.org/wiki/File:Siberian_Husky_sable.jpg\" target=\"_blank\" rel=\"noopener\"><image href=\"assets/foto-slide/cap-04-husky-3.jpg\" x=\"550\" y=\"223\" width=\"250\" height=\"167\" preserveAspectRatio=\"xMidYMid meet\"/></a><a href=\"https://commons.wikimedia.org/wiki/File:Siberian_Husky_agouti.jpg\" target=\"_blank\" rel=\"noopener\"><image href=\"assets/foto-slide/cap-04-husky-4.jpg\" x=\"810\" y=\"223\" width=\"250\" height=\"167\" preserveAspectRatio=\"xMidYMid meet\"/></a></svg>",
+   "risposta": "Un modello può guardare solo lo sfondo: **neve → husky**."
+  },
+  {
+   "tipo": "casi",
+   "titolo": "Quando un modello impara male",
+   "casi": [
+    {
+     "concetto": "Il modello collega due cose che negli esempi capitano spesso insieme, anche se una non è la causa dell’altra.",
+     "testo": "Nel 2016 un modello addestrato a distinguere lupi e husky sembrava funzionare bene, ma guardava lo **sfondo**: nelle foto con cui aveva imparato, i lupi stavano quasi sempre sulla **neve**.",
      "tono": "no",
      "etichetta": "Correlazioni, non cause"
-    }
-   ],
-   "aClic": true,
-   "occhiello": "4.6 · Le fallacie"
-  },
-  {
-   "tipo": "foto",
-   "titolo": "Lupi e husky (2016)",
-   "aClic": true,
-   "foto": [
-    {
-     "src": "assets/foto-slide/cap-04-husky.jpg",
-     "tit": "Un modello addestrato a distinguere lupi e husky **sembrava funzionare bene**…",
-     "alt": "Un giovane husky"
     },
     {
-     "src": "assets/foto-slide/cap-04-lupo.jpg",
-     "tit": "…ma **guardava lo sfondo**: nelle foto con cui aveva imparato, i lupi stavano quasi sempre sulla neve",
-     "alt": "Un lupo sulla neve"
-    }
-   ],
-   "occhiello": "4.6 · Le fallacie"
-  },
-  {
-   "tipo": "casi",
-   "titolo": "Esempi pochi o scelti male",
-   "casi": [
-    {
-     "testo": "con **pochi esempi**, o esempi tutti simili tra loro, il modello fa una generalizzazione affrettata",
-     "icona": "users",
+     "concetto": "Il modello impara da pochi esempi, o da esempi tutti simili, e ne ricava una regola che non vale in generale.",
+     "testo": "Alcuni programmi che riconoscono i volti erano stati addestrati soprattutto con foto di **uomini dalla pelle chiara**: con le **donne dalla pelle scura** sbagliavano molto più spesso.",
      "tono": "no",
      "etichetta": "Generalizzazione affrettata"
     },
     {
-     "testo": "con esempi presi solo dai casi «rimasti»: un modello che decide a chi concedere un prestito, se impara solo dai **prestiti concessi**, non ha mai visto che cosa sarebbe successo con le persone a cui era stato rifiutato",
-     "icona": "landmark",
+     "concetto": "Il modello impara solo dai casi «rimasti» e non vede quelli che sono stati scartati.",
+     "testo": "Un programma per scegliere chi assumere ha imparato dai colloqui passati, in cui si preferiva assumere **uomini**: così ha continuato a **scartare le donne**, anche quando erano preparate quanto loro.",
      "tono": "no",
      "etichetta": "Bias del sopravvissuto"
     }
