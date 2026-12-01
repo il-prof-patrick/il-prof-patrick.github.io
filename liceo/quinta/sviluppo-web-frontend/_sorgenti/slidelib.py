@@ -4,13 +4,13 @@ Le slide di spiegazione (punti, tessere, confronto, formula, tabella, storia) si
 import json, os, re, importlib
 import html as _h
 from sitolib import F, scrivi_aula, configura, evidenzia, rientra, lingua, si_vede
-from rendi import CONT, tit_breve
+from rendi import cap_json, tit_breve
 from webconv import Tmd
 
 QUI = os.path.dirname(os.path.abspath(__file__))
 ATM = json.load(open(os.path.join(QUI, 'atmosfera.json'), encoding='utf8'))
 
-NON_TESTO = {'src', 'sel', 'id', 'w', 'tipo', 'num', 'alt', 'icona', 'html', 'codice', 'lingua', 'css'}
+NON_TESTO = {'src', 'sel', 'id', 'w', 'tipo', 'num', 'alt', 'icona', 'html', 'codice', 'lingua', 'css', 'svg', 'tono', 'tonoOcc', 'supporto', 'carattere', 'url'}
 
 
 def fix(o, chiave=None):
@@ -28,7 +28,7 @@ class Capitolo:
     def __init__(self, n, da=None):
         """n = capitolo del sito; da = capitolo del Word (il 2 del Word è diviso nelle pagine 2, 3, 4: SEZ in capitolo_NN.py).
         Domande ed errori si contano su tutto il capitolo del Word (c.ERR(25) resta lo stesso in ogni pagina)."""
-        self.n = n; self.da = da or n; self.C = CONT['chapters'][self.da - 1]
+        self.n = n; self.da = da or n; self.C = cap_json(self.da)
         self.conf = importlib.import_module('capitolo_%02d' % n)
         self.titolo = getattr(self.conf, 'TITOLO', self.C['titolo'])
         self.sez = getattr(self.conf, 'SEZ', None) or [s['num'] for s in self.C['sezioni']]
@@ -74,7 +74,10 @@ class Capitolo:
         if note: d['note'] = note
         return d
 
-    def WG(self, nome, titolo): return {'tipo': 'widget', 'titolo': titolo, 'w': nome}
+    def WG(self, nome, titolo):
+        for fid, w in getattr(self.conf, 'WIDGET', {}).items():
+            if w == nome: self.usati['fig'].add(fid)
+        return {'tipo': 'widget', 'titolo': titolo, 'w': nome}
 
     def FO(self, fid, tit=None):
         b = self.fig[fid]; self.usati['fig'].add(fid)
@@ -82,7 +85,8 @@ class Capitolo:
         return F(f.get('chiave') or b['foto']['chiave'], tit or f.get('tit') or tit_breve(b['x']), re.sub(r'\*', '', b['x']) or tit or '')
 
     def FOBOX(self, sez, tit):
-        b = next(b for s, b in self.box if s == sez and 'foto' in b)
+        bb = [b for s, b in self.box if s == sez and 'foto' in b]
+        b = next((b for b in bb if b.get('foto_tit') == tit), bb[0])     # più riquadri con foto: quello con lo stesso titolo
         return F(b['foto']['chiave'], tit, tit)
 
     def SEZ(self, num, sotto, titolo=None):
@@ -98,7 +102,7 @@ class Capitolo:
         """Numero del Word → numero nella pagina (2.4 del Word → 2.3 del sito)."""
         return x if self.da == self.n and not hasattr(self.conf, 'SEZ') else '%d.%d' % (self.n, self.sez.index(x) + 1)
 
-    def scrivi(self, out, slide):
+    def scrivi(self, out, slide, **extra):
         mancano = []
         mancano += ['domanda %d: %s' % (i, self.dom[i]['q'][:50]) for i in range(len(self.dom)) if i not in self.usati['dom'] and self.dom_sez[i] in self.sez]
         mancano += ['errore %d: %s' % (i, self.err[i]['errata'][:50]) for i in range(len(self.err)) if i not in self.usati['err'] and self.err_sez[i] in self.sez]
@@ -108,4 +112,76 @@ class Capitolo:
             # i «vivo» (codice e risultato) stanno nelle slide di codice, con ris
             if w != 'vivo' and not any(s.get('w') == w for s in slide): mancano.append('widget ' + w)
         if mancano: print('MANCANO NELLE SLIDE:\n  ' + '\n  '.join(mancano))
-        scrivi_aula(os.path.join(out, 'assets', 'capitolo-%02d-aula.js' % self.n), '%02d' % self.n, self.titolo, fix(slide))
+        scrivi_aula(os.path.join(out, 'assets', 'capitolo-%02d-aula.js' % self.n), '%02d' % self.n, self.titolo, fix(slide), **extra)
+
+
+# forme «schema geometrico» (scrittura-e-forma.md, parte 2): la slide ha la forma del suo significato (come css/lib.py di Sviluppo Web)
+def _d(tipo, titolo, **k):
+    d = {'tipo': tipo, 'titolo': titolo}
+    d.update({a: b for a, b in k.items() if b is not None})
+    return d
+
+
+def nd(titolo=None, testo=None, icona=None, righe=None, tono=None, nota=None, riga=None):
+    """Blocco di flusso/bivio/casi; tono: si (verde), no (rosso), forse (ambra), fine (risultato)."""
+    b = {'titolo': titolo, 'testo': testo, 'icona': icona, 'righe': righe, 'tono': tono, 'nota': nota, 'riga': riga}
+    return {a: v for a, v in b.items() if v is not None}
+
+
+def caso(tono, etichetta, **k):
+    b = nd(tono=tono, **k); b['etichetta'] = etichetta
+    return b
+
+
+def definizione(titolo, frase, parti=None, nota=None, msg=None, occhiello=None, parafrasi=None):
+    """frase = definizione formale; parafrasi = «In altre parole», al clic sotto la frase."""
+    return _d('definizione', titolo, frase=frase, parti=parti, nota=nota, msg=msg, occhiello=occhiello, parafrasi=parafrasi)
+
+
+def flusso(titolo, blocchi, frecce=None, msg=None, occhiello=None, riga=None, sotto=None):
+    """sotto: frasi che valgono per tutto il flusso, in una fascia sotto i blocchi (a clic)."""
+    return _d('flusso', titolo, blocchi=blocchi, frecce=frecce, msg=msg, occhiello=occhiello, riga=riga, sotto=sotto)
+
+
+def casi(titolo, cc, msg=None, occhiello=None, aClic=None, riga=None):
+    return _d('casi', titolo, casi=cc, msg=msg, occhiello=occhiello, aClic=aClic, riga=riga)
+
+
+def anatomia(titolo, codice, parti, msg=None, effetto=None, occhiello=None):
+    """parti: [frammento, nome, spiegazione(, occorrenza)]: il frammento è cercato nel testo."""
+    return _d('anatomia', titolo, codice=codice, parti=parti, msg=msg, effetto=effetto, occhiello=occhiello)
+
+
+def gettoni(titolo, gg, perche=None, foto=None, msg=None, occhiello=None, riga=None):
+    return _d('gettoni', titolo, gettoni=gg, perche=perche, foto=foto, msg=msg, occhiello=occhiello, riga=riga)
+
+
+def bivio(titolo, frase, rami, msg=None, occhiello=None, riga=None):
+    """Una frase che si divide in due rami (nd), un ramo per clic."""
+    return _d('bivio', titolo, frase=frase, rami=rami, msg=msg, occhiello=occhiello, riga=riga)
+
+
+def svg_testo(testo, x, y, larg=31, h=34, size=25, colore='var(--ink)', anchor='start', cls=''):
+    """Testo su più righe in un disegno svg: a capo ogni ~larg caratteri; **grassetto** (colore del modulo), *corsivo*.
+    Restituisce (svg, altezza). shortcut: a capo contando i caratteri, non misurando: se una riga esce, abbassa larg."""
+    # una parola = i pezzi tra due spazi, ognuno con il suo stile (così la punteggiatura resta attaccata a un grassetto)
+    parole, b, i = [], False, False
+    for ch in testo.split():
+        pz = []
+        for tok in re.split(r'(\*\*|\*)', ch):
+            if tok == '**': b = not b
+            elif tok == '*': i = not i
+            elif tok: pz.append((tok, b, i))
+        if pz: parole.append(pz)
+    righe, cur, n = [], [], 0
+    for p in parole:
+        L = sum(len(t) for t, _, _ in p)
+        if cur and n + 1 + L > larg: righe.append(cur); cur, n = [], 0
+        n += L + (1 if cur else 0); cur.append(p)
+    if cur: righe.append(cur)
+    out = []
+    for k, r in enumerate(righe):
+        ts = ' '.join(''.join('<tspan%s%s>%s</tspan>' % (' font-weight="700" fill="var(--pl-k)"' if pb else '', ' font-style="italic"' if pi else '', _h.escape(w, quote=False))
+                              for w, pb, pi in p) for p in r)
+        out.append('<text%s x="%d" y="%d" font-size="%d" fill="%s" text-anchor="%s">%s</text>' % (' class="%s"' % cls if cls else '', x, y + k * h, size, colore, anchor, ts))
+    return ''.join(out), len(righe) * h

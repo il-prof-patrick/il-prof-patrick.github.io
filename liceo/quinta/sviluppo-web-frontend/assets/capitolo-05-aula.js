@@ -7,28 +7,6 @@ window.AULA = {
    "tipo": "copertina",
    "titolo": "CSS: introduzione",
    "sotto": "Che cos’è il CSS, come si scrive e come il browser decide quale regola vince.",
-   "indice": [
-    [
-     "5.1",
-     "Che cos’è il CSS e come si collega"
-    ],
-    [
-     "5.2",
-     "La sintassi"
-    ],
-    [
-     "5.3",
-     "I selettori"
-    ],
-    [
-     "5.4",
-     "Cascata, ereditarietà, specificità"
-    ],
-    [
-     "5.5",
-     "Valori, unità e colori"
-    ]
-   ],
    "foto": {
     "src": "assets/immagini/atmosfera/c1.jpg",
     "tit": "",
@@ -59,7 +37,7 @@ window.AULA = {
   {
    "tipo": "definizione",
    "titolo": "Il CSS",
-   "frase": "Il **CSS** (*Cascading Style Sheets*, «fogli di stile a cascata») è il linguaggio che decide **come appare** una pagina web.",
+   "frase": "Il **CSS** (*Cascading Style Sheets*, «fogli di stile a cascata») è **il linguaggio di stile del Web**: descrive **come vanno presentati** gli elementi di un documento HTML.\n\nL’HTML dà il **significato**, il CSS la **presentazione**.",
    "parti": [
     [
      "palette",
@@ -78,7 +56,6 @@ window.AULA = {
      "impaginazione"
     ]
    ],
-   "nota": "L’HTML dà il **significato**, il CSS la **presentazione**.",
    "occhiello": "A cosa serve il CSS"
   },
   {
@@ -106,7 +83,6 @@ window.AULA = {
      "tono": "fine"
     }
    ],
-   "riga": "Per questo le pagine senza CSS **si somigliano tutte**; il nostro CSS parte da lì e lo modifica.",
    "occhiello": "A cosa serve il CSS"
   },
   {
@@ -130,7 +106,6 @@ window.AULA = {
      "una regola scritta una volta vale per tutti gli elementi a cui si applica"
     ]
    ],
-   "msg": "Significato e presentazione in due linguaggi, di solito in due file",
    "occhiello": "A cosa serve il CSS"
   },
   {
@@ -186,9 +161,9 @@ window.AULA = {
   },
   {
    "tipo": "schema",
-   "titolo": "Quattro modi per la stessa regola",
+   "titolo": "Tre modi per la stessa regola",
    "sel": "#s1_quattro",
-   "occhiello": "I quattro modi di collegare il CSS"
+   "occhiello": "I tre modi di collegare il CSS"
   },
   {
    "tipo": "gettoni",
@@ -216,41 +191,13 @@ window.AULA = {
      "un elemento o una pagina isolata"
     ]
    ],
-   "msg": "Per un sito si usa il file esterno",
-   "occhiello": "I quattro modi di collegare il CSS"
-  },
-  {
-   "tipo": "flusso",
-   "titolo": "Perché @import si evita",
-   "blocchi": [
-    {
-     "titolo": "Scarica stile.css",
-     "icona": "download"
-    },
-    {
-     "titolo": "Legge `@import`",
-     "testo": "scopre solo ora il secondo file",
-     "icona": "file-search"
-    },
-    {
-     "titolo": "Scarica colori.css",
-     "icona": "download"
-    },
-    {
-     "titolo": "La pagina compare",
-     "testo": "più tardi",
-     "icona": "clock",
-     "tono": "no"
-    }
-   ],
-   "riga": "Con più `&lt;link&gt;` i file **partono tutti insieme**.",
-   "occhiello": "I quattro modi di collegare il CSS"
+   "occhiello": "I tre modi di collegare il CSS"
   },
   {
    "tipo": "widget",
    "titolo": "Un foglio di stile per cinque pagine",
    "w": "w1_pagine",
-   "occhiello": "I quattro modi di collegare il CSS"
+   "occhiello": "I tre modi di collegare il CSS"
   },
   {
    "tipo": "errore",
@@ -268,31 +215,18 @@ window.AULA = {
     [
      "refresh-cw",
      "Live Server"
-    ],
-    [
-     "sparkles",
-     "Prettier"
-    ],
-    [
-     "search",
-     "CSS Peek"
     ]
    ],
    "perche": [
     [
+     "code",
+     "VS Code",
+     "l’editor in cui si scrivono HTML e CSS"
+    ],
+    [
      "refresh-cw",
      "Live Server",
      "apre la pagina e la ricarica a ogni salvataggio"
-    ],
-    [
-     "sparkles",
-     "Prettier",
-     "riordina il codice (facoltativa)"
-    ],
-    [
-     "search",
-     "CSS Peek",
-     "dall’HTML porta alla regola di una classe (facoltativa)"
     ]
    ],
    "foto": {
@@ -340,6 +274,11 @@ window.AULA = {
    "occhiello": "Gli strumenti di lavoro"
   },
   {
+   "tipo": "domanda",
+   "testo": "Cambiate il colore del titolo del sito della scuola nei DevTools e poi premete F5. Che cosa succede? Il compagno di banco vede il nuovo colore?",
+   "risposta": "Il colore cambia **solo nel vostro browser**; con F5 la pagina viene scaricata di nuovo e torna com’era. Il compagno non ha mai visto la modifica."
+  },
+  {
    "tipo": "flusso",
    "titolo": "Prove in diretta",
    "blocchi": [
@@ -375,16 +314,6 @@ window.AULA = {
    "occhiello": "Gli strumenti di lavoro"
   },
   {
-   "tipo": "errore",
-   "no": "«Ho cambiato il colore nei DevTools del sito della scuola: ora lo vedono tutti.»",
-   "si": "È cambiato **solo nella copia della pagina che c’è nel tuo browser**. Il file sul server non è stato toccato: gli altri vedono il sito come prima, e anche tu lo rivedi come prima appena ricarichi."
-  },
-  {
-   "tipo": "domanda",
-   "testo": "Cambiate il colore del titolo del sito della scuola nei DevTools e poi premete F5. Che cosa succede? Il compagno di banco vede il nuovo colore?",
-   "risposta": "Il colore cambia **solo nel vostro browser**; con F5 la pagina viene scaricata di nuovo e torna com’era. Il compagno non ha mai visto la modifica."
-  },
-  {
    "tipo": "sezione",
    "num": "5.2",
    "titolo": "La sintassi",
@@ -402,7 +331,7 @@ window.AULA = {
   },
   {
    "tipo": "anatomia",
-   "titolo": "Una regola CSS",
+   "titolo": "Regola, selettore, dichiarazione",
    "codice": "h1 {\n  color: navy;\n  font-size: 32px;\n}",
    "parti": [
     [
@@ -431,7 +360,6 @@ window.AULA = {
      "come"
     ]
    ],
-   "msg": "A chi si applica e come deve apparire",
    "occhiello": "Anatomia di una regola"
   },
   {
@@ -444,6 +372,11 @@ window.AULA = {
    "tipo": "errore",
    "no": "«Le proprietà si scrivono come in Java: `fontSize`.»",
    "si": "In CSS si scrive `font-size`, minuscolo con il trattino; `fontSize` non esiste e viene ignorata. La forma con la maiuscola in mezzo (*camelCase*) si usa solo quando si cambia lo stile da JavaScript (cap. 8)."
+  },
+  {
+   "tipo": "domanda",
+   "testo": "Scrivo `// ricordati di cambiare il colore` sopra la regola dei titoli. La regola funziona ancora?",
+   "risposta": "No: `//` non è un commento in CSS. Il testo finisce nel **selettore**, che non è più valido, e **l’intera regola viene scartata**. Si scrive `/* ricordati di cambiare il colore */`."
   },
   {
    "tipo": "casi",
@@ -462,7 +395,6 @@ window.AULA = {
      "etichetta": "non esiste in CSS"
     }
    ],
-   "msg": "I commenti non si annidano: il primo `*/` chiude",
    "occhiello": "Commenti e formattazione"
   },
   {
@@ -495,14 +427,9 @@ window.AULA = {
    "occhiello": "Commenti e formattazione"
   },
   {
-   "tipo": "domanda",
-   "testo": "Scrivo `// ricordati di cambiare il colore` sopra la regola dei titoli. La regola funziona ancora?",
-   "risposta": "No: `//` non è un commento in CSS. Il testo finisce nel **selettore**, che non è più valido, e **l’intera regola viene scartata**. Si scrive `/* ricordati di cambiare il colore */`."
-  },
-  {
    "tipo": "definizione",
    "titolo": "Le proprietà abbreviate",
-   "frase": "Una proprietà abbreviata (*shorthand*) **ne imposta più insieme**.",
+   "frase": "Una proprietà abbreviata (*shorthand*) è una proprietà che **imposta in una sola dichiarazione più proprietà collegate**; quelle non scritte tornano al **valore iniziale**.",
    "parti": [
     [
      "box",
@@ -521,41 +448,6 @@ window.AULA = {
      "`background`: colore, immagine, posizione"
     ]
    ],
-   "occhiello": "Proprietà abbreviate"
-  },
-  {
-   "tipo": "anatomia",
-   "titolo": "Quattro valori, in senso orario",
-   "codice": "margin: 10px 20px 30px 40px;",
-   "parti": [
-    [
-     "10px",
-     "sopra",
-     "1° valore"
-    ],
-    [
-     "20px",
-     "destra",
-     "2° valore"
-    ],
-    [
-     "30px",
-     "sotto",
-     "3° valore"
-    ],
-    [
-     "40px",
-     "sinistra",
-     "4° valore"
-    ]
-   ],
-   "effetto": "Come le lancette dell’orologio, a partire dall’alto",
-   "occhiello": "Proprietà abbreviate"
-  },
-  {
-   "tipo": "widget",
-   "titolo": "Uno, due, tre o quattro valori",
-   "w": "w2_lati",
    "occhiello": "Proprietà abbreviate"
   },
   {
@@ -581,7 +473,6 @@ window.AULA = {
      "tono": "no"
     }
    ],
-   "riga": "Per cambiare una cosa sola: la proprietà estesa, `background-color: red`.",
    "occhiello": "Proprietà abbreviate"
   },
   {
@@ -607,11 +498,6 @@ window.AULA = {
      "`background: #eee url(foto.jpg) no-repeat center`",
      "`background-color` · `background-image` · `background-repeat` · `background-position`",
      "ciò che manca torna al valore iniziale"
-    ],
-    [
-     "`margin: 10px 30px 50px`",
-     "`margin-top: 10px` · `margin-right: 30px` · `margin-bottom: 50px` · `margin-left: 30px`",
-     "con tre valori il secondo vale a destra e a sinistra"
     ]
    ],
    "occhiello": "Proprietà abbreviate"
@@ -657,7 +543,6 @@ window.AULA = {
      "icona": "arrow-right"
     }
    ],
-   "riga": "Voluto: le proprietà di domani non rompono i browser di oggi. Il prezzo: gli errori **passano in silenzio**.",
    "occhiello": "Errori comuni e validatore"
   },
   {
@@ -747,7 +632,6 @@ window.AULA = {
      "icona": "asterisk"
     }
    ],
-   "msg": "Per tag, per classe, per id, tutti",
    "occhiello": "Tipo, classe, id, universale"
   },
   {
@@ -769,7 +653,6 @@ window.AULA = {
    "frecce": [
     "punto e cancelletto"
    ],
-   "riga": "Più classi per elemento (`class=\"card big\"`), una classe su quanti elementi si vuole; l’id è **unico**.",
    "occhiello": "Tipo, classe, id, universale"
   },
   {
@@ -789,6 +672,11 @@ window.AULA = {
    "si": "L’id è **unico** nella pagina. Per dare lo stesso stile a più elementi si usa una **classe**, che si può ripetere quante volte si vuole."
   },
   {
+   "tipo": "domanda",
+   "testo": "`.card .big` e `.card.big`: sono lo stesso selettore?",
+   "risposta": "No. Con lo spazio `.big` è un elemento **dentro** un `.card`; senza spazio è **lo stesso elemento** che ha entrambe le classi."
+  },
+  {
    "tipo": "casi",
    "titolo": "Virgola, niente spazio, spazio",
    "casi": [
@@ -796,7 +684,9 @@ window.AULA = {
      "titolo": "`h1, h2, h3`",
      "testo": "una **lista**: la stessa regola per tre selettori",
      "icona": "list",
-     "nota": "un selettore non valido → scartata tutta la regola"
+     "righe": [
+      "un selettore non valido → scartata tutta la regola"
+     ]
     },
     {
      "titolo": "`.card.big`",
@@ -809,7 +699,6 @@ window.AULA = {
      "icona": "git-fork"
     }
    ],
-   "msg": "La differenza sta tutta in un carattere",
    "occhiello": "Raggruppare e combinare"
   },
   {
@@ -876,23 +765,13 @@ window.AULA = {
   },
   {
    "tipo": "errore",
-   "no": "«`.card .big` e `.card.big` sono lo stesso selettore.»",
-   "si": "Con lo spazio, `.big` deve stare **dentro** un `.card` (discendente); senza spazio, lo **stesso elemento** deve avere entrambe le classi. Nella pagina campione il primo non prende niente, il secondo prende la card «Stampa 3D»."
-  },
-  {
-   "tipo": "errore",
    "no": "«Se un selettore della lista è sbagliato, funzionano comunque gli altri.»",
    "si": "Basta un selettore non valido nella lista perché **l’intera regola venga scartata**, per tutti i selettori."
   },
   {
-   "tipo": "domanda",
-   "testo": "`.card .big` e `.card.big`: sono lo stesso selettore?",
-   "risposta": "No. Con lo spazio `.big` è un elemento **dentro** un `.card`; senza spazio è **lo stesso elemento** che ha entrambe le classi."
-  },
-  {
    "tipo": "anatomia",
    "titolo": "Un selettore di attributo",
-   "codice": "a[href$=\".pdf\" i]",
+   "codice": "a[href$=\".pdf\"]",
    "parti": [
     [
      "a",
@@ -913,14 +792,8 @@ window.AULA = {
      "\".pdf\"",
      "valore",
      "cercato nel valore dell’attributo"
-    ],
-    [
-     " i",
-     "maiuscole",
-     "prende anche PROGRAMMA.PDF"
     ]
    ],
-   "msg": "Lo stile dai dati che l’elemento ha già, senza classi a mano",
    "occhiello": "Selettori di attributo"
   },
   {
@@ -962,11 +835,6 @@ window.AULA = {
      "`[attr*=\"v\"]`",
      "valore che **contiene** v",
      "`a[href*=\"arduino\"]`"
-    ],
-    [
-     "`[attr~=\"v\"]`",
-     "v è una delle **parole** del valore",
-     "`[class~=\"big\"]`"
     ]
    ],
    "occhiello": "Selettori di attributo"
@@ -979,7 +847,7 @@ window.AULA = {
   {
    "tipo": "definizione",
    "titolo": "Le pseudo-classi",
-   "frase": "Una **pseudo-classe** sceglie un elemento **che esiste già** nell’HTML quando si trova in un certo **stato** o in una certa **posizione**, oppure quando **non** soddisfa una condizione.",
+   "frase": "Una **pseudo-classe** è un selettore che sceglie un elemento **già presente** nell’HTML in base al suo **stato**, alla sua **posizione** tra i fratelli o a una condizione che **non** soddisfa.\n\nSul touch non c’è un vero `:hover`: le informazioni importanti non vanno solo lì.",
    "parti": [
     [
      "mouse-pointer",
@@ -994,7 +862,6 @@ window.AULA = {
      "negazione: `:not(.big)`"
     ]
    ],
-   "nota": "Sul touch non c’è un vero `:hover`: le informazioni importanti non vanno solo lì.",
    "occhiello": "Pseudo-classi"
   },
   {
@@ -1004,6 +871,11 @@ window.AULA = {
    "occhiello": "Pseudo-classi"
   },
   {
+   "tipo": "domanda",
+   "testo": "In un `div` ci sono un `h2` seguito da tre `p`. Che cosa colora `p:nth-child(2)`?",
+   "risposta": "Il **primo paragrafo**: è il secondo figlio del `div`, perché il primo è l’`h2`."
+  },
+  {
    "tipo": "casi",
    "titolo": "nth-child e nth-of-type",
    "casi": [
@@ -1011,16 +883,19 @@ window.AULA = {
      "titolo": "`p:nth-child(2)`",
      "testo": "un `p` che è il **secondo figlio**, contando tutti i fratelli",
      "icona": "list-ordered",
-     "nota": "div con h2 + tre p → il primo paragrafo"
+     "righe": [
+      "div con h2 + tre p → il primo paragrafo"
+     ]
     },
     {
      "titolo": "`p:nth-of-type(2)`",
      "testo": "il **secondo tra i soli `p`**",
      "icona": "filter",
-     "nota": "div con h2 + tre p → il secondo paragrafo"
+     "righe": [
+      "div con h2 + tre p → il secondo paragrafo"
+     ]
     }
    ],
-   "msg": "Tutti i fratelli contro i fratelli dello stesso tag",
    "occhiello": "Pseudo-classi"
   },
   {
@@ -1065,19 +940,9 @@ window.AULA = {
    "occhiello": "Pseudo-classi"
   },
   {
-   "tipo": "errore",
-   "no": "«`p:nth-child(2)` colora il secondo paragrafo.»",
-   "si": "Colora un `p` **solo se è il secondo figlio** del suo genitore, contando tutti i fratelli. Per il secondo paragrafo tra i soli paragrafi serve `p:nth-of-type(2)`."
-  },
-  {
-   "tipo": "domanda",
-   "testo": "In un `div` ci sono un `h2` seguito da tre `p`. Che cosa colora `p:nth-child(2)`?",
-   "risposta": "Il **primo paragrafo**: è il secondo figlio del `div`, perché il primo è l’`h2`."
-  },
-  {
    "tipo": "definizione",
    "titolo": "I pseudo-elementi",
-   "frase": "Un **pseudo-elemento** (`::`) sceglie una **parte** di un elemento, oppure crea un **contenuto generato** che nell’HTML non c’è.",
+   "frase": "Un **pseudo-elemento** (`::`) è un selettore che sceglie una **parte** di un elemento, oppure un **contenuto generato** che nell’HTML non c’è.\n\nServono a **decorare**: un’informazione importante va nell’HTML.",
    "parti": [
     [
      "type",
@@ -1092,7 +957,6 @@ window.AULA = {
      "`::before` `::after`, solo con `content`"
     ]
    ],
-   "nota": "Servono a **decorare**: un’informazione importante va nell’HTML.",
    "occhiello": "Pseudo-elementi"
   },
   {
@@ -1216,7 +1080,6 @@ window.AULA = {
      "una variante: due trattini"
     ]
    ],
-   "msg": "*Block, Element, Modifier*: dal nome si capisce il componente",
    "occhiello": "Dare i nomi alle classi"
   },
   {
@@ -1256,9 +1119,9 @@ window.AULA = {
      "righe": [
       "`color`",
       "`font-family`, `font-size`, `font-weight`",
-      "`line-height`, `text-align`"
-     ],
-     "nota": "proprietà del **testo**"
+      "`line-height`, `text-align`",
+      "proprietà del **testo**"
+     ]
     },
     {
      "titolo": "Non si ereditano",
@@ -1266,12 +1129,11 @@ window.AULA = {
      "righe": [
       "`margin`, `padding`, `border`",
       "`background`",
-      "`width`, `height`"
-     ],
-     "nota": "proprietà della **scatola**: niente cornici dappertutto"
+      "`width`, `height`",
+      "proprietà della **scatola**: niente cornici dappertutto"
+     ]
     }
    ],
-   "msg": "Il testo passa ai discendenti, la scatola no",
    "occhiello": "Ereditarietà"
   },
   {
@@ -1279,6 +1141,11 @@ window.AULA = {
    "titolo": "Che cosa passa ai discendenti",
    "w": "w4_eredita",
    "occhiello": "Ereditarietà"
+  },
+  {
+   "tipo": "domanda",
+   "testo": "Metto `color: green` sul `body`. Titoli e link diventano verdi?",
+   "risposta": "I titoli **sì**, perché `color` si eredita. I link **no**: hanno un colore loro dal foglio di stile del browser."
   },
   {
    "tipo": "flusso",
@@ -1341,55 +1208,6 @@ window.AULA = {
    "si": "`border` è una proprietà della scatola e **non si eredita**: il bordo ce l’ha solo l’elemento a cui lo hai dato."
   },
   {
-   "tipo": "errore",
-   "no": "«Il `color` del `body` vale per tutto il testo, link compresi.»",
-   "si": "I link hanno un colore **dal foglio di stile del browser**, che batte il valore ereditato dal `body`. Serve una regola per `a` (o `a { color: inherit; }`)."
-  },
-  {
-   "tipo": "domanda",
-   "testo": "Metto `color: green` sul `body`. Titoli e link diventano verdi?",
-   "risposta": "I titoli **sì**, perché `color` si eredita. I link **no**: hanno un colore loro dal foglio di stile del browser."
-  },
-  {
-   "tipo": "casi",
-   "titolo": "I quattro valori speciali",
-   "casi": [
-    {
-     "titolo": "`inherit`",
-     "testo": "il valore del **genitore**",
-     "icona": "arrow-up"
-    },
-    {
-     "titolo": "`initial`",
-     "testo": "il valore iniziale della specifica, **uguale per tutti**",
-     "icona": "file-text"
-    },
-    {
-     "titolo": "`unset`",
-     "testo": "`inherit` se la proprietà si eredita, altrimenti `initial`",
-     "icona": "shuffle"
-    },
-    {
-     "titolo": "`revert`",
-     "testo": "il valore del **foglio del browser**",
-     "icona": "undo-2"
-    }
-   ],
-   "msg": "Non danno un valore: dicono da dove prenderlo",
-   "occhiello": "Valori speciali"
-  },
-  {
-   "tipo": "widget",
-   "titolo": "I quattro valori speciali a confronto",
-   "w": "w4_valori",
-   "occhiello": "Valori speciali"
-  },
-  {
-   "tipo": "errore",
-   "no": "«`display: initial` rimette il `block` dei `div`.»",
-   "si": "Il valore iniziale di `display` è `inline` per tutti: il `div` diventa **in linea**. Per riavere il `block` del foglio del browser serve `display: revert`."
-  },
-  {
    "tipo": "flusso",
    "titolo": "La cascata",
    "blocchi": [
@@ -1397,11 +1215,6 @@ window.AULA = {
      "titolo": "Origine e importanza",
      "testo": "browser &lt; utente &lt; autore",
      "icona": "layers"
-    },
-    {
-     "titolo": "Livelli",
-     "testo": "`@layer`",
-     "icona": "folder-tree"
     },
     {
      "titolo": "Specificità",
@@ -1417,10 +1230,8 @@ window.AULA = {
    ],
    "frecce": [
     "parità?",
-    "parità?",
     "parità?"
    ],
-   "riga": "Il criterio successivo serve **solo se il precedente finisce in parità**.",
    "occhiello": "La cascata"
   },
   {
@@ -1428,16 +1239,6 @@ window.AULA = {
    "titolo": "Cinque dichiarazioni per lo stesso link",
    "w": "w4_cascata",
    "occhiello": "La cascata"
-  },
-  {
-   "tipo": "errore",
-   "no": "«Vince sempre la regola scritta per ultima.»",
-   "si": "L’ordine conta **solo a parità** di origine, importanza e specificità. Una regola più specifica vince anche se è scritta prima."
-  },
-  {
-   "tipo": "domanda",
-   "testo": "Prima `.nota { color: red; }`, poi `p { color: blue; }`. Di che colore è un paragrafo con `class=\"nota\"`?",
-   "risposta": "**Rosso**: `.nota` (0,1,0) è più specifica di `p` (0,0,1), e la specificità si guarda prima dell’ordine."
   },
   {
    "tipo": "anatomia",
@@ -1465,7 +1266,6 @@ window.AULA = {
      "+1"
     ]
    ],
-   "msg": "Una terna (a, b, c)",
    "effetto": "Specificità (1,1,2)",
    "occhiello": "Calcolo della specificità"
   },
@@ -1549,12 +1349,6 @@ window.AULA = {
    "tipo": "errore",
    "no": "«Più selettori scrivo, più la regola è forte.»",
    "si": "Conta **che cosa** scrivi, non quanto: `div div div p` vale (0,0,4) e perde contro `.nota`, che vale (0,1,0)."
-  },
-  {
-   "tipo": "schema",
-   "titolo": "La precedenza delle origini",
-   "sel": "#s4_scala",
-   "occhiello": "!important e perché evitarlo"
   },
   {
    "tipo": "flusso",
@@ -1694,7 +1488,6 @@ window.AULA = {
      "etichetta": "non valida"
     }
    ],
-   "msg": "Ogni proprietà accetta solo certi tipi di valore",
    "occhiello": "I tipi di valore"
   },
   {
@@ -1714,7 +1507,6 @@ window.AULA = {
      "etichetta": "lunghezza"
     }
    ],
-   "msg": "Il numero si moltiplica, la lunghezza si eredita già calcolata",
    "occhiello": "I tipi di valore"
   },
   {
@@ -1766,7 +1558,7 @@ window.AULA = {
   },
   {
    "tipo": "casi",
-   "titolo": "Assolute e relative",
+   "titolo": "Unità assolute e relative",
    "casi": [
     {
      "titolo": "Assolute",
@@ -1774,23 +1566,21 @@ window.AULA = {
      "righe": [
       "`px`, `cm`, `mm`, `in`, `pt`",
       "1in = 96px = 2,54cm",
-      "il pixel CSS **non** è un pixel dello schermo"
-     ],
-     "nota": "per lo schermo, in pratica solo `px`"
+      "il pixel CSS **non** è un pixel dello schermo",
+      "per lo schermo, in pratica solo `px`"
+     ]
     },
     {
      "titolo": "Relative",
      "icona": "scaling",
      "righe": [
-      "`%`, `em`, `rem`, `ch`",
-      "`vw`, `vh`, `vmin`, `vmax`",
-      "`svh`, `lvh`, `dvh` per i telefoni"
+      "`%`, `em`, `rem`",
+      "`vw`, `vh`: la finestra",
+      "si adattano a schermi e preferenze"
      ],
-     "tono": "si",
-     "nota": "si adattano a schermi e preferenze"
+     "tono": "si"
     }
    ],
-   "msg": "Misura fissa o misura che dipende da un’altra grandezza",
    "occhiello": "Unità di misura"
   },
   {
@@ -1817,27 +1607,8 @@ window.AULA = {
    "occhiello": "Unità di misura"
   },
   {
-   "tipo": "casi",
-   "titolo": "Le trappole della finestra",
-   "casi": [
-    {
-     "titolo": "`100vh` sul telefono",
-     "testo": "più alto dello schermo visibile: calcolato con la barra degli indirizzi nascosta",
-     "icona": "smartphone",
-     "nota": "`100dvh`: l’altezza del momento"
-    },
-    {
-     "titolo": "`100vw`",
-     "testo": "comprende la barra di scorrimento: l’elemento esce e scorre in orizzontale",
-     "icona": "scroll",
-     "nota": "`width: 100%`, o lasciare `auto`"
-    }
-   ],
-   "occhiello": "Unità di misura"
-  },
-  {
    "tipo": "widget",
-   "titolo": "Sei larghezze, sei unità",
+   "titolo": "Cinque larghezze, cinque unità",
    "w": "w5_unita",
    "occhiello": "Unità di misura"
   },
@@ -1866,24 +1637,9 @@ window.AULA = {
      "`font-size: 1.25rem`"
     ],
     [
-     "`ch`",
-     "larghezza del carattere «0» nel font dell’elemento",
-     "`max-width: 65ch`"
-    ],
-    [
      "`vw` · `vh`",
      "1% della larghezza · dell’altezza della finestra",
      "`width: 50vw`"
-    ],
-    [
-     "`vmin` · `vmax`",
-     "1% del lato più corto · più lungo della finestra",
-     "`font-size: 5vmin`"
-    ],
-    [
-     "`svh` · `lvh` · `dvh`",
-     "1% dell’altezza della finestra piccola, grande, attuale (sul telefono)",
-     "`min-height: 100dvh`"
     ]
    ],
    "occhiello": "Unità di misura"
@@ -1892,11 +1648,6 @@ window.AULA = {
    "tipo": "errore",
    "no": "«`padding-top: 50%` è metà dell’altezza dell’elemento.»",
    "si": "Nel `padding` e nel `margin` la percentuale si calcola sempre sulla **larghezza del contenitore**, anche in verticale."
-  },
-  {
-   "tipo": "errore",
-   "no": "«`width: 100vw` riempie esattamente la pagina.»",
-   "si": "`100vw` comprende anche la barra di scorrimento verticale: l’elemento **esce** di qualche pixel e compare lo scorrimento orizzontale. Per tutta la larghezza disponibile basta `width: 100%` (o lasciare `auto`)."
   },
   {
    "tipo": "domanda",
@@ -1911,23 +1662,28 @@ window.AULA = {
      "titolo": "`px`",
      "testo": "fisso: 16px restano 16px",
      "icona": "lock",
-     "nota": "bordi sottili"
+     "righe": [
+      "bordi sottili"
+     ]
     },
     {
      "titolo": "`em`",
      "testo": "il testo dell’elemento (in `font-size`: del genitore); **si accumula**",
      "icona": "type",
-     "nota": "padding dei pulsanti"
+     "righe": [
+      "padding dei pulsanti"
+     ]
     },
     {
      "titolo": "`rem`",
      "testo": "il testo della radice, che **l’utente può cambiare**",
      "icona": "house",
      "tono": "si",
-     "nota": "testi e spaziature"
+     "righe": [
+      "testi e spaziature"
+     ]
     }
    ],
-   "msg": "Fisso, relativo all’elemento, relativo alla radice",
    "occhiello": "Differenza tra px, em e rem"
   },
   {
@@ -1945,6 +1701,11 @@ window.AULA = {
    "tipo": "errore",
    "no": "«Con `html { font-size: 10px; }` i conti sono più facili e non cambia nulla.»",
    "si": "Cambia per l’utente: la radice in pixel **ignora la dimensione del testo scelta nel browser**, e chi ha bisogno di caratteri più grandi non li ottiene."
+  },
+  {
+   "tipo": "domanda",
+   "testo": "`width: min(100%, 600px)`: è una larghezza minima o massima?",
+   "risposta": "**Massima**: `min()` sceglie il più piccolo dei due, quindi la larghezza non supera mai 600px (e su uno schermo stretto è il 100%)."
   },
   {
    "tipo": "anatomia",
@@ -2012,16 +1773,6 @@ window.AULA = {
    "tipo": "errore",
    "no": "«`calc(100%-2rem)` funziona.»",
    "si": "Senza spazi attorno al meno il browser legge `100%-2rem` come un unico valore non valido e **scarta la dichiarazione**. Si scrive `calc(100% - 2rem)`."
-  },
-  {
-   "tipo": "errore",
-   "no": "«`min()` mette un minimo.»",
-   "si": "`min()` sceglie il valore più piccolo, quindi impedisce di superare l’altro: è un **limite massimo**. Il limite minimo si ottiene con `max()`."
-  },
-  {
-   "tipo": "domanda",
-   "testo": "`width: min(100%, 600px)`: è una larghezza minima o massima?",
-   "risposta": "**Massima**: `min()` sceglie il più piccolo dei due, quindi la larghezza non supera mai 600px (e su uno schermo stretto è il 100%)."
   },
   {
    "tipo": "domanda",
@@ -2125,6 +1876,11 @@ window.AULA = {
    "si": "Nella forma breve **ogni cifra si raddoppia**: `#fc0` vale `#ffcc00`, un giallo oro; `#fc0000` è un rosso."
   },
   {
+   "tipo": "domanda",
+   "testo": "Card con sfondo blu e testo bianco, poi `opacity: 0.5`. Che cosa diventa trasparente?",
+   "risposta": "**Tutto**: sfondo, testo e bordo. Per rendere trasparente solo lo sfondo serve il canale alfa nel colore di sfondo."
+  },
+  {
    "tipo": "casi",
    "titolo": "Due trasparenze",
    "casi": [
@@ -2132,7 +1888,9 @@ window.AULA = {
      "titolo": "`opacity: 0.5`",
      "testo": "tutto l’elemento: sfondo, testo, bordi e figli",
      "icona": "layers",
-     "nota": "con 0 è invisibile ma **c’è ancora**, e si clicca"
+     "righe": [
+      "con 0 è invisibile ma **c’è ancora**, e si clicca"
+     ]
     },
     {
      "titolo": "canale alfa",
@@ -2142,7 +1900,6 @@ window.AULA = {
      "html": "<span class=\"k\">background: rgb(30 80 200 / 0.5)</span>;"
     }
    ],
-   "msg": "Tutto l’elemento o solo un colore",
    "occhiello": "Trasparenza: opacity contro canale alfa"
   },
   {
@@ -2150,17 +1907,10 @@ window.AULA = {
    "titolo": "opacity o canale alfa?",
    "w": "w6_alfa",
    "occhiello": "Trasparenza: opacity contro canale alfa"
-  },
-  {
-   "tipo": "errore",
-   "no": "«`opacity: 0.5` rende trasparente solo lo sfondo.»",
-   "si": "`opacity` rende trasparente **tutto** l’elemento, testo compreso. Per lo sfondo soltanto si usa l’alfa nel colore: `background: rgb(30 80 200 / 0.5)`."
-  },
-  {
-   "tipo": "domanda",
-   "testo": "Card con sfondo blu e testo bianco, poi `opacity: 0.5`. Che cosa diventa trasparente?",
-   "risposta": "**Tutto**: sfondo, testo e bordo. Per rendere trasparente solo lo sfondo serve il canale alfa nel colore di sfondo."
   }
  ],
- "stile": "schema"
+ "stile": "tema",
+ "supporto": "browser",
+ "carattere": "JetBrains Mono",
+ "url": "il-prof-patrick.github.io/liceo/quinta/sviluppo-web-frontend/capitolo-05.html"
 };

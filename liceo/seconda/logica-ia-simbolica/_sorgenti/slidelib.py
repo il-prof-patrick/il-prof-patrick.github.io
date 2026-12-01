@@ -17,7 +17,7 @@ COPERTINE = {
     3: 'Details of the mechanisms of the Leibniz calculator, the most advanced of its time LCCN2006690495.jpg',  # pubblico dominio · Leibniz, «Calculemus!» (3.1)
     4: 'Meleagris gallopavo displaying at Deer Island Open Space Preserve.jpg',  # CC BY-SA 4.0 · il tacchino induttivista (4.6)
     5: "One page from Frege's Begriffsschrift.png",          # pubblico dominio · la Begriffsschrift di Frege (5.2)
-    6: 'Peri hermeneias manuscript showing square of opposition.jpg',  # pubblico dominio · il quadrato delle opposizioni in un manoscritto (6.3)
+    6: 'Aerial view of Victorious Festival 1.jpg',           # CC BY 2.0 · una folla vista dall'alto: «tutti» e «qualcuno» (25/11/2026, il quadrato delle opposizioni è uscito dal capitolo)
     7: 'Emperor-penguins-ge351f4d60 1920.jpg',               # CC0 · il pinguino che non vola (7.2)
     8: 'Stethoscope 1.jpg',                                  # CC BY-SA 2.0 · i sistemi esperti come MYCIN (8.5)
     9: 'Schlagwortkatalog.jpg',                              # CC BY-SA 3.0 · uno schedario: fatti su schede, la base di conoscenza

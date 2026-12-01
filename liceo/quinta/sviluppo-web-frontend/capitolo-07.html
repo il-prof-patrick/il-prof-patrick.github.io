@@ -18,8 +18,11 @@
   <!-- ===================== 7.1 ===================== -->
   <section class="sez">
   <h2 id="p1"><span class="num">7.1</span>Flexbox</h2>
-  <h3 id="s11-1">L’idea (contenitore ed elementi · asse principale e trasversale)</h3>
-  <p>Con il flusso normale affiancare tre card, centrare un riquadro in verticale o spingere una voce di menu a destra richiede trucchi. <span class="termine">Flexbox</span> (<i>flexible box</i>) nasce per questo: dispone gli elementi <b>in una direzione</b>, distribuendo lo spazio in modo flessibile.</p>
+  <h3 id="s11-1" class="con-ic"><i data-ic="columns-3" class="ic-20"></i>L’idea (contenitore ed elementi · asse principale e trasversale)</h3>
+  <p>Con il flusso normale affiancare tre card, centrare un riquadro in verticale o spingere una voce di menu a destra richiede trucchi.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Flexbox</h3>
+    <p><b>Flexbox</b> (<i>flexible box</i>) è <b>il modello di impaginazione del CSS che dispone i figli di un contenitore lungo una sola direzione, distribuendo tra loro lo spazio libero in modo flessibile</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>si dice al contenitore «metti i tuoi figli in fila» e come dividere lo spazio che avanza: niente più calcoli a mano con margini e float.</p></div></div>
   <p>Si scrive <code>display: flex</code> sul <b>contenitore</b> (<i>flex container</i>). I suoi <b>figli diretti</b> diventano <b>elementi flessibili</b> (<i>flex item</i>) e si mettono in fila, uno accanto all’altro. I nipoti no: dentro ogni elemento continua il flusso normale, a meno di fare di quell’elemento un altro contenitore flex.</p>
   <div class="vivo" id="v-6a3b9b55" data-widget="vivo" data-lingua="html" data-codice="&lt;div class=&quot;corsi&quot;&gt;                &lt;!-- contenitore: display: flex --&gt;
   &lt;div class=&quot;card&quot;&gt;Arduino&lt;/div&gt;  &lt;!-- elemento flessibile --&gt;
@@ -37,6 +40,8 @@
     <li>l’<span class="termine">asse trasversale</span> (<i>cross axis</i>) è <b>perpendicolare</b>: con <code>row</code> è verticale.</li>
   </ul>
   <p>Con <code>flex-direction: column</code> gli elementi si impilano dall’alto in basso: l’asse principale diventa <b>verticale</b> e quello trasversale <b>orizzontale</b>. Gli assi <b>si scambiano</b>, e con loro il significato delle proprietà di allineamento (più avanti). Esiste anche <code>display: inline-flex</code>: il contenitore funziona allo stesso modo, ma verso l’esterno sta <b>in linea</b>, largo quanto il contenuto, come un <code>inline-block</code>.</p>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
   <figure>
     <div class="tela" data-widget="w11_flex"></div>
   </figure>
@@ -46,7 +51,10 @@
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«<code>justify-content</code> lavora sempre in orizzontale.»</p>
     <p class="err-si"><code>justify-content</code> lavora sull’<b>asse principale</b>: orizzontale con <code>row</code>, ma <b>verticale</b> con <code>column</code>.</p></div>
-  <h3 id="s11-2">Proprietà del contenitore (flex-direction · flex-wrap · justify-content · align-items · gap)</h3>
+  </div>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
+  <h3 id="s11-2" class="con-ic"><i data-ic="box" class="ic-20"></i>Proprietà del contenitore (flex-direction · flex-wrap · justify-content · align-items · gap)</h3>
   <p>Le proprietà del contenitore decidono come si dispongono <b>tutti</b> gli elementi. Si provano nel widget del paragrafo precedente.</p>
   <ul>
     <li><code>flex-direction</code>: la direzione dell’asse principale. <code>row</code> (predefinito, da sinistra a destra), <code>row-reverse</code> (da destra a sinistra), <code>column</code> (dall’alto in basso), <code>column-reverse</code> (dal basso in alto);</li>
@@ -72,7 +80,10 @@
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«<code>flex-wrap</code> è attivo di default: se gli elementi non entrano vanno a capo.»</p>
     <p class="err-si">Il valore predefinito è <code>nowrap</code>: gli elementi restano <b>su una riga</b> e si restringono, fino a uscire dal contenitore. Per andare a capo serve <code>flex-wrap: wrap</code>.</p></div>
-  <h3 id="s11-3">Proprietà degli elementi (flex-grow · flex-shrink · flex-basis · flex · order · align-self)</h3>
+  </div>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
+  <h3 id="s11-3" class="con-ic"><i data-ic="expand" class="ic-20"></i>Proprietà degli elementi (flex-grow · flex-shrink · flex-basis · flex · order · align-self)</h3>
   <p>Ogni elemento flessibile ha tre proprietà che decidono la sua larghezza (con <code>row</code>) sull’asse principale:</p>
   <ul>
     <li><code>flex-basis</code>: la <b>misura di partenza</b>. <code>auto</code> (predefinito) vuol dire la <code>width</code> dell’elemento o, se non c’è, quella del <b>contenuto</b>; <code>0</code> vuol dire partire da zero;</li>
@@ -105,7 +116,10 @@
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«Un testo lungo sta sempre nel suo riquadro.»</p>
     <p class="err-si">Un elemento flessibile non scende sotto la larghezza del suo contenuto più lungo: una parola o un URL lunghissimi lo fanno sporgere. Serve <code>min-width: 0</code> (e magari <code>overflow-wrap: anywhere</code>).</p></div>
-  <h3 id="s11-4">Schemi ricorrenti (centrare · barra di navigazione · card affiancate · footer in fondo)</h3>
+  </div>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
+  <h3 id="s11-4" class="con-ic"><i data-ic="layout-dashboard" class="ic-20"></i>Schemi ricorrenti (centrare · barra di navigazione · card affiancate · footer in fondo)</h3>
   <p>Nei siti veri Flexbox si usa soprattutto in quattro modi, che conviene conoscere a memoria:</p>
   <figure>
     <div class="tela schema" id="s11_schemi"><p class="passi-titolo">Quattro schemi ricorrenti</p>
@@ -136,13 +150,17 @@
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«<code>align-items: center</code> centra in orizzontale.»</p>
     <p class="err-si"><code>align-items</code> lavora sull’<b>asse trasversale</b>: con <code>row</code> centra in <b>verticale</b>. In orizzontale (asse principale) centra <code>justify-content: center</code>.</p></div>
+  </div>
 
   <!-- ===================== 7.2 ===================== -->
   </section>
   <section class="sez">
   <h2 id="p2"><span class="num">7.2</span>Grid</h2>
-  <h3 id="s12-1">L’idea (righe e colonne)</h3>
-  <p>Flexbox dispone gli elementi <b>in una direzione</b> e lascia che ogni riga si arrangi da sola. <span class="termine">Grid</span> (<i>CSS Grid Layout</i>) lavora invece in <b>due direzioni insieme</b>: si disegna prima una <b>griglia</b> di righe e colonne, come un foglio a quadretti, e poi si collocano gli elementi nelle sue caselle. È lo strumento adatto per l’impaginazione di una pagina intera o di una galleria.</p>
+  <h3 id="s12-1" class="con-ic"><i data-ic="grid-3x3" class="ic-20"></i>L’idea (righe e colonne)</h3>
+  <p>Flexbox dispone gli elementi <b>in una direzione</b> e lascia che ogni riga si arrangi da sola.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Grid</h3>
+    <p><b>Grid</b> (<i>CSS Grid Layout</i>) è <b>il modello di impaginazione del CSS che dispone i figli di un contenitore su una griglia di righe e colonne definita in anticipo</b>, quindi in <b>due direzioni insieme</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>si disegna prima la griglia, come un foglio a quadretti, e poi si mettono gli elementi nelle sue caselle: è lo strumento adatto per impaginare una pagina intera o una galleria.</p></div></div>
   <p>Come per Flexbox, si scrive <code>display: grid</code> sul <b>contenitore</b> (<i>grid container</i>) e i suoi figli diretti diventano <b>elementi della griglia</b> (<i>grid item</i>). Le parole da conoscere:</p>
   <ul>
     <li>le <b>linee</b> (<i>grid line</i>) sono le righe divisorie, orizzontali e verticali, <b>numerate da 1</b>: una griglia di 3 colonne ha 4 linee verticali;</li>
@@ -167,10 +185,14 @@
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«<code>display: grid</code> va messo sugli elementi da mettere in griglia.»</p>
     <p class="err-si">Va sul <b>contenitore</b>, come <code>display: flex</code>: sono i suoi figli diretti a diventare elementi della griglia.</p></div>
-  <h3 id="s12-2">Definire la griglia (grid-template-columns · fr · repeat() · minmax() · auto-fit · gap)</h3>
+  <h3 id="s12-2" class="con-ic"><i data-ic="columns-3" class="ic-20"></i>Definire la griglia (grid-template-columns · fr · repeat() · minmax() · auto-fit · gap)</h3>
   <p>Le colonne si disegnano con <code>grid-template-columns</code>, scrivendo <b>una misura per ogni colonna</b>; le righe, allo stesso modo, con <code>grid-template-rows</code>. Le misure possono essere in px, %, rem, oppure nell’unità nata per Grid:</p>
   <ul>
     <li><code>fr</code> (<i>fraction</i>) è una <b>frazione dello spazio libero</b>, quello che avanza dopo aver tolto le colonne a misura fissa e i <code>gap</code>. <code>1fr 2fr</code> divide lo spazio in tre parti: una alla prima colonna, due alla seconda. <code>150px 1fr</code> fa una colonna fissa e una che prende <b>tutto il resto</b>. Non è una percentuale: <code>1fr 1fr 1fr</code> con un <code>gap</code> di 10px non sbaglia mai i conti, <code>33% 33% 33%</code> sì;</li>
+  </ul>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
+  <ul>
     <li><code>repeat(3, 1fr)</code> ripete una misura: è lo stesso di <code>1fr 1fr 1fr</code>;</li>
     <li><code>minmax(200px, 1fr)</code> dà a una traccia una misura <b>minima e massima</b>: almeno 200px, al massimo una frazione;</li>
     <li><code>gap</code> (o <code>row-gap</code> e <code>column-gap</code>) è lo spazio <b>tra</b> le tracce.</li>
@@ -193,7 +215,7 @@
   gap: 16px;
 }</code></pre></div>
   <p><code>auto-fit</code> vuol dire «quante colonne ci stanno, ognuna di almeno 200px»: su un computer quattro, su un tablet due, su un telefono una, <b>senza nessuna media query</b>. Esiste anche <code>auto-fill</code>: la differenza si vede quando gli elementi sono pochi. <code>auto-fill</code> lascia le <b>colonne vuote</b> che ci starebbero, <code>auto-fit</code> le chiude ed <b>espande gli elementi</b> a occupare tutta la larghezza.</p>
-  <p>Se gli elementi sono più delle celle definite, la griglia <b>aggiunge righe da sola</b>: sono le righe della <span class="termine">griglia implicita</span>. La loro altezza si decide con <code>grid-auto-rows</code> (per esempio <code>grid-auto-rows: 120px</code>), e con <code>grid-auto-flow: column</code> la griglia cresce invece per colonne. Tra le misure esistono anche <code>min-content</code> e <code>max-content</code>, cioè «quanto il contenuto più stretto possibile» e «quanto il contenuto senza andare a capo».</p>
+  <p>Se gli elementi sono più delle celle definite, la griglia <b>aggiunge righe da sola</b>: sono le righe della <span class="termine">griglia implicita</span>. La loro altezza si decide con <code>grid-auto-rows</code> (per esempio <code>grid-auto-rows: 120px</code>).</p>
   <p class="domanda">In una griglia a 3 colonne metto 4 elementi. Che fine fa il quarto?</p>
   <figure>
     <div class="tela" data-widget="w12_grid"></div>
@@ -204,20 +226,25 @@
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«<code>auto-fit</code> e <code>auto-fill</code> sono uguali.»</p>
     <p class="err-si">Con molti elementi sì. Con pochi, <code>auto-fill</code> lascia <b>colonne vuote</b> in fondo, <code>auto-fit</code> le chiude e <b>allarga gli elementi</b> a tutta la larghezza.</p></div>
-  <h3 id="s12-3">Posizionare gli elementi (grid-column · grid-row · span · grid-template-areas)</h3>
+  </div>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
+  <h3 id="s12-3" class="con-ic"><i data-ic="move" class="ic-20"></i>Posizionare gli elementi (grid-column · grid-row · span · grid-template-areas)</h3>
   <p>Senza indicazioni gli elementi riempiono le celle <b>in ordine</b>, una dopo l’altra. Per mettere un elemento in un punto preciso si dice <b>da quale linea a quale</b> deve andare:</p>
   <ul>
     <li><code>grid-column: 1 / 3</code> lo stende dalla linea verticale 1 alla 3, cioè sulle prime <b>due colonne</b>; <code>grid-row: 2 / 4</code> sulle righe 2 e 3;</li>
     <li><code>span 2</code> vuol dire «occupa due tracce» a partire da dove capita: <code>grid-column: span 2</code>;</li>
-    <li>i numeri <b>negativi</b> contano dalla fine: <code>-1</code> è l’<b>ultima linea</b>, quindi <code>grid-column: 1 / -1</code> stende un elemento su <b>tutta la larghezza</b>, qualunque sia il numero di colonne;</li>
-    <li><code>grid-area</code> è la scorciatoia per riga e colonna insieme: <code>grid-area: 1 / 1 / 3 / 3</code> (riga di inizio, colonna di inizio, riga di fine, colonna di fine).</li>
+    <li>i numeri <b>negativi</b> contano dalla fine: <code>-1</code> è l’<b>ultima linea</b>, quindi <code>grid-column: 1 / -1</code> stende un elemento su <b>tutta la larghezza</b>, qualunque sia il numero di colonne.</li>
   </ul>
   <p>Il modo più leggibile di impaginare una pagina intera, però, è <b>disegnarla</b>. Con <code>grid-template-areas</code> si scrive una stringa per ogni riga e una parola per ogni cella: celle vicine con lo stesso nome formano un’area. Poi a ogni elemento si dice in quale area andare con <code>grid-area: nome</code>. Ogni area deve essere un <b>rettangolo</b>, e un punto (<code>.</code>) lascia una cella vuota.</p>
   <figure>
     <div class="tela" data-widget="w12_aree"></div>
   </figure>
   <p>Con le aree cambiare l’impaginazione è facilissimo: su un telefono basta ridisegnare la stringa con una colonna sola (<code>"h" "m" "s" "f"</code>), senza toccare l’HTML né le regole degli elementi.</p>
-  <h3 id="s12-4">Allineamento (justify-items · align-items · place-items)</h3>
+  </div>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
+  <h3 id="s12-4" class="con-ic"><i data-ic="align-center-vertical" class="ic-20"></i>Allineamento (justify-items · align-items · place-items)</h3>
   <p>In Grid ci sono due livelli di allineamento, con nomi simili a quelli di Flexbox:</p>
   <ul>
     <li><b>dentro la cella</b>: <code>justify-items</code> allinea gli elementi <b>in orizzontale</b> (sull’asse delle righe), <code>align-items</code> <b>in verticale</b>. I valori sono <code>start</code>, <code>end</code>, <code>center</code> e <code>stretch</code> (predefinito: l’elemento riempie la cella). <code>place-items</code> è la scorciatoia per tutti e due: <code>place-items: center</code> centra ogni elemento nella sua cella. Un elemento solo si sposta con <code>justify-self</code> e <code>align-self</code>;</li>
@@ -233,7 +260,8 @@
       </div>
     </div>
   </figure>
-  <h3 id="s12-5">Differenza tra Flexbox e Grid</h3>
+  </div>
+  <h3 id="s12-5" class="con-ic"><i data-ic="scale" class="ic-20"></i>Differenza tra Flexbox e Grid</h3>
   <p>Flexbox e Grid non sono in concorrenza: rispondono a domande diverse. Flexbox parte dal <b>contenuto</b> («ho questi elementi, mettili in fila e distribuisci lo spazio»), Grid dalla <b>struttura</b> («ecco le colonne: ogni elemento va nella sua casella»).</p>
   <div class="tab"><table>
     <thead><tr><th></th><th>Flexbox</th><th>Grid</th></tr></thead>
@@ -243,32 +271,39 @@
       <tr><td>Allineamento tra righe</td><td>ogni riga va per conto suo</td><td>le colonne restano <b>allineate</b> in tutte le righe</td></tr>
       <tr><td>Quando usarlo</td><td>barre di navigazione, pulsanti, una fila di card, centrare</td><td>l’impaginazione della pagina, gallerie, moduli a colonne</td></tr>
     </tbody></table></div>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
   <figure>
     <div class="tela" data-widget="w12_confronto"></div>
   </figure>
   <p>Nei siti veri si usano <b>insieme</b>: Grid per l’impaginazione della pagina (intestazione, barra laterale, contenuto, piè di pagina) e Flexbox dentro i singoli componenti (le voci del menu nell’intestazione, l’icona e il testo in un pulsante).</p>
+  </div>
 
   <!-- ===================== 7.3 ===================== -->
   </section>
   <section class="sez">
   <h2 id="p3"><span class="num">7.3</span>Responsive design</h2>
-  <h3 id="s13-1">Perché serve (schermi diversi · meta viewport)</h3>
-  <p>Lo stesso sito si apre su un telefono largo 360px, su un tablet, su un portatile e su un monitor da 1920px. Il <span class="termine">responsive design</span> (<i>design che risponde</i>) è l’insieme delle tecniche con cui <b>una sola pagina si adatta</b> a tutte queste larghezze: una colonna sul telefono, due o tre sul computer, testi leggibili ovunque, senza scorrere di lato.</p>
+  <h3 id="s13-1" class="con-ic"><i data-ic="monitor-smartphone" class="ic-20"></i>Perché serve (schermi diversi · meta viewport)</h3>
+  <p>Lo stesso sito si apre su un telefono largo 360px, su un tablet, su un portatile e su un monitor da 1920px.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Responsive design</h3>
+    <p>Il <b>responsive design</b> (<i>design che risponde</i>) è <b>l’insieme delle tecniche con cui una sola pagina adatta la propria impaginazione alla larghezza dello schermo su cui viene vista</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>una colonna sul telefono, due o tre sul computer, testi leggibili ovunque e niente scorrimento di lato, con la stessa pagina e lo stesso HTML.</p></div></div>
+  <p class="domanda">Il sito, sul telefono, appare minuscolo, come una pagina da computer rimpicciolita. Nell’<code>&lt;head&gt;</code> manca una riga: quale?</p>
   <p>Il primo passo non è nel CSS, ma nell’<code>&lt;head&gt;</code>. I primi smartphone dovevano mostrare siti pensati solo per i computer; per questo, senza indicazioni, il browser del telefono <b>finge di avere una finestra larga circa 980px</b>, impagina la pagina a quella larghezza e poi la <b>rimpicciolisce</b> per farla entrare nello schermo. Il risultato è una pagina intera ma minuscola, da ingrandire con le dita. Una riga dice al browser di usare la <b>larghezza vera</b> dello schermo:</p>
   <pre class="codice"><span class="kit-pre-nome">index.html, dentro &lt;head&gt;</span><code><span class="k">&lt;meta</span> <span class="a">name</span>=<span class="s">"viewport"</span> <span class="a">content</span>=<span class="s">"width=device-width, initial-scale=1"</span><span class="k">&gt;</span></code></pre>
   <ul>
     <li><code>width=device-width</code>: la finestra è larga quanto lo schermo del dispositivo (in px CSS: circa 360–430 su un telefono);</li>
     <li><code>initial-scale=1</code>: all’apertura la pagina non è né ingrandita né rimpicciolita.</li>
   </ul>
-  <p>Ultima idea, importante: i punti in cui il layout cambia (i <span class="termine">breakpoint</span>, 13.3) <b>si scelgono guardando il contenuto, non i modelli di telefono</b>. Si allarga e si stringe la finestra e, dove il layout «si rompe» (righe troppo lunghe, card schiacciate), lì serve un cambiamento.</p>
-  <p class="domanda">Il sito, sul telefono, appare minuscolo, come una pagina da computer rimpicciolita. Nell’<code>&lt;head&gt;</code> manca una riga: quale?</p>
+  <p>Ultima idea, importante: i punti in cui il layout cambia (i <span class="termine">breakpoint</span>, più avanti) <b>si scelgono guardando il contenuto, non i modelli di telefono</b>. Si allarga e si stringe la finestra e, dove il layout «si rompe» (righe troppo lunghe, card schiacciate), lì serve un cambiamento.</p>
+  <p>Per provare non serve un telefono: negli strumenti per sviluppatori (F12) la <b>modalità dispositivo</b> (<i>Toggle device toolbar</i>, Ctrl+Maiusc+M) mostra la pagina come su un telefono o un tablet, alla larghezza che si sceglie, e permette di stringerla e allargarla trascinando il bordo.</p>
   <figure>
     <div class="tela" data-widget="w13_viewport"></div>
   </figure>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«Il meta viewport non serve se ho scritto il CSS responsive.»</p>
     <p class="err-si">Senza meta viewport il telefono finge di essere largo 980px: le media query per gli schermi piccoli <b>non scattano</b> e la pagina viene rimpicciolita. È la prima riga da scrivere.</p></div>
-  <h3 id="s13-2">Mobile first contro desktop first</h3>
+  <h3 id="s13-2" class="con-ic"><i data-ic="smartphone" class="ic-20"></i>Mobile first contro desktop first</h3>
   <p>Ci sono due modi di organizzare il CSS di un sito che si adatta:</p>
   <ul>
     <li><b>mobile first</b> (prima il telefono): le regole di base sono quelle per lo schermo <b>piccolo</b>, di solito una colonna. Poi, con media query <code>min-width</code> («da questa larghezza <b>in su</b>»), si <b>aggiungono</b> le regole per gli schermi più grandi;</li>
@@ -279,8 +314,13 @@
   <figure>
     <div class="tela" data-widget="w13_mobile"></div>
   </figure>
-  <h3 id="s13-3">Media queries (larghezza · orientamento · breakpoint)</h3>
-  <p>Una <span class="termine">media query</span> è un blocco di regole che il browser applica <b>solo se una condizione è vera</b>. Si scrive con <code>@media</code>, una condizione tra parentesi e, tra graffe, normali regole CSS:</p>
+  <h3 id="s13-3" class="con-ic"><i data-ic="brackets" class="ic-20"></i>Media queries (larghezza · orientamento · breakpoint)</h3>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Media query</h3>
+    <p>Una <b>media query</b> è <b>un blocco di regole CSS preceduto da una condizione sulle caratteristiche dello schermo o dell’utente, che il browser applica solo quando la condizione è vera</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>«se la finestra è larga almeno 768px, usa anche queste regole»: sotto quella larghezza è come se non ci fossero.</p></div></div>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
+  <p>Si scrive con <code>@media</code>, una condizione tra parentesi e, tra graffe, normali regole CSS:</p>
   <pre class="codice"><span class="kit-pre-nome">stile.css</span><code><span class="c">/* base: una colonna */</span>
 <span class="k">.corsi </span>{<span class="a"> display</span>:<span class="s"> grid</span>;<span class="a"> gap</span>:<span class="s"> 16px</span>; }
 
@@ -295,6 +335,7 @@
     <li>le condizioni più usate sono sulla <b>larghezza della finestra</b>: <code>min-width</code> (almeno) e <code>max-width</code> (al massimo);</li>
     <li><code>and</code> unisce due condizioni, che devono essere vere tutte e due;</li>
     <li><code>orientation: portrait</code> (più alta che larga) e <code>orientation: landscape</code> (più larga che alta) guardano l’orientamento;</li>
+    <li>altre condizioni guardano le <b>preferenze dell’utente</b>: <code>prefers-color-scheme: dark</code> vale se il sistema è impostato sul <b>tema scuro</b>, <code>prefers-reduced-motion</code> se chiede meno movimento (7.4);</li>
     <li>le regole dentro una media query <b>non hanno più specificità</b> delle altre: se vincono, è perché vengono <b>dopo</b> nel foglio (5.4). Per questo le media query si scrivono <b>in fondo</b> alle regole che modificano.</li>
   </ul>
   <p>Le larghezze delle condizioni sono i <b>breakpoint</b>. Si trovano spesso valori «di riferimento» come <b>576, 768, 992 e 1200px</b>, che sono quelli di Bootstrap (7.6); vanno bene come punto di partenza, ma ogni sito sceglie i suoi guardando <b>dove il proprio contenuto si rompe</b>.</p>
@@ -304,7 +345,10 @@
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«<code>@media (min-width: 768px)</code> vale per gli schermi sotto i 768px.»</p>
     <p class="err-si"><code>min-width: 768px</code> vuol dire «larghezza <b>almeno</b> 768px»: vale da 768 <b>in su</b>. Per «fino a 767px» si scrive <code>max-width: 767px</code>.</p></div>
-  <h3 id="s13-4">Layout fluidi (percentuali · Flexbox e Grid · clamp())</h3>
+  </div>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
+  <h3 id="s13-4" class="con-ic"><i data-ic="waves" class="ic-20"></i>Layout fluidi (percentuali · Flexbox e Grid · clamp())</h3>
   <p>Le media query cambiano il layout <b>a scatti</b>, a certe larghezze. Ma molte cose si adattano da sole, <b>in modo continuo</b>, se si usano le misure giuste. Un buon sito responsive usa le media query il meno possibile:</p>
   <div class="tab"><table>
     <thead><tr><th>Approccio</th><th>Come funziona</th><th>Esempio</th></tr></thead>
@@ -317,7 +361,10 @@
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«Il responsive si fa solo con le media query.»</p>
     <p class="err-si">Percentuali, <code>max-width</code>, Flexbox con <code>wrap</code>, Grid con <code>auto-fit</code> e <code>clamp()</code> adattano il layout <b>senza breakpoint</b>. Le media query servono per i cambiamenti che non si possono ottenere così.</p></div>
-  <h3 id="s13-5">Immagini responsive (srcset · sizes · picture)</h3>
+  </div>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
+  <h3 id="s13-5" class="con-ic"><i data-ic="images" class="ic-20"></i>Immagini responsive (srcset · sizes · picture)</h3>
   <p>Con <code>max-width: 100%</code> un’immagine si stringe con lo schermo (6.1), ma il <b>file</b> resta lo stesso: un telefono scarica una foto da 1600px per mostrarla a 360. Con <code>srcset</code> si offrono <b>più versioni</b> dello stesso file e il browser sceglie la più adatta:</p>
   <pre class="codice"><span class="kit-pre-nome">index.html</span><code><span class="k">&lt;img</span> <span class="a">src</span>=<span class="s">"robot-800.jpg"</span>
      <span class="a">srcset</span>=<span class="s">"robot-480.jpg 480w,
@@ -339,13 +386,16 @@
   <span class="k">&lt;source</span> <span class="a">type</span>=<span class="s">"image/avif"</span> <span class="a">srcset</span>=<span class="s">"robot.avif"</span><span class="k">&gt;</span>
   <span class="k">&lt;img</span> <span class="a">src</span>=<span class="s">"robot.jpg"</span> <span class="a">alt</span>=<span class="s">"Il robot del club"</span><span class="k">&gt;</span>
 <span class="k">&lt;/picture</span><span class="k">&gt;</span></code></pre>
+  </div>
 
   <!-- ===================== 7.4 ===================== -->
   </section>
   <section class="sez">
   <h2 id="p4"><span class="num">7.4</span>Trasformazioni, transizioni, animazioni</h2>
-  <h3 id="s14-1">transform (translate · rotate · scale · skew · transform-origin)</h3>
+  <h3 id="s14-1" class="con-ic"><i data-ic="rotate-cw" class="ic-20"></i>transform (translate · rotate · scale · skew · transform-origin)</h3>
   <p>La proprietà <code>transform</code> <b>sposta, ruota, ingrandisce o inclina</b> un elemento dopo che il browser lo ha impaginato. È come prendere la scatola già messa al suo posto e muoverla con le mani: <b>i vicini non se ne accorgono</b>, perché per l’impaginazione l’elemento è ancora dov’era. Si scrive una o più funzioni, separate da spazi:</p>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
   <ul>
     <li><code>translate(40px, 20px)</code> lo <b>sposta</b> di 40px a destra e 20px in basso (<code>translateX()</code> e <code>translateY()</code> per un asse solo). Le percentuali si riferiscono all’elemento stesso: <code>translate(-50%, -50%)</code> lo sposta di metà della sua larghezza e altezza;</li>
     <li><code>rotate(45deg)</code> lo <b>ruota</b> in senso orario (gradi <code>deg</code> o giri <code>turn</code>: <code>0.5turn</code> è mezzo giro);</li>
@@ -359,14 +409,21 @@
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«<code>transform</code> sposta anche gli elementi vicini.»</p>
     <p class="err-si">Per l’impaginazione l’elemento resta <b>dov’era</b>: i vicini non si muovono e, se serve, l’elemento trasformato si sovrappone a loro. Per spostare davvero i vicini servono margini, Flexbox o Grid.</p></div>
-  <h3 id="s14-2">transition</h3>
-  <p>Quando una proprietà cambia valore, per esempio al passaggio del mouse, il cambiamento è <b>istantaneo</b>. Con <code>transition</code> il browser lo <b>interpola</b>: calcola tutti i valori intermedi e lo fa avvenire in un certo tempo. Servono quattro informazioni:</p>
+  </div>
+  <h3 id="s14-2" class="con-ic"><i data-ic="timer" class="ic-20"></i>transition</h3>
+  <p>Quando una proprietà cambia valore, per esempio al passaggio del mouse, il cambiamento è <b>istantaneo</b>.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Transizione</h3>
+    <p>Una <b>transizione</b> (<code>transition</code>) è <b>il passaggio graduale di una proprietà dal vecchio al nuovo valore, che il browser esegue in un tempo stabilito quando quel valore cambia</b>, calcolando tutti i valori intermedi (li <b>interpola</b>).</p>
+    <div class="parafrasi"><span>In altre parole</span><p>invece di cambiare colore di colpo, il pulsante ci mette tre decimi di secondo, passando per tutte le sfumature in mezzo.</p></div></div>
+  <p>Servono quattro informazioni:</p>
   <ul>
     <li><b>quale proprietà</b> animare (<code>background-color</code>, <code>transform</code>… oppure <code>all</code>);</li>
     <li>la <b>durata</b> (<code>0.3s</code> o <code>300ms</code>);</li>
     <li>la <b>funzione di temporizzazione</b> (<i>timing function</i>), cioè <b>come</b> procede nel tempo: <code>linear</code> (velocità costante), <code>ease</code> (il valore iniziale: parte svelto e rallenta), <code>ease-in</code> (parte piano e accelera), <code>ease-out</code> (parte svelto e frena), <code>ease-in-out</code> (parte piano, accelera e frena);</li>
     <li>un eventuale <b>ritardo</b> prima di partire (<code>0.2s</code>).</li>
   </ul>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
   <div class="vivo" id="v-392f6ab5" data-widget="vivo" data-lingua="css" data-codice=".bottone {
   background-color: #0f8d80;
   transition: background-color 0.3s ease-out,
@@ -394,8 +451,13 @@
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«<code>display: none</code> si anima con <code>transition</code>.»</p>
     <p class="err-si"><code>display</code> non si interpola: passa da un valore all’altro di colpo. Per una dissolvenza si animano <code>opacity</code> e <code>visibility</code>.</p></div>
-  <h3 id="s14-3">@keyframes e animation</h3>
-  <p>Una transizione va da uno stato all’altro quando qualcosa cambia. Un’<b>animazione</b> invece ha <b>più tappe</b> e può partire da sola, ripetersi, andare avanti e indietro. Si scrive in due parti. Con la regola <code>@keyframes</code> si dà un nome all’animazione e si descrivono i suoi <b>fotogrammi chiave</b> (<i>keyframes</i>) in percentuale del tempo: <code>0%</code> (o <code>from</code>) è l’inizio, <code>100%</code> (o <code>to</code>) la fine, e in mezzo tutte le tappe che servono. Poi, sull’elemento, la proprietà <code>animation</code> la applica.</p>
+  </div>
+  <h3 id="s14-3" class="con-ic"><i data-ic="film" class="ic-20"></i>@keyframes e animation</h3>
+  <p>Una transizione va da uno stato all’altro quando qualcosa cambia.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Animazione</h3>
+    <p>Un’<b>animazione</b> CSS (<code>animation</code>) è <b>una sequenza di stati, i fotogrammi chiave, che un elemento attraversa in un tempo stabilito, anche senza che niente cambi</b>: può partire da sola, ripetersi, andare avanti e indietro.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>la transizione ha due tappe e parte quando cambia qualcosa; l’animazione ha tutte le tappe che si vogliono e parte da sola.</p></div></div>
+  <p>Si scrive in due parti. Con la regola <code>@keyframes</code> si dà un nome all’animazione e si descrivono i suoi <b>fotogrammi chiave</b> (<i>keyframes</i>) in percentuale del tempo: <code>0%</code> (o <code>from</code>) è l’inizio, <code>100%</code> (o <code>to</code>) la fine, e in mezzo tutte le tappe che servono. Poi, sull’elemento, la proprietà <code>animation</code> la applica.</p>
   <pre class="codice"><span class="kit-pre-nome">stile.css</span><code><span class="k">@keyframes sali </span>{
 <span class="k">  0%   </span>{<span class="a"> transform</span>:<span class="s"> translateY(0)</span>;<span class="a">     background</span>:<span class="s"> #2f6fd6</span>; }
 <span class="k">  50%  </span>{<span class="a"> transform</span>:<span class="s"> translateY(-60px)</span>;<span class="a"> background</span>:<span class="s"> #2f9e44</span>; }
@@ -404,6 +466,8 @@
 <span class="k">.box </span>{
 <span class="a">  animation</span>:<span class="s"> sali 1.2s ease-in-out</span>;
 }</code></pre>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
   <p><code>animation</code> è una scorciatoia per otto proprietà:</p>
   <div class="tab"><table>
     <thead><tr><th>Proprietà</th><th>Che cosa dice</th><th>Esempio</th></tr></thead>
@@ -423,27 +487,27 @@
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«Finita l’animazione, l’elemento resta nello stato finale.»</p>
     <p class="err-si">Finita l’animazione, l’elemento <b>torna allo stato iniziale</b> (quello del suo CSS). Per farlo restare all’ultimo fotogramma serve <code>animation-fill-mode: forwards</code>.</p></div>
-  <h3 id="s14-4">Quando animare e quando no (prestazioni · accessibilità)</h3>
+  </div>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
+  <h3 id="s14-4" class="con-ic"><i data-ic="accessibility" class="ic-20"></i>Quando animare e quando no (prestazioni · accessibilità)</h3>
+  <p class="domanda">Per far scorrere un riquadro verso destra, conviene animare <code>left</code> o <code>transform: translateX()</code>?</p>
   <p>Per disegnare ogni fotogramma il browser fa, in ordine, tre lavori: calcola l’<b>impaginazione</b> (dove sta ogni scatola), <b>dipinge</b> i pixel e <b>compone</b> gli strati. Animare una proprietà che cambia l’impaginazione lo costringe a rifare tutto, 60 volte al secondo, per l’elemento e per i suoi vicini: su un telefono l’animazione <b>scatta</b>. <code>transform</code> e <code>opacity</code>, invece, si gestiscono quasi sempre nella sola composizione, spesso dalla scheda grafica.</p>
-  <div class="tab"><table>
-    <thead><tr><th>Conviene animare</th><th>Perché</th><th>Meglio evitare</th><th>Perché</th></tr></thead>
-    <tbody>
-      <tr><td><code>transform</code></td><td>sposta, ruota, ingrandisce senza toccare l’impaginazione</td><td><code>width</code>, <code>height</code></td><td>ogni fotogramma ricalcola l’impaginazione di tutta la zona</td></tr>
-      <tr><td><code>opacity</code></td><td>cambia solo la composizione degli strati</td><td><code>top</code>, <code>left</code>, <code>margin</code></td><td>spostano davvero la scatola: i vicini vanno ricalcolati</td></tr>
-      <tr><td><code>background-color</code>, <code>color</code></td><td>costano un nuovo disegno, ma non l’impaginazione</td><td><code>box-shadow</code> grandi, <code>filter: blur()</code></td><td>ogni fotogramma ridipinge molti pixel</td></tr>
-    </tbody></table></div>
+  <p>La regola pratica: si animano <code>transform</code> e <code>opacity</code>, si evitano <code>width</code>, <code>height</code>, <code>top</code>, <code>left</code> e <code>margin</code>.</p>
   <p>Poi c’è chi guarda. Il movimento attira l’attenzione e, per alcune persone, causa nausea o vertigini. Le linee guida per l’accessibilità del web (<b>WCAG</b>) chiedono che ciò che si muove da solo <b>per più di 5 secondi</b> si possa <b>fermare</b>, e che niente <b>lampeggi più di 3 volte al secondo</b>, perché può scatenare crisi in chi soffre di epilessia fotosensibile. E i sistemi operativi hanno un’opzione per <b>ridurre il movimento</b>, che il CSS può rispettare:</p>
   <pre class="codice"><span class="kit-pre-nome">stile.css</span><code><span class="k">@media (prefers-reduced-motion: reduce) </span>{
 <span class="k">  * </span>{<span class="a"> animation</span>:<span class="s"> none !important</span>;<span class="a"> transition</span>:<span class="s"> none !important</span>; }
 }</code></pre>
   <p>Il buon senso dice di animare <b>poco e con uno scopo</b>: far capire da dove arriva un elemento, confermare un clic, guidare lo sguardo. Le animazioni di questo sito si fermano da sole se il sistema chiede di ridurre il movimento.</p>
-  <p class="domanda">Per far scorrere un riquadro verso destra, conviene animare <code>left</code> o <code>transform: translateX()</code>?</p>
+  </div>
 
   <!-- ===================== 7.5 ===================== -->
   </section>
   <section class="sez">
   <h2 id="p5"><span class="num">7.5</span>Tabelle e moduli</h2>
-  <h3 id="s15-1">Stile delle tabelle (border-collapse · righe a zebra · tabelle su schermo piccolo)</h3>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
+  <h3 id="s15-1" class="con-ic"><i data-ic="table" class="ic-20"></i>Stile delle tabelle (border-collapse · righe a zebra · tabelle su schermo piccolo)</h3>
   <p>Una tabella HTML senza CSS non ha bordi. Il primo istinto è dare un bordo alle celle (<code>th, td { border: 1px solid }</code>), ma il risultato sorprende: ogni cella ha la <b>sua</b> cornice, staccata da quella della vicina, e i bordi appaiono <b>doppi</b>. Il motivo è il valore iniziale di <code>border-collapse</code>:</p>
   <ul>
     <li><code>border-collapse: separate</code> (iniziale): ogni cella ha i suoi bordi, distanziati da <code>border-spacing</code> (2px nel foglio del browser). Anche con <code>border-spacing: 0</code> i bordi di due celle vicine restano <b>due</b>, uno accanto all’altro;</li>
@@ -482,20 +546,22 @@ tbody tr:nth-child(even) {
   background: #dcefeb;
 }</code></pre></div>
   <p>Sul telefono, infine, una tabella con molte colonne <b>non entra</b>: si allarga oltre lo schermo e trascina con sé tutta la pagina, che si mette a scorrere di lato. La soluzione è avvolgerla in un contenitore con <code>overflow-x: auto</code> (6.3): a scorrere di lato è <b>solo la tabella</b>, il resto della pagina resta fermo.</p>
-  <p>Due proprietà meno usate: <code>table-layout: fixed</code> fa decidere la larghezza delle colonne dalla prima riga invece che da tutto il contenuto (la tabella si impagina prima ed è più prevedibile), e <code>caption-side: bottom</code> sposta sotto la tabella il suo titolo, l’elemento <code>&lt;caption&gt;</code>.</p>
   <figure>
     <div class="tela" data-widget="w15_tabella"></div>
   </figure>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«Con il bordo sulle celle ho un bordo solo tra una cella e l’altra.»</p>
     <p class="err-si">Con il valore iniziale <code>border-collapse: separate</code> ogni cella ha la sua cornice: i bordi vicini sono <b>due</b>. Per fonderli serve <code>border-collapse: collapse</code>.</p></div>
-  <h3 id="s15-2">Stile dei moduli (input · label · :focus · :valid e :invalid · accent-color)</h3>
+  </div>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
+  <h3 id="s15-2" class="con-ic"><i data-ic="text-cursor-input" class="ic-20"></i>Stile dei moduli (input · label · :focus · :valid e :invalid · accent-color)</h3>
   <p>I campi di un modulo (<i>form</i>) hanno degli <b>stati</b>, e per ognuno c’è una pseudo-classe:</p>
   <ul>
     <li><code>:focus</code> quando il campo è attivo, pronto a ricevere il testo (e <code>:focus-visible</code> quando ci si è arrivati con la tastiera);</li>
     <li><code>:disabled</code> per un campo disattivato, <code>:checked</code> per una casella o un pulsante di scelta selezionati, <code>:required</code> per un campo obbligatorio;</li>
     <li><code>:valid</code> e <code>:invalid</code> dicono se il contenuto rispetta le regole dell’HTML (<code>required</code>, <code>type="email"</code>, <code>min</code>, <code>pattern</code>…). Valgono <b>subito</b>, appena la pagina si apre;</li>
-    <li><code>:user-valid</code> e <code>:user-invalid</code> fanno lo stesso, ma <b>solo dopo che l’utente ha interagito</b> con il campo: ha scritto qualcosa e ne è uscito, oppure ha provato a inviare il modulo. Funzionano in tutti i browser principali dal novembre 2023 (sono <i>Baseline</i>).</li>
+    <li><code>:user-valid</code> e <code>:user-invalid</code> fanno lo stesso, ma <b>solo dopo che l’utente ha interagito</b> con il campo: ha scritto qualcosa e ne è uscito, oppure ha provato a inviare il modulo.</li>
   </ul>
   <p>La differenza conta: un campo <code>required</code> vuoto è <b>già non valido</b> all’apertura della pagina. Con <code>:invalid</code> il modulo si presenta tutto rosso prima ancora che l’utente abbia scritto una lettera, come se avesse già sbagliato. Con <code>:user-invalid</code> il rosso compare solo <b>dopo</b>, quando c’è davvero un errore da correggere.</p>
   <p class="domanda">Metto un bordo rosso con <code>:invalid</code> ai campi <code>required</code> di un modulo di iscrizione. Com’è il modulo appena si apre la pagina?</p>
@@ -506,7 +572,7 @@ tbody tr:nth-child(even) {
   <ul>
     <li><code>accent-color</code> cambia in un colpo il colore di <b>caselle, pulsanti di scelta, cursori e barre di avanzamento</b>, che altrimenti è quello del sistema: <code>accent-color: #0f8d80</code>;</li>
     <li>i controlli dei moduli <b>non ereditano il carattere</b> della pagina: <code>input</code>, <code>button</code>, <code>select</code> e <code>textarea</code> usano un font loro, spesso più piccolo. Si sistema con <code>font: inherit</code>;</li>
-    <li><b>mai togliere il contorno del focus</b> (<code>outline: none</code>) senza metterne un altro ben visibile: chi naviga con la tastiera non saprebbe più dove si trova;</li>
+    <li><b>mai togliere il contorno del focus</b> senza metterne un altro ben visibile (6.1);</li>
     <li>ogni campo ha la sua etichetta, collegata con <code>&lt;label for="id-del-campo"&gt;</code>: cliccando l’etichetta si attiva il campo, e i lettori di schermo leggono l’etichetta quando il campo riceve il focus.</li>
   </ul>
   <div class="vivo" id="v-7ad8188f" data-widget="vivo" data-lingua="css" data-codice="input, button, select, textarea {
@@ -544,18 +610,22 @@ form {
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«I campi del modulo usano automaticamente il font della pagina.»</p>
     <p class="err-si"><code>input</code>, <code>button</code>, <code>select</code> e <code>textarea</code> <b>non ereditano</b> il carattere: hanno quello del sistema. Serve <code>font: inherit</code>.</p></div>
+  </div>
 
   <!-- ===================== 7.6 ===================== -->
   </section>
   <section class="sez">
   <h2 id="p6"><span class="num">7.6</span>Framework CSS: Bootstrap e Tailwind</h2>
-  <h3 id="s16-1">Che cos’è un framework CSS e come si collega</h3>
-  <p>Scrivere tutto il CSS di un sito da zero richiede tempo: pulsanti, moduli, griglie, menu, finestre, e ognuno va reso responsive e accessibile. Un <span class="termine">framework CSS</span> è un <b>foglio di stile già scritto</b> (spesso con un po’ di JavaScript) che offre tutto questo attraverso delle <b>classi</b>: invece di scrivere le regole, si aggiungono all’HTML le classi del framework.</p>
+  <h3 id="s16-1" class="con-ic"><i data-ic="package" class="ic-20"></i>Che cos’è un framework CSS e come si collega</h3>
+  <p>Scrivere tutto il CSS di un sito da zero richiede tempo: pulsanti, moduli, griglie, menu, finestre, e ognuno va reso responsive e accessibile.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Framework CSS</h3>
+    <p>Un <b>framework CSS</b> è <b>un foglio di stile già scritto da altri (spesso con un po’ di JavaScript) che offre componenti e regole pronti attraverso delle classi</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>invece di scrivere le regole, si aggiungono all’HTML le classi del framework: il pulsante, la griglia e il menu ci sono già.</p></div></div>
   <p>I vantaggi sono la <b>velocità</b> (un’interfaccia decente in pochi minuti) e la <b>coerenza</b> (stessi margini, colori e pulsanti in tutte le pagine, anche se ci lavorano in tanti). Il prezzo è la <b>dipendenza</b>: si impara il vocabolario di quel framework, il sito tende ad assomigliare agli altri fatti con lo stesso strumento e, quando esce una versione nuova, a volte le classi cambiano.</p>
   <p>Un framework si collega in due modi:</p>
   <ul>
     <li>con un <b>link a una CDN</b> (<i>Content Delivery Network</i>, una rete di server che distribuisce file pubblici): una riga nell’<code>&lt;head&gt;</code> e il framework è pronto. È il modo più rapido, adatto per imparare e per i prototipi;</li>
-    <li>con una <b>build</b>: il framework si installa nel progetto con un gestore di pacchetti (npm) e uno strumento come <b>Vite</b> prepara il CSS finale, togliendo ciò che non si usa e permettendo di personalizzarlo. È il modo dei progetti veri.</li>
+    <li>con una <b>build</b>: un programma installato nel progetto prepara il CSS finale, togliendo ciò che non si usa e permettendo di personalizzarlo. È il modo dei progetti veri.</li>
   </ul>
   <figure>
     <div class="tela schema" id="s16_bottone"><p class="passi-titolo">Lo stesso pulsante in tre modi</p>
@@ -591,22 +661,27 @@ form {
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«Con un framework non serve conoscere il CSS.»</p>
     <p class="err-si">Il framework è CSS: per personalizzarlo, capire perché qualcosa non funziona o andare oltre i suoi componenti servono <b>cascata, specificità, box model, Flexbox e Grid</b>. Senza, si è in balia delle classi.</p></div>
-  <h3 id="s16-2">Bootstrap</h3>
+  <h3 id="s16-2" class="con-ic"><i data-ic="component" class="ic-20"></i>Bootstrap</h3>
   <p><span class="termine">Bootstrap</span> è nato nel 2011 dentro Twitter ed è il framework CSS più diffuso. La sua idea è offrire <b>componenti pronti</b>: si scrive l’HTML con le classi giuste e si ottiene un pulsante (<code>btn btn-primary</code>), una scheda (<code>card</code>), una barra di navigazione che sul telefono diventa un menu a tendina (<code>navbar</code>), finestre, avvisi, moduli. Le classi descrivono <b>che cosa è</b> l’elemento; l’aspetto lo decide Bootstrap, e si personalizza cambiando le sue variabili.</p>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
   <figure class="foto-grande"><a class="fonte" href="https://getbootstrap.com/docs/5.3/components/buttons/" target="_blank" rel="noopener"><img src="assets/immagini/bootstrap-varianti.png" alt="La pagina Buttons della documentazione di Bootstrap 5.3 con i pulsanti colorati e il codice HTML" referrerpolicy="no-referrer"></a><figcaption>La documentazione di Bootstrap, pagina <i>Buttons</i>: sopra i pulsanti, sotto il codice che li produce. Osservare che ogni pulsante ha due classi: <code>btn</code>, comune a tutti, e una che dice il suo <b>ruolo</b> (<code>btn-primary</code>, <code>btn-danger</code>…), da cui viene il colore.</figcaption></figure>
-  <p>L’altra metà di Bootstrap è la <b>griglia a 12 colonne</b>: un <code>container</code> centra il contenuto, una <code>row</code> è una riga, e dentro ogni <code>col-…</code> dice <b>quante colonne su 12</b> occupa e da quale larghezza. <code>col-md-6</code> vuol dire «metà riga (6 su 12) dagli schermi medi in su (<code>md</code>, da 768px)»; sotto, la colonna occupa tutta la riga. È mobile first (7.3) e usa proprio i breakpoint 576, 768, 992 e 1200 visti in 13.3.</p>
+  <p>L’altra metà di Bootstrap è la <b>griglia a 12 colonne</b>: un <code>container</code> centra il contenuto, una <code>row</code> è una riga, e dentro ogni <code>col-…</code> dice <b>quante colonne su 12</b> occupa e da quale larghezza. <code>col-md-6</code> vuol dire «metà riga (6 su 12) dagli schermi medi in su (<code>md</code>, da 768px)»; sotto, la colonna occupa tutta la riga. È mobile first e usa proprio i breakpoint 576, 768, 992 e 1200 visti nel 7.3.</p>
   <pre class="codice"><span class="kit-pre-nome">index.html</span><code><span class="k">&lt;div</span> <span class="a">class</span>=<span class="s">"container"</span><span class="k">&gt;</span>
   <span class="k">&lt;div</span> <span class="a">class</span>=<span class="s">"row"</span><span class="k">&gt;</span>
     <span class="k">&lt;div</span> <span class="a">class</span>=<span class="s">"col-md-6"</span><span class="k">&gt;</span>Arduino<span class="k">&lt;/div</span><span class="k">&gt;</span>   <span class="c">&lt;!-- metà riga da 768px in su --&gt;</span>
     <span class="k">&lt;div</span> <span class="a">class</span>=<span class="s">"col-md-6"</span><span class="k">&gt;</span>Stampa 3D<span class="k">&lt;/div</span><span class="k">&gt;</span>
   <span class="k">&lt;/div</span><span class="k">&gt;</span>
 <span class="k">&lt;/div</span><span class="k">&gt;</span></code></pre>
-  <p>L’ultima versione stabile è la <b>5.3.8</b>. L’<b>8 ottobre 2026</b> è uscita la prima versione <i>alpha</i> (di prova, non ancora per i siti veri) di <b>Bootstrap 6</b>, che funziona solo con browser recenti (Chrome ed Edge 130, Firefox 132, Safari 18).</p>
-  <h3 id="s16-3">Tailwind</h3>
+  </div>
+  <h3 id="s16-3" class="con-ic"><i data-ic="blocks" class="ic-20"></i>Tailwind</h3>
   <p><span class="termine">Tailwind</span> CSS ha un’idea opposta, detta <i>utility-first</i> (prima le utilità). Non offre componenti, ma <b>centinaia di classi piccolissime</b>, ognuna con <b>una sola regola</b>: <code>p-4</code> è un padding, <code>text-center</code> centra il testo, <code>bg-blue-500</code> dà uno sfondo blu (500 è la tonalità, da 50 chiarissimo a 950 scurissimo), <code>rounded-md</code> arrotonda gli angoli, <code>md:flex</code> applica <code>display: flex</code> dagli schermi medi in su. Il componente lo si <b>costruisce</b> nell’HTML mettendo insieme le classi: non si scrivono regole e non si inventano nomi.</p>
   <figure class="foto-grande"><a class="fonte" href="https://tailwindcss.com/docs/installation/play-cdn" target="_blank" rel="noopener"><img src="assets/immagini/tailwind-play-cdn.png" alt="La pagina Play CDN della documentazione di Tailwind CSS con il codice HTML di esempio" referrerpolicy="no-referrer"></a><figcaption>La documentazione di Tailwind CSS 4, pagina <i>Play CDN</i>: per provarlo basta uno <code>&lt;script&gt;</code> dalla CDN jsDelivr nell’<code>&lt;head&gt;</code> e un titolo con le classi <code>text-3xl font-bold underline</code>. Osservare che non c’è nessun foglio di stile: il CSS lo genera lo script, leggendo le classi usate nella pagina.</figcaption></figure>
-  <p>La versione attuale è la <b>4</b>, in cui la personalizzazione (colori, caratteri, misure) si scrive <b>direttamente in CSS</b>, dentro un blocco <code>@theme</code>. Lo script dalla CDN è pensato <b>solo per le prove</b>: genera il CSS nel browser, a ogni caricamento. Nei siti veri Tailwind si usa con una <b>build</b> (con Vite o PostCSS), che produce un file CSS con le sole classi usate, piccolissimo. Il vecchio indirizzo <code>cdn.tailwindcss.com</code> è della versione 3 ed è superato. Tailwind 4 richiede browser moderni (Safari 16.4, Chrome 111, Firefox 128).</p>
-  <h3 id="s16-4">Differenza tra Bootstrap e Tailwind</h3>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
+  <p>La personalizzazione (colori, caratteri, misure) si scrive <b>direttamente in CSS</b>, dentro un blocco <code>@theme</code>. Lo script dalla CDN è pensato <b>solo per le prove</b>: genera il CSS nel browser, a ogni caricamento. Nei siti veri Tailwind si usa con una <b>build</b>, che produce un file CSS con le sole classi usate, piccolissimo.</p>
+  </div>
+  <h3 id="s16-4" class="con-ic"><i data-ic="scale" class="ic-20"></i>Differenza tra Bootstrap e Tailwind</h3>
   <p>I due framework rispondono in modo opposto alla stessa domanda. Bootstrap dice: «ecco un pulsante, cambialo se vuoi». Tailwind dice: «ecco i mattoni, costruisci il pulsante che vuoi».</p>
   <div class="tab"><table>
     <thead><tr><th></th><th>Bootstrap</th><th>Tailwind</th></tr></thead>

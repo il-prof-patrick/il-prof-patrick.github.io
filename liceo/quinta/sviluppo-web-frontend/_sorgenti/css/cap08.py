@@ -8,8 +8,11 @@ P.capo('Il box model', 8)
 # ---------------------------------------------------------------- 8.1
 P.sez('8.1', 'Content, padding, border, margin', ic='box',
       R='Ogni elemento è una scatola a strati: contenuto, padding, bordo, margine.')
-P.p('Sfondi, bordi, ombre, testo: finora abbiamo decorato gli elementi. Ma che forma ha, per il browser, un elemento? **Ogni elemento è una scatola rettangolare**, anche un link o una parola in grassetto. La scatola è fatta di **quattro strati**, dal centro verso l’esterno: è il [[box model]], il modello della scatola.',
-    'Al centro c’è il **contenuto** (*content*): il testo, l’immagine o gli elementi figli. Intorno c’è il **padding**, lo spazio **interno** tra il contenuto e il bordo. Poi il **bordo** (*border*), la cornice, che può avere spessore zero. Fuori di tutto il **margine** (*margin*), lo spazio **esterno** che separa la scatola dalle altre.')
+P.p('Sfondi, bordi, ombre, testo: finora abbiamo decorato gli elementi. Ma che forma ha, per il browser, un elemento?')
+P.concetto('Box model',
+           'Il **box model** (modello della scatola) è **il modello con cui il CSS rappresenta ogni elemento come una scatola rettangolare fatta di quattro strati concentrici**: contenuto, padding, bordo e margine.',
+           parafrasi='per il browser ogni elemento, anche un link o una parola in grassetto, è una scatola; le sue dimensioni e le distanze dai vicini nascono da questi quattro strati.', aula=False)
+P.p('Al centro c’è il **contenuto** (*content*): il testo, l’immagine o gli elementi figli. Intorno c’è il **padding**, lo spazio **interno** tra il contenuto e il bordo. Poi il **bordo** (*border*), la cornice, che può avere spessore zero. Fuori di tutto il **margine** (*margin*), lo spazio **esterno** che separa la scatola dalle altre.')
 P.forma('contenuto', '', 'padding|spazio interno', '', 'bordo|la cornice', '', 'margine|spazio esterno')
 P.p('Lo **sfondo** dell’elemento si estende sotto il contenuto, il padding e il bordo, ma **non sotto il margine**, che resta sempre trasparente: attraverso il margine si vede lo sfondo del genitore.')
 P.widget('w8_scatola', 'La scatola')
@@ -17,19 +20,17 @@ P.grande('local:assets/immagini/devtools-box-model.png|https://developer.chrome.
          'Il diagramma del box model nei DevTools di Chrome: dall’esterno, in arancione il **margine**, in giallo il **bordo** (1px), in verde il **padding** (16px per lato) e al centro, in azzurro, il **contenuto** (140,531 × 28 px). Osservare che i colori sono gli stessi che il browser usa per evidenziare l’elemento nella pagina.',
          'Il diagramma del box model nella scheda Styles dei DevTools di Chrome')
 P.err('«Il margine fa parte dello sfondo dell’elemento.»',
-      'Lo sfondo arriva fino al **bordo**. Il margine è sempre **trasparente**: lì si vede lo sfondo del genitore.')
+      'Lo sfondo arriva fino al **bordo**. Il margine è sempre **trasparente**: lì si vede lo sfondo del genitore.', aula=False)
 
 # ---------------------------------------------------------------- 8.2
-P.sez('8.2', 'Larghezza e altezza', ic='move-horizontal',
+P.sez('8.2', 'Larghezza e altezza', ic='move-horizontal', pratica=True,
       R='width auto riempie il contenitore, height auto segue il contenuto; min e max fissano i limiti.')
 P.p('Quanto è grande la scatola? Senza indicazioni, un elemento di blocco ha `width: auto`, che vuol dire **tutta la larghezza disponibile** nel contenitore, e `height: auto`, cioè **l’altezza che serve al contenuto**. Di solito conviene lasciarle così: il testo va a capo e la scatola cresce da sola.',
-    'Quando servono dei limiti si usano `min-width`, `max-width`, `min-height` e `max-height`. `max-width` è la più utile: `max-width: 70ch` o `max-width: 1100px` lascia che un blocco **si stringa** sugli schermi piccoli ma gli impedisce di **allargarsi troppo** su quelli grandi.',
-    'Una trappola classica: `height: 100%` funziona **solo se il genitore ha un’altezza definita**. Se il genitore è `auto`, la percentuale non ha niente su cui calcolarsi e viene ignorata. Per dire «almeno alto quanto la finestra» si usa `min-height: 100vh` (o `100dvh`, 5.5); per «almeno così alto, ma che cresca se serve», `min-height` al posto di `height`.')
+    'Quando servono dei limiti si usano `min-width`, `max-width`, `min-height` e `max-height`. `max-width` è la più utile: `max-width: 1100px` lascia che un blocco **si stringa** sugli schermi piccoli ma gli impedisce di **allargarsi troppo** su quelli grandi.',
+    'Una trappola classica: `height: 100%` funziona **solo se il genitore ha un’altezza definita**. Se il genitore è `auto`, la percentuale non ha niente su cui calcolarsi e viene ignorata. Per dire «almeno alto quanto la finestra» si usa `min-height: 100vh`; per «almeno così alto, ma che cresca se serve», `min-height` al posto di `height`.')
 P.widget('w8_larghezze', 'Quattro modi di dare la larghezza')
 P.err('«Con `width: 100%` e un padding l’elemento sta sempre nel contenitore.»',
       'Con il `box-sizing` predefinito (`content-box`) il padding **si aggiunge** al 100%: l’elemento esce dal contenitore. Serve `box-sizing: border-box` (più avanti).')
-P.err('«`height: 100%` fa riempire tutta la pagina.»',
-      'La percentuale dell’altezza funziona solo se il genitore ha un’**altezza definita**; altrimenti è ignorata. Per occupare almeno la finestra si usa `min-height: 100vh`.')
 
 # ---------------------------------------------------------------- 8.3
 P.sez('8.3', 'box-sizing: content-box contro border-box', ic='package',
@@ -43,10 +44,18 @@ P.p('Con `border-box` i conti tornano come uno se li aspetta, soprattutto con le
 P.css('*, *::before, *::after {\n  box-sizing: border-box;\n}', aula='Il reset di box-sizing')
 P.widget('w8_scatola2', 'content-box o border-box?')
 P.err('«Con `width: 200px` l’elemento occupa sempre 200px, anche con padding e bordo.»',
-      'Solo con `box-sizing: border-box`. Con il valore predefinito, `content-box`, padding e bordo **si aggiungono** ai 200px.')
+      'Solo con `box-sizing: border-box`. Con il valore predefinito, `content-box`, padding e bordo **si aggiungono** ai 200px.', aula=False)
+
+# ---------------------------------------------------------------- uno, due, tre o quattro valori (spostato dal 5.2 il 23/11/2026)
+P.sez('8.3b', 'Uno, due, tre o quattro valori', ic='rotate-cw',
+      R='margin e padding accettano da uno a quattro valori, letti in senso orario a partire dall’alto.')
+P.p('`margin` e `padding` sono proprietà abbreviate (5.2): impostano i quattro lati insieme, con **da uno a quattro valori** letti **in senso orario a partire dall’alto**, come le lancette dell’orologio. Con un valore solo, quello vale per tutti e quattro i lati; con due, il primo vale sopra e sotto, il secondo a destra e a sinistra; con tre, il primo vale sopra, il secondo a destra e a sinistra, il terzo sotto; con quattro, si va sopra, destra, sotto, sinistra.')
+P.es('- `margin: 10px` · 10px su tutti e quattro i lati\n- `margin: 10px 30px` · 10px sopra e sotto, 30px a destra e a sinistra\n- `margin: 10px 30px 50px` · 10px sopra, 30px a destra e a sinistra, 50px sotto\n- `margin: 10px 20px 30px 40px` · sopra, destra, sotto, sinistra')
+P.widget('w2_lati', 'Uno, due, tre o quattro valori')
+P.p('Un lato solo si imposta con la proprietà estesa: `margin-top`, `padding-left` e così via.')
 
 # ---------------------------------------------------------------- 8.4
-P.sez('8.4', 'Margini', ic='move',
+P.sez('8.4', 'Margini', ic='move', pratica=True,
       R='I margini verticali tra blocchi si fondono (vale il più grande); margin auto centra solo in orizzontale.')
 P.dom('Un paragrafo con `margin-bottom: 20px`, sotto un paragrafo con `margin-top: 30px`. Quanti pixel li separano?',
       '**30px**: i margini verticali si fondono e vale il più grande.', prima=True)
@@ -59,11 +68,10 @@ P.schema('s8_negativi', 'Margini negativi', '''      <div class="s8n">
         <div class="kit-cella"><div class="area"><div class="c1">Card A</div><div class="c2">Card B · <code>margin-top: -18px</code></div></div><span>B sale e si sovrappone ad A</span></div>
         <div class="kit-cella"><div class="area"><div class="c3">Sporge a sinistra · <code>margin-left: -28px</code></div></div><span>l’elemento esce dal suo contenitore</span></div>
       </div>''', titolo_aula='Margini negativi')
-P.p('Infine, le **proprietà logiche** come `margin-inline` (destra e sinistra) e `padding-block` (sopra e sotto) indicano i lati **secondo la direzione del testo** invece che come alto, destra, basso, sinistra: in una lingua scritta da destra a sinistra si adattano da sole.')
 P.err('«`margin: auto` centra anche in verticale.»',
-      'Nel flusso normale `auto` in verticale vale **zero**: centra solo in orizzontale, e solo un blocco con una larghezza definita.')
+      'Nel flusso normale `auto` in verticale vale **zero**: centra solo in orizzontale, e solo un blocco con una larghezza definita.', aula=False)
 P.err('«Due blocchi affiancati con i margini orizzontali: i margini si fondono.»',
-      'Si fondono **solo i margini verticali** tra blocchi uno sopra l’altro. Quelli orizzontali si sommano sempre.')
+      'Si fondono **solo i margini verticali** tra blocchi uno sopra l’altro. Quelli orizzontali si sommano sempre.', aula=False)
 P.dom('Due card una sopra l’altra, `margin-bottom: 24px` la prima e `margin-top: 24px` la seconda. Le metto in un contenitore con `display: flex; flex-direction: column`. La distanza cambia?',
       'Sì: da **24px** (margini fusi) diventa **48px**, perché tra gli elementi di un contenitore flex i margini non si fondono e si sommano.')
 
@@ -86,24 +94,21 @@ P.err('«Per staccare un elemento dal vicino uso il padding.»',
       'Il padding allarga lo spazio **dentro** l’elemento (e il suo sfondo). Per allontanarlo dai vicini serve il **margine**.')
 
 # ---------------------------------------------------------------- 8.6
-P.sez('8.6', 'overflow', ic='scroll',
+P.sez('8.6', 'overflow', ic='scroll', pratica=True,
       R='overflow decide che cosa succede al contenuto che non entra: esce, è tagliato o scorre.')
 P.p('Resta un caso: la scatola ha un’altezza (o una larghezza) fissa e il contenuto è più grande. Il contenuto **trabocca**, e la proprietà `overflow` decide che cosa farne. Con `visible`, il valore iniziale, il contenuto **esce** dalla scatola e si sovrappone a ciò che c’è sotto. Con `hidden` il contenuto in eccesso è **tagliato** e non si vede. Con `scroll` compaiono le **barre di scorrimento**, sempre, anche se non servono. Con `auto` le barre compaiono **solo se servono**.',
     'Con `overflow-x` e `overflow-y` si decide separatamente per l’orizzontale e il verticale.')
 P.es('Una tabella larga in un contenitore con `overflow-x: auto` si può far scorrere di lato sul telefono senza allargare tutta la pagina.')
-P.p('Esiste anche `clip`, simile a `hidden` ma più rigido: non permette di scorrere nemmeno con JavaScript.')
 P.widget('w8_overflow', 'Che cosa succede al contenuto che non entra')
 P.err('«`overflow: hidden` fa scorrere il contenuto.»',
       '`hidden` lo **taglia**: la parte in eccesso non si vede e non si raggiunge. Per scorrere servono `auto` o `scroll`.')
-P.err('«`overflow: scroll` e `overflow: auto` sono uguali.»',
-      '`scroll` mostra le barre **sempre**, anche quando il contenuto entra; `auto` solo quando servono.')
 P.p('Ora sappiamo com’è fatta una scatola. Una pagina, però, ne contiene centinaia: resta da capire come il browser le mette una accanto all’altra.')
 
 
 # ---------------------------------------------------------------- slide
 SP = {
  '8.1': [
-  definizione('Il box model', 'Per il browser **ogni elemento è una scatola rettangolare**, fatta di quattro strati dal centro verso l’esterno.',
+  definizione('Il box model', 'Il **box model** è il modello con cui il CSS rappresenta **ogni elemento come una scatola rettangolare** fatta di quattro strati concentrici.',
               [['type', 'contenuto'], ['square', 'padding: spazio interno'], ['square-dashed', 'bordo: la cornice'], ['move', 'margine: spazio esterno']],
               nota='Lo sfondo arriva fino al bordo; il margine è sempre **trasparente**.'),
   'w8_scatola',
@@ -130,6 +135,12 @@ SP = {
         '250px contro 200px', 'La stessa `width: 200px` con `padding: 20px` e un bordo di 5px: 200 + 40 + 10, oppure 200.',
         'Per questo quasi tutti i fogli di stile cominciano con il reset di `box-sizing`.'),
   'w8_scatola2',
+ ],
+ '8.3b': [
+  anatomia('Quattro valori, in senso orario', 'margin: 10px 20px 30px 40px;', [
+    ['10px', 'sopra', '1° valore'], ['20px', 'destra', '2° valore'], ['30px', 'sotto', '3° valore'], ['40px', 'sinistra', '4° valore']],
+    effetto='Come le lancette dell’orologio, a partire dall’alto'),
+  'w2_lati',
  ],
  '8.4': [
   casi('Margini che si fondono', [

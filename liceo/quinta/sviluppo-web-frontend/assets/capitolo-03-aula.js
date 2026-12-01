@@ -401,28 +401,6 @@ window.AULA = {
    ]
   },
   {
-   "tipo": "punti",
-   "titolo": "In laboratorio: il curriculum",
-   "punti": [
-    [
-     "list",
-     "Le **competenze** con un `ul` annidato: Informatica › HTML, CSS, JavaScript; Lingue › Inglese, Francese"
-    ],
-    [
-     "trophy",
-     "La **top 5** dei film preferiti con un `ol` `reversed`"
-    ],
-    [
-     "book-open",
-     "Un piccolo **glossario** con `dl`"
-    ],
-    [
-     "zap",
-     "Con Emmet: `ul&gt;li*3&gt;a` genera tre voci con un link ciascuna"
-    ]
-   ]
-  },
-  {
    "tipo": "sezione",
    "num": "3.3",
    "titolo": "Collegamenti",

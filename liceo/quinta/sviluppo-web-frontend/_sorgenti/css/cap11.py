@@ -4,23 +4,27 @@ from lib import *
 P.capo('Flexbox', 11)
 
 # ---------------------------------------------------------------- 11.1
-P.sez('11.1', 'L’idea (contenitore ed elementi · asse principale e trasversale)',
+P.sez('11.1', 'L’idea (contenitore ed elementi · asse principale e trasversale)', ic='columns-3',
       R='display:flex sul contenitore dispone i figli lungo un asse principale, con un asse trasversale perpendicolare.')
-P.p('Con il flusso normale affiancare tre card, centrare un riquadro in verticale o spingere una voce di menu a destra richiede trucchi. [[Flexbox]] (*flexible box*) nasce per questo: dispone gli elementi **in una direzione**, distribuendo lo spazio in modo flessibile.',
-    'Si scrive `display: flex` sul **contenitore** (*flex container*). I suoi **figli diretti** diventano **elementi flessibili** (*flex item*) e si mettono in fila, uno accanto all’altro. I nipoti no: dentro ogni elemento continua il flusso normale, a meno di fare di quell’elemento un altro contenitore flex.')
+P.p('Con il flusso normale affiancare tre card, centrare un riquadro in verticale o spingere una voce di menu a destra richiede trucchi.')
+P.concetto('Flexbox',
+           '**Flexbox** (*flexible box*) è **il modello di impaginazione del CSS che dispone i figli di un contenitore lungo una sola direzione, distribuendo tra loro lo spazio libero in modo flessibile**.',
+           parafrasi='si dice al contenitore «metti i tuoi figli in fila» e come dividere lo spazio che avanza: niente più calcoli a mano con margini e float.')
+P.p('Si scrive `display: flex` sul **contenitore** (*flex container*). I suoi **figli diretti** diventano **elementi flessibili** (*flex item*) e si mettono in fila, uno accanto all’altro. I nipoti no: dentro ogni elemento continua il flusso normale, a meno di fare di quell’elemento un altro contenitore flex.')
 P.html('<div class="corsi">          <!-- contenitore: display: flex -->\n  <div class="card">Arduino</div>   <!-- elemento flessibile -->\n  <div class="card">Stampa 3D</div>\n  <div class="card">Robot</div>\n</div>', 'index.html', prova='.corsi { display: flex; gap: 8px; }\n.card { border:1px solid #9aa8b6;border-radius:8px;padding:10px 14px;background:#f4f7fa; }')
 P.p('Tutto Flexbox ragiona su **due assi**:')
 P.ul(['l’[[asse principale]] (*main axis*) è la direzione in cui gli elementi si mettono in fila: con il valore iniziale `flex-direction: row` è **orizzontale**, da sinistra a destra;',
       'l’[[asse trasversale]] (*cross axis*) è **perpendicolare**: con `row` è verticale.'])
 P.p('Con `flex-direction: column` gli elementi si impilano dall’alto in basso: l’asse principale diventa **verticale** e quello trasversale **orizzontale**. Gli assi **si scambiano**, e con loro il significato delle proprietà di allineamento (più avanti). Esiste anche `display: inline-flex`: il contenitore funziona allo stesso modo, ma verso l’esterno sta **in linea**, largo quanto il contenuto, come un `inline-block`.')
+P.inizio_pratica()
 P.widget('w11_flex', 'Flexbox')
 P.err('«`display: flex` va messo sugli elementi che voglio affiancare.»',
       'Va sul **contenitore**: sono i suoi figli diretti a mettersi in fila. Su un elemento da solo non affianca niente.')
 P.err('«`justify-content` lavora sempre in orizzontale.»',
-      '`justify-content` lavora sull’**asse principale**: orizzontale con `row`, ma **verticale** con `column`.')
+      '`justify-content` lavora sull’**asse principale**: orizzontale con `row`, ma **verticale** con `column`.', aula=False)
 
 # ---------------------------------------------------------------- 11.2
-P.sez('11.2', 'Proprietà del contenitore (flex-direction · flex-wrap · justify-content · align-items · gap)',
+P.sez('11.2', 'Proprietà del contenitore (flex-direction · flex-wrap · justify-content · align-items · gap)', ic='box', pratica=True,
       R='flex-direction e flex-wrap impostano flusso e a capo; justify-content distribuisce sull’asse principale, align-items sul trasversale.')
 P.p('Le proprietà del contenitore decidono come si dispongono **tutti** gli elementi. Si provano nel widget del paragrafo precedente.')
 P.ul(['`flex-direction`: la direzione dell’asse principale. `row` (predefinito, da sinistra a destra), `row-reverse` (da destra a sinistra), `column` (dall’alto in basso), `column-reverse` (dal basso in alto);',
@@ -38,7 +42,7 @@ P.err('«`flex-wrap` è attivo di default: se gli elementi non entrano vanno a c
       'Il valore predefinito è `nowrap`: gli elementi restano **su una riga** e si restringono, fino a uscire dal contenitore. Per andare a capo serve `flex-wrap: wrap`.')
 
 # ---------------------------------------------------------------- 11.3
-P.sez('11.3', 'Proprietà degli elementi (flex-grow · flex-shrink · flex-basis · flex · order · align-self)',
+P.sez('11.3', 'Proprietà degli elementi (flex-grow · flex-shrink · flex-basis · flex · order · align-self)', ic='expand', pratica=True,
       R='flex-grow, flex-shrink e flex-basis dicono come un elemento si allarga, si restringe e da quale misura parte.')
 P.p('Ogni elemento flessibile ha tre proprietà che decidono la sua larghezza (con `row`) sull’asse principale:')
 P.ul(['`flex-basis`: la **misura di partenza**. `auto` (predefinito) vuol dire la `width` dell’elemento o, se non c’è, quella del **contenuto**; `0` vuol dire partire da zero;',
@@ -60,12 +64,12 @@ P.ul(['`order` cambia **l’ordine in cui compaiono**, senza toccare l’HTML (p
       '`margin-left: auto` (con `row`) **spinge l’elemento in fondo**: il margine automatico prende tutto lo spazio libero. È il modo di mandare a destra l’ultima voce di un menu;',
       'un elemento flessibile **non si restringe sotto la larghezza del suo contenuto** (la parola o l’URL più lungo): un testo lungo può uscire dal suo riquadro. La soluzione è `min-width: 0` sull’elemento.'])
 P.err('«`flex: 1` e `flex-grow: 1` sono la stessa cosa.»',
-      '`flex: 1` mette anche la **base a 0**: gli elementi diventano larghi uguali. `flex-grow: 1` lascia la base `auto`: divide solo lo spazio avanzato e gli elementi restano diversi.')
+      '`flex: 1` mette anche la **base a 0**: gli elementi diventano larghi uguali. `flex-grow: 1` lascia la base `auto`: divide solo lo spazio avanzato e gli elementi restano diversi.', aula=False)
 P.err('«Un testo lungo sta sempre nel suo riquadro.»',
       'Un elemento flessibile non scende sotto la larghezza del suo contenuto più lungo: una parola o un URL lunghissimi lo fanno sporgere. Serve `min-width: 0` (e magari `overflow-wrap: anywhere`).')
 
 # ---------------------------------------------------------------- 11.4
-P.sez('11.4', 'Schemi ricorrenti (centrare · barra di navigazione · card affiancate · footer in fondo)',
+P.sez('11.4', 'Schemi ricorrenti (centrare · barra di navigazione · card affiancate · footer in fondo)', ic='layout-dashboard', pratica=True,
       R='Quattro schemi coprono quasi tutti i casi: centrare, barra di navigazione, card affiancate, footer in fondo.')
 P.p('Nei siti veri Flexbox si usa soprattutto in quattro modi, che conviene conoscere a memoria:')
 P.schema('s11_schemi', 'Quattro schemi ricorrenti', '''      <div class="s11s">

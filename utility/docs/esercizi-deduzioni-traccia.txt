@@ -1,0 +1,72 @@
+ESERCIZI · Deduzioni a catena (capitolo 4)
+
+Ricordi l'indagine del detective? Partendo da quattro indizi e applicando una regola alla volta, ha capito che doveva cercare in giardino. Adesso il detective sei tu.
+
+Per ogni esercizio:
+a) Scegli una lettera per ogni proposizione semplice e scrivi che cosa vuol dire (es. p = «piove»).
+b) Scrivi le premesse in formule e numerale (1, 2, 3…).
+c) Fai la derivazione: un passo per riga, ogni passo con la regola che usi e i numeri delle righe da cui parte. Esempio dal detective:
+   5. ¬porta  — modus tollens (2, 3)
+d) Scrivi la conclusione a parole, rispondendo alla domanda.
+
+Le regole che puoi usare:
+- modus ponens: p → q, p ∴ q
+- modus tollens: p → q, ¬q ∴ ¬p
+- sillogismo ipotetico: p → q, q → r ∴ p → r
+- sillogismo disgiuntivo: p ∨ q, ¬p ∴ q
+- introduzione della congiunzione: p, q ∴ p ∧ q
+- eliminazione della congiunzione: p ∧ q ∴ p
+- introduzione della disgiunzione: p ∴ p ∨ q
+In p ∨ q e in p ∧ q l'ordine non conta: q ∨ p dice la stessa cosa. Negli esercizi ti servono tutte e sette le regole.
+
+──────────────
+
+1. Il cane
+Se il cane abbaia, c'è qualcuno al cancello. Il cane sta abbaiando.
+Domanda: c'è qualcuno al cancello?
+
+2. Il router
+Se il router fosse acceso, la sua spia sarebbe verde. La spia non è verde.
+Domanda: il router è acceso?
+
+3. Educazione fisica
+Marta ha nello zaino le scarpe da ginnastica e la tuta. Se ha le scarpe da ginnastica, può fare la lezione di educazione fisica.
+Domanda: Marta può fare educazione fisica?
+
+4. Il pomeriggio di Giulio
+Se Giulio finisce i compiti, la mamma lo lascia uscire. Se Giulio esce, va al campetto. Se va al campetto, gioca a calcio con gli amici.
+Domanda: non sappiamo se Giulio finirà i compiti. Che cosa possiamo concludere lo stesso?
+
+5. Palestra o cortile?
+Il professore di educazione fisica porta la classe in palestra oppure in cortile. Se in palestra c'è la gara di pallavolo delle quinte, la classe non va in palestra. Oggi in palestra c'è la gara di pallavolo delle quinte. Se la classe va in cortile, servono le felpe.
+Domanda: servono le felpe?
+
+6. Al cinema
+Il film è vietato ai minori di 14 anni. La regola della cassa è: se hai il biglietto e hai almeno 14 anni, puoi entrare in sala. Anna ha comprato il biglietto online. Anna ha almeno 14 anni. Se Anna entra in sala, manda un messaggio alla mamma.
+Domanda: Anna manderà il messaggio alla mamma?
+
+7. La biblioteca
+In biblioteca vale questa regola: se mostri la tessera della scuola o un documento, puoi prendere un libro in prestito. Luca mostra la tessera della scuola. Chi prende un libro in prestito deve riportarlo entro un mese.
+Domanda: Luca deve riportare un libro entro un mese?
+
+8. Il telefono di Martina
+Martina non trova più il telefono. È sicura di averlo lasciato in palestra oppure in classe. Se l'avesse lasciato in palestra, il custode l'avrebbe trovato durante il giro di controllo. Il custode ha fatto il giro di controllo e non ha trovato niente. Se l'ha lasciato in palestra, è nello spogliatoio. Se l'ha lasciato in classe, la bidella l'ha messo nella scatola degli oggetti smarriti.
+Domanda: dove deve andare Martina a cercare il telefono? (Attenzione: non tutte le frasi servono.)
+
+9. La torta sparita
+Dalla cucina è sparita la torta. L'ha mangiata il cane oppure Marco, il fratello. Se è stato il cane, è entrato in cucina. Se il cane è entrato in cucina, ci sono le sue impronte sul pavimento appena lavato. Sul pavimento non c'è nessuna impronta. Della torta non è rimasta neanche una fetta. La mamma aveva avvisato: se è stato Marco e la torta è finita tutta, Marco resta senza dolci per una settimana.
+Domanda: che cosa succederà a Marco?
+
+10. Il mistero del laboratorio
+Lunedì mattina il proiettore nuovo del laboratorio di informatica non c'è più. Il detective raccoglie questi indizi:
+- Il proiettore è sparito sabato mattina oppure venerdì sera.
+- Se fosse sparito sabato mattina, la telecamera dell'ingresso avrebbe ripreso il ladro.
+- La telecamera ha funzionato per tutto il fine settimana e non ha ripreso nessuno.
+- Se il proiettore è sparito venerdì sera, il ladro è uscito dopo le 18.
+- Se il ladro è uscito dopo le 18, aveva le chiavi della porta sul retro.
+- Se il ladro aveva le chiavi della porta sul retro, è il tecnico del laboratorio oppure un custode.
+- Venerdì il tecnico era in gita a Firenze con una classe: non è stato lui.
+- Se il ladro è un custode o un professore, la sua firma è sul registro delle chiavi.
+- Se il ladro fosse entrato dalla finestra, la finestra sarebbe aperta.
+- La finestra del laboratorio è aperta.
+Domanda: che cosa deve controllare il detective per scoprire chi è il ladro? (Attenzione: non tutti gli indizi servono, e uno porta fuori strada.)

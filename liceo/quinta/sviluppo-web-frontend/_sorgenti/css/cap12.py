@@ -4,10 +4,13 @@ from lib import *
 P.capo('Grid', 12)
 
 # ---------------------------------------------------------------- 12.1
-P.sez('12.1', 'L’idea (righe e colonne)',
+P.sez('12.1', 'L’idea (righe e colonne)', ic='grid-3x3',
       R='Grid dispone gli elementi in due direzioni insieme, su righe e colonne.')
-P.p('Flexbox dispone gli elementi **in una direzione** e lascia che ogni riga si arrangi da sola. [[Grid]] (*CSS Grid Layout*) lavora invece in **due direzioni insieme**: si disegna prima una **griglia** di righe e colonne, come un foglio a quadretti, e poi si collocano gli elementi nelle sue caselle. È lo strumento adatto per l’impaginazione di una pagina intera o di una galleria.',
-    'Come per Flexbox, si scrive `display: grid` sul **contenitore** (*grid container*) e i suoi figli diretti diventano **elementi della griglia** (*grid item*). Le parole da conoscere:')
+P.p('Flexbox dispone gli elementi **in una direzione** e lascia che ogni riga si arrangi da sola.')
+P.concetto('Grid',
+           '**Grid** (*CSS Grid Layout*) è **il modello di impaginazione del CSS che dispone i figli di un contenitore su una griglia di righe e colonne definita in anticipo**, quindi in **due direzioni insieme**.',
+           parafrasi='si disegna prima la griglia, come un foglio a quadretti, e poi si mettono gli elementi nelle sue caselle: è lo strumento adatto per impaginare una pagina intera o una galleria.')
+P.p('Come per Flexbox, si scrive `display: grid` sul **contenitore** (*grid container*) e i suoi figli diretti diventano **elementi della griglia** (*grid item*). Le parole da conoscere:')
 P.ul(['le **linee** (*grid line*) sono le righe divisorie, orizzontali e verticali, **numerate da 1**: una griglia di 3 colonne ha 4 linee verticali;',
       'una **traccia** (*track*) è lo spazio tra due linee vicine: una **colonna** o una **riga**;',
       'una **cella** (*cell*) è l’incrocio tra una riga e una colonna, la casella più piccola;',
@@ -26,39 +29,39 @@ P.err('«`display: grid` va messo sugli elementi da mettere in griglia.»',
       'Va sul **contenitore**, come `display: flex`: sono i suoi figli diretti a diventare elementi della griglia.')
 
 # ---------------------------------------------------------------- 12.2
-P.sez('12.2', 'Definire la griglia (grid-template-columns · fr · repeat() · minmax() · auto-fit · gap)',
+P.sez('12.2', 'Definire la griglia (grid-template-columns · fr · repeat() · minmax() · auto-fit · gap)', ic='columns-3',
       R='Le colonne si definiscono con grid-template-columns; fr è una frazione dello spazio libero e auto-fit adatta il numero di colonne.')
 P.p('Le colonne si disegnano con `grid-template-columns`, scrivendo **una misura per ogni colonna**; le righe, allo stesso modo, con `grid-template-rows`. Le misure possono essere in px, %, rem, oppure nell’unità nata per Grid:')
-P.ul(['`fr` (*fraction*) è una **frazione dello spazio libero**, quello che avanza dopo aver tolto le colonne a misura fissa e i `gap`. `1fr 2fr` divide lo spazio in tre parti: una alla prima colonna, due alla seconda. `150px 1fr` fa una colonna fissa e una che prende **tutto il resto**. Non è una percentuale: `1fr 1fr 1fr` con un `gap` di 10px non sbaglia mai i conti, `33% 33% 33%` sì;',
-      '`repeat(3, 1fr)` ripete una misura: è lo stesso di `1fr 1fr 1fr`;',
+P.ul(['`fr` (*fraction*) è una **frazione dello spazio libero**, quello che avanza dopo aver tolto le colonne a misura fissa e i `gap`. `1fr 2fr` divide lo spazio in tre parti: una alla prima colonna, due alla seconda. `150px 1fr` fa una colonna fissa e una che prende **tutto il resto**. Non è una percentuale: `1fr 1fr 1fr` con un `gap` di 10px non sbaglia mai i conti, `33% 33% 33%` sì;'])
+P.inizio_pratica()
+P.ul(['`repeat(3, 1fr)` ripete una misura: è lo stesso di `1fr 1fr 1fr`;',
       '`minmax(200px, 1fr)` dà a una traccia una misura **minima e massima**: almeno 200px, al massimo una frazione;',
       '`gap` (o `row-gap` e `column-gap`) è lo spazio **tra** le tracce.'])
 P.p('Insieme danno la riga più famosa di Grid, una galleria che **sceglie da sola quante colonne** mettere:')
 P.css('.galleria {\n  display: grid;\n  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));\n  gap: 16px;\n}', 'stile.css', aula='La galleria che si adatta', prova='<div class="galleria">\n  <div style="border:1px solid #9aa8b6;border-radius:8px;padding:10px 14px;background:#f4f7fa">Arduino</div>\n  <div style="border:1px solid #9aa8b6;border-radius:8px;padding:10px 14px;background:#f4f7fa">Stampa 3D</div>\n  <div style="border:1px solid #9aa8b6;border-radius:8px;padding:10px 14px;background:#f4f7fa">Robot</div>\n  <div style="border:1px solid #9aa8b6;border-radius:8px;padding:10px 14px;background:#f4f7fa">Droni</div>\n  <div style="border:1px solid #9aa8b6;border-radius:8px;padding:10px 14px;background:#f4f7fa">Fotografia</div>\n  <div style="border:1px solid #9aa8b6;border-radius:8px;padding:10px 14px;background:#f4f7fa">Podcast</div>\n</div>')
 P.p('`auto-fit` vuol dire «quante colonne ci stanno, ognuna di almeno 200px»: su un computer quattro, su un tablet due, su un telefono una, **senza nessuna media query**. Esiste anche `auto-fill`: la differenza si vede quando gli elementi sono pochi. `auto-fill` lascia le **colonne vuote** che ci starebbero, `auto-fit` le chiude ed **espande gli elementi** a occupare tutta la larghezza.',
-    'Se gli elementi sono più delle celle definite, la griglia **aggiunge righe da sola**: sono le righe della [[griglia implicita]]. La loro altezza si decide con `grid-auto-rows` (per esempio `grid-auto-rows: 120px`), e con `grid-auto-flow: column` la griglia cresce invece per colonne. Tra le misure esistono anche `min-content` e `max-content`, cioè «quanto il contenuto più stretto possibile» e «quanto il contenuto senza andare a capo».')
+    'Se gli elementi sono più delle celle definite, la griglia **aggiunge righe da sola**: sono le righe della [[griglia implicita]]. La loro altezza si decide con `grid-auto-rows` (per esempio `grid-auto-rows: 120px`).')
 P.dom('In una griglia a 3 colonne metto 4 elementi. Che fine fa il quarto?',
       'Va a capo in una **nuova riga**, nella prima colonna: la griglia crea le righe che servono da sola (griglia implicita).', prima=True)
 P.widget('w12_grid', 'Grid')
 P.err('«`fr` è una percentuale.»',
       '`fr` è una frazione dello **spazio libero**, cioè di quello che resta dopo le colonne fisse e i `gap`. Per questo, a differenza delle percentuali, non fa mai uscire la griglia dal contenitore.')
 P.err('«`auto-fit` e `auto-fill` sono uguali.»',
-      'Con molti elementi sì. Con pochi, `auto-fill` lascia **colonne vuote** in fondo, `auto-fit` le chiude e **allarga gli elementi** a tutta la larghezza.')
+      'Con molti elementi sì. Con pochi, `auto-fill` lascia **colonne vuote** in fondo, `auto-fit` le chiude e **allarga gli elementi** a tutta la larghezza.', aula=False)
 
 # ---------------------------------------------------------------- 12.3
-P.sez('12.3', 'Posizionare gli elementi (grid-column · grid-row · span · grid-template-areas)',
+P.sez('12.3', 'Posizionare gli elementi (grid-column · grid-row · span · grid-template-areas)', ic='move', pratica=True,
       R='grid-column e grid-row indicano da quale linea a quale; grid-template-areas disegna il layout con i nomi.')
 P.p('Senza indicazioni gli elementi riempiono le celle **in ordine**, una dopo l’altra. Per mettere un elemento in un punto preciso si dice **da quale linea a quale** deve andare:')
 P.ul(['`grid-column: 1 / 3` lo stende dalla linea verticale 1 alla 3, cioè sulle prime **due colonne**; `grid-row: 2 / 4` sulle righe 2 e 3;',
       '`span 2` vuol dire «occupa due tracce» a partire da dove capita: `grid-column: span 2`;',
-      'i numeri **negativi** contano dalla fine: `-1` è l’**ultima linea**, quindi `grid-column: 1 / -1` stende un elemento su **tutta la larghezza**, qualunque sia il numero di colonne;',
-      '`grid-area` è la scorciatoia per riga e colonna insieme: `grid-area: 1 / 1 / 3 / 3` (riga di inizio, colonna di inizio, riga di fine, colonna di fine).'])
+      'i numeri **negativi** contano dalla fine: `-1` è l’**ultima linea**, quindi `grid-column: 1 / -1` stende un elemento su **tutta la larghezza**, qualunque sia il numero di colonne.'])
 P.p('Il modo più leggibile di impaginare una pagina intera, però, è **disegnarla**. Con `grid-template-areas` si scrive una stringa per ogni riga e una parola per ogni cella: celle vicine con lo stesso nome formano un’area. Poi a ogni elemento si dice in quale area andare con `grid-area: nome`. Ogni area deve essere un **rettangolo**, e un punto (`.`) lascia una cella vuota.')
 P.widget('w12_aree', 'Dal disegno al layout')
 P.p('Con le aree cambiare l’impaginazione è facilissimo: su un telefono basta ridisegnare la stringa con una colonna sola (`"h" "m" "s" "f"`), senza toccare l’HTML né le regole degli elementi.')
 
 # ---------------------------------------------------------------- 12.4
-P.sez('12.4', 'Allineamento (justify-items · align-items · place-items)',
+P.sez('12.4', 'Allineamento (justify-items · align-items · place-items)', ic='align-center-vertical', pratica=True,
       R='justify-items e align-items allineano gli elementi dentro le celle, justify-content e align-content la griglia nel contenitore.')
 P.p('In Grid ci sono due livelli di allineamento, con nomi simili a quelli di Flexbox:')
 P.ul(['**dentro la cella**: `justify-items` allinea gli elementi **in orizzontale** (sull’asse delle righe), `align-items` **in verticale**. I valori sono `start`, `end`, `center` e `stretch` (predefinito: l’elemento riempie la cella). `place-items` è la scorciatoia per tutti e due: `place-items: center` centra ogni elemento nella sua cella. Un elemento solo si sposta con `justify-self` e `align-self`;',
@@ -68,7 +71,7 @@ P.schema('s12_allinea', 'place-items: lo stesso elemento in una cella, con quatt
       </div>''', titolo_aula='place-items: quattro valori')
 
 # ---------------------------------------------------------------- 12.5
-P.sez('12.5', 'Differenza tra Flexbox e Grid',
+P.sez('12.5', 'Differenza tra Flexbox e Grid', ic='scale',
       R='Flexbox lavora in una direzione partendo dal contenuto, Grid in due partendo dalla struttura; si combinano.')
 P.p('Flexbox e Grid non sono in concorrenza: rispondono a domande diverse. Flexbox parte dal **contenuto** («ho questi elementi, mettili in fila e distribuisci lo spazio»), Grid dalla **struttura** («ecco le colonne: ogni elemento va nella sua casella»).')
 P.tab([['', 'Flexbox', 'Grid'],
@@ -77,6 +80,7 @@ P.tab([['', 'Flexbox', 'Grid'],
        ['Allineamento tra righe', 'ogni riga va per conto suo', 'le colonne restano **allineate** in tutte le righe'],
        ['Quando usarlo', 'barre di navigazione, pulsanti, una fila di card, centrare', 'l’impaginazione della pagina, gallerie, moduli a colonne']],
       'Flexbox e Grid a confronto')
+P.inizio_pratica()
 P.widget('w12_confronto', 'Righe indipendenti o colonne allineate')
 P.p('Nei siti veri si usano **insieme**: Grid per l’impaginazione della pagina (intestazione, barra laterale, contenuto, piè di pagina) e Flexbox dentro i singoli componenti (le voci del menu nell’intestazione, l’icona e il testo in un pulsante).')
 

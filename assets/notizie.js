@@ -2,6 +2,20 @@
    Campi: data (AAAA-MM-GG), dataVisibile, titolo, piattaforma (targhetta sull'immagine, es. YouTube), immagine, testo (elenco di paragrafi), fonte (link), etichettaFonte, consigliata. */
 var NOTIZIE = [
   {
+    data: "2026-12-01",
+    dataVisibile: "1 dicembre 2026",
+    titolo: "Le tue chat con l’IA possono finire all’asta? Il caso Character.AI",
+    piattaforma: "Instagram",
+    immagine: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQb7tiwJeKrXKbvjZeUuj_171Rb6D9ES3KymEFsB67pTfyDcNVnoiUZyds&s=10",
+    testo: [
+      "Oggi, 1° dicembre, negli Stati Uniti si apre l’asta per i beni di Character.AI, l’app in cui si chatta con personaggi creati dall’intelligenza artificiale. L’azienda ha dichiarato fallimento il 12 ottobre. Il suo archivio contiene le conversazioni di oltre 20 milioni di utenti, e più di 2 milioni sono minorenni: confidenze, paure e segreti scritti a un chatbot che sembrava un amico.",
+      "La privacy policy dell’app consente di trasferire i dati degli utenti se l’azienda viene venduta. Per questo una quarantina di procuratori generali americani e il Dipartimento di Giustizia chiedono al giudice di proteggerli. Intanto Disney ha offerto 20 milioni di dollari per una licenza su tecnologia e brevetti, chat escluse. Il giudice deciderà il 3 e 4 dicembre.",
+      "La domanda vale per tutti noi: quando scrivi a un chatbot, chi altro potrebbe leggerti domani e cosa potrebbe farci con quelle informazioni?"
+    ],
+    fonte: "https://www.instagram.com/p/DgaW5wPjV1X/?img_index=1",
+    etichettaFonte: "Guarda il post su Instagram"
+  },
+  {
     data: "2026-11-22",
     dataVisibile: "22 novembre 2026",
     titolo: "Un’IA ha dimostrato il problema di matematica più famoso del mondo? Cosa sappiamo (e cosa no)",

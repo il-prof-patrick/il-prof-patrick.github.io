@@ -35,7 +35,7 @@
   <h3 class="con-ic"><i data-ic="terminal" class="ic-20"></i>Il programma e la sua risposta</h3>
   <p>Un programma DLV è un semplice <b>file di testo</b> con estensione <code>.dl</code> (per esempio <code>zoo.dl</code>), scritto con qualunque editor, anche il Blocco note. Si esegue dal terminale con il comando <code>dlv zoo.dl</code>. Le righe che iniziano con <code>%</code> sono <b>commenti</b>: DLV le ignora, servono a chi legge.</p>
   <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Answer set</h3>
-    <p>Un <b><i>answer set</b></i> di un programma è un insieme di formule atomiche che <b>contiene tutti i fatti</b> del programma, <b>rispetta ogni regola</b> (se il corpo è vero, c’è anche la testa) e ogni vincolo, e <b>non contiene niente che non sia necessario</b>.</p>
+    <p>Un <b><i>answer set</b></i> di un programma è un insieme di fatti che <b>contiene tutti i fatti</b> del programma, <b>rispetta ogni regola</b> (se il corpo è vero, c’è anche la testa) e ogni vincolo, e <b>non contiene niente che non sia necessario</b>.</p>
     <div class="parafrasi"><span>In altre parole</span><p>È l’insieme di tutto ciò che è vero secondo il programma, cioè i fatti scritti più quelli ricavati dalle regole. DLV lo stampa tra parentesi graffe.</p></div></div>
   <div class="forma"><span>zoo.dl<small>un file di testo con fatti e regole</small></span><span class="fr"><i>⟶</i>dlv zoo.dl</span><span class="out">{ ha_pelo(leone), …, mammifero(leone), … }<small>l’answer set: i fatti scritti e quelli ricavati</small></span></div>
 
@@ -43,7 +43,7 @@
   </section>
   <section class="sez">
   <h2 id="p2"><span class="num">9.2</span>I fatti</h2>
-  <p>Un <b>fatto</b> si scrive come una formula atomica (capitolo 5) seguita da un <b>punto</b>:</p>
+  <p>Un <b>fatto</b> si scrive come un predicato con i suoi argomenti (capitolo 5) seguito da un <b>punto</b>:</p>
   <pre class="codice"><code><span class="c">% caratteristiche degli animali (predicati con un argomento)</span>
 <span class="k">ha_pelo</span>(leone).    <span class="k">ha_pelo</span>(gazzella).   <span class="k">ha_pelo</span>(topo).    <span class="k">ha_pelo</span>(orso).
 <span class="k">ha_piume</span>(aquila).  <span class="k">ha_piume</span>(canarino).  <span class="k">ha_piume</span>(pinguino).
@@ -123,7 +123,26 @@
   </section>
   <section class="sez">
   <h2 id="p4"><span class="num">9.4</span>Regole riflessive, simmetriche e transitive</h2>
-  <p>Le proprietà delle relazioni del capitolo 5 si scrivono come regole. Ognuna aggiunge alla relazione le coppie che le mancano.</p>
+  <p>Alcune relazioni hanno proprietà che permettono di <b>ricavare fatti nuovi senza scriverli</b>.</p>
+  <h3 class="con-ic"><i data-ic="waypoints" class="ic-20"></i>Le proprietà delle relazioni</h3>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Relazione riflessiva, simmetrica, transitiva</h3>
+    <p>Una relazione R tra gli oggetti di un dominio è:</p>
+    <ul>
+      <li><b>riflessiva</b> se <b>R(x, x)</b> vale per ogni oggetto x del dominio;</li>
+      <li><b>simmetrica</b> se, per ogni x e y, <b>da R(x, y) segue R(y, x)</b>;</li>
+      <li><b>transitiva</b> se, per ogni x, y e z, <b>da R(x, y) e R(y, z) segue R(x, z)</b>.</li>
+    </ul>
+    <div class="parafrasi"><span>In altre parole</span><p>Riflessiva vuol dire che ogni oggetto è in relazione con sé stesso; simmetrica, che la relazione vale nei due versi; transitiva, che si può «saltare» un passaggio.</p></div></div>
+  <div class="ese"><b>Esempio · Tre relazioni</b><ul>
+      <li>«È nella stessa classe di» è riflessiva (ognuno è nella stessa classe di sé stesso), simmetrica (se Anna è nella stessa classe di Bea, Bea è nella stessa classe di Anna) e transitiva.</li>
+      <li>«Segue su Instagram» non è simmetrica: Luca può seguire Giulia senza che Giulia segua lui.</li>
+      <li>«È più alto di» è transitiva (se Anna è più alta di Bea e Bea di Carla, Anna è più alta di Carla), ma non è né riflessiva né simmetrica.</li>
+    </ul></div>
+  <figure>
+    <div class="tela" data-widget="relazioni" data-titolo="Prova tu · che proprietà ha?"></div>
+  </figure>
+  <p class="domanda">Anna è amica di Bea e Bea è amica di Carla: allora Anna è amica di Carla?</p>
+  <p>In DLV queste proprietà si scrivono come regole. Ognuna aggiunge alla relazione le coppie che le mancano.</p>
   <h3 class="con-ic"><i data-ic="refresh-cw" class="ic-20"></i>Riflessiva</h3>
   <p>Due animali diversi sono nello stesso habitat se vivono nello stesso posto; la regola riflessiva aggiunge che ogni animale è nello stesso habitat di sé stesso.</p>
   <pre class="codice"><code><span class="k">stesso_habitat</span>(<span class="s">X</span>, <span class="s">Y</span>) <span class="k">:-</span> <span class="k">vive_in</span>(<span class="s">X</span>, <span class="s">H</span>), <span class="k">vive_in</span>(<span class="s">Y</span>, <span class="s">H</span>), <span class="s">X</span> != <span class="s">Y</span>.
@@ -224,7 +243,7 @@
   <p>Un <i>answer set</i> può essere molto lungo. Per avere una risposta precisa si fa una <b>domanda</b>, la <b>query</b>, che si scrive <b>in fondo al programma</b> e termina con il <b>punto interrogativo</b>.</p>
   <h3 class="con-ic"><i data-ic="search" class="ic-20"></i>Query chiuse e aperte</h3>
   <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Query chiusa e query aperta</h3>
-    <p>Una <b>query</b> è una formula atomica seguita dal <b>punto interrogativo</b>. È <b>chiusa</b> se <b>non ha variabili</b> e chiede se una cosa è vera; è <b>aperta</b> se <b>ha una variabile</b> e chiede <b>per quali oggetti</b> è vera.</p>
+    <p>Una <b>query</b> è un predicato con i suoi argomenti seguito dal <b>punto interrogativo</b>. È <b>chiusa</b> se <b>non ha variabili</b> e chiede se una cosa è vera; è <b>aperta</b> se <b>ha una variabile</b> e chiede <b>per quali oggetti</b> è vera.</p>
     <div class="parafrasi"><span>In altre parole</span><p><code>carnivoro(leone)?</code> chiede «il leone è carnivoro?»; <code>carnivoro(X)?</code> chiede «chi è carnivoro?».</p></div></div>
   <h3 class="con-ic"><i data-ic="scale" class="ic-20"></i><i>Brave</i> e <i>cautious</i></h3>
   <p>Quando gli <i>answer set</i> sono più di uno (9.6), una cosa può essere vera in alcuni mondi possibili e falsa in altri. Per questo, quando si fa una query, si dice a DLV <b>come ragionare</b>, con un’opzione nel comando:</p>

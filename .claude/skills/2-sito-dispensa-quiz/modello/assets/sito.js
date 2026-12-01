@@ -322,7 +322,8 @@
       });
       if (hook.passo) hook.passo(i, anim && !W.ridotto, attivi);
       bI.disabled = i === 0; bA.disabled = i === n; conta.textContent = 'passo ' + i + ' di ' + n;
-      st.innerHTML = i === 0 ? (el.getAttribute('data-inizio') || 'Premi «Avanti» per far partire l’animazione.') : testi[i - 1];
+      // in un solo <span>: nelle slide la descrizione è un flex centrato e un <i> diventerebbe una colonna a parte
+      st.innerHTML = '<span>' + (i === 0 ? (el.getAttribute('data-inizio') || 'Premi «Avanti» per far partire l’animazione.') : testi[i - 1]) + '</span>';
       st.className = 'stato passi-desc' + (i === n ? ' ok' : '');
     }
     svg.querySelectorAll('[data-passo]').forEach(function (e) { if (!e.hasAttribute('data-rotta')) e.classList.add('fx'); });

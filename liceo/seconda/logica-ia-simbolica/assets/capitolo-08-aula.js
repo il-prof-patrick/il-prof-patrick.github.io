@@ -138,7 +138,7 @@ window.AULA = {
   {
    "tipo": "definizione",
    "titolo": "Fatti e regole",
-   "frase": "Un **fatto** è una **formula atomica senza variabili**. Una **regola** (o regola di produzione) è un’**implicazione** che ha come antecedente una **congiunzione di formule atomiche** e come conseguente **una formula atomica**; le sue variabili valgono implicitamente **«per ogni»**.",
+   "frase": "Un **fatto** è un **predicato con i suoi argomenti, senza variabili**. Una **regola** (o regola di produzione) è un’**implicazione** che ha come antecedente una **congiunzione di predicati** e come conseguente **un solo predicato**; le sue variabili valgono implicitamente **«per ogni»**.",
    "parti": [
     [
      "tag",
@@ -188,7 +188,7 @@ window.AULA = {
   {
    "tipo": "definizione",
    "titolo": "Le clausole di Horn",
-   "frase": "Una **clausola** è una **disgiunzione** di formule atomiche e di negazioni di formule atomiche. Una clausola è **di Horn** se contiene **al più una** formula **non negata**.",
+   "frase": "Una **clausola** è una **disgiunzione** di predicati e di negazioni di predicati. Una clausola è **di Horn** se contiene **al più una** formula **non negata**.",
    "parti": [
     [
      "history",
@@ -298,7 +298,7 @@ window.AULA = {
     ],
     [
      "repeat",
-     "Funziona perché «è un» è transitiva (capitolo 5)"
+     "Funziona perché «è un» è transitiva (capitolo 9)"
     ]
    ],
    "parafrasi": "Un concetto ha le proprietà di quelli più generali senza che nessuno debba scriverle.",

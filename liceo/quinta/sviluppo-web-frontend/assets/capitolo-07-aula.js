@@ -7,32 +7,6 @@ window.AULA = {
    "tipo": "copertina",
    "titolo": "CSS: avanzato",
    "sotto": "Impaginare con Flexbox e Grid, adattarsi a ogni schermo, animare, usare un framework.",
-   "indice": [
-    [
-     "7.1",
-     "Flexbox"
-    ],
-    [
-     "7.2",
-     "Grid"
-    ],
-    [
-     "7.3",
-     "Responsive design"
-    ],
-    [
-     "7.4",
-     "Trasformazioni, transizioni, animazioni"
-    ],
-    [
-     "7.5",
-     "Tabelle e moduli"
-    ],
-    [
-     "7.6",
-     "Framework CSS: Bootstrap e Tailwind"
-    ]
-   ],
    "foto": {
     "src": "assets/immagini/atmosfera/c11.jpg",
     "tit": "",
@@ -56,32 +30,43 @@ window.AULA = {
    "risposta": "Con `inline-block`, float e margini calcolati a mano, con molti trucchi. Con **Flexbox** bastano tre righe sul contenitore."
   },
   {
-   "tipo": "punti",
+   "tipo": "definizione",
+   "titolo": "Flexbox",
+   "frase": "**Flexbox** (*flexible box*) è **il modello di impaginazione del CSS che dispone i figli di un contenitore lungo una sola direzione, distribuendo tra loro lo spazio libero in modo flessibile**.",
+   "occhiello": "L’idea (contenitore ed elementi · asse principale e trasversale)"
+  },
+  {
    "titolo": "Contenitore ed elementi",
-   "msg": "display: flex va sul contenitore",
-   "punti": [
+   "occhiello": "L’idea (contenitore ed elementi · asse principale e trasversale)",
+   "tipo": "gettoni",
+   "gettoni": [],
+   "perche": [
     [
      "box",
-     "`display: flex` sul **contenitore**: i figli diretti si mettono in fila"
+     "`display",
+     "flex` sul **contenitore**: i figli diretti si mettono in fila"
     ],
     [
      "git-fork",
-     "Solo i **figli diretti** diventano elementi flessibili, non i nipoti"
+     "Solo i **figli diretti** diventano elementi flessibili, non i nipoti",
+     ""
     ],
     [
      "arrow-right",
-     "**Asse principale**: la direzione della fila (con `row`, orizzontale)"
+     "**Asse principale**",
+     "la direzione della fila (con `row`, orizzontale)"
     ],
     [
      "arrow-down",
-     "**Asse trasversale**: perpendicolare (con `row`, verticale)"
+     "**Asse trasversale**",
+     "perpendicolare (con `row`, verticale)"
     ],
     [
      "repeat",
-     "Con `column` gli assi **si scambiano**"
+     "Con `column` gli assi **si scambiano**",
+     ""
     ]
-   ],
-   "occhiello": "L’idea (contenitore ed elementi · asse principale e trasversale)"
+   ]
   },
   {
    "tipo": "widget",
@@ -95,20 +80,16 @@ window.AULA = {
    "si": "Va sul **contenitore**: sono i suoi figli diretti a mettersi in fila. Su un elemento da solo non affianca niente."
   },
   {
-   "tipo": "errore",
-   "no": "«`justify-content` lavora sempre in orizzontale.»",
-   "si": "`justify-content` lavora sull’**asse principale**: orizzontale con `row`, ma **verticale** con `column`."
-  },
-  {
    "tipo": "domanda",
    "testo": "Con `flex-direction: column`, `justify-content: center` centra gli elementi in orizzontale o in verticale?",
    "risposta": "In **verticale**: `justify-content` lavora sull’asse principale, che con `column` è verticale. E serve un’**altezza** sul contenitore, altrimenti non c’è spazio libero da distribuire."
   },
   {
-   "tipo": "tessere",
    "titolo": "Le proprietà del contenitore",
-   "msg": "Due assi, due famiglie di proprietà",
-   "tessere": [
+   "occhiello": "Proprietà del contenitore (flex-direction · flex-wrap · justify-content · align-items · gap)",
+   "tipo": "gettoni",
+   "gettoni": [],
+   "perche": [
     [
      "arrow-right-left",
      "`flex-direction`",
@@ -134,9 +115,7 @@ window.AULA = {
      "`gap`",
      "spazio tra gli elementi, non ai bordi"
     ]
-   ],
-   "nota": "`align-content` distribuisce le righe quando sono più d’una",
-   "occhiello": "Proprietà del contenitore (flex-direction · flex-wrap · justify-content · align-items · gap)"
+   ]
   },
   {
    "tipo": "schema",
@@ -155,32 +134,37 @@ window.AULA = {
    "risposta": "**No**: `flex-grow` divide in parti uguali solo lo spazio **avanzato oltre il contenuto**, quindi il box con il testo più lungo resta più largo. Con `flex: 1` (base 0) sì, diventano uguali."
   },
   {
-   "tipo": "punti",
    "titolo": "grow, shrink, basis",
-   "msg": "Da quale misura parte e come si spartisce lo spazio",
-   "punti": [
+   "occhiello": "Proprietà degli elementi (flex-grow · flex-shrink · flex-basis · flex · order · align-self)",
+   "tipo": "gettoni",
+   "gettoni": [],
+   "perche": [
     [
      "ruler",
-     "`flex-basis`: la misura di partenza (`auto` = il contenuto)"
+     "`flex-basis`",
+     "la misura di partenza (`auto` = il contenuto)"
     ],
     [
      "expand",
-     "`flex-grow`: quota dello **spazio avanzato** che l’elemento prende"
+     "`flex-grow`",
+     "quota dello **spazio avanzato** che l’elemento prende"
     ],
     [
      "shrink",
-     "`flex-shrink`: quota dello **spazio mancante** a cui rinuncia"
+     "`flex-shrink`",
+     "quota dello **spazio mancante** a cui rinuncia"
     ],
     [
      "equal",
-     "`flex: 1` = `1 1 0%`: tutti larghi **uguali**"
+     "`flex",
+     "1` = `1 1 0%`: tutti larghi **uguali**"
     ],
     [
      "arrow-right-to-line",
-     "`margin-left: auto` spinge in fondo; `min-width: 0` per i testi lunghi"
+     "`margin-left",
+     "auto` spinge in fondo; `min-width: 0` per i testi lunghi"
     ]
-   ],
-   "occhiello": "Proprietà degli elementi (flex-grow · flex-shrink · flex-basis · flex · order · align-self)"
+   ]
   },
   {
    "tipo": "tabella",
@@ -222,11 +206,6 @@ window.AULA = {
   },
   {
    "tipo": "errore",
-   "no": "«`flex: 1` e `flex-grow: 1` sono la stessa cosa.»",
-   "si": "`flex: 1` mette anche la **base a 0**: gli elementi diventano larghi uguali. `flex-grow: 1` lascia la base `auto`: divide solo lo spazio avanzato e gli elementi restano diversi."
-  },
-  {
-   "tipo": "errore",
    "no": "«Un testo lungo sta sempre nel suo riquadro.»",
    "si": "Un elemento flessibile non scende sotto la larghezza del suo contenuto più lungo: una parola o un URL lunghissimi lo fanno sporgere. Serve `min-width: 0` (e magari `overflow-wrap: anywhere`)."
   },
@@ -258,32 +237,43 @@ window.AULA = {
    "risposta": "**Nessuna**: `grid-template-columns: repeat(auto-fit, minmax(200px, 1fr))` sceglie da sola quante colonne ci stanno."
   },
   {
-   "tipo": "punti",
+   "tipo": "definizione",
+   "titolo": "Grid",
+   "frase": "**Grid** (*CSS Grid Layout*) è **il modello di impaginazione del CSS che dispone i figli di un contenitore su una griglia di righe e colonne definita in anticipo**, quindi in **due direzioni insieme**.",
+   "occhiello": "L’idea (righe e colonne)"
+  },
+  {
    "titolo": "Righe e colonne",
-   "msg": "Prima la griglia, poi gli elementi nelle caselle",
-   "punti": [
+   "occhiello": "L’idea (righe e colonne)",
+   "tipo": "gettoni",
+   "gettoni": [],
+   "perche": [
     [
      "grid-3x3",
-     "`display: grid` sul **contenitore**: i figli diretti vanno nelle celle"
+     "`display",
+     "grid` sul **contenitore**: i figli diretti vanno nelle celle"
     ],
     [
      "separator-vertical",
-     "**Linee** numerate da 1: tre colonne hanno quattro linee"
+     "**Linee** numerate da 1",
+     "tre colonne hanno quattro linee"
     ],
     [
      "columns-3",
-     "**Traccia**: lo spazio tra due linee, una riga o una colonna"
+     "**Traccia**",
+     "lo spazio tra due linee, una riga o una colonna"
     ],
     [
      "square",
-     "**Cella**: l’incrocio tra una riga e una colonna"
+     "**Cella**",
+     "l’incrocio tra una riga e una colonna"
     ],
     [
      "rectangle-horizontal",
-     "**Area**: un rettangolo di più celle"
+     "**Area**",
+     "un rettangolo di più celle"
     ]
-   ],
-   "occhiello": "L’idea (righe e colonne)"
+   ]
   },
   {
    "tipo": "schema",
@@ -302,10 +292,11 @@ window.AULA = {
    "risposta": "Va a capo in una **nuova riga**, nella prima colonna: la griglia crea le righe che servono da sola (griglia implicita)."
   },
   {
-   "tipo": "tessere",
    "titolo": "Definire le colonne",
-   "msg": "grid-template-columns: una misura per colonna",
-   "tessere": [
+   "occhiello": "Definire la griglia (grid-template-columns · fr · repeat() · minmax() · auto-fit · gap)",
+   "tipo": "gettoni",
+   "gettoni": [],
+   "perche": [
     [
      "divide",
      "`fr`",
@@ -326,9 +317,7 @@ window.AULA = {
      "`auto-fit`",
      "quante colonne ci stanno, senza media query"
     ]
-   ],
-   "nota": "Elementi in più → righe nuove da sole (griglia implicita, `grid-auto-rows`)",
-   "occhiello": "Definire la griglia (grid-template-columns · fr · repeat() · minmax() · auto-fit · gap)"
+   ]
   },
   {
    "tipo": "codice",
@@ -353,37 +342,37 @@ window.AULA = {
    "si": "`fr` è una frazione dello **spazio libero**, cioè di quello che resta dopo le colonne fisse e i `gap`. Per questo, a differenza delle percentuali, non fa mai uscire la griglia dal contenitore."
   },
   {
-   "tipo": "errore",
-   "no": "«`auto-fit` e `auto-fill` sono uguali.»",
-   "si": "Con molti elementi sì. Con pochi, `auto-fill` lascia **colonne vuote** in fondo, `auto-fit` le chiude e **allarga gli elementi** a tutta la larghezza."
-  },
-  {
-   "tipo": "punti",
    "titolo": "Collocare gli elementi",
-   "msg": "Da quale linea a quale linea",
-   "punti": [
+   "occhiello": "Posizionare gli elementi (grid-column · grid-row · span · grid-template-areas)",
+   "tipo": "gettoni",
+   "gettoni": [],
+   "perche": [
     [
      "move-horizontal",
-     "`grid-column: 1 / 3`: dalla linea 1 alla 3, due colonne"
+     "`grid-column",
+     "1 / 3`: dalla linea 1 alla 3, due colonne"
     ],
     [
      "stretch-horizontal",
-     "`span 2`: occupa due tracce da dove capita"
+     "`span 2`",
+     "occupa due tracce da dove capita"
     ],
     [
      "arrow-right-to-line",
-     "`1 / -1`: fino all’ultima linea, tutta la larghezza"
+     "`1 / -1`",
+     "fino all’ultima linea, tutta la larghezza"
     ],
     [
      "pencil-ruler",
-     "`grid-template-areas`: il layout **disegnato** con i nomi"
+     "`grid-template-areas`",
+     "il layout **disegnato** con i nomi"
     ],
     [
      "smartphone",
-     "Sul telefono si ridisegna la stringa, l’HTML non cambia"
+     "Sul telefono si ridisegna la stringa, l’HTML non cambia",
+     ""
     ]
-   ],
-   "occhiello": "Posizionare gli elementi (grid-column · grid-row · span · grid-template-areas)"
+   ]
   },
   {
    "tipo": "widget",
@@ -392,28 +381,32 @@ window.AULA = {
    "occhiello": "Posizionare gli elementi (grid-column · grid-row · span · grid-template-areas)"
   },
   {
-   "tipo": "confronto",
+   "tipo": "casi",
    "titolo": "Due livelli di allineamento",
-   "msg": "Dentro la cella o la griglia intera",
-   "a": {
-    "icona": "square",
-    "titolo": "Dentro la cella",
-    "righe": [
-     "• `justify-items`: orizzontale",
-     "• `align-items`: verticale",
-     "• `place-items` le scrive insieme",
-     "• un elemento solo: `justify-self`, `align-self`"
-    ]
-   },
-   "b": {
-    "icona": "grid-3x3",
-    "titolo": "La griglia nel contenitore",
-    "righe": [
-     "• quando le tracce sono più piccole",
-     "• `justify-content`, `align-content`",
-     "• scorciatoia `place-content`"
-    ]
-   },
+   "casi": [
+    {
+     "etichetta": "Dentro la cella",
+     "icona": "square",
+     "righe": [
+      "`justify-items`: orizzontale",
+      "`align-items`: verticale",
+      "`place-items` le scrive insieme",
+      "un elemento solo: `justify-self`, `align-self`"
+     ],
+     "tono": ""
+    },
+    {
+     "etichetta": "La griglia nel contenitore",
+     "icona": "grid-3x3",
+     "righe": [
+      "quando le tracce sono più piccole",
+      "`justify-content`, `align-content`",
+      "scorciatoia `place-content`"
+     ],
+     "tono": ""
+    }
+   ],
+   "aClic": true,
    "occhiello": "Allineamento (justify-items · align-items · place-items)"
   },
   {
@@ -482,32 +475,48 @@ window.AULA = {
    "risposta": "Il **meta viewport**: `&lt;meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"&gt;`. Senza, il telefono impagina a circa 980px e rimpicciolisce."
   },
   {
-   "tipo": "punti",
+   "tipo": "definizione",
+   "titolo": "Responsive design",
+   "frase": "Il **responsive design** (*design che risponde*) è **l’insieme delle tecniche con cui una sola pagina adatta la propria impaginazione alla larghezza dello schermo su cui viene vista**.",
+   "occhiello": "Perché serve (schermi diversi · meta viewport)"
+  },
+  {
    "titolo": "Il meta viewport",
-   "msg": "Senza, il telefono finge di essere largo 980px",
-   "punti": [
+   "occhiello": "Perché serve (schermi diversi · meta viewport)",
+   "tipo": "gettoni",
+   "gettoni": [],
+   "perche": [
     [
      "monitor-smartphone",
-     "Una sola pagina per telefono, tablet e computer: **responsive design**"
+     "Una sola pagina per telefono, tablet e computer",
+     "**responsive design**"
     ],
     [
      "zoom-out",
-     "Senza indicazioni il telefono impagina a ~980px e **rimpicciolisce**"
+     "Senza indicazioni il telefono impagina a ~980px e **rimpicciolisce**",
+     ""
     ],
     [
      "code",
-     "`width=device-width`: usa la larghezza **vera** dello schermo"
+     "`width=device-width`",
+     "usa la larghezza **vera** dello schermo"
     ],
     [
      "scan",
-     "`initial-scale=1`: niente ingrandimento all’apertura"
+     "`initial-scale=1`",
+     "niente ingrandimento all’apertura"
     ],
     [
      "ruler",
-     "I breakpoint si scelgono dove **il contenuto** si rompe"
+     "I breakpoint si scelgono dove **il contenuto** si rompe",
+     ""
+    ],
+    [
+     "smartphone",
+     "Si prova con la **modalità dispositivo** dei DevTools: Ctrl+Maiusc+M",
+     ""
     ]
-   ],
-   "occhiello": "Perché serve (schermi diversi · meta viewport)"
+   ]
   },
   {
    "tipo": "codice",
@@ -532,30 +541,33 @@ window.AULA = {
    "risposta": "Da **768px in su**: `min-width` vuol dire «la finestra è larga almeno 768px». Sotto, valgono solo le regole di base."
   },
   {
-   "tipo": "confronto",
+   "tipo": "casi",
    "titolo": "Mobile first e desktop first",
-   "msg": "Stesso risultato, direzione opposta",
-   "a": {
-    "icona": "smartphone",
-    "titolo": "Mobile first",
-    "tono": "buono",
-    "righe": [
-     "• base: lo schermo **piccolo**",
-     "• `min-width`: «da qui **in su**»",
-     "• si **aggiungono** colonne",
-     "• oggi è la scelta consigliata"
-    ]
-   },
-   "b": {
-    "icona": "monitor",
-    "titolo": "Desktop first",
-    "righe": [
-     "• base: lo schermo **grande**",
-     "• `max-width`: «fino a qui»",
-     "• si **tolgono** colonne",
-     "• tipico dei siti più vecchi"
-    ]
-   },
+   "casi": [
+    {
+     "etichetta": "Mobile first",
+     "icona": "smartphone",
+     "righe": [
+      "base: lo schermo **piccolo**",
+      "`min-width`: «da qui **in su**»",
+      "si **aggiungono** colonne",
+      "oggi è la scelta consigliata"
+     ],
+     "tono": "si"
+    },
+    {
+     "etichetta": "Desktop first",
+     "icona": "monitor",
+     "righe": [
+      "base: lo schermo **grande**",
+      "`max-width`: «fino a qui»",
+      "si **tolgono** colonne",
+      "tipico dei siti più vecchi"
+     ],
+     "tono": ""
+    }
+   ],
+   "aClic": true,
    "occhiello": "Mobile first contro desktop first"
   },
   {
@@ -565,32 +577,48 @@ window.AULA = {
    "occhiello": "Mobile first contro desktop first"
   },
   {
-   "tipo": "punti",
+   "tipo": "definizione",
+   "titolo": "Media query",
+   "frase": "Una **media query** è **un blocco di regole CSS preceduto da una condizione sulle caratteristiche dello schermo o dell’utente, che il browser applica solo quando la condizione è vera**.",
+   "occhiello": "Media queries (larghezza · orientamento · breakpoint)"
+  },
+  {
    "titolo": "Le media query",
-   "msg": "Regole che valgono solo se la condizione è vera",
-   "punti": [
+   "occhiello": "Media queries (larghezza · orientamento · breakpoint)",
+   "tipo": "gettoni",
+   "gettoni": [],
+   "perche": [
     [
      "brackets",
-     "`@media (condizione) { regole }`"
+     "`@media (condizione) { regole }`",
+     ""
     ],
     [
      "move-horizontal",
-     "`min-width`: almeno · `max-width`: al massimo"
+     "`min-width`",
+     "almeno · `max-width`: al massimo"
     ],
     [
      "link",
-     "`and` unisce due condizioni; `orientation` guarda l’orientamento"
+     "`and` unisce due condizioni; `orientation` guarda l’orientamento",
+     ""
+    ],
+    [
+     "moon",
+     "`prefers-color-scheme",
+     "dark`: il tema scuro scelto dall’utente"
     ],
     [
      "list-ordered",
-     "Nessuna specificità in più: vanno **in fondo** al foglio"
+     "Nessuna specificità in più",
+     "vanno **in fondo** al foglio"
     ],
     [
      "ruler",
-     "576 · 768 · 992 · 1200 (Bootstrap): solo un punto di partenza"
+     "576 · 768 · 992 · 1200 (Bootstrap)",
+     "solo un punto di partenza"
     ]
-   ],
-   "occhiello": "Media queries (larghezza · orientamento · breakpoint)"
+   ]
   },
   {
    "tipo": "codice",
@@ -603,11 +631,6 @@ window.AULA = {
    "titolo": "Le media query in azione",
    "w": "w13_media",
    "occhiello": "Media queries (larghezza · orientamento · breakpoint)"
-  },
-  {
-   "tipo": "errore",
-   "no": "«`@media (min-width: 768px)` vale per gli schermi sotto i 768px.»",
-   "si": "`min-width: 768px` vuol dire «larghezza **almeno** 768px»: vale da 768 **in su**. Per «fino a 767px» si scrive `max-width: 767px`."
   },
   {
    "tipo": "tabella",
@@ -642,32 +665,37 @@ window.AULA = {
    "si": "Percentuali, `max-width`, Flexbox con `wrap`, Grid con `auto-fit` e `clamp()` adattano il layout **senza breakpoint**. Le media query servono per i cambiamenti che non si possono ottenere così."
   },
   {
-   "tipo": "punti",
    "titolo": "srcset e sizes",
-   "msg": "Più file, sceglie il browser",
-   "punti": [
+   "occhiello": "Immagini responsive (srcset · sizes · picture)",
+   "tipo": "gettoni",
+   "gettoni": [],
+   "perche": [
     [
      "images",
-     "`srcset`: i file con la loro larghezza vera (`480w`, `800w`…)"
+     "`srcset`",
+     "i file con la loro larghezza vera (`480w`, `800w`…)"
     ],
     [
      "ruler",
-     "`sizes`: quanto sarà larga l’immagine nella pagina"
+     "`sizes`",
+     "quanto sarà larga l’immagine nella pagina"
     ],
     [
      "calculator",
-     "Pixel che servono = larghezza nella pagina × densità dello schermo"
+     "Pixel che servono = larghezza nella pagina × densità dello schermo",
+     ""
     ],
     [
      "check",
-     "Il browser prende il **file più piccolo che basta** (scelta indicativa)"
+     "Il browser prende il **file più piccolo che basta** (scelta indicativa)",
+     ""
     ],
     [
      "image",
-     "`&lt;picture&gt;`: un’immagine o un formato **diversi** a certe condizioni"
+     "`&lt;picture&gt;`",
+     "un’immagine o un formato **diversi** a certe condizioni"
     ]
-   ],
-   "occhiello": "Immagini responsive (srcset · sizes · picture)"
+   ]
   },
   {
    "tipo": "codice",
@@ -704,10 +732,11 @@ window.AULA = {
    "risposta": "Una **transition**: il browser calcola i colori intermedi e il cambiamento dura una frazione di secondo."
   },
   {
-   "tipo": "tessere",
    "titolo": "Le funzioni di transform",
-   "msg": "Muovere la scatola senza disturbare i vicini",
-   "tessere": [
+   "occhiello": "transform (translate · rotate · scale · skew · transform-origin)",
+   "tipo": "gettoni",
+   "gettoni": [],
+   "perche": [
     [
      "move",
      "`translate()`",
@@ -728,9 +757,7 @@ window.AULA = {
      "`skew()`",
      "inclina in un parallelogramma"
     ]
-   ],
-   "nota": "`transform-origin` è il punto fisso; l’ordine delle funzioni conta",
-   "occhiello": "transform (translate · rotate · scale · skew · transform-origin)"
+   ]
   },
   {
    "tipo": "widget",
@@ -744,28 +771,38 @@ window.AULA = {
    "si": "Per l’impaginazione l’elemento resta **dov’era**: i vicini non si muovono e, se serve, l’elemento trasformato si sovrappone a loro. Per spostare davvero i vicini servono margini, Flexbox o Grid."
   },
   {
-   "tipo": "punti",
+   "tipo": "definizione",
+   "titolo": "Transizione",
+   "frase": "Una **transizione** (`transition`) è **il passaggio graduale di una proprietà dal vecchio al nuovo valore, che il browser esegue in un tempo stabilito quando quel valore cambia**, calcolando tutti i valori intermedi (li **interpola**).",
+   "occhiello": "transition"
+  },
+  {
    "titolo": "transition",
-   "msg": "Dal valore vecchio al nuovo, con i passaggi in mezzo",
-   "punti": [
+   "occhiello": "transition",
+   "tipo": "gettoni",
+   "gettoni": [],
+   "perche": [
     [
      "list",
-     "Quattro parti: **proprietà**, **durata**, **funzione**, **ritardo**"
+     "Quattro parti",
+     "**proprietà**, **durata**, **funzione**, **ritardo**"
     ],
     [
      "activity",
-     "`ease`, `linear`, `ease-in`, `ease-out`, `ease-in-out`: come procede"
+     "`ease`, `linear`, `ease-in`, `ease-out`, `ease-in-out`: come procede",
+     ""
     ],
     [
      "home",
-     "Va nello **stato base**: vale all’entrata e all’uscita"
+     "Va nello **stato base**",
+     "vale all’entrata e all’uscita"
     ],
     [
      "ban",
-     "`display` non si interpola: per le dissolvenze `opacity`"
+     "`display` non si interpola",
+     "per le dissolvenze `opacity`"
     ]
-   ],
-   "occhiello": "transition"
+   ]
   },
   {
    "tipo": "codice",
@@ -795,32 +832,43 @@ window.AULA = {
    "si": "`display` non si interpola: passa da un valore all’altro di colpo. Per una dissolvenza si animano `opacity` e `visibility`."
   },
   {
-   "tipo": "punti",
+   "tipo": "definizione",
+   "titolo": "Animazione",
+   "frase": "Un’**animazione** CSS (`animation`) è **una sequenza di stati, i fotogrammi chiave, che un elemento attraversa in un tempo stabilito, anche senza che niente cambi**: può partire da sola, ripetersi, andare avanti e indietro.",
+   "occhiello": "@keyframes e animation"
+  },
+  {
    "titolo": "@keyframes e animation",
-   "msg": "Più tappe, anche da sola e ripetuta",
-   "punti": [
+   "occhiello": "@keyframes e animation",
+   "tipo": "gettoni",
+   "gettoni": [],
+   "perche": [
     [
      "film",
-     "`@keyframes nome { 0% {…} 50% {…} 100% {…} }`: le tappe"
+     "`@keyframes nome { 0% {…} 50% {…} 100% {…} }`",
+     "le tappe"
     ],
     [
      "play",
-     "`animation: nome 1.2s ease-in-out`: la applica a un elemento"
+     "`animation",
+     "nome 1.2s ease-in-out`: la applica a un elemento"
     ],
     [
      "repeat",
-     "`iteration-count`, `direction: alternate`: ripetere e tornare"
+     "`iteration-count`, `direction",
+     "alternate`: ripetere e tornare"
     ],
     [
      "pin",
-     "`fill-mode: forwards`: resta all’ultimo fotogramma"
+     "`fill-mode",
+     "forwards`: resta all’ultimo fotogramma"
     ],
     [
      "pause",
-     "`play-state: paused`: in pausa"
+     "`play-state",
+     "paused`: in pausa"
     ]
-   ],
-   "occhiello": "@keyframes e animation"
+   ]
   },
   {
    "tipo": "codice",
@@ -897,63 +945,37 @@ window.AULA = {
    "risposta": "`transform: translateX()`: non ricalcola l’impaginazione a ogni fotogramma e resta fluido anche sui telefoni. `left` sposta davvero la scatola e costringe a rifare l’impaginazione."
   },
   {
-   "tipo": "punti",
    "titolo": "Animare con giudizio",
-   "msg": "Leggere per il browser, sopportabili per chi guarda",
-   "punti": [
+   "occhiello": "Quando animare e quando no (prestazioni · accessibilità)",
+   "tipo": "gettoni",
+   "gettoni": [],
+   "perche": [
     [
      "zap",
-     "`transform` e `opacity`: solo composizione, fluide"
+     "`transform` e `opacity`",
+     "solo composizione, fluide"
     ],
     [
      "snail",
-     "`width`, `height`, `top`, `left`: impaginazione a ogni fotogramma"
+     "`width`, `height`, `top`, `left`",
+     "impaginazione a ogni fotogramma"
     ],
     [
      "hand",
-     "WCAG: ciò che si muove **oltre 5 secondi** si deve poter fermare"
+     "WCAG",
+     "ciò che si muove **oltre 5 secondi** si deve poter fermare"
     ],
     [
      "triangle-alert",
-     "Mai più di **3 lampeggi al secondo**"
+     "Mai più di **3 lampeggi al secondo**",
+     ""
     ],
     [
      "accessibility",
-     "`prefers-reduced-motion`: rispettare chi chiede meno movimento"
+     "`prefers-reduced-motion`",
+     "rispettare chi chiede meno movimento"
     ]
-   ],
-   "occhiello": "Quando animare e quando no (prestazioni · accessibilità)"
-  },
-  {
-   "tipo": "tabella",
-   "titolo": "Che cosa animare",
-   "righe": [
-    [
-     "Conviene animare",
-     "Perché",
-     "Meglio evitare",
-     "Perché"
-    ],
-    [
-     "`transform`",
-     "sposta, ruota, ingrandisce senza toccare l’impaginazione",
-     "`width`, `height`",
-     "ogni fotogramma ricalcola l’impaginazione di tutta la zona"
-    ],
-    [
-     "`opacity`",
-     "cambia solo la composizione degli strati",
-     "`top`, `left`, `margin`",
-     "spostano davvero la scatola: i vicini vanno ricalcolati"
-    ],
-    [
-     "`background-color`, `color`",
-     "costano un nuovo disegno, ma non l’impaginazione",
-     "`box-shadow` grandi, `filter: blur()`",
-     "ogni fotogramma ridipinge molti pixel"
-    ]
-   ],
-   "occhiello": "Quando animare e quando no (prestazioni · accessibilità)"
+   ]
   },
   {
    "tipo": "codice",
@@ -978,32 +1000,32 @@ window.AULA = {
    "risposta": "Sembra di aver già sbagliato. Il rosso dovrebbe comparire **dopo** l’interazione: è la differenza tra `:invalid` e `:user-invalid`."
   },
   {
-   "tipo": "punti",
    "titolo": "Stile delle tabelle",
-   "msg": "Bordi fusi, righe a zebra, uno scorrimento solo per lei",
-   "punti": [
+   "occhiello": "Stile delle tabelle (border-collapse · righe a zebra · tabelle su schermo piccolo)",
+   "tipo": "gettoni",
+   "gettoni": [],
+   "perche": [
     [
      "table",
-     "`separate` (iniziale): ogni cella la sua cornice, bordi **doppi**"
+     "`separate` (iniziale)",
+     "ogni cella la sua cornice, bordi **doppi**"
     ],
     [
      "merge",
-     "`border-collapse: collapse`: i bordi vicini diventano **uno**"
+     "`border-collapse",
+     "collapse`: i bordi vicini diventano **uno**"
     ],
     [
      "rows-3",
-     "`tbody tr:nth-child(even)`: righe a zebra"
+     "`tbody tr:nth-child(even)`",
+     "righe a zebra"
     ],
     [
      "smartphone",
-     "Sul telefono: contenitore con `overflow-x: auto`"
-    ],
-    [
-     "ruler",
-     "`table-layout: fixed`, `caption-side: bottom`: casi particolari"
+     "Sul telefono",
+     "contenitore con `overflow-x: auto`"
     ]
-   ],
-   "occhiello": "Stile delle tabelle (border-collapse · righe a zebra · tabelle su schermo piccolo)"
+   ]
   },
   {
    "tipo": "codice",
@@ -1028,37 +1050,37 @@ window.AULA = {
    "si": "Con il valore iniziale `border-collapse: separate` ogni cella ha la sua cornice: i bordi vicini sono **due**. Per fonderli serve `border-collapse: collapse`."
   },
   {
-   "tipo": "domanda",
-   "testo": "Metto un bordo rosso con `:invalid` ai campi `required` di un modulo di iscrizione. Com’è il modulo appena si apre la pagina?",
-   "risposta": "**Già tutto rosso**: i campi obbligatori vuoti sono subito non validi. Per colorarli solo dopo che l’utente ha interagito serve `:user-invalid`."
-  },
-  {
-   "tipo": "punti",
    "titolo": "Gli stati dei campi",
-   "msg": "Una pseudo-classe per ogni stato",
-   "punti": [
+   "occhiello": "Stile dei moduli (input · label · :focus · :valid e :invalid · accent-color)",
+   "tipo": "gettoni",
+   "gettoni": [],
+   "perche": [
     [
      "text-cursor-input",
-     "`:focus`, `:focus-visible`: il campo attivo"
+     "`:focus`, `:focus-visible`",
+     "il campo attivo"
     ],
     [
      "ban",
-     "`:disabled`, `:checked`, `:required`"
+     "`:disabled`, `:checked`, `:required`",
+     ""
     ],
     [
      "circle-x",
-     "`:valid`, `:invalid`: **subito**, anche prima di scrivere"
+     "`:valid`, `:invalid`",
+     "**subito**, anche prima di scrivere"
     ],
     [
      "user-check",
-     "`:user-valid`, `:user-invalid`: **dopo** l’interazione"
+     "`:user-valid`, `:user-invalid`",
+     "**dopo** l’interazione"
     ],
     [
      "palette",
-     "`accent-color` per caselle e cursori; `font: inherit` per i campi"
+     "`accent-color` per caselle e cursori; `font",
+     "inherit` per i campi"
     ]
-   ],
-   "occhiello": "Stile dei moduli (input · label · :focus · :valid e :invalid · accent-color)"
+   ]
   },
   {
    "tipo": "widget",
@@ -1076,11 +1098,6 @@ window.AULA = {
     "html": "<form>\n  <p><label>E-mail <input type=\"email\" required></label></p>\n  <p><label><input type=\"checkbox\" checked> Accetto il regolamento</label></p>\n  <p><button>Iscriviti</button></p>\n</form>"
    },
    "occhiello": "Stile dei moduli (input · label · :focus · :valid e :invalid · accent-color)"
-  },
-  {
-   "tipo": "errore",
-   "no": "«`:invalid` colora di rosso il campo solo dopo che ho scritto.»",
-   "si": "`:invalid` vale **subito**: un campo obbligatorio vuoto è già non valido all’apertura. Solo dopo l’interazione colora `:user-invalid`."
   },
   {
    "tipo": "errore",
@@ -1104,29 +1121,37 @@ window.AULA = {
    "risposta": "Si può partire da un **framework CSS**, che offre tutto già pronto attraverso le sue classi."
   },
   {
-   "tipo": "confronto",
+   "tipo": "definizione",
    "titolo": "Framework CSS",
-   "msg": "CSS già scritto, da usare con le sue classi",
-   "a": {
-    "icona": "zap",
-    "titolo": "Vantaggi",
-    "tono": "buono",
-    "righe": [
-     "• **velocità**: un’interfaccia in pochi minuti",
-     "• **coerenza**: stessi pulsanti ovunque",
-     "• responsive e accessibile già pronto"
-    ]
-   },
-   "b": {
-    "icona": "link",
-    "titolo": "Prezzo",
-    "righe": [
-     "• **dipendenza** da un vocabolario e da una versione",
-     "• siti che si assomigliano",
-     "• il CSS va capito comunque"
-    ]
-   },
-   "verdetto": "Si collega con un `&lt;link&gt;` a una CDN (prove) o con una build (progetti veri)",
+   "frase": "Un **framework CSS** è **un foglio di stile già scritto da altri (spesso con un po’ di JavaScript) che offre componenti e regole pronti attraverso delle classi**.",
+   "occhiello": "Che cos’è un framework CSS e come si collega"
+  },
+  {
+   "tipo": "casi",
+   "titolo": "Framework CSS",
+   "casi": [
+    {
+     "etichetta": "Vantaggi",
+     "icona": "zap",
+     "righe": [
+      "**velocità**: un’interfaccia in pochi minuti",
+      "**coerenza**: stessi pulsanti ovunque",
+      "responsive e accessibile già pronto"
+     ],
+     "tono": "si"
+    },
+    {
+     "etichetta": "Prezzo",
+     "icona": "link",
+     "righe": [
+      "**dipendenza** da un vocabolario e da una versione",
+      "siti che si assomigliano",
+      "il CSS va capito comunque"
+     ],
+     "tono": ""
+    }
+   ],
+   "aClic": true,
    "occhiello": "Che cos’è un framework CSS e come si collega"
   },
   {
@@ -1141,28 +1166,27 @@ window.AULA = {
    "si": "Il framework è CSS: per personalizzarlo, capire perché qualcosa non funziona o andare oltre i suoi componenti servono **cascata, specificità, box model, Flexbox e Grid**. Senza, si è in balia delle classi."
   },
   {
-   "tipo": "punti",
    "titolo": "Bootstrap",
-   "msg": "Componenti pronti e una griglia a 12 colonne",
-   "punti": [
+   "occhiello": "Bootstrap",
+   "tipo": "gettoni",
+   "gettoni": [],
+   "perche": [
     [
      "component",
-     "Componenti: `btn btn-primary`, `card`, `navbar`, finestre, avvisi"
+     "Componenti",
+     "`btn btn-primary`, `card`, `navbar`, finestre, avvisi"
     ],
     [
      "columns-3",
-     "Griglia: `container` › `row` › `col-md-6` (6 colonne su 12)"
+     "Griglia",
+     "`container` › `row` › `col-md-6` (6 colonne su 12)"
     ],
     [
      "smartphone",
-     "Mobile first: `md` vuol dire «da 768px in su»"
-    ],
-    [
-     "tag",
-     "Stabile: **5.3.8** · Bootstrap 6 in *alpha* dall’8 ottobre 2026"
+     "Mobile first",
+     "`md` vuol dire «da 768px in su»"
     ]
-   ],
-   "occhiello": "Bootstrap"
+   ]
   },
   {
    "tipo": "foto",
@@ -1183,28 +1207,32 @@ window.AULA = {
    "occhiello": "Bootstrap"
   },
   {
-   "tipo": "punti",
    "titolo": "Tailwind",
-   "msg": "Utility-first: una classe, una regola",
-   "punti": [
+   "occhiello": "Tailwind",
+   "tipo": "gettoni",
+   "gettoni": [],
+   "perche": [
     [
      "blocks",
-     "`p-4`, `text-center`, `bg-blue-500`: ogni classe fa una cosa sola"
+     "`p-4`, `text-center`, `bg-blue-500`",
+     "ogni classe fa una cosa sola"
     ],
     [
      "smartphone",
-     "`md:flex`: le varianti per breakpoint e stati nella classe"
+     "`md:flex`",
+     "le varianti per breakpoint e stati nella classe"
     ],
     [
      "palette",
-     "Versione 4: personalizzazione in CSS con `@theme`"
+     "Personalizzazione in CSS con `@theme`",
+     ""
     ],
     [
      "flask-conical",
-     "Script dalla CDN solo per **prove**; nei siti veri una **build**"
+     "Script dalla CDN solo per **prove**; nei siti veri una **build**",
+     ""
     ]
-   ],
-   "occhiello": "Tailwind"
+   ]
   },
   {
    "tipo": "foto",
@@ -1266,5 +1294,8 @@ window.AULA = {
    "occhiello": "Differenza tra Bootstrap e Tailwind"
   }
  ],
- "stile": "schema"
+ "stile": "tema",
+ "supporto": "browser",
+ "carattere": "JetBrains Mono",
+ "url": "il-prof-patrick.github.io/liceo/quinta/sviluppo-web-frontend/capitolo-07.html"
 };

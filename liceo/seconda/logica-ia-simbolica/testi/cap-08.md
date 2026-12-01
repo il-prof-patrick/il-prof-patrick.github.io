@@ -50,7 +50,7 @@ Nel capitolo 1 la base di conoscenza della casa smart era fatta di frasi in ital
 #### Fatti e regole
 
 > **[CONCETTO]** *Fatto e regola*
-> Un **fatto** è una **formula atomica senza variabili**: i suoi argomenti sono tutti costanti. Una **regola** (o **regola di produzione**) è un'**implicazione** che ha come antecedente una **congiunzione di formule atomiche**, le condizioni, e come conseguente **una formula atomica**, la conclusione; le sue variabili valgono implicitamente **«per ogni»**.
+> Un **fatto** è un **predicato con i suoi argomenti, senza variabili**: i suoi argomenti sono tutti costanti. Una **regola** (o **regola di produzione**) è un'**implicazione** che ha come antecedente una **congiunzione di predicati**, le condizioni, e come conseguente **un solo predicato**, la conclusione; le sue variabili valgono implicitamente **«per ogni»**.
 >
 > In altre parole: Genitore(mario, luigi) è un fatto: dice qualcosa di preciso su oggetti precisi. «Se X è genitore di Y e Y è genitore di Z, allora X è nonno di Z» è una regola: per intero sarebbe ∀X ∀Y ∀Z (Genitore(X, Y) ∧ Genitore(Y, Z) → Nonno(X, Z)), ma il ∀ non si scrive. Varrà lo stesso in DLV.
 
@@ -73,7 +73,7 @@ Il punto chiave è che **una base di conoscenza ricava fatti che nessuno ha scri
 Non tutte le regole sono comode per un computer. I motori inferenziali usano regole di una forma speciale.
 
 > **[CONCETTO]** *Clausola di Horn*
-> Una **clausola** è una **disgiunzione** di formule atomiche e di negazioni di formule atomiche. Una clausola è **di Horn** se contiene **al più una** formula **non negata**.
+> Una **clausola** è una **disgiunzione** di predicati e di negazioni di predicati. Una clausola è **di Horn** se contiene **al più una** formula **non negata**.
 >
 > In altre parole: nel capitolo 3 la regola 1 della casa, (s ∧ b) → l, è diventata ¬s ∨ ¬b ∨ l, una clausola con una sola formula non negata: la conclusione. Ogni regola con le condizioni unite da AND e una sola conclusione, senza OR, è una clausola di Horn. Il nome viene dal logico Alfred Horn, che le studiò nel 1951.
 
@@ -103,7 +103,7 @@ Oltre ai fatti e alle regole, l'IA simbolica ha inventato altri modi per **organ
 > **[CONCETTO]** *Rete semantica ed ereditarietà*
 > Una **rete semantica** è un **grafo orientato** in cui i nodi rappresentano **concetti** e gli archi, ciascuno con un'etichetta, rappresentano **relazioni** tra concetti. L'**ereditarietà** è l'inferenza per cui un concetto **acquisisce le proprietà** dei concetti più generali a cui è collegato da archi «è un».
 >
-> In altre parole: le due relazioni più usate sono **«è un»** (*is-a*: il canarino è un uccello), che forma una gerarchia dal particolare al generale, e **«ha»** (*has-a*: l'uccello ha le ali), che descrive le proprietà. Grazie all'ereditarietà un concetto ha le proprietà di quelli più generali senza che nessuno debba scriverle. Funziona perché «è un» è **transitiva** (capitolo 5): il canarino è un uccello, l'uccello è un animale, quindi il canarino è un animale.
+> In altre parole: le due relazioni più usate sono **«è un»** (*is-a*: il canarino è un uccello), che forma una gerarchia dal particolare al generale, e **«ha»** (*has-a*: l'uccello ha le ali), che descrive le proprietà. Grazie all'ereditarietà un concetto ha le proprietà di quelli più generali senza che nessuno debba scriverle. Funziona perché «è un» è **transitiva** (capitolo 9): il canarino è un uccello, l'uccello è un animale, quindi il canarino è un animale.
 
 > **[DOMANDA ALLA CLASSE]** · scopo: anticipa (prima del passo 2 dell'animazione)
 > «La rete sa che "il canarino è un uccello" e che "gli uccelli hanno le ali". Nessuno ha scritto "il canarino ha le ali": il sistema lo sa?»
@@ -397,7 +397,7 @@ Il motivo è che le abilità «facili» le abbiamo imparate in milioni di anni d
 
 > **[RICORDA]**
 > - L'IA nasce nel 1956 a Dartmouth; per l'**ipotesi del sistema fisico di simboli** di Newell e Simon, una macchina che manipola simboli secondo regole ha i mezzi necessari e sufficienti per l'intelligenza. I primi successi (*Logic Theorist*, SHRDLU) arrivano in mondi piccoli e ben definiti.
-> - Una **base di conoscenza** contiene **fatti** (formule atomiche senza variabili) e **regole** (condizioni in AND → una conclusione), e a differenza di un database **ricava fatti che nessuno ha scritto**. Le regole sono **clausole di Horn**, scritte «**testa se corpo**»; la **risoluzione** è la regola con cui i computer dimostrano in automatico.
+> - Una **base di conoscenza** contiene **fatti** (predicati senza variabili) e **regole** (condizioni in AND → una conclusione), e a differenza di un database **ricava fatti che nessuno ha scritto**. Le regole sono **clausole di Horn**, scritte «**testa se corpo**»; la **risoluzione** è la regola con cui i computer dimostrano in automatico.
 > - La conoscenza si può organizzare anche in **reti semantiche** (con l'**ereditarietà** lungo le relazioni «è un»), ***frame*** (schede con valori predefiniti) e **ontologie**; i **grafi della conoscenza** come Wikidata ne sono la versione gigante.
 > - Il **motore inferenziale** applica le regole qualunque sia il contenuto: logica e controllo sono separati. Il ***forward chaining*** parte dai fatti e si ferma quando un giro non aggiunge niente (ciclo riconoscimento, scelta, esecuzione); il ***backward chaining*** parte dalla domanda, la divide in sotto-obiettivi e fa ***backtracking*** se un tentativo fallisce.
 > - Un **sistema esperto** imita uno specialista in un campo ristretto: base di conoscenza, memoria di lavoro, motore inferenziale, interfaccia e modulo di spiegazione. Le regole le ricava l'**ingegnere della conoscenza**; i **fattori di certezza** dicono quanto l'esperto si fida di una regola, come in **MYCIN**.

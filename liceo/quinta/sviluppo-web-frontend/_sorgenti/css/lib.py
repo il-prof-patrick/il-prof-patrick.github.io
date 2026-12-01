@@ -93,17 +93,33 @@ class Pagina:
         self.ric_extra = []
         self.capi = []             # temi: [{num, titolo, v (vecchio capitolo), da (prima sezione)}]
         self.slide = []
+        self.pratica = False       # dentro una parte «per la pratica, non per la verifica» (P.sez(..., pratica=True))
+
+    def _chiudi_pratica(self):
+        if self.pratica: self.c += '  </div>\n'; self.pratica = False
+
+    def inizio_pratica(self):
+        """Da qui (a metà di un sotto-paragrafo) comincia una parte per la pratica, fino a fine_pratica() o al prossimo sotto-paragrafo."""
+        self._chiudi_pratica()
+        self.c += '  <div class="pratica">\n  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>\n'
+        self.pratica = True
+
+    def fine_pratica(self): self._chiudi_pratica()
 
     def capo(self, titolo, vecchio):
         """Comincia un tema della pagina (h2 numerato n.k): il vecchio capitolo `vecchio` del modulo CSS."""
+        self._chiudi_pratica()
         self.capi.append(dict(num='%d.%d' % (self.n, len(self.capi) + 1), titolo=titolo, v=vecchio, da=len(self.sezioni)))
         self.c += h2(self.capi[-1]['num'], 'p%d' % len(self.capi), md(titolo))
 
     @property
     def S(self): return self.sezioni[-1]
 
-    def sez(self, num, titolo, R, ic=None):
-        """Paragrafo (h3) con l'icona Lucide della sua idea (scrittura-e-forma: un'icona sui sotto-titoli)."""
+    def sez(self, num, titolo, R, ic=None, pratica=False):
+        """Paragrafo (h3) con l'icona Lucide della sua idea (scrittura-e-forma: un'icona sui sotto-titoli).
+        pratica=True: il paragrafo, fino al prossimo, serve per la pratica e non per la verifica (riga tratteggiata, «Solo verifica»)."""
+        self._chiudi_pratica()
+        if pratica: self.inizio_pratica()
         self.sezioni.append(dict(num=num, titolo=titolo, R=R, fig=[], err=[], dom=[]))
         i = f'<i data-ic="{ic}" class="ic-20"></i>' if ic else ''
         self.c += f'  <h3 id="s{num.replace(".", "-")}"' + (' class="con-ic"' if ic else '') + f'>{i}{md(titolo)}</h3>\n'
@@ -169,11 +185,24 @@ class Pagina:
         corpo = '</p>\n    <p>'.join(md(x) for x in t.split('\n\n'))
         self.c += SL.box('storia', titolo, 'scale', '<p>' + corpo + '</p>')
 
-    def err(self, no, si):
-        self.c += err(md(no), md(si)); self.S['err'].append((no, si))
+    def err(self, no, si, aula=True):
+        """Errore tipico. aula=False: solo nella pagina, perché in aula la stessa idea la porta una domanda (regola 15 di linguaggio-visivo.md)."""
+        self.c += err(md(no), md(si))
+        if aula: self.S['err'].append((no, si))
 
-    def dom(self, q, r, prima=False):
-        self.c += dom(md(q)); self.S['dom'].append((q, r, prima))
+    def concetto(self, titolo, *paragrafi, parafrasi=None, aula=True, titolo_aula=None):
+        """Riquadro Concetto (scrittura-e-forma §7): la definizione formale, un paragrafo per concetto, poi «In altre parole»
+        nella fascia sotto. Nelle slide diventa una definizione (la parafrasi resta solo nel sito)."""
+        corpo = '\n    '.join('<p>' + md(x) + '</p>' for x in paragrafi)
+        if parafrasi: corpo += '\n    <div class="parafrasi"><span>In altre parole</span><p>' + md(parafrasi) + '</p></div>'
+        self.c += SL.box('concetto', 'Concetto · ' + md(titolo), 'key', corpo)
+        if aula: self.S['fig'].append(('def', titolo_aula or titolo, '\n\n'.join(paragrafi)))
+
+    def dom(self, q, r, prima=False, aula=True):
+        """Domanda alla classe (nascosta nella pagina). prima=True: in aula all'inizio del paragrafo; aula=False: la slide
+        la mette slide_NN a mano, nel punto giusto, con domanda(q, r) nello SP del tema."""
+        self.c += dom(md(q))
+        if aula: self.S['dom'].append((q, r, prima))
 
     def widget(self, nome, titolo, aula=True):
         self.c += SL.widget(nome)
@@ -202,6 +231,7 @@ class Pagina:
     def raw(self, h): self.c += h
 
     def scrivi(self):
+        self._chiudi_pratica()
         ric = [s['R'] for s in self.sezioni] + self.ric_extra
         corpo = self.c + SL.ricorda([md(r) for r in ric])
         scrivi(os.path.join(SITO, 'capitolo-%02d.html' % self.n), SL.pagina(self.n, md(self.titolo), corpo, 'capitolo-%02d.js' % self.n))
@@ -217,7 +247,10 @@ class Pagina:
             # niente slide di sezione per i paragrafi (h3): il loro titolo va nell'occhiello delle slide
             n0 = len(S)
             S += [{'tipo': 'domanda', 'testo': q, 'risposta': r} for q, r, pr in s['dom'] if pr]
-            usati = set()
+            # la definizione viene prima delle slide che la spiegano, salvo che lo SP la metta altrove
+            nello_sp = {x for x in spiega.get(s['num'], []) if isinstance(x, str)}
+            usati = {f[1] for f in s['fig'] if f[0] == 'def' and f[1] not in nello_sp}
+            S += [self._figura(f) for f in s['fig'] if f[0] == 'def' and f[1] not in nello_sp]
             for x in spiega.get(s['num'], []):
                 if isinstance(x, str):            # rimando a una figura della pagina, nel punto voluto
                     usati.add(x); S.append(self._fig(s, x))
@@ -232,9 +265,11 @@ class Pagina:
         self.slide += S
 
     def scrivi_aula(self, sotto):
-        cop = {'tipo': 'copertina', 'titolo': self.titolo, 'sotto': sotto,
-               'indice': [[c['num'], c['titolo']] for c in self.capi], 'foto': atm('c%d' % self.capi[0]['v'])}
-        SL.scrivi_aula(os.path.join(SITO, 'assets', 'capitolo-%02d-aula.js' % self.n), '%02d' % self.n, self.titolo, fix([cop] + self.slide), stile='schema')
+        # copertina senza indice (11/11/2026); stile «tema» con la carta d'identità del modulo (slide_01.py), come i cap. 1 e 9
+        cop = {'tipo': 'copertina', 'titolo': self.titolo, 'sotto': sotto, 'foto': atm('c%d' % self.capi[0]['v'])}
+        SL.scrivi_aula(os.path.join(SITO, 'assets', 'capitolo-%02d-aula.js' % self.n), '%02d' % self.n, self.titolo, fix(senza_commenti(forme_nuove([cop] + self.slide))),
+                       stile='tema', supporto='browser', carattere='JetBrains Mono',
+                       url='il-prof-patrick.github.io/liceo/quinta/sviluppo-web-frontend/capitolo-%02d.html' % self.n)
 
     def _fig(self, s, chiave):
         for f in s['fig']:
@@ -243,6 +278,7 @@ class Pagina:
 
     def _figura(self, f):
         t = f[0]
+        if t == 'def': return {'tipo': 'definizione', 'titolo': f[1], 'frase': f[2]}
         if t == 'widget': return {'tipo': 'widget', 'titolo': f[2], 'w': f[1]}
         if t == 'schema': return {'tipo': 'schema', 'titolo': f[2], 'sel': '#' + f[1]}
         if t == 'tab': return {'tipo': 'tabella', 'titolo': f[2] or 'Tabella', 'righe': f[1]}
@@ -265,6 +301,56 @@ def componi(n, titolo, vecchi, sotto):
         exec(compile(open(f, encoding='utf8').read(), f, 'exec'), {'P': P, '__name__': 'tema'})
     P.scrivi(); P.scrivi_aula(sotto)
     return P
+
+
+def _voce(testo):
+    """«`flex-basis`: la misura di partenza» → ('`flex-basis`', 'la misura di partenza'); senza i due punti, il titolo è tutto."""
+    for sep in (': ', ' · '):
+        if sep in testo:
+            t, _, r = testo.partition(sep)
+            if len(t) <= 48: return t.strip(), r.strip()
+    return testo, ''
+
+
+def forme_nuove(o):
+    """I tipi vecchi (elencone a punti, tessere, due colonne) diventano le forme di scrittura-e-forma.md:
+    punti e tessere → gettoni (icona, nome, spiegazione); confronto → casi con il loro tono."""
+    if isinstance(o, list): return [forme_nuove(x) for x in o]
+    if not isinstance(o, dict): return o
+    t = o.get('tipo')
+    if t == 'punti' and not o.get('foto'):
+        d = {k: v for k, v in o.items() if k not in ('tipo', 'punti')}
+        d.update(tipo='gettoni', gettoni=[], perche=[[ic] + list(_voce(x)) for ic, x in o['punti']])
+        return d
+    if t == 'tessere':
+        d = {k: v for k, v in o.items() if k not in ('tipo', 'tessere')}
+        d.update(tipo='gettoni', gettoni=[], perche=[list(x) for x in o['tessere']])
+        return d
+    if t == 'confronto':
+        cc = []
+        for x in (o['a'], o['b']):
+            righe = [r[2:] if r[:2] in ('+ ', '- ', '• ') else r for r in x.get('righe', [])]
+            if x.get('piede'): righe.append(x['piede'])
+            tono = {'buono': 'si', 'vecchio': 'no'}.get(x.get('tono'), '')
+            cc.append({'etichetta': x['titolo'], 'icona': x.get('icona'), 'righe': righe, 'tono': tono})
+        d = {'tipo': 'casi', 'titolo': o['titolo'], 'casi': cc, 'aClic': True}
+        if o.get('occhiello'): d['occhiello'] = o['occhiello']
+        return d
+    return o
+
+
+def senza_commenti(o, dentro=False):
+    """Niente sottotitoli né commentini nelle slide (Patrick, 11/11/2026): via msg, riga e nota; la parafrasi resta solo nel sito.
+    Ciò che una nota o una riga dice di utile entra nel corpo: una riga in più del blocco, un punto in più, un paragrafo della definizione."""
+    if isinstance(o, list): return [senza_commenti(x, dentro) for x in o]
+    if not isinstance(o, dict): return o
+    d = {k: senza_commenti(v, True) for k, v in o.items() if k not in ('msg', 'riga', 'nota', 'parafrasi')}
+    extra = [o[k] for k in ('nota', 'riga') if o.get(k) and (dentro or k == 'nota')]
+    if extra:
+        if dentro and ('testo' in o or 'righe' in o or 'titolo' in o): d['righe'] = (d.get('righe') or []) + extra     # blocco di flusso/casi
+        elif o.get('tipo') == 'punti': d['punti'] = d['punti'] + [['lightbulb', x] for x in extra]
+        elif o.get('tipo') == 'definizione': d['frase'] = d['frase'] + ''.join('\n\n' + x for x in extra)
+    return d
 
 
 def atm(k):

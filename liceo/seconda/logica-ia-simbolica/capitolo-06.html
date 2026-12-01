@@ -31,7 +31,7 @@
   <p>Ne segue una differenza importante per controllarle: per rendere <b>falsa</b> una frase con ∀ <b>basta un controesempio</b>, uno studente senza giustificazione; per rendere <b>vera</b> una frase con ∃ <b>basta un esempio</b>, uno studente giustificato.</p>
   <figure>
     <div class="tela passi-anim" id="f-controllore" data-titolo="Il controllore" data-inizio="Il controllore deve verificare se tutti hanno la giustificazione.">
-      <svg viewBox="0 0 720 330" role="img" aria-label="Un controllore e sei studenti, il terzo e il quinto senza giustificazione. Per «tutti hanno la giustificazione» si ferma al terzo: basta un controesempio, la frase è falsa. Per «qualcuno ha la giustificazione» si ferma al primo: basta un esempio, la frase è vera."></svg>
+      <svg viewBox="0 0 960 400" role="img" aria-label="Un controllore e sei studenti, il terzo e il quinto senza giustificazione. Per «tutti hanno la giustificazione» si ferma al terzo: basta un controesempio, la frase è falsa. Per «qualcuno ha la giustificazione» si ferma al primo: basta un esempio, la frase è vera."></svg>
       <ol class="passi-testo">
         <li>Il primo ce l’ha, il secondo anche: finora la frase regge.</li>
         <li>Il terzo non ce l’ha: basta un controesempio, la frase è falsa. Non serve controllare gli altri.</li>
@@ -40,7 +40,11 @@
       </ol>
     </div>
   </figure>
-  <p>In un dominio finito, <b>∀ è come un grande AND</b> e <b>∃ è come un grande OR</b>: «tutti hanno la giustificazione» vuol dire «Anna ce l’ha <b>e</b> Bea ce l’ha <b>e</b> Carla ce l’ha…»; «qualcuno ce l’ha» vuol dire «Anna <b>o</b> Bea <b>o</b> Carla…».</p>
+  <p>In un dominio finito, <b>∀ è come un grande AND</b> e <b>∃ è come un grande OR</b>:</p>
+  <ul>
+    <li>«tutti hanno la giustificazione» vuol dire «Anna ce l’ha <b>e</b> Bea ce l’ha <b>e</b> Carla ce l’ha…»;</li>
+    <li>«qualcuno ce l’ha» vuol dire «Anna <b>o</b> Bea <b>o</b> Carla…».</li>
+  </ul>
   <h3 class="con-ic"><i data-ic="link-2" class="ic-20"></i>Variabili vincolate e libere</h3>
   <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Variabile vincolata e libera, formula chiusa</h3>
     <p>Il <b>campo d’azione</b> di un quantificatore è la formula a cui si applica, e si indica con le parentesi. Una variabile è <b>vincolata</b> se compare nel campo d’azione di un quantificatore sulla stessa variabile, <b>libera</b> altrimenti. Una formula <b>senza variabili libere</b> si dice <b>chiusa</b>.</p>
@@ -53,16 +57,27 @@
   <p>Quasi tutte le frasi con «tutti», «nessuno», «qualcuno» seguono uno di quattro schemi, che risalgono ad Aristotele.</p>
   <h3 class="con-ic"><i data-ic="shapes" class="ic-20"></i>Le forme categoriche</h3>
   <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Forme categoriche</h3>
-    <p>Le <b>forme categoriche</b> sono le quattro forme di proposizione che collegano <b>due classi</b> con un quantificatore: <b>universali</b> («tutti», «nessuno») o <b>particolari</b> («qualche»), <b>affermative</b> o <b>negative</b>. Si indicano con le lettere A, E, I, O.</p>
+    <p>Le <b>forme categoriche</b> sono le quattro forme di proposizione che collegano <b>due classi</b> con un quantificatore: <b>universali</b> («tutti», «nessuno») o <b>particolari</b> («qualche»), <b>affermative</b> o <b>negative</b>.</p>
     <div class="parafrasi"><span>In altre parole</span><p>«tutti gli studenti sono promossi» è universale e affermativa, «qualche studente non è promosso» è particolare e negativa. Ogni forma ha la sua formula.</p></div></div>
   <div class="tab"><table>
-    <thead><tr><th>Forma</th><th>Frase</th><th>Formula</th><th>Nel diagramma</th></tr></thead>
+    <thead><tr><th>Forma</th><th>Frase</th><th>Formula</th></tr></thead>
     <tbody>
-      <tr><td>A (universale affermativa)</td><td>«Tutti gli studenti sono promossi»</td><td><span class="fa nw">∀x(Studente(x) → Promosso(x))</span></td><td>il cerchio degli studenti sta dentro quello dei promossi</td></tr>
-      <tr><td>E (universale negativa)</td><td>«Nessuno studente è bocciato»</td><td><span class="fa nw">∀x(Studente(x) → ¬Bocciato(x))</span></td><td>i due cerchi non si toccano</td></tr>
-      <tr><td>I (particolare affermativa)</td><td>«Qualche studente è promosso»</td><td><span class="fa nw">∃x(Studente(x) ∧ Promosso(x))</span></td><td>i due cerchi hanno almeno un punto in comune</td></tr>
-      <tr><td>O (particolare negativa)</td><td>«Qualche studente non è promosso»</td><td><span class="fa nw">∃x(Studente(x) ∧ ¬Promosso(x))</span></td><td>almeno uno studente sta fuori dal cerchio dei promossi</td></tr>
+      <tr><td>universale affermativa</td><td>«Tutti gli studenti sono promossi»</td><td><span class="fa nw">∀x(Studente(x) → Promosso(x))</span></td></tr>
+      <tr><td>universale negativa</td><td>«Nessuno studente è bocciato»</td><td><span class="fa nw">∀x(Studente(x) → ¬Bocciato(x))</span></td></tr>
+      <tr><td>particolare affermativa</td><td>«Qualche studente è promosso»</td><td><span class="fa nw">∃x(Studente(x) ∧ Promosso(x))</span></td></tr>
+      <tr><td>particolare negativa</td><td>«Qualche studente non è promosso»</td><td><span class="fa nw">∃x(Studente(x) ∧ ¬Promosso(x))</span></td></tr>
     </tbody></table></div>
+  <figure>
+    <div class="tela passi-anim" id="f-forme" data-titolo="Le quattro forme nel diagramma" data-inizio="Due classi, gli studenti e i promossi: ogni forma categorica dice come stanno l’una rispetto all’altra.">
+      <svg viewBox="0 0 960 460" role="img" aria-label="Il cerchio degli studenti e quello dei promossi. Universale affermativa: il cerchio degli studenti sta dentro quello dei promossi. Universale negativa: il cerchio degli studenti e quello dei bocciati non si toccano. Particolare affermativa: i cerchi si sovrappongono e uno studente sta nella parte comune. Particolare negativa: uno studente sta fuori dal cerchio dei promossi."></svg>
+      <ol class="passi-testo">
+        <li>“Tutti gli studenti sono promossi”: il cerchio degli studenti sta dentro quello dei promossi. Nessuno studente resta fuori.</li>
+        <li>“Nessuno studente è bocciato”: i due cerchi non si toccano. Nessuno sta in tutti e due.</li>
+        <li>“Qualche studente è promosso”: i due cerchi hanno almeno un punto in comune, e lì c’è uno studente.</li>
+        <li>“Qualche studente non è promosso”: almeno uno studente sta fuori dal cerchio dei promossi.</li>
+      </ol>
+    </div>
+  </figure>
   <p>La regola pratica è: <b>∀ va con →, ∃ va con ∧</b>. Con ∀ si dice «se qualcosa è uno studente, allora…», senza pretendere che tutto il dominio sia fatto di studenti; con ∃ si dice «c’è qualcosa che è uno studente <b>e</b>…».</p>
   <h3 class="con-ic"><i data-ic="triangle-alert" class="ic-20"></i>Due parole che ingannano</h3>
   <div class="ese"><b>Esempio · «Solo»</b><p>«Solo gli abbonati entrano gratis» si scrive <b>∀x(EntraGratis(x) → Abbonato(x))</b>, con la freccia al contrario rispetto a «tutti gli abbonati entrano gratis». Essere abbonato è una condizione <b>necessaria</b>, come nel capitolo 4.</p></div>
@@ -85,38 +100,33 @@
     <li><b>¬∀x P(x) ≡ ∃x ¬P(x)</b>: «non tutti hanno la giustificazione» = «qualcuno non ce l’ha»;</li>
     <li><b>¬∃x P(x) ≡ ∀x ¬P(x)</b>: «nessuno ha la giustificazione» = «ognuno ne è senza».</li>
   </ul>
-  <p>Sono le <b>leggi di De Morgan</b> del capitolo 3, allargate a tutto il dominio: ∀ è un grande AND, ∃ un grande OR, e negando un AND si ottiene un OR delle negazioni.</p>
-  <h3 class="con-ic"><i data-ic="square" class="ic-20"></i>Il quadrato delle opposizioni</h3>
-  <div class="box storia"><h3><i data-ic="history" class="ic-20"></i> Nella storia · Il quadrato delle opposizioni</h3>
-    <p>Già Aristotele, l’inventore del sillogismo (capitolo 1), aveva studiato come le quattro forme A, E, I, O si oppongono tra loro. Nella tarda antichità Apuleio e Boezio le disposero ai quattro angoli di un quadrato, il <b>quadrato delle opposizioni</b>, che dal Medioevo in poi si è studiato nelle scuole per secoli.</p></div>
-  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Proposizioni contraddittorie e contrarie</h3>
-    <p>Due proposizioni sono <b>contraddittorie</b> se una è vera <b>esattamente quando</b> l’altra è falsa; sono <b>contrarie</b> se <b>non possono essere vere insieme</b>, ma possono essere <b>false insieme</b>.</p>
-    <div class="parafrasi"><span>In altre parole</span><p>Di due contraddittorie ne è vera sempre una e una sola, come una frase e la sua negazione. Due contrarie si escludono, ma possono sbagliare tutte e due: «tutti hanno lo smartphone» e «nessuno ha lo smartphone» sono false entrambe se metà della classe ce l’ha.</p></div></div>
   <figure>
-    <div class="tela schema" id="s-opposizioni"><p class="passi-titolo">Il quadrato delle opposizioni</p>
-      <svg viewBox="0 0 720 380" role="img" aria-label="Il quadrato delle opposizioni: in alto A «tutti hanno lo smartphone» ed E «nessuno ha lo smartphone», contrarie; in basso I «qualcuno ha lo smartphone» e O «qualcuno non ha lo smartphone». Le diagonali A–O ed E–I collegano le contraddittorie."></svg>
+    <div class="tela passi-anim" id="f-negare" data-titolo="La negazione entra" data-inizio="“Non tutti hanno la giustificazione”: come si porta la negazione dentro la formula?">
+      <svg viewBox="0 0 960 400" role="img" aria-label="La formula «non per ogni x, Giustificato(x)»: la negazione salta dentro e il per ogni diventa esiste, «qualcuno non ce l’ha». Poi «non esiste x, Giustificato(x)»: la negazione salta dentro ed esiste diventa per ogni, «ognuno ne è senza»."></svg>
+      <ol class="passi-testo">
+        <li>La negazione salta dentro e ∀ diventa ∃: “non tutti ce l’hanno” vuol dire “qualcuno non ce l’ha”.</li>
+        <li>Lo stesso con ∃: “nessuno ce l’ha” vuol dire “ognuno ne è senza”, ∀x ¬Giustificato(x).</li>
+      </ol>
     </div>
   </figure>
-  <h3 class="con-ic"><i data-ic="split" class="ic-20"></i>«Tutti… non…»</h3>
-  <p>Ora si può sciogliere l’ambiguità del capitolo 1, «<b>tutti</b> gli studenti <b>non</b> hanno fatto i compiti»:</p>
-  <p class="domanda">“Tutti gli studenti non hanno fatto i compiti”: quanti li hanno fatti?</p>
+  <p>Sono le <b>leggi di De Morgan</b> del capitolo 3, allargate a tutto il dominio: ∀ è un grande AND, ∃ un grande OR, e negando un AND si ottiene un OR delle negazioni.</p>
 
   <!-- ===================== 6.4 ===================== -->
   </section>
   <section class="sez">
   <h2 id="p4"><span class="num">6.4</span>Più quantificatori nella stessa frase</h2>
-  <p>Molte frasi ne contengono più di uno: «ognuno ha un compagno di banco», «c’è un professore che conosce tutti». In questi casi <b>l’ordine dei quantificatori cambia il significato</b>:</p>
-  <ul>
-    <li><b>∀x ∃y CompagnoDiBanco(y, x)</b>: per ogni studente esiste un compagno di banco, <b>ognuno ha il suo</b>;</li>
-    <li><b>∃y ∀x CompagnoDiBanco(y, x)</b>: esiste uno studente che è compagno di banco di tutti, <b>uno solo per tutti</b>.</li>
-  </ul>
   <p class="domanda">“Ognuno ha qualcuno che lo segue su Instagram” e “c’è qualcuno che segue tutti”: dicono la stessa cosa?</p>
+  <p>Molte frasi contengono più di un quantificatore: «a ciascuno piace una ragazza», «c’è una ragazza che piace a tutti». Con Piace(x, y), «a x piace y» (x è un ragazzo, y una ragazza), si scrivono con gli stessi quantificatori in ordine diverso, e <b>l’ordine dei quantificatori cambia il significato</b>:</p>
+  <ul>
+    <li><b>∀x ∃y Piace(x, y)</b>: per ogni x esiste una y che gli piace, <b>a ciascuno piace una ragazza</b>, magari diversa per ognuno;</li>
+    <li><b>∃y ∀x Piace(x, y)</b>: esiste una y che piace a ogni x, <b>c’è una ragazza che piace a tutti</b>, la stessa per tutti.</li>
+  </ul>
   <figure>
-    <div class="tela passi-anim" id="f-compagni" data-titolo="Ognuno ha il suo compagno di banco" data-inizio="Due formule con gli stessi quantificatori, in ordine diverso.">
-      <svg viewBox="0 0 720 330" role="img" aria-label="Sei studenti in tre banchi da due. Con ∀x ∃y ognuno ha il suo compagno di banco: tre coppie. Con ∃y ∀x tutte le frecce vanno verso un solo studente, compagno di banco di tutti: in classe è falso."></svg>
+    <div class="tela passi-anim" id="f-ragazze" data-titolo="Una ragazza per ciascuno, una ragazza per tutti" data-inizio="Due formule con gli stessi quantificatori, in ordine diverso.">
+      <svg viewBox="0 0 960 480" role="img" aria-label="Tre ragazzi e tre ragazze. Con per ogni x esiste y, da ogni ragazzo parte una freccia verso una ragazza diversa: a ciascuno la sua. Con esiste y per ogni x, tutte le frecce vanno verso la stessa ragazza: una per tutti."></svg>
       <ol class="passi-testo">
-        <li>∀x ∃y: per ogni studente esiste un compagno di banco. Ognuno ha il suo, e i compagni sono diversi.</li>
-        <li>∃y ∀x: esiste uno studente che è compagno di banco di tutti. Uno solo per tutti: un’affermazione molto più forte, e in classe falsa.</li>
+        <li>∀x ∃y: per ogni ragazzo esiste una ragazza che gli piace. A ciascuno la sua: le ragazze possono essere diverse.</li>
+        <li>∃y ∀x: esiste una ragazza che piace a tutti. La stessa per tutti: un’affermazione molto più forte.</li>
       </ol>
     </div>
   </figure>
@@ -129,40 +139,51 @@
   <section class="sez">
   <h2 id="p5"><span class="num">6.5</span>Ragionare con i quantificatori</h2>
   <p>«Tutti gli abbonati entrano gratis. Anna è abbonata. Quindi Anna entra gratis.» Nel capitolo 5 questo ragionamento non si poteva dimostrare; ora sì. Per usare una regola che vale <b>per ogni x</b> su un caso preciso, <b>si sostituisce la variabile con l’oggetto di cui si parla</b>, e poi si applica il <i>modus ponens</i>.</p>
-  <h3 class="con-ic"><i data-ic="arrow-down-to-dot" class="ic-20"></i>Dalla regola al caso</h3>
+  <p>Qui servono due regole di derivazione: una <b>elimina ∀</b>, cioè passa da una frase con il quantificatore a un caso preciso, e una <b>introduce ∃</b>, cioè passa da un caso alla frase con il quantificatore.</p>
+  <h3 class="con-ic"><i data-ic="arrow-down-to-dot" class="ic-20"></i>Eliminare ∀: dalla regola al caso</h3>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Istanziazione universale</h3>
+    <p>L’<b>istanziazione universale</b> (o eliminazione di ∀) è la regola di inferenza che da <b>∀x P(x)</b> permette di ricavare <b>P(c)</b> per <b>qualunque costante c</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Se una cosa vale per tutti, vale anche per ciascuno. Da «per ogni x, se x è abbonato entra gratis» si passa a «se Anna è abbonata, Anna entra gratis».</p></div></div>
   <figure>
     <div class="tela passi-anim" id="f-istanza" data-titolo="Dalla regola al caso" data-inizio="Una regola che vale per tutti e un fatto su Anna. Come si usano insieme?">
-      <svg viewBox="0 0 720 310" role="img" aria-label="La regola «per ogni x, se x è abbonato entra gratis» e il fatto «Anna è abbonata». Primo passo: x diventa anna (istanziazione universale). Secondo: con il modus ponens, Anna entra gratis. Terzo: esiste qualcuno che entra gratis."></svg>
+      <svg viewBox="0 0 960 400" role="img" aria-label="La regola «per ogni x, se x è abbonato entra gratis» e il fatto «Anna è abbonata». Primo passo: anna prende il posto di x (istanziazione universale). Secondo: con il modus ponens, Anna entra gratis. È ciò che fa un motore inferenziale."></svg>
       <ol class="passi-testo">
         <li>Primo passo: la regola vale per ogni x, quindi vale anche per Anna. Si sostituisce x con anna ovunque compaia.</li>
         <li>Ora la regola parla di Anna e il fatto dice che Anna è abbonata: con il <i>modus ponens</i> si ricava che Anna entra gratis.</li>
-        <li>Da un caso preciso si può anche risalire a “esiste qualcuno”: se Anna entra gratis, esiste qualcuno che entra gratis.</li>
         <li>Sostituire la variabile e poi applicare il <i>modus ponens</i>: è esattamente ciò che fa un motore inferenziale con le regole con variabili.</li>
       </ol>
     </div>
   </figure>
-  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Istanziazione universale</h3>
-    <p>L’<b>istanziazione universale</b> (o eliminazione di ∀) è la regola di inferenza che da <b>∀x P(x)</b> permette di ricavare <b>P(c)</b> per <b>qualunque costante c</b>.</p>
-    <div class="parafrasi"><span>In altre parole</span><p>Se una cosa vale per tutti, vale anche per ciascuno. Da «per ogni x, se x è abbonato entra gratis» si passa a «se Anna è abbonata, Anna entra gratis».</p></div></div>
-  <h3 class="con-ic"><i data-ic="list-checks" class="ic-20"></i>Le quattro regole dei quantificatori</h3>
-  <p>Le regole di derivazione per i quantificatori sono quattro:</p>
+  <h3 class="con-ic"><i data-ic="user-check" class="ic-20"></i>Introdurre ∃: da un caso a «qualcuno»</h3>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Generalizzazione esistenziale</h3>
+    <p>La <b>generalizzazione esistenziale</b> (o introduzione di ∃) è la regola di inferenza che da <b>P(c)</b>, per una costante c, permette di ricavare <b>∃x P(x)</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Se una cosa vale per qualcuno di preciso, allora esiste qualcuno per cui vale. Da «Anna entra gratis» si passa a «qualcuno entra gratis»: per ∃ basta un esempio, come per il controllore del paragrafo 6.1.</p></div></div>
+  <figure>
+    <div class="tela passi-anim" id="f-esiste" data-titolo="Da Anna a qualcuno" data-inizio="Un fatto su Anna. Che cosa se ne può ricavare con i quantificatori?">
+      <svg viewBox="0 0 960 390" role="img" aria-label="Il fatto «Anna entra gratis». Al posto di anna si mette x e davanti esiste x: qualcuno entra gratis, giusto. Con per ogni x invece no: tutti entrano gratis non si ricava da un caso solo."></svg>
+      <ol class="passi-testo">
+        <li>Al posto di anna si mette una variabile e davanti ∃x: se Anna entra gratis, esiste qualcuno che entra gratis.</li>
+        <li>Con ∀ invece no: da un caso solo non si ricava che una cosa vale per tutti. Sarebbe una generalizzazione affrettata (capitolo 4).</li>
+      </ol>
+    </div>
+  </figure>
+  <h3 class="con-ic"><i data-ic="list-checks" class="ic-20"></i>Le due regole dei quantificatori</h3>
   <div class="tab"><table>
     <thead><tr><th>Regola</th><th>Che cosa permette</th><th>Esempio</th></tr></thead>
     <tbody>
       <tr><td><b>eliminazione di ∀</b> (istanziazione universale)</td><td>da «vale per ogni x» a «vale per questo oggetto»</td><td>da ∀x(Uomo(x) → Mortale(x)) a Uomo(socrate) → Mortale(socrate)</td></tr>
       <tr><td><b>introduzione di ∃</b> (generalizzazione esistenziale)</td><td>da «vale per questo oggetto» a «esiste qualcuno per cui vale»</td><td>da EntraGratis(anna) a ∃x EntraGratis(x)</td></tr>
-      <tr><td><b>introduzione di ∀</b></td><td>se una cosa è stata dimostrata per un x <b>qualsiasi</b>, senza usare niente di particolare su x, vale per tutti</td><td>in geometria: «preso un triangolo qualsiasi, la somma degli angoli è 180°»</td></tr>
-      <tr><td><b>eliminazione di ∃</b></td><td>se esiste qualcuno con una proprietà, gli si può dare un nome nuovo e ragionare su di lui</td><td>da ∃x HaDimenticatoIlLibretto(x): «chiamiamolo c»</td></tr>
     </tbody></table></div>
   <p>La più importante è la prima: con l’<b>istanziazione universale</b> si dimostra finalmente il sillogismo di Socrate, e <b>la sostituzione della variabile è il cuore dei motori inferenziali</b> (capitolo 8) e di <b>DLV</b> (capitolo 9), dove ogni regola si scrive con le variabili e si applica a tutti i fatti che le corrispondono.</p>
+  <p>Esistono anche altre due regole: l’<b>introduzione di ∀</b> (generalizzazione universale), che da una cosa dimostrata per un oggetto qualsiasi ricava che vale per tutti, e l’<b>eliminazione di ∃</b> (istanziazione esistenziale), che a un oggetto di cui si sa solo che esiste dà un nome nuovo. Vanno oltre ciò che serve per questa trattazione.</p>
   <div class="box nota"><h3><i data-ic="lightbulb" class="ic-20"></i> Ricorda</h3>
     <ul>
       <li><b>∀x P(x)</b> è vera se P vale per ogni oggetto del dominio (basta un controesempio per falsificarla); <b>∃x P(x)</b> se vale per almeno uno (basta un esempio). ∀ è come un grande AND, ∃ un grande OR.</li>
       <li>Una variabile è <b>vincolata</b> se sta nel campo d’azione di un quantificatore, <b>libera</b> altrimenti; una formula <b>chiusa</b>, senza variabili libere, è una proposizione.</li>
-      <li>Le frasi con «tutti», «nessuno», «qualcuno» seguono le quattro <b>forme categoriche</b>: <b>∀ va con →, ∃ va con ∧</b>; «solo» rovescia la freccia.</li>
-      <li><b>¬∀x P(x) ≡ ∃x ¬P(x)</b> e <b>¬∃x P(x) ≡ ∀x ¬P(x)</b>: la negazione di «tutti» è «almeno uno no», non «nessuno». Due proposizioni <b>contraddittorie</b> hanno sempre valori opposti; due <b>contrarie</b> non sono mai vere insieme, ma possono essere false insieme.</li>
-      <li>Con più quantificatori <b>l’ordine conta</b>: ∀x ∃y («ognuno ha il suo») è diverso da ∃y ∀x («uno per tutti»).</li>
-      <li>Per applicare una regola con «per ogni x» a un caso, si <b>sostituisce la variabile</b> con l’oggetto (istanziazione universale) e si usa il <i>modus ponens</i>: è ciò che fa un motore inferenziale.</li>
+      <li>Le frasi con «tutti», «nessuno», «qualcuno» seguono le quattro <b>forme categoriche</b> (universali o particolari, affermative o negative): <b>∀ va con →, ∃ va con ∧</b>; «solo» rovescia la freccia.</li>
+      <li><b>¬∀x P(x) ≡ ∃x ¬P(x)</b> e <b>¬∃x P(x) ≡ ∀x ¬P(x)</b>: la negazione di «tutti» è «almeno uno no», non «nessuno».</li>
+      <li>Con più quantificatori <b>l’ordine conta</b>: ∀x ∃y («a ciascuno piace una ragazza») è diverso da ∃y ∀x («c’è una ragazza che piace a tutti»).</li>
+      <li>Le regole dei quantificatori viste qui sono due: si <b>elimina ∀</b> sostituendo la variabile con un oggetto (e poi si usa il <i>modus ponens</i>: è ciò che fa un motore inferenziale); si <b>introduce ∃</b> da un caso preciso.</li>
     </ul></div>
   </section>
 
@@ -173,6 +194,7 @@
 <script src="assets/modulo.js"></script>
 <script src="assets/icone.js"></script>
 <script src="assets/sito.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="assets/scena.js"></script>
 <script src="assets/capitolo-06.js"></script>
 <script src="assets/capitolo-06-aula.js"></script>

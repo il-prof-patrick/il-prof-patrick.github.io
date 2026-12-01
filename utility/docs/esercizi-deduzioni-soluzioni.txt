@@ -1,0 +1,126 @@
+SOLUZIONI · Deduzioni a catena (capitolo 4)
+Le lettere sono solo un esempio: ogni lettera scelta con coerenza va bene.
+
+1. Il cane (1 passo)
+a = il cane abbaia, c = c'è qualcuno al cancello
+1. a → c
+2. a
+3. c — modus ponens (1, 2)
+Sì, c'è qualcuno al cancello.
+
+2. Il router (1 passo)
+r = il router è acceso, v = la spia è verde
+1. r → v
+2. ¬v
+3. ¬r — modus tollens (1, 2)
+No, il router è spento.
+
+3. Educazione fisica (2 passi)
+s = ha le scarpe, t = ha la tuta, e = può fare educazione fisica
+1. s ∧ t
+2. s → e
+3. s — eliminazione della congiunzione (1)
+4. e — modus ponens (2, 3)
+Sì, Marta può fare educazione fisica.
+
+4. Il pomeriggio di Giulio (2 passi)
+f = finisce i compiti, u = esce, k = va al campetto, g = gioca a calcio
+1. f → u
+2. u → k
+3. k → g
+4. f → k — sillogismo ipotetico (1, 2)
+5. f → g — sillogismo ipotetico (4, 3)
+Se Giulio finisce i compiti, gioca a calcio con gli amici. Non si può concludere g da solo, perché manca f.
+
+5. Palestra o cortile? (3 passi)
+p = va in palestra, c = va in cortile, g = in palestra c'è la gara, f = servono le felpe
+1. p ∨ c
+2. g → ¬p
+3. g
+4. c → f
+5. ¬p — modus ponens (2, 3)
+6. c — sillogismo disgiuntivo (1, 5)
+7. f — modus ponens (4, 6)
+Sì, servono le felpe.
+
+6. Al cinema (3 passi)
+b = ha il biglietto, a = ha almeno 14 anni, e = entra in sala, m = manda il messaggio
+1. (b ∧ a) → e
+2. b
+3. a
+4. e → m
+5. b ∧ a — introduzione della congiunzione (2, 3)
+6. e — modus ponens (1, 5)
+7. m — modus ponens (4, 6)
+Sì, Anna manda il messaggio alla mamma.
+
+7. La biblioteca (3 passi)
+t = mostra la tessera, d = mostra un documento, l = prende un libro in prestito, r = deve riportarlo entro un mese
+1. (t ∨ d) → l
+2. t
+3. l → r
+4. t ∨ d — introduzione della disgiunzione (2)
+5. l — modus ponens (1, 4)
+6. r — modus ponens (3, 5)
+Sì. Il passo 4 serve perché la regola chiede «t ∨ d», mentre il fatto è soltanto t.
+
+8. Il telefono di Martina (4 passi, con una premessa inutile)
+p = in palestra, c = in classe, g = il custode ha fatto il giro, t = il custode l'ha trovato, s = è nello spogliatoio, o = è negli oggetti smarriti
+1. p ∨ c
+2. p → t
+3. g ∧ ¬t
+4. p → s
+5. c → o
+6. ¬t — eliminazione della congiunzione (3)
+7. ¬p — modus tollens (2, 6)
+8. c — sillogismo disgiuntivo (1, 7)
+9. o — modus ponens (5, 8)
+Martina deve guardare nella scatola degli oggetti smarriti. La premessa 4 non serve: ricavare ¬s da 4 e 7 sarebbe una negazione dell'antecedente.
+
+9. La torta sparita (5 passi)
+c = è stato il cane, f = è stato Marco, k = il cane è entrato in cucina, i = ci sono impronte, n = la torta è finita tutta, s = Marco resta senza dolci
+1. c ∨ f
+2. c → k
+3. k → i
+4. ¬i
+5. n
+6. (f ∧ n) → s
+7. c → i — sillogismo ipotetico (2, 3)
+8. ¬c — modus tollens (7, 4)
+9. f — sillogismo disgiuntivo (1, 8)
+10. f ∧ n — introduzione della congiunzione (9, 5)
+11. s — modus ponens (6, 10)
+Marco resta senza dolci per una settimana. Va bene anche la strada con due modus tollens: prima ¬k da 3 e 4, poi ¬c da 2 e ¬k.
+
+10. Il mistero del laboratorio (9 passi, con una trappola)
+s = sabato mattina, v = venerdì sera, t = la telecamera ha ripreso il ladro, f = la telecamera funzionava, u = uscito dopo le 18, c = aveva le chiavi del retro, l = è il tecnico, k = è un custode, p = è un professore, r = la firma è sul registro, w = entrato dalla finestra, a = la finestra è aperta
+1. s ∨ v
+2. s → t
+3. f ∧ ¬t
+4. v → u
+5. u → c
+6. c → (l ∨ k)
+7. ¬l
+8. (k ∨ p) → r
+9. w → a
+10. a
+11. ¬t — eliminazione della congiunzione (3)
+12. ¬s — modus tollens (2, 11)
+13. v — sillogismo disgiuntivo (1, 12)
+14. v → c — sillogismo ipotetico (4, 5)
+15. c — modus ponens (14, 13)
+16. l ∨ k — modus ponens (6, 15)
+17. k — sillogismo disgiuntivo (16, 7)
+18. k ∨ p — introduzione della disgiunzione (17)
+19. r — modus ponens (8, 18)
+Il ladro è un custode e la sua firma è sul registro delle chiavi: il detective deve controllare il registro. Le premesse 9 e 10 sono la trappola. Concludere «è entrato dalla finestra» sarebbe un'affermazione del conseguente: la finestra può essere aperta per tanti altri motivi.
+
+──────────────
+Dove si usa ogni regola:
+- modus ponens: 1, 3, 5, 6, 7, 8, 9, 10
+- modus tollens: 2, 8, 9, 10
+- sillogismo ipotetico: 4, 9, 10
+- sillogismo disgiuntivo: 5, 8, 9, 10
+- introduzione della congiunzione: 6, 9
+- eliminazione della congiunzione: 3, 8, 10
+- introduzione della disgiunzione: 7, 10

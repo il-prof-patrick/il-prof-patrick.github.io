@@ -101,6 +101,8 @@
     return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
   var tSalvato = leggi('ip-tema'); if (tSalvato) document.documentElement.setAttribute('data-theme', tSalvato);
+  // «Solo verifica»: nasconde le parti {pratica} (01/12/2026); la scelta resta da una pagina all'altra
+  if (leggi('ip-solo-verifica') === '1') document.documentElement.classList.add('solo-verifica');
   function iconaTema(b) { b.innerHTML = icona(temaAttuale() === 'dark' ? 'sun' : 'moon', 'ic-16'); }
 
   /* ---------- pagina ---------- */
@@ -114,6 +116,8 @@
       '<rect width="32" height="32" rx="8" fill="url(#lg-logo-modulo)"/><path d="M9 11l5 5-5 5M16 22h7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' +
       '<span class="marchio-testo"><b>Informatica</b> <span>con il Prof. Patrick</span></span></a>' +
       '<div class="strumenti">' +
+      // su tutte le pagine del modulo, anche dove non c'è niente da nascondere: così la scelta si vede e si cambia ovunque
+      '<button class="tasto" id="b-verifica" aria-pressed="false" title="Nasconde le parti che servono solo per la pratica">' + icona('graduation-cap', 'ic-16') + '<span class="testo-tasto">Solo verifica</span></button>' +
       (cur ? '<button class="tasto" id="b-presenta">' + icona('presentation', 'ic-16') + '<span class="testo-tasto">Presenta in aula</span></button>' : '') +
       '<button class="tasto solo" id="b-tema" aria-label="Cambia tema"></button></div>';
     document.body.insertBefore(barra, document.body.firstChild);
@@ -168,7 +172,7 @@
           var doc = new DOMParser().parseFromString(html, 'text/html'), ol = document.createElement('ol'); ol.className = 'paragrafi';
           ol.innerHTML = [].map.call(doc.querySelectorAll('main.lezione h2[id]'), function (t) {
             var nu = t.querySelector('.num'), num = nu ? nu.textContent : '';
-            return '<li><a href="' + file + '#' + t.id + '"><span class="n">' + num + '</span><span class="t">' + t.textContent.replace(num, '').trim() + '</span></a></li>';
+            return '<li' + segnoPratica(t) + '><a href="' + file + '#' + t.id + '"><span class="n">' + num + '</span><span class="t">' + t.textContent.replace(num, '').trim() + iconaPratica(t) + '</span></a></li>';
           }).join('');
           box.appendChild(ol);
         });
@@ -187,6 +191,12 @@
       document.getElementById('b-menu').onclick = function () { apriMenu(false); dove.focus(); };
       document.addEventListener('click', function (e) { if (aperto() && !e.target.closest('.menu')) apriMenu(false); });
       document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && aperto()) { apriMenu(false); dove.focus(); } });
+    }
+    var bv = document.getElementById('b-verifica');
+    if (bv) {
+      var radice = document.documentElement, stato = function () { bv.setAttribute('aria-pressed', String(radice.classList.contains('solo-verifica'))); };
+      stato();
+      bv.onclick = function () { var si = !radice.classList.contains('solo-verifica'); radice.classList.toggle('solo-verifica', si); salva('ip-solo-verifica', si ? '1' : ''); stato(); };
     }
     var bt = document.getElementById('b-tema'); iconaTema(bt);
     bt.onclick = function () { var n = temaAttuale() === 'dark' ? 'light' : 'dark'; document.documentElement.setAttribute('data-theme', n); salva('ip-tema', n); iconaTema(bt); };
@@ -370,7 +380,8 @@
       });
       if (hook.passo) hook.passo(i, anim && !W.ridotto, attivi);
       bI.disabled = i === 0; bA.disabled = i === n; conta.textContent = 'passo ' + i + ' di ' + n;
-      st.innerHTML = i === 0 ? (el.getAttribute('data-inizio') || 'Premi «Avanti» per far partire l’animazione.') : testi[i - 1];
+      // in un solo <span>: nelle slide la descrizione è un flex centrato e un <i> diventerebbe una colonna a parte
+      st.innerHTML = '<span>' + (i === 0 ? (el.getAttribute('data-inizio') || 'Premi «Avanti» per far partire l’animazione.') : testi[i - 1]) + '</span>';
       st.className = 'stato passi-desc' + (i === n && !el.hasAttribute('data-pari') ? ' ok' : '');   // data-pari: passi alla pari, l'ultimo non è una conclusione
     }
     svg.querySelectorAll('[data-passo]').forEach(function (e) { if (!e.hasAttribute('data-rotta')) e.classList.add('fx'); });
@@ -445,6 +456,11 @@
       imposta(H);
     });
   }
+  // voci dell'indice che portano a una parte {pratica}: classe e chiave inglese accanto al titolo
+  // (un titolo di paragrafo seguito subito da una parte di pratica conta come pratica: paragrafo {pratica} con un pezzo {teoria})
+  function inPratica(h) { var d = h.nextElementSibling; return !!(h.closest('.pratica') || (h.tagName === 'H2' && d && d.matches('div.pratica'))); }
+  function segnoPratica(h) { return inPratica(h) ? ' class="pratica"' : ''; }
+  function iconaPratica(h) { return inPratica(h) ? '<span title="Per la pratica, non per la verifica">' + icona('wrench', 'ic-pratica') + '</span>' : ''; }
   function freccia(nome) { return '<button class="freccia" type="button" aria-expanded="false" aria-label="Paragrafi di ' + nome.replace(/"/g, '&quot;') + '">' + icona('chevron-right', 'ic-16') + '</button>'; }
   // paragrafi del capitolo nel pannello dell'indice, sotto il capitolo attuale; mentre scorri: paragrafo in corso, «dove sei» e linea di lettura
   function indiceCapitolo() {
@@ -453,7 +469,7 @@
     var titoli = [].slice.call(main.querySelectorAll('h2[id]')); if (!titoli.length) return;
     // titoletti dei paragrafi (h3 nel flusso del sottocapitolo, non quelli dei riquadri), raggruppati sotto il loro h2
     var sotto = titoli.map(function () { return []; }), gi = -1;
-    [].forEach.call(main.querySelectorAll('h2[id], .sez>h3'), function (h) {
+    [].forEach.call(main.querySelectorAll('h2[id], .sez>h3, .sez>.pratica>h3'), function (h) {
       if (h.tagName === 'H2') { gi = titoli.indexOf(h); return; }
       if (gi < 0) return;
       if (!h.id) h.id = titoli[gi].id + '-' + (sotto[gi].length + 1);
@@ -463,8 +479,8 @@
     var ol = document.createElement('ol'); ol.className = 'paragrafi';
     ol.innerHTML = titoli.map(function (h, i) {
       var n = h.querySelector('.num');
-      var sub = sotto[i].length ? freccia(nome(h)) + '<ol class="sotto">' + sotto[i].map(function (s) { return '<li><a href="#' + s.id + '"><span class="n"></span><span class="t">' + nome(s) + '</span></a></li>'; }).join('') + '</ol>' : '';
-      return '<li><a href="#' + h.id + '"><span class="n">' + (n ? n.textContent : '') + '</span><span class="t">' + nome(h) + '</span></a>' + sub + '</li>'; }).join('');
+      var sub = sotto[i].length ? freccia(nome(h)) + '<ol class="sotto">' + sotto[i].map(function (s) { return '<li' + segnoPratica(s) + '><a href="#' + s.id + '"><span class="n"></span><span class="t">' + nome(s) + iconaPratica(s) + '</span></a></li>'; }).join('') + '</ol>' : '';
+      return '<li' + segnoPratica(h) + '><a href="#' + h.id + '"><span class="n">' + (n ? n.textContent : '') + '</span><span class="t">' + nome(h) + iconaPratica(h) + '</span></a>' + sub + '</li>'; }).join('');
     cap.appendChild(ol);
     var voci = [].slice.call(ol.children), par = barra.querySelector('.dove-par');
     var linea = document.createElement('div'); linea.className = 'letto'; barra.appendChild(linea);

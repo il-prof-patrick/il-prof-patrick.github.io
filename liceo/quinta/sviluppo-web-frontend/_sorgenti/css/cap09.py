@@ -8,50 +8,40 @@ P.capo('Flusso normale e display', 9)
 # ---------------------------------------------------------------- 9.1
 P.sez('9.1', 'Il flusso normale (blocco e in linea)', ic='rows-3',
       R='Il flusso normale dispone gli elementi nell’ordine dell’HTML: i blocchi vanno a capo, quelli in linea scorrono nella riga.')
-P.p('Una pagina contiene centinaia di scatole. Prima di qualunque regola di impaginazione, il browser le dispone secondo il [[flusso normale]] (*normal flow*): le prende **nell’ordine in cui compaiono nell’HTML**, dall’alto in basso, e le sistema in due modi diversi.',
-    'Gli **elementi di blocco** (*block*) vanno sempre **a capo**: ognuno comincia su una riga nuova e, con `width: auto`, occupa **tutta la larghezza del contenitore**, anche se il suo testo è corto. I blocchi si impilano uno sotto l’altro. Gli **elementi in linea** (*inline*) invece **scorrono dentro la riga** come le parole di un testo: sono larghi quanto il loro contenuto, si mettono uno dopo l’altro e vanno a capo solo quando la riga è piena.')
-P.schema('s9_flusso', 'Blocchi impilati e elementi in linea che scorrono', '''      <div class="s9f">
-        <div class="kit-cella"><b>Blocchi: uno per riga, larghi quanto il contenitore</b><div class="s9f-area"><div class="s9f-b">h1</div><div class="s9f-b">p</div><div class="s9f-b">div</div><div class="s9f-b">ul</div></div></div>
-        <div class="kit-cella"><b>In linea: uno dopo l’altro, a capo a riga piena</b><div class="s9f-area s9f-righe"><span class="s9f-i">span</span> <span class="s9f-i">a</span> <span class="s9f-i">strong</span> <span class="s9f-i">em</span> <span class="s9f-i">span</span> <span class="s9f-i">a</span> <span class="s9f-i">code</span> <span class="s9f-i">em</span> <span class="s9f-i">span</span></div></div>
-      </div>''')
-P.p('Chi decide se un elemento è di blocco o in linea? Non l’elemento in sé, ma il **foglio di stile del browser** (*user agent stylesheet*), che assegna a ogni tag il suo `display` iniziale:')
-P.tab([['Comportamento', 'Elementi'],
-       ['di blocco (`display: block`)', '`div`, `p`, `h1`…`h6`, `ul`, `ol`, `section`, `header`, `footer`, `nav`, `main`, `form`'],
-       ['in linea (`display: inline`)', '`span`, `a`, `em`, `strong`, `code`, `br`'],
-       ['in linea ma *sostituiti*', '`img`, `input`, `button`, `video`: stanno nella riga ma hanno **dimensioni proprie**']],
-      'Chi è blocco e chi è in linea')
-P.p('Gli ultimi della tabella sono gli [[elementi sostituiti]] (*replaced elements*): il loro contenuto non è testo dell’HTML ma qualcosa che il browser «sostituisce» (un’immagine, un campo di un modulo). Stanno in linea come le parole, però hanno **una larghezza e un’altezza loro** e accettano `width` e `height`. Un caso a parte è `li`, che ha un `display` tutto suo, `list-item`: un blocco con il marcatore (più avanti).')
+P.p('Una pagina contiene centinaia di scatole. Prima di qualunque regola di impaginazione, il browser le mette in fila.')
+P.concetto('Flusso normale',
+           'Il **flusso normale** (*normal flow*) è **il modo predefinito con cui il browser dispone le scatole della pagina quando nessuna regola di impaginazione lo cambia**: le prende **nell’ordine in cui compaiono nell’HTML** e mette gli elementi di blocco uno sotto l’altro, quelli in linea uno dopo l’altro nella riga (2.3).',
+           parafrasi='è l’impaginazione «di serie»: senza Flexbox, Grid o `position`, la pagina segue l’ordine del codice.')
+P.p('Chi decide se un elemento è di blocco o in linea? Non l’elemento in sé, ma il **foglio di stile del browser** (*user agent stylesheet*), che assegna a ogni tag il suo `display` iniziale: `block` a `div`, `p`, `h1`, `ul` e agli altri blocchi, `inline` a `span`, `a`, `strong`, `em` e agli altri elementi in linea.',
+    'Un gruppo a parte sono gli [[elementi sostituiti]] (*replaced elements*), come `img`, `input`, `button` e `video`: il loro contenuto non è testo dell’HTML ma qualcosa che il browser «sostituisce» (un’immagine, un campo di un modulo). Stanno in linea come le parole, però hanno **una larghezza e un’altezza loro** e accettano `width` e `height`.')
 P.grande('local:assets/immagini/devtools-user-agent.png|https://developer.chrome.com/docs/devtools/css/reference',
          'Nei DevTools di Chrome è selezionato `<div class="card">Arduino</div>`. Nella scheda *Styles*, sotto la regola `.card` di `stile.css`, c’è quella del **foglio di stile del browser** (*user agent stylesheet*): `div { display: block; }`. Nessuno l’ha scritta nel sito. A sinistra, il `div` evidenziato occupa **tutta la larghezza** della pagina, anche se contiene una parola sola.',
          'La scheda Styles dei DevTools di Chrome con la regola div display block del foglio di stile del browser', aula='Il display viene dal browser')
 P.widget('w9_fila', 'Il browser mette in fila')
-P.err('«Gli elementi vanno dove li metto io, senza un ordine.»',
-      'Nel flusso normale seguono **l’ordine del codice**: un elemento scritto dopo compare dopo, sotto (se è un blocco) o più avanti nella riga (se è in linea).')
-P.err('«Un `div` è largo quanto il suo testo.»',
-      'Un blocco con `width: auto` occupa **tutta la larghezza del contenitore**, anche con una sola parola. Larghi quanto il contenuto sono gli elementi **in linea**.')
 
 # ---------------------------------------------------------------- 9.2
-P.sez('9.2', 'display (block · inline · inline-block · none)', ic='layout-grid',
+P.sez('9.2', 'display (block · inline · inline-block · none)', ic='layout-grid', pratica=True,
       R='display decide se un elemento si comporta da blocco o in linea e come dispone i figli; gli elementi in linea ignorano width e height.')
 P.dom('Metto `width: 200px` su uno `<span>`. Quanto diventa largo?',
       '**Quanto il suo contenuto**: uno `span` è in linea e gli elementi in linea ignorano `width` e `height`. Per dargli una larghezza serve `display: inline-block` o `block`.', prima=True)
 P.p('Il comportamento assegnato dal browser si può cambiare con la proprietà `display`. In realtà `display` dice **due cose**: come si comporta l’elemento **verso l’esterno** (blocco o in linea, rispetto ai vicini) e come dispone **all’interno** i suoi figli (flusso normale, Flexbox, Grid: 7.1 e 7.2).',
     'I valori di base sono quattro. `block` va a capo, occupa tutta la larghezza e **accetta tutto**: `width`, `height`, margini e padding in ogni direzione. `inline` sta nella riga e **ignora `width` e `height`**; padding e margini orizzontali allontanano i vicini, quelli **verticali** si vedono (lo sfondo si allarga) ma **non spostano le righe**. `inline-block` sta nella riga come una parola, ma **accetta `width`, `height` e margini** come un blocco: è il modo classico di affiancare piccoli riquadri, come i pulsanti. `none`, infine, fa sì che l’elemento **non esista** nell’impaginazione, come se non fosse nell’HTML (più avanti).')
-P.p('Ci sono poi valori più specifici: `list-item` è il `display` dei `li` (un blocco con il marcatore); `flow-root` è un blocco che **contiene i propri float** e non lascia uscire i margini dei figli (6.5); `contents` fa sparire la scatola dell’elemento lasciando al loro posto i figli, come se il genitore non ci fosse. `inline-flex` e `inline-grid` si vedranno con Flexbox e Grid.')
+P.p('Ci sono poi valori più specifici: `flow-root` è un blocco che **contiene i propri float** (6.5); `inline-flex` e `inline-grid` si vedranno con Flexbox e Grid.')
 P.widget('w9_display', 'display')
 P.p('Il widget mostra anche due sorprese, che vengono dall’HTML e non dal CSS. Tra due `inline-block` scritti su righe diverse dell’HTML compare uno **spazio di qualche pixel**. Non è un margine: è lo **spazio (o l’a capo) tra i tag**, che negli elementi in linea conta come lo spazio tra due parole.',
     'Lo stesso motivo lascia un piccolo vuoto **sotto le immagini**: un `img` è in linea e si appoggia sulla **linea di base** del testo, sotto la quale resta lo spazio per le lettere come g e p. Si risolve con `display: block` sull’immagine.')
+P.p('La proprietà che decide **come un elemento in linea o `inline-block` si allinea alla riga** è `vertical-align`: `baseline` (il valore iniziale, sulla linea di base del testo), `middle` (a metà delle lettere), `top` e `bottom` (in cima e in fondo alla riga). Con `vertical-align: middle` un’icona sta centrata accanto alla parola che accompagna; anche il vuoto sotto un’immagine sparisce con `vertical-align: bottom`.')
 P.err('«Uno `span` con `width: 200px` diventa largo 200px.»',
-      'Gli elementi **in linea** ignorano `width` e `height`. Lo `span` resta largo quanto il testo, finché non gli si dà `display: inline-block` o `block`.')
+      'Gli elementi **in linea** ignorano `width` e `height`. Lo `span` resta largo quanto il testo, finché non gli si dà `display: inline-block` o `block`.', aula=False)
 P.err('«`inline-block` e `block` sono uguali.»',
-      'Accettano tutti e due le misure, ma `block` va a capo e occupa tutta la riga, `inline-block` **resta nella riga**, largo quanto serve, accanto agli altri.')
+      'Accettano tutti e due le misure, ma `block` va a capo e occupa tutta la riga, `inline-block` **resta nella riga**, largo quanto serve, accanto agli altri.', aula=False)
 P.err('«Tra due `inline-block` c’è uno spazio che non ho messo: è un bug.»',
-      'È lo **spazio tra i tag nell’HTML**, che in linea vale come lo spazio tra due parole. Sparisce scrivendo i tag attaccati, o con Flexbox (`gap` al posto degli spazi).')
+      'È lo **spazio tra i tag nell’HTML**, che in linea vale come lo spazio tra due parole. Sparisce scrivendo i tag attaccati, o con Flexbox (`gap` al posto degli spazi).', aula=False)
 P.err('«Sotto la mia immagine c’è uno spazio: è un margine.»',
-      'L’immagine è **in linea** e si appoggia sulla linea di base del testo: sotto resta lo spazio per le lettere con la gamba. Con `display: block` sparisce.')
+      'L’immagine è **in linea** e si appoggia sulla linea di base del testo: sotto resta lo spazio per le lettere con la gamba. Con `display: block` (o `vertical-align: bottom`) sparisce.', aula=False)
 
 # ---------------------------------------------------------------- 9.3
-P.sez('9.3', 'Differenza tra display: none e visibility: hidden', ic='eye-off',
+P.sez('9.3', 'Differenza tra display: none e visibility: hidden', ic='eye-off', pratica=True,
       R='display none toglie l’elemento dall’impaginazione, visibility hidden lo rende invisibile lasciando lo spazio.')
 P.dom('Nascondo il secondo di tre paragrafi. Con `display: none` il terzo sale? E con `visibility: hidden`?',
       'Con `display: none` **sale** e prende il posto del secondo; con `visibility: hidden` **resta dov’era** e al posto del secondo rimane un vuoto.', prima=True)
@@ -68,20 +58,18 @@ P.tab([['', 'Spazio occupato', 'Cliccabile', 'Letto dai lettori di schermo', 'Un
        ['attributo `hidden`', 'no', 'no', 'no', 'no (ma un `display` nel CSS lo annulla)']],
       'Quattro modi di nascondere')
 P.err('«`display: none` e `visibility: hidden` sono la stessa cosa.»',
-      'Tutti e due nascondono, ma `display: none` **libera lo spazio** (i vicini si spostano), `visibility: hidden` lo **lascia occupato**.')
+      'Tutti e due nascondono, ma `display: none` **libera lo spazio** (i vicini si spostano), `visibility: hidden` lo **lascia occupato**.', aula=False)
 P.err('«`opacity: 0` nasconde come `display: none`.»',
-      'Con `opacity: 0` l’elemento è solo trasparente: **occupa lo spazio**, si può ancora **cliccare** e i lettori di schermo lo leggono.')
+      'Con `opacity: 0` l’elemento è solo trasparente: **occupa lo spazio**, si può ancora **cliccare** e i lettori di schermo lo leggono.', aula=False)
 P.p('Il flusso normale mette ogni scatola al suo posto, una dopo l’altra. A volte però un elemento deve stare altrove: fermo in un angolo, sopra un altro, a lato con il testo intorno.')
 
 
 # ---------------------------------------------------------------- slide
 SP = {
  '9.1': [
-  casi('Il flusso normale', [
-    nd('Blocchi', 'vanno a capo e occupano **tutta la larghezza** del contenitore', 'rows-3', nota='`div`, `p`, `h1`, `ul`, `section`…'),
-    nd('In linea', 'scorrono nella riga come parole, larghi quanto il contenuto', 'wrap-text', nota='`span`, `a`, `em`, `strong`, `code`'),
-    nd('Sostituiti', 'in linea, ma con **misure proprie**: accettano `width` e `height`', 'image', nota='`img`, `input`, `button`, `video`')],
-    msg='Gli elementi nell’ordine dell’HTML, in due modi'),
+  casi('Chi decide il display', [
+    nd('Il foglio del browser', '`block` a `div`, `p`, `h1`, `ul`…; `inline` a `span`, `a`, `strong`…', 'monitor'),
+    nd('Sostituiti', 'in linea, ma con **misure proprie**: accettano `width` e `height`', 'image', nota='`img`, `input`, `button`, `video`')]),
   'w9_fila',
  ],
  '9.2': [
@@ -94,8 +82,12 @@ SP = {
   'w9_display',
   casi('Due spazi misteriosi', [
     nd('Tra due `inline-block`', 'è lo **spazio tra i tag** nell’HTML, come tra due parole', 'space', nota='tag attaccati, o Flexbox con `gap`'),
-    nd('Sotto un’immagine', 'l’`img` sta sulla **linea di base**: sotto resta lo spazio per g e p', 'image', nota='`display: block` sull’immagine')],
+    nd('Sotto un’immagine', 'l’`img` sta sulla **linea di base**: sotto resta lo spazio per g e p', 'image', nota='`display: block`, o `vertical-align: bottom`')],
     msg='Vengono dall’HTML, non dal CSS'),
+  casi('vertical-align', [
+    nd('`baseline`', 'il valore iniziale: sulla linea di base del testo', 'baseline'),
+    nd('`middle`', 'a metà delle lettere: l’icona accanto alla parola', 'align-vertical-justify-center', tono='si'),
+    nd('`top` · `bottom`', 'in cima e in fondo alla riga', 'align-vertical-space-between')]),
  ],
  '9.3': [
   'w9_nascondi',

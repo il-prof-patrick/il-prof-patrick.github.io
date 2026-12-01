@@ -1,161 +1,155 @@
-/* Capitolo 5 · La logica dei predicati — animazioni a passi, schema e widget */
+/* Capitolo 5 · La logica dei predicati — animazioni a passi (GSAP, kit in js_aiuti.js) e widget.
+   Lo schema del 5.2 è un SVG in linea scritto da disegni_cap05.py, nello stile infografica della pipeline di ML.
+   25/11/2026: animazioni rifatte con GSAP come il cap. 4; il widget «che proprietà ha?» è passato nel cap. 9. */
+
+  // larghezza stimata di un testo in Inter semibold (niente misure: la copia delle slide può non essere a schermo)
+  function largo5(t, size) {
+    var w = 0;
+    for (var i = 0; i < t.length; i++) {
+      var ch = t[i];
+      w += /[il.,:;()\[\]|' ]/.test(ch) ? 0.3 : /[ftrj]/.test(ch) ? 0.38 : /[mwMW]/.test(ch) ? 0.85 : /[→∧∨¬⊕≡]/.test(ch) ? 0.9 : /[A-Z]/.test(ch) ? 0.72 : 0.6;
+    }
+    return w * size;
+  }
+  // una formula a tessere centrata in cx: pezzi = [[testo, ruolo]], ruolo '' testo semplice, altrimenti la chiave di tinte
+  // (una tinta oppure null = tessera trasparente, così due versioni della stessa riga hanno le tessere negli stessi punti)
+  function fila5(cx, y, pezzi, size, tinte) {
+    var PAD = 12, GAP = 4, ws = pezzi.map(function (p) { return largo5(p[0], size) + (p[1] ? 2 * PAD : 0); });
+    var x = cx - (ws.reduce(function (a, b) { return a + b; }, 0) + GAP * (pezzi.length - 1)) / 2, s = '';
+    pezzi.forEach(function (p, i) {
+      var t = p[1] ? tinte[p[1]] : null;
+      if (p[1]) s += gR(x, y - size * 1.05, ws[i], size * 1.5, 10, t ? t[0] : 'none', t ? t[1] : null, 2);
+      s += gT(x + ws[i] / 2, y, p[0], size, 700, t ? t[3] : GC.ink, 'middle', ' xml:space="preserve"');
+      x += ws[i] + GAP;
+    });
+    return s;
+  }
 
   /* ===================== 5.1 · aprire i blocchi ===================== */
-  costruisci('f-blocchi', function (svg, A) {
-    var Y = [70, 130, 220];
-    var frasi = ['Tutti gli abbonati entrano gratis', 'Anna è abbonata', 'Anna entra gratis'];
-    // la riga tra premesse e conclusione
-    S(svg, 'path', { d: 'M170 170 H550', stroke: 'var(--ink)', 'stroke-width': 2 });
-    // passo 1: tre blocchi chiusi con una lettera; p resta chiuso fino al passo 2, q e r fino al passo 1
-    ['p', 'q', 'r'].forEach(function (l, i) {
-      var fino = i === 0 ? 2 : 1;
-      var b = A.box(150, Y[i] - 32, 420, 46, 'nodo', { p: 1, f: fino }); b.setAttribute('style', 'fill:var(--surface-300);stroke:var(--border-strong)');
-      var c = S(svg, 'circle', Object.assign({ cx: 128, cy: Y[i] - 9, r: 16, fill: 'var(--surface-000)', stroke: 'var(--border-strong)', 'stroke-width': 2 }, K.pa({ p: 1, f: fino })));
-      var t = A.txt(128, Y[i] - 3, l, 't-mono', { p: 1, f: fino }); t.style.fontSize = '17px';
-      // aperto: cornice tratteggiata
-      var a = A.box(150, Y[i] - 32, 420, 46, 'nodo', { p: i === 0 ? 3 : 2 }); a.setAttribute('style', 'fill:var(--surface-000);stroke:var(--border-strong);stroke-dasharray:6 4');
+  costruisci('f-blocchi', function (svg) {
+    var B = GC.blu, A = GC.arancio, s = '';
+    var C = [[40, 'p', 'Tutti gli abbonati entrano gratis'], [136, 'q', 'Anna è abbonata'], [262, 'r', 'Anna entra gratis']];
+    // le schede delle tre frasi, nella forma premesse–riga–conclusione
+    C.forEach(function (c) { s += gR(40, c[0], 600, 78, 16, '#ffffff', '#cbd5e1', 2); });
+    s += '<path d="M60 238 H620" stroke="' + GC.navy + '" stroke-width="3" stroke-linecap="round"/>';
+    C.forEach(function (c, i) { s += gG('fr' + i, gT(340, c[0] + 47, c[2], 23, 600, GC.ink), true); });
+    // passo 1: tre blocchi chiusi, una lettera ciascuno
+    C.forEach(function (c, i) {
+      s += gG('bl' + i, gR(40, c[0], 600, 78, 16, '#e5e7eb', '#94a3b8', 2.5) + gT(340, c[0] + 52, c[1], 36, 800, '#475569', 'middle', ' font-style="italic"'));
     });
-    // le frasi in italiano, finché il loro blocco non si apre
-    frasi.forEach(function (f, i) { var t = A.txt(360, Y[i], f, 't-n', { f: i === 0 ? 2 : 1 }); t.style.fontSize = '18px'; });
-    // le formule: al passo 2 si vede «anna» in comune, al passo 3 anche i predicati in comune
-    function r(i, parti, o) { var t = riga(svg, 360, Y[i], parti, o, 'middle'); t.style.fontSize = '19px'; t.style.fontFamily = 'var(--font-mono)'; return t; }
-    r(1, [['Abbonato(', ''], ['anna', 'b'], [')', '']], { p: 2, f: 2 });
-    r(2, [['EntraGratis(', ''], ['anna', 'b'], [')', '']], { p: 2, f: 2 });
-    r(0, [['per ogni x, ', ''], ['Abbonato', 'a'], ['(x) → ', ''], ['EntraGratis', 'a'], ['(x)', '']], { p: 3 }).style.fontSize = '15px';
-    r(1, [['Abbonato', 'a'], ['(', ''], ['anna', 'b'], [')', '']], { p: 3 });
-    r(2, [['EntraGratis', 'a'], ['(', ''], ['anna', 'b'], [')', '']], { p: 3 });
-    A.txt(360, 278, 'niente collega p, q e r: per la logica proposizionale non è valido', 't-e', { p: 1, f: 1 });
-    A.txt(360, 278, 'dentro c’è un oggetto in comune: Anna', 't-b', { p: 2, f: 2 });
-    A.txt(360, 278, 'ora i pezzi in comune si vedono: il ragionamento si può dimostrare', 't-b', { p: 3 });
+    // passi 2 e 3: dentro i blocchi; prima solo l'oggetto in comune, poi anche i predicati
+    var T2 = { o: B, p: null }, T3 = { o: B, p: A };
+    var R = [[['per ogni x,  ', ''], ['Abbonato', 'p'], ['(x)  →  ', ''], ['EntraGratis', 'p'], ['(x)', '']],
+      [['Abbonato', 'p'], ['(', ''], ['anna', 'o'], [')', '']], [['EntraGratis', 'p'], ['(', ''], ['anna', 'o'], [')', '']]];
+    [1, 2].forEach(function (i) { s += gG('f2_' + i, fila5(340, C[i][0] + 50, R[i], 25, T2)); });
+    [0, 1, 2].forEach(function (i) { s += gG('f3_' + i, fila5(340, C[i][0] + 50, R[i], i ? 25 : 21, T3)); });
+    // a destra il verdetto di ogni passo
+    s += gG('v1', gR(672, 120, 256, 120, 18, GC.rosso[0], GC.rosso[1], 2) + gT(800, 162, 'p,  q  ∴  r', 26, 800, GC.rosso[3], 'middle', ' xml:space="preserve" font-style="italic"') +
+      gSegno(722, 206, false, 13) + gT(744, 213, 'non valido', 20, 700, GC.rosso[3], 'start'));
+    s += gG('v2', gR(672, 120, 256, 120, 18, B[0], B[1], 2) + gT(800, 164, 'un oggetto', 20, 700, B[3]) + gT(800, 192, 'in comune:', 20, 700, B[3]) + gT(800, 224, 'anna', 24, 800, B[3]));
+    s += gG('v3', gR(672, 96, 256, 168, 18, A[0], A[1], 2) + gT(800, 134, 'e due predicati', 19, 700, A[3]) + gT(800, 160, 'in comune', 19, 700, A[3]) +
+      gR(692, 186, 216, 56, 14, GC.verde[2]) + gT(800, 221, 'si può dimostrare', 19, 800, '#ffffff'));
+    gTela(svg, 960, 380, s);
+  });
+  passiGsap('f-blocchi', function (k, tl, gsap) {
+    [['v1', '800 180'], ['v2', '800 180'], ['v3', '800 180']].forEach(function (o) { gsap.set(k(o[0]), { scale: 0.8, svgOrigin: o[1] }); });
+    // passo 1: le frasi si chiudono in tre blocchi, una lettera ciascuno; niente li collega
+    tl.to(k('fr0', 'fr1', 'fr2'), { opacity: 0, duration: 0.3 }, 's0');
+    tl.to(k('bl0', 'bl1', 'bl2'), { opacity: 1, duration: 0.45, stagger: 0.25 }, 's0+=0.1');
+    tl.to(k('v1'), { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.7)' }, '>+0.1');
+    tl.to({}, { duration: 0.3 }); tl.addLabel('s1');
+    // passo 2: q e r si aprono, dentro c'è lo stesso oggetto
+    tl.to(k('v1'), { opacity: 0, duration: 0.3 }, 's1');
+    tl.to(k('bl1', 'bl2'), { opacity: 0, duration: 0.45, stagger: 0.2 }, 's1+=0.1');
+    tl.to(k('f2_1', 'f2_2'), { opacity: 1, duration: 0.45, stagger: 0.2 }, '>');
+    tl.to(k('v2'), { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.7)' }, '>');
+    tl.to({}, { duration: 0.3 }); tl.addLabel('s2');
+    // passo 3: si apre anche p; si accendono i predicati in comune nelle tre righe
+    tl.to(k('v2'), { opacity: 0, duration: 0.3 }, 's2');
+    tl.to(k('bl0'), { opacity: 0, duration: 0.45 }, 's2+=0.1');
+    tl.to(k('f3_0'), { opacity: 1, duration: 0.45 }, '>');
+    tl.to(k('f3_1', 'f3_2'), { opacity: 1, duration: 0.4, stagger: 0.15 }, '>');
+    tl.set(k('f2_1', 'f2_2'), { opacity: 0 }, '>');
+    tl.to(k('v3'), { opacity: 1, scale: 1, duration: 0.5, ease: 'back.out(1.7)' }, '>');
+    tl.addLabel('s3');
   });
 
-  /* ===================== 5.2 · anatomia di una formula atomica ===================== */
-  costruisci('s-anatomia', function (svg, A) {
-    var F = frase(svg, 360, 130, [['Genitore', 'a'], ['(', 'm'], ['anna', 'b'], [', ', 'm'], ['marco', 'b'], [')', 'm']], {}, 40);
-    var P = F.pezzi;
-    function graffa(x0, x1, y, cls) { S(svg, 'path', { d: 'M' + x0 + ' ' + (y + 8) + ' V' + y + ' H' + x1 + ' V' + (y + 8), fill: 'none', stroke: cls, 'stroke-width': 2.5 }); }
-    graffa(P[0].x0, P[0].x1, 84, 'var(--accent-500)'); A.txt(P[0].c, 72, 'predicato', 't-a');
-    graffa(P[2].x0, P[4].x1, 84, 'var(--brand-600)'); A.txt((P[2].x0 + P[4].x1) / 2, 46, 'argomenti', 't-b');
-    [[2, '1'], [4, '2']].forEach(function (k) {
-      S(svg, 'circle', { cx: P[k[0]].c, cy: 66, r: 11, fill: 'var(--brand-100)', stroke: 'var(--brand-600)', 'stroke-width': 1.5 });
-      A.txt(P[k[0]].c, 71, k[1], 't-b');
-    });
-    var ar = A.box(300, 156, 120, 32, 'nodo'); ar.setAttribute('rx', 16);
-    A.txt(360, 177, 'arità 2', 't');
-    var t = A.txt(360, 230, '«Anna è genitore di Marco»', 't-n'); t.style.fontSize = '20px';
-  });
-
-  /* ===================== 5.3 · che proprietà ha? ===================== */
-  var NOMI = ['Anna', 'Bea', 'Carla', 'Dario'];
-  var REL = {
-    segue: { nome: 'segue su Instagram', archi: [[0, 1], [1, 2], [2, 0], [3, 0], [0, 3]] },
-    classe: { nome: 'è nella stessa classe di', archi: [[0, 0], [1, 1], [2, 2], [3, 3], [0, 1], [1, 0], [0, 2], [2, 0], [1, 2], [2, 1]] },
-    alto: { nome: 'è più alto di', archi: [[3, 0], [3, 1], [3, 2], [0, 1], [0, 2], [1, 2]] },
-    genitore: { nome: 'è genitore di', archi: [[0, 1], [3, 1], [1, 2]] }
-  };
-  function proprieta(archi) {
-    var has = {}; archi.forEach(function (a) { has[a[0] + '-' + a[1]] = true; });
-    var out = {};
-    var nr = [0, 1, 2, 3].filter(function (x) { return !has[x + '-' + x]; });
-    out.riflessiva = nr.length ? { ok: false, perche: 'manca la freccia da ' + NOMI[nr[0]] + ' a ' + (nr[0] === 3 ? 'sé stesso' : 'sé stessa'), archi: [] } : { ok: true, perche: 'ognuno è in relazione con sé stesso', archi: [] };
-    var ns = archi.filter(function (a) { return !has[a[1] + '-' + a[0]]; });
-    out.simmetrica = ns.length ? { ok: false, perche: NOMI[ns[0][0]] + ' → ' + NOMI[ns[0][1]] + ', ma non ' + NOMI[ns[0][1]] + ' → ' + NOMI[ns[0][0]], archi: [ns[0]] } : { ok: true, perche: 'ogni freccia ha quella di ritorno', archi: [] };
-    var nt = null;
-    archi.forEach(function (a) { archi.forEach(function (b) { if (!nt && a[1] === b[0] && a[0] !== b[1] && a[0] !== a[1] && b[0] !== b[1] && !has[a[0] + '-' + b[1]]) nt = [a, b]; }); });
-    out.transitiva = nt ? { ok: false, perche: NOMI[nt[0][0]] + ' → ' + NOMI[nt[0][1]] + ' e ' + NOMI[nt[1][0]] + ' → ' + NOMI[nt[1][1]] + ', ma non ' + NOMI[nt[0][0]] + ' → ' + NOMI[nt[1][1]], archi: nt } : { ok: true, perche: 'ogni catena di due frecce ha la scorciatoia', archi: [] };
-    return out;
+  /* ===================== 5.3 · la classe e gli insiemi ===================== */
+  // occhiali sul volto della persona a fumetto (coordinate della persona: piedi in 0,0)
+  var OCCHIALI5 = '<g fill="none" stroke="#2c3b3a" stroke-width="2.2"><rect x="-15" y="-129" width="12.5" height="10.5" rx="3.5"/><rect x="2.5" y="-129" width="12.5" height="10.5" rx="3.5"/>' +
+    '<path d="M-2.5 -125Q0 -127 2.5 -125M-15 -125.5L-20 -126.5M15 -125.5L20 -126.5" stroke-linecap="round"/></g>';
+  // pallone da calcio ai piedi: bianco, pentagono nero al centro e cuciture
+  function pallone5(x, y, r) {
+    var s = '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#ffffff" stroke="#2c3b3a" stroke-width="2"/>', p = [];
+    for (var i = 0; i < 5; i++) { var a = -Math.PI / 2 + i * 2 * Math.PI / 5; p.push([x + Math.cos(a) * r * 0.42, y + Math.sin(a) * r * 0.42]); }
+    s += '<path d="M' + p.map(function (q) { return q[0].toFixed(1) + ' ' + q[1].toFixed(1); }).join(' L') + ' Z" fill="#2c3b3a"/>';
+    p.forEach(function (q) { var dx = q[0] - x, dy = q[1] - y; s += '<path d="M' + q[0].toFixed(1) + ' ' + q[1].toFixed(1) + ' L' + (x + dx * 2.3).toFixed(1) + ' ' + (y + dy * 2.3).toFixed(1) + '" stroke="#2c3b3a" stroke-width="1.8"/>'; });
+    return s;
   }
-  W.registra('relazioni', function (el) {
-    var b = W.base(el, 'Prova tu · che proprietà ha?');
-    var rel = 'segue', vista = 'transitiva';
-    var menu = W.scelta(Object.keys(REL).map(function (k) { return [k, REL[k].nome]; }), rel, function (k) { rel = k; disegna(); });
-    var spie = W.h('div', { 'class': 'rel-spie' });
-    var svg = W.s('svg', { viewBox: '0 0 560 380', 'class': 'rel-svg', role: 'img' });
-    b.ctrl.className = 'wid-rel';
-    b.ctrl.appendChild(menu); b.ctrl.appendChild(W.h('div', { 'class': 'rel-corpo' }, [svg, spie]));
-    b.chiudi();
-    var POS = [[130, 110], [430, 110], [430, 300], [130, 300]];
-    function disegna() {
-      var R = REL[rel], P = proprieta(R.archi);
-      svg.innerHTML = '';
-      svg.setAttribute('aria-label', 'Relazione «' + R.nome + '» tra Anna, Bea, Carla e Dario');
-      var d = S(svg, 'defs', {});
-      [['n', 'var(--ink-muted)'], ['a', 'var(--accent-500)']].forEach(function (c) {
-        var m = S(d, 'marker', { id: 'rel-' + c[0], viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 10, markerHeight: 10, markerUnits: 'userSpaceOnUse', orient: 'auto' });
-        S(m, 'path', { d: 'M0 0 L10 5 L0 10 z', fill: c[1] });
-      });
-      var ev = {}; (P[vista].archi || []).forEach(function (a) { ev[a[0] + '-' + a[1]] = true; });
-      var has = {}; R.archi.forEach(function (a) { has[a[0] + '-' + a[1]] = true; });
-      R.archi.forEach(function (a) {
-        var on = ev[a[0] + '-' + a[1]], col = on ? 'var(--accent-500)' : 'var(--ink-muted)', mk = 'url(#rel-' + (on ? 'a' : 'n') + ')';
-        var p1 = POS[a[0]], p2 = POS[a[1]];
-        if (a[0] === a[1]) {
-          S(svg, 'path', { d: 'M' + (p1[0] - 14) + ' ' + (p1[1] - 52) + ' c-36 -46 64 -46 28 0', fill: 'none', stroke: col, 'stroke-width': on ? 3 : 2, 'marker-end': mk });
-          return;
-        }
-        var dx = p2[0] - p1[0], dy = p2[1] - p1[1], L = Math.sqrt(dx * dx + dy * dy), ux = dx / L, uy = dy / L, t0 = Math.abs(uy) > .5 ? 64 : 50;
-        var off = has[a[1] + '-' + a[0]] ? 7 : 0, nx = -uy * off, ny = ux * off;
-        S(svg, 'path', { d: 'M' + (p1[0] + ux * t0 + nx) + ' ' + (p1[1] + uy * t0 + ny) + ' L' + (p2[0] - ux * t0 + nx) + ' ' + (p2[1] - uy * t0 + ny), stroke: col, 'stroke-width': on ? 3.5 : 2, 'marker-end': mk });
-      });
-      NOMI.forEach(function (n_, i) {
-        var g = S(svg, 'g', { transform: 'translate(' + POS[i][0] + ' ' + (POS[i][1] + 34) + ') scale(.62) translate(' + (-POS[i][0]) + ' ' + (-POS[i][1] - 34) + ')' });
-        persona(g, POS[i][0], POS[i][1] + 34, { capelli: i === 3 ? 'corti' : 'coda', maglia: ['var(--brand-600)', 'var(--accent-500)', 'var(--brand-500)', 'var(--ink-muted)'][i] });
-        S(svg, 'text', { x: POS[i][0], y: POS[i][1] + 58, 'text-anchor': 'middle', 'class': 't' }, n_);
-      });
-      spie.innerHTML = '';
-      ['riflessiva', 'simmetrica', 'transitiva'].forEach(function (k) {
-        var s = W.h('button', { type: 'button', 'class': 'rel-spia ' + (P[k].ok ? 'ok' : 'no') + (k === vista ? ' scelta' : ''), 'aria-pressed': String(k === vista) },
-          [W.h('span', { 'class': 'rel-luce' }), W.h('b', { testo: k }), W.h('span', { 'class': 'rel-perche', testo: (P[k].ok ? 'sì: ' : 'no: ') + P[k].perche })]);
-        s.onclick = function () { vista = k; disegna(); };
-        spie.appendChild(s);
-      });
-      b.dica('«' + R.nome + '»: ' + ['riflessiva', 'simmetrica', 'transitiva'].map(function (k) { return (P[k].ok ? '' : 'non ') + k; }).join(', ') + '. Tocca una spia per vedere le frecce che lo dimostrano.');
-    }
-    disegna();
-  });
-
-  /* ===================== 5.4 · la classe e gli insiemi ===================== */
-  costruisci('f-insiemi', function (svg, A) {
-    var VIOLA = '#7c5cbf';
-    A.box(14, 40, 520, 326, 'fondo');
-    A.txt(30, 62, 'DOMINIO: LA CLASSE', 't-eti', {}, 'start');
-    var cO = [205, 210], cC = [345, 210], R = 110;
-    S(svg, 'circle', { cx: cO[0], cy: cO[1], r: R, fill: VIOLA, 'fill-opacity': .08, stroke: VIOLA, 'stroke-width': 2.5 });
-    S(svg, 'circle', { cx: cC[0], cy: cC[1], r: R, fill: 'var(--brand-500)', 'fill-opacity': .08, stroke: 'var(--brand-600)', 'stroke-width': 2.5 });
-    var tO = A.txt(120, 92, 'O = porta gli occhiali', 't', {}, 'middle'); tO.setAttribute('fill', VIOLA);
-    A.txt(430, 92, 'C = gioca a calcio', 't-b', {}, 'middle');
-    // dodici studenti: [x, y dei piedi, gruppo] o = solo occhiali, e = entrambi, c = solo calcio, f = fuori
-    var ST = [[140, 190, 'o'], [180, 160, 'o'], [128, 268, 'o'], [186, 296, 'o'], [275, 196, 'e'], [275, 284, 'e'],
-      [360, 160, 'c'], [410, 196, 'c'], [360, 296, 'c'], [420, 278, 'c'], [60, 352, 'f'], [488, 350, 'f']];
-    var QUALI = { 1: 'oe', 2: 'ec', 3: 'e', 4: 'oec', 5: 'cf', 6: 'oc', 7: 'f' };
-    // anelli ambra dietro gli studenti scelti, a ogni passo
-    Object.keys(QUALI).forEach(function (s) {
-      ST.forEach(function (st) { if (QUALI[s].indexOf(st[2]) >= 0) S(svg, 'circle', Object.assign({ cx: st[0], cy: st[1] - 22, r: 25, fill: 'var(--accent-100)', stroke: 'var(--accent-500)', 'stroke-width': 2.5 }, K.pa({ p: +s, f: +s }))); });
-    });
+  // mini diagramma di Venn del pannello: le parti si colorano con archi (niente clipPath: gli id si ripeterebbero nelle slide)
+  var VX = 795, VY = 368, VR = 66, VD = 40, VH = +Math.sqrt(VR * VR - VD * VD).toFixed(1);   // centri a VX ± VD: i due punti d'incontro
+  var V_SU = 'M' + VX + ' ' + (VY - VH) + ' A' + VR + ' ' + VR + ' 0 ', V_GIU = ' ' + VX + ' ' + (VY + VH) + ' A' + VR + ' ' + VR + ' 0 ', V_FINE = ' ' + VX + ' ' + (VY - VH) + ' Z';
+  function venn5(parti) {
+    var A = GC.arancio, s = '', f = ' fill="' + A[1] + '"';
+    var LENTE = V_SU + '0 0' + V_GIU + '0 0' + V_FINE, SOLO_O = V_SU + '1 0' + V_GIU + '0 1' + V_FINE, SOLO_C = V_SU + '1 1' + V_GIU + '0 0' + V_FINE;
+    if (parti.fuori) s += gR(668, 270, 254, 196, 12, A[1]) + '<circle cx="' + (VX - VD) + '" cy="' + VY + '" r="' + VR + '" fill="#ffffff"/>' + (parti.fuori === 2 ? '<circle cx="' + (VX + VD) + '" cy="' + VY + '" r="' + VR + '" fill="#ffffff"/>' : '');
+    if (parti.o) s += '<path d="' + SOLO_O + '"' + f + '/>';
+    if (parti.e) s += '<path d="' + LENTE + '"' + f + '/>';
+    if (parti.c) s += '<path d="' + SOLO_C + '"' + f + '/>';
+    return s;
+  }
+  // dodici studenti: [x dei piedi, y dei piedi, gruppo, tipo]: o = solo occhiali, e = entrambi, c = solo calcio, f = fuori
+  var ST5 = [[165, 286, 'o', 'ragazza'], [205, 211, 'o', 'ragazzo'], [150, 386, 'o', 'ragazzo'], [225, 451, 'o', 'ragazza'],
+    [320, 271, 'e', 'ragazzo'], [320, 386, 'e', 'ragazza'],
+    [440, 216, 'c', 'ragazza'], [510, 316, 'c', 'ragazzo'], [470, 416, 'c', 'ragazzo'], [395, 461, 'c', 'ragazza'],
+    [62, 470, 'f', 'ragazzo'], [580, 470, 'f', 'ragazza']];
+  costruisci('f-insiemi', function (svg) {
+    var V = GC.viola, B = GC.blu, A = GC.arancio, s = '';
+    s += gR(20, 20, 600, 460, 18, '#f8fafc', '#cbd5e1', 2) + gT(44, 52, 'DOMINIO: LA CLASSE', 15, 800, GC.grigio, 'start', ' letter-spacing="1.5"');
+    s += '<circle cx="240" cy="280" r="150" fill="' + V[0] + '" fill-opacity=".7" stroke="' + V[2] + '" stroke-width="3"/>';
+    s += '<circle cx="400" cy="280" r="150" fill="' + B[0] + '" fill-opacity=".7" stroke="' + B[2] + '" stroke-width="3"/>';
+    s += gT(150, 104, 'O = porta gli occhiali', 19, 700, V[3]) + gT(490, 104, 'C = gioca a calcio', 19, 700, B[3]);
+    var ST = ST5;
+    var MAGLIE = [['#7a9a8a', '#62806f'], ['#c27c4e', '#a5643a'], ['#8a86b8', '#716da0']];
     ST.forEach(function (st, i) {
-      var g = S(svg, 'g', { transform: 'translate(' + st[0] + ' ' + st[1] + ') scale(.36) translate(' + (-st[0]) + ' ' + (-st[1]) + ')' });
-      persona(g, st[0], st[1], { capelli: i % 3 ? 'corti' : 'coda', binocolo: null, maglia: ['var(--brand-600)', 'var(--accent-500)', 'var(--ink-muted)', VIOLA][i % 4] });
-      if (st[2] === 'o' || st[2] === 'e') {   // occhiali
-        S(svg, 'path', { d: 'M' + (st[0] - 6) + ' ' + (st[1] - 36.5) + ' h12', stroke: 'var(--ink)', 'stroke-width': 1.2 });
-        [-3, 3].forEach(function (dx) { S(svg, 'circle', { cx: st[0] + dx, cy: st[1] - 36.5, r: 2.4, fill: 'none', stroke: 'var(--ink)', 'stroke-width': 1.1 }); });
-      }
+      var calcio = st[2] === 'e' || st[2] === 'c', occhiali = st[2] === 'o' || st[2] === 'e';
+      s += gG('h' + i, '<ellipse cx="' + st[0] + '" cy="' + (st[1] - 46) + '" rx="37" ry="54" fill="' + A[0] + '" stroke="' + A[2] + '" stroke-width="3"/>');
+      // maglia da calcio: rossa con il bordino bianco e il numero
+      var o = calcio ? { maglia: ['#d63a3a', '#ffffff'] } : { maglia: MAGLIE[i % 3] };
+      var p = personaFumetto(st[3], o) + (occhiali ? OCCHIALI5 : '');
+      if (calcio) p += '<text x="0" y="-62" font-size="17" font-weight="800" fill="#ffffff" text-anchor="middle">' + (7 + i) + '</text>' + pallone5(28, -12, 13);
+      s += gG('p' + i, '<g transform="translate(' + st[0] + ' ' + st[1] + ') scale(.6)">' + p + '</g>', true);
     });
-    // velo bianco sugli studenti non scelti
-    Object.keys(QUALI).forEach(function (s) {
-      ST.forEach(function (st) { if (QUALI[s].indexOf(st[2]) < 0) S(svg, 'circle', Object.assign({ cx: st[0], cy: st[1] - 22, r: 25, fill: 'var(--surface-200)', 'fill-opacity': .72 }, K.pa({ p: +s, f: +s }))); });
+    // il pannello: la formula del passo, l'operazione tra insiemi, il diagramma con la parte accesa
+    s += gR(650, 20, 290, 460, 18, '#ffffff', '#cbd5e1', 2) + gT(795, 54, 'FORMULA', 14, 800, GC.grigio, 'middle', ' letter-spacing="1.5"');
+    var FO = [['O(x)    C(x)', 'due formule aperte', {}], ['O(x)', 'chi porta gli occhiali', { o: 1, e: 1 }], ['C(x)', 'chi gioca a calcio', { e: 1, c: 1 }],
+      ['O(x) ∧ C(x)', 'intersezione', { e: 1 }], ['O(x) ∨ C(x)', 'unione', { o: 1, e: 1, c: 1 }], ['¬O(x)', 'complementare', { fuori: 1 }],
+      ['O(x) ⊕ C(x)', 'differenza simmetrica', { o: 1, c: 1 }], ['¬(O ∨ C) ≡ ¬O ∧ ¬C', 'De Morgan con gli insiemi', { fuori: 2 }]];
+    FO.forEach(function (f, i) {
+      s += gG('f' + i, gT(795, 120, f[0], i === 7 ? 23 : 30, 800, GC.ink, 'middle', ' xml:space="preserve"') +
+        (i ? gPill(795, 176, f[1], A, f[1].length > 18 ? 14 : 15) : gT(795, 182, f[1], 17, 600, GC.muted)) + venn5(f[2]), !i);
     });
-    // a destra: la formula e l’operazione tra insiemi
-    var FO = [null, ['O(x)', 'insieme di verità di O'], ['C(x)', 'insieme di verità di C'], ['O(x) ∧ C(x)', 'intersezione'], ['O(x) ∨ C(x)', 'unione'],
-      ['¬O(x)', 'complementare'], ['O(x) ⊕ C(x)', 'differenza simmetrica'], ['¬(O ∨ C) ≡ ¬O ∧ ¬C', 'De Morgan con gli insiemi']];
-    FO.forEach(function (f, s) {
-      if (!f) return;
-      var t = A.txt(626, 190, f[0], 't-mono', { p: s, f: s }); t.style.fontSize = s === 7 ? '13px' : '20px';
-      A.txt(626, 222, f[1], 't-a', { p: s, f: s });
-    });
-    A.txt(626, 190, 'due formule aperte', 't', { f: 0 }); A.txt(626, 214, 'O(x) e C(x)', 't-mono', { f: 0 });
+    s += '<circle cx="' + (VX - VD) + '" cy="' + VY + '" r="' + VR + '" fill="none" stroke="' + V[2] + '" stroke-width="3"/><circle cx="' + (VX + VD) + '" cy="' + VY + '" r="' + VR + '" fill="none" stroke="' + B[2] + '" stroke-width="3"/>';
+    s += gT(692, 300, 'O', 20, 800, V[3]) + gT(898, 300, 'C', 20, 800, B[3]) + '<rect x="668" y="270" width="254" height="196" rx="12" fill="none" stroke="#cbd5e1" stroke-width="2"/>';
+    gTela(svg, 960, 500, s);
+  });
+  passiGsap('f-insiemi', function (k, tl, gsap) {
+    var GR = ST5.map(function (st) { return st[2]; }), QUALI = { 1: 'oe', 2: 'ec', 3: 'e', 4: 'oec', 5: 'cf', 6: 'oc', 7: 'f' };
+    ST5.forEach(function (st, i) { gsap.set(k('h' + i), { scale: 0.7, svgOrigin: st[0] + ' ' + (st[1] - 46) }); });
+    for (var p = 1; p <= 7; p++) {
+      var t = 's' + (p - 1), si = [], no = [], hsi = [], hno = [];
+      GR.forEach(function (g, i) { (QUALI[p].indexOf(g) >= 0 ? si : no).push(k('p' + i)[0]); (QUALI[p].indexOf(g) >= 0 ? hsi : hno).push(k('h' + i)[0]); });
+      tl.to(k('f' + (p - 1)), { opacity: 0, duration: 0.3 }, t);
+      tl.to(k('f' + p), { opacity: 1, duration: 0.4 }, t + '+=0.25');
+      tl.to(no, { opacity: 0.28, duration: 0.4 }, t);
+      tl.to(hno, { opacity: 0, scale: 0.7, duration: 0.3 }, t);
+      tl.to(si, { opacity: 1, duration: 0.4 }, t);
+      tl.to(hsi, { opacity: 1, scale: 1, duration: 0.45, stagger: 0.05, ease: 'back.out(1.7)' }, t + '+=0.15');
+      tl.to({}, { duration: 0.3 }); tl.addLabel('s' + p);
+    }
   });
 
-  /* ===================== 5.5 · il mondo dei blocchi ===================== */
+  /* ===================== 5.4 · il mondo dei blocchi ===================== */
   // oggetti: [nome, forma, grande, colonna, riga]
   var MONDI = [
     [['a', 'cubo', true, 0, 1], ['b', 'piramide', true, 2, 0], ['c', 'piramide', false, 1, 3], ['d', 'sfera', false, 3, 2]],

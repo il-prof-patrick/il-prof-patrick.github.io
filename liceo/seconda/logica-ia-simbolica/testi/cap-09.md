@@ -31,7 +31,7 @@ DLV appartiene a una famiglia di linguaggi logici: **Prolog** (1972), il primo; 
 Un programma DLV è un semplice **file di testo** con estensione `.dl` (per esempio `zoo.dl`), scritto con qualunque editor, anche il Blocco note. Si esegue dal terminale con il comando `dlv zoo.dl`. Le righe che iniziano con `%` sono **commenti**: DLV le ignora, servono a chi legge.
 
 > **[CONCETTO]** *Answer set*
-> Un ***answer set*** di un programma è un insieme di formule atomiche che **contiene tutti i fatti** del programma, **rispetta ogni regola** (se il corpo è vero, c'è anche la testa) e ogni vincolo, e **non contiene niente che non sia necessario**.
+> Un ***answer set*** di un programma è un insieme di fatti che **contiene tutti i fatti** del programma, **rispetta ogni regola** (se il corpo è vero, c'è anche la testa) e ogni vincolo, e **non contiene niente che non sia necessario**.
 >
 > In altre parole: è l'insieme di tutto ciò che è vero secondo il programma, cioè i fatti scritti più quelli ricavati dalle regole. DLV lo stampa tra parentesi graffe.
 
@@ -40,7 +40,7 @@ Un programma DLV è un semplice **file di testo** con estensione `.dl` (per esem
 
 ### 9.2 I fatti
 
-Un **fatto** si scrive come una formula atomica (capitolo 5) seguita da un **punto**:
+Un **fatto** si scrive come un predicato con i suoi argomenti (capitolo 5) seguito da un **punto**:
 
 ```
 % caratteristiche degli animali (predicati con un argomento)
@@ -149,7 +149,31 @@ erbivoro(X) :- mangia(X, Y), pianta(Y).
 
 ### 9.4 Regole riflessive, simmetriche e transitive
 
-Le proprietà delle relazioni del capitolo 5 si scrivono come regole. Ognuna aggiunge alla relazione le coppie che le mancano.
+Alcune relazioni hanno proprietà che permettono di **ricavare fatti nuovi senza scriverli**.
+
+#### Le proprietà delle relazioni
+
+> **[CONCETTO]** *Relazione riflessiva, simmetrica, transitiva*
+> Una relazione R tra gli oggetti di un dominio è:
+> - **riflessiva** se **R(x, x)** vale per ogni oggetto x del dominio;
+> - **simmetrica** se, per ogni x e y, **da R(x, y) segue R(y, x)**;
+> - **transitiva** se, per ogni x, y e z, **da R(x, y) e R(y, z) segue R(x, z)**.
+>
+> In altre parole: riflessiva vuol dire che ogni oggetto è in relazione con sé stesso; simmetrica, che la relazione vale nei due versi; transitiva, che si può «saltare» un passaggio.
+
+> **[ESEMPIO]** *Tre relazioni*
+> - «È nella stessa classe di» è riflessiva (ognuno è nella stessa classe di sé stesso), simmetrica (se Anna è nella stessa classe di Bea, Bea è nella stessa classe di Anna) e transitiva.
+> - «Segue su Instagram» non è simmetrica: Luca può seguire Giulia senza che Giulia segua lui.
+> - «È più alto di» è transitiva (se Anna è più alta di Bea e Bea di Carla, Anna è più alta di Carla), ma non è né riflessiva né simmetrica.
+
+> **[WIDGET F5.3.1]** *Prova tu · che proprietà ha?*
+> Quattro persone (Anna, Bea, Carla, Dario) disegnate in cerchio. Un menu per scegliere la relazione: «segue su Instagram», «è nella stessa classe di», «è più alto di», «è genitore di». Scelta la relazione, il widget disegna le frecce tra le persone (anche le frecce da una persona a sé stessa) e accende tre spie, «riflessiva», «simmetrica», «transitiva», verdi se la proprietà vale e rosse se non vale, con la coppia di frecce che lo dimostra evidenziata.
+
+> **[DOMANDA ALLA CLASSE]** · scopo: errore
+> «Anna è amica di Bea e Bea è amica di Carla: allora Anna è amica di Carla?»
+> **Risposta:** non per forza: l'amicizia non è transitiva (Anna e Carla potrebbero non conoscersi). «Più alto di», invece, è transitiva.
+
+In DLV queste proprietà si scrivono come regole. Ognuna aggiunge alla relazione le coppie che le mancano.
 
 #### Riflessiva
 
@@ -294,7 +318,7 @@ Un *answer set* può essere molto lungo. Per avere una risposta precisa si fa un
 #### Query chiuse e aperte
 
 > **[CONCETTO]** *Query chiusa e query aperta*
-> Una **query** è una formula atomica seguita dal **punto interrogativo**. È **chiusa** se **non ha variabili** e chiede se una cosa è vera; è **aperta** se **ha una variabile** e chiede **per quali oggetti** è vera.
+> Una **query** è un predicato con i suoi argomenti seguito dal **punto interrogativo**. È **chiusa** se **non ha variabili** e chiede se una cosa è vera; è **aperta** se **ha una variabile** e chiede **per quali oggetti** è vera.
 >
 > In altre parole: `carnivoro(leone)?` chiede «il leone è carnivoro?»; `carnivoro(X)?` chiede «chi è carnivoro?».
 

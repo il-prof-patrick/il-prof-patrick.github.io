@@ -22,7 +22,7 @@
   <p>Il problema è quello visto nel capitolo 2: <b>la logica proposizionale tratta ogni frase come un blocco chiuso</b>. Non vede gli <b>oggetti</b> di cui si parla (Anna), le loro <b>proprietà</b> e <b>relazioni</b> (essere abbonata, entrare gratis), né le parole <b>«tutti» e «qualcuno»</b>, che parlano di molti oggetti in una volta.</p>
   <figure>
     <div class="tela passi-anim" id="f-blocchi" data-titolo="Aprire i blocchi" data-inizio="Un ragionamento chiaramente giusto.">
-      <svg viewBox="0 0 720 300" role="img" aria-label="Il ragionamento «Tutti gli abbonati entrano gratis; Anna è abbonata; quindi Anna entra gratis». Per la logica proposizionale sono tre blocchi chiusi p, q, r, senza legami. Aprendoli compaiono l’oggetto anna e i predicati Abbonato ed EntraGratis, in comune tra le frasi."></svg>
+      <svg viewBox="0 0 960 380" role="img" aria-label="Il ragionamento «Tutti gli abbonati entrano gratis; Anna è abbonata; quindi Anna entra gratis». Per la logica proposizionale sono tre blocchi chiusi p, q, r, senza legami. Aprendoli compaiono l’oggetto anna e i predicati Abbonato ed EntraGratis, in comune tra le frasi."></svg>
       <ol class="passi-testo">
         <li>Per la logica proposizionale sono tre blocchi chiusi: p, q, r. Niente li collega, e il ragionamento non risulta valido.</li>
         <li>Apriamo i blocchi: dentro c’è un oggetto, Anna, che compare in entrambe le frasi.</li>
@@ -41,34 +41,45 @@
   <section class="sez">
   <h2 id="p2"><span class="num">5.2</span>Il linguaggio dei predicati</h2>
   <p>Per parlare di oggetti servono simboli nuovi, accanto ai connettivi che già conosciamo.</p>
-  <h3 class="con-ic"><i data-ic="shapes" class="ic-20"></i>Dominio, costanti, variabili, predicati</h3>
+  <h3 class="con-ic"><i data-ic="shapes" class="ic-20"></i>Costanti, variabili, predicati</h3>
   <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · I simboli della logica dei predicati</h3>
     <p>Nella logica dei predicati:</p>
     <ul>
-      <li>il <b>dominio</b> è l’<b>insieme non vuoto</b> degli oggetti di cui parlano le formule;</li>
-      <li>una <b>costante</b> è un simbolo che indica <b>un oggetto determinato</b> del dominio;</li>
-      <li>una <b>variabile</b> è un simbolo che può indicare <b>un oggetto qualsiasi</b> del dominio;</li>
+      <li>una <b>costante</b> è un simbolo che indica <b>un oggetto determinato</b>;</li>
+      <li>una <b>variabile</b> è un simbolo che può indicare <b>un oggetto qualsiasi</b>;</li>
       <li>un <b>predicato</b> è un simbolo che, applicato a un numero fissato di argomenti, forma una frase vera o falsa: con un argomento esprime una <b>proprietà</b>, con più argomenti una <b>relazione</b>.</li>
     </ul>
-    <div class="parafrasi"><span>In altre parole</span><p>Il dominio può essere l’insieme degli studenti della classe, delle città d’Italia o dei numeri naturali. Le costanti sono i nomi (anna, roma, 7) e si scrivono con la minuscola; le variabili (x, y, z) stanno al posto di un oggetto qualsiasi, come la x in algebra; i predicati si scrivono con la maiuscola: Abbonato(anna), Genitore(anna, marco).</p></div></div>
-  <h3 class="con-ic"><i data-ic="atom" class="ic-20"></i>La formula atomica</h3>
-  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Formula atomica e arità</h3>
-    <p>Una <b>formula atomica</b> è un <b>predicato</b> seguito, tra parentesi, da <b>tanti argomenti quanti ne richiede</b>. Il numero di argomenti di un predicato è la sua <b>arità</b>.</p>
-    <div class="parafrasi"><span>In altre parole</span><p>Genitore(anna, marco) è una formula atomica. È il «mattone» della logica dei predicati, come la proposizione atomica lo era della logica proposizionale. Genitore ha arità 2, come i connettivi binari del capitolo 2.</p></div></div>
+    <div class="parafrasi"><span>In altre parole</span><p>Le costanti sono i nomi (anna, roma, 7) e si scrivono con la minuscola; le variabili (x, y, z) stanno al posto di un oggetto qualsiasi, come la x in algebra; i predicati si scrivono con la maiuscola: Abbonato(anna), Genitore(anna, marco).</p></div></div>
   <figure>
-    <div class="tela schema" id="s-anatomia"><p class="passi-titolo">Anatomia di una formula atomica</p>
-      <svg viewBox="0 0 720 250" role="img" aria-label="La formula atomica Genitore(anna, marco): Genitore è il predicato, anna e marco sono gli argomenti 1 e 2, l’arità è 2. Si legge: Anna è genitore di Marco."></svg>
+    <div class="tela schema" id="s-anatomia"><p class="passi-titolo">Il predicato e i suoi argomenti</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" role="img" aria-label="La formula Genitore(anna, marco): Genitore è il predicato, anna e marco sono gli argomenti 1 e 2. Si legge: Anna è genitore di Marco." style="font-family:Inter,'Segoe UI',system-ui,sans-serif">
+<rect width="960" height="400" rx="20" fill="#ffffff"/>
+<rect x="245" y="18" width="470" height="54" rx="14" fill="#1e2a4a"/><text x="480" y="54" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">Il predicato e i suoi argomenti</text>
+<rect x="54" y="168" width="270" height="86" rx="18" fill="#ffedd5" stroke="#fdba74" stroke-width="2.5"/><text x="189" y="226" font-size="42" font-weight="800" fill="#c2410c" text-anchor="middle">Genitore</text>
+<text x="357" y="226" font-size="44" font-weight="700" fill="#1e2a4a" text-anchor="middle">(</text>
+<rect x="390" y="168" width="190" height="86" rx="18" fill="#dbeafe" stroke="#93c5fd" stroke-width="2.5"/><text x="485" y="226" font-size="42" font-weight="800" fill="#1d4ed8" text-anchor="middle">anna</text>
+<text x="613" y="226" font-size="44" font-weight="700" fill="#1e2a4a" text-anchor="middle">,</text>
+<rect x="646" y="168" width="210" height="86" rx="18" fill="#dbeafe" stroke="#93c5fd" stroke-width="2.5"/><text x="751" y="226" font-size="42" font-weight="800" fill="#1d4ed8" text-anchor="middle">marco</text>
+<text x="889" y="226" font-size="44" font-weight="700" fill="#1e2a4a" text-anchor="middle">)</text>
+<rect x="104.0" y="117" width="170.0" height="30" rx="15" fill="#f97316" stroke="#f97316" stroke-width="2"/><text x="189" y="137.4" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">PREDICATO</text>
+<path d="M400 140 V126 H846 V140" fill="none" stroke="#2563eb" stroke-width="3" stroke-linejoin="round"/>
+<rect x="538.0" y="89" width="170.0" height="30" rx="15" fill="#2563eb" stroke="#2563eb" stroke-width="2"/><text x="623" y="109.4" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">ARGOMENTI</text>
+<circle cx="485" cy="168" r="16" fill="#2563eb" stroke="#ffffff" stroke-width="3"/><text x="485" y="174" font-size="17" font-weight="800" fill="#ffffff" text-anchor="middle">1</text>
+<circle cx="751" cy="168" r="16" fill="#2563eb" stroke="#ffffff" stroke-width="3"/><text x="751" y="174" font-size="17" font-weight="800" fill="#ffffff" text-anchor="middle">2</text>
+<rect x="180" y="290" width="600" height="88" rx="18" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+<text x="480" y="318" font-size="13" font-weight="800" fill="#64748b" text-anchor="middle" letter-spacing="1.5">SI LEGGE</text>
+<text x="480" y="356" font-size="26" text-anchor="middle" xml:space="preserve"><tspan font-weight="400" fill="#111827">«</tspan><tspan font-weight="700" fill="#1d4ed8">Anna</tspan><tspan font-weight="400" fill="#111827"> è </tspan><tspan font-weight="700" fill="#c2410c">genitore</tspan><tspan font-weight="400" fill="#111827"> di </tspan><tspan font-weight="700" fill="#1d4ed8">Marco</tspan><tspan font-weight="400" fill="#111827">»</tspan></text>
+</svg>
     </div>
   </figure>
   <div class="tab"><table>
-    <thead><tr><th>Arità</th><th>Esempio</th><th>Che cosa dice</th></tr></thead>
+    <thead><tr><th>Argomenti</th><th>Esempio</th><th>Che cosa dice</th></tr></thead>
     <tbody>
       <tr><td>1 (proprietà)</td><td>Abbonato(anna)</td><td>Anna è abbonata</td></tr>
       <tr><td>2 (relazione)</td><td>Genitore(anna, marco)</td><td>Anna è genitore di Marco</td></tr>
       <tr><td>3 (relazione)</td><td>Tra(firenze, bologna, roma)</td><td>Firenze sta tra Bologna e Roma</td></tr>
     </tbody></table></div>
   <p><b>L’ordine degli argomenti conta</b>: Genitore(anna, marco) e Genitore(marco, anna) dicono cose diverse. Chi scrive una base di conoscenza deve decidere un ordine e usarlo sempre.</p>
-  <p>Le convenzioni di scrittura (maiuscole per i predicati, minuscole per le costanti) sono quelle dei libri di logica; in DLV, nel capitolo 9, saranno un po’ diverse.</p>
   <p class="domanda">Segue(luca, giulia): vuol dire anche che Giulia segue Luca?</p>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«Genitore(anna, marco) e Genitore(marco, anna) sono la stessa cosa.»</p>
@@ -79,44 +90,15 @@
   <!-- ===================== 5.3 ===================== -->
   </section>
   <section class="sez">
-  <h2 id="p3"><span class="num">5.3</span>Le proprietà delle relazioni</h2>
-  <p>Alcune relazioni hanno proprietà che permettono di <b>ricavare fatti nuovi senza scriverli</b>.</p>
-  <h3 class="con-ic"><i data-ic="repeat" class="ic-20"></i>Riflessiva, simmetrica, transitiva</h3>
-  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Relazione riflessiva, simmetrica, transitiva</h3>
-    <p>Una relazione R tra gli oggetti di un dominio è:</p>
-    <ul>
-      <li><b>riflessiva</b> se <b>R(x, x)</b> vale per ogni oggetto x del dominio;</li>
-      <li><b>simmetrica</b> se, per ogni x e y, <b>da R(x, y) segue R(y, x)</b>;</li>
-      <li><b>transitiva</b> se, per ogni x, y e z, <b>da R(x, y) e R(y, z) segue R(x, z)</b>.</li>
-    </ul>
-    <div class="parafrasi"><span>In altre parole</span><p>Riflessiva vuol dire che ogni oggetto è in relazione con sé stesso; simmetrica, che la relazione vale nei due versi; transitiva, che si può «saltare» un passaggio.</p></div></div>
-  <div class="ese"><b>Esempio · Tre relazioni</b><ul>
-      <li>«È nella stessa classe di» è riflessiva (ognuno è nella stessa classe di sé stesso), simmetrica (se Anna è nella stessa classe di Bea, Bea è nella stessa classe di Anna) e transitiva.</li>
-      <li>«Segue su Instagram» non è simmetrica: Luca può seguire Giulia senza che Giulia segua lui.</li>
-      <li>«È più alto di» è transitiva (se Anna è più alta di Bea e Bea di Carla, Anna è più alta di Carla), ma non è né riflessiva né simmetrica.</li>
-    </ul></div>
-  <p>Se un sistema sa che una relazione è transitiva, da pochi fatti ne ricava molti altri. È così che nel capitolo 9, in DLV, una sola regola ricaverà tutta la <b>catena alimentare</b> di uno zoo dai soli fatti «chi mangia chi».</p>
-  <figure>
-    <div class="tela" data-widget="relazioni" data-titolo="Prova tu · che proprietà ha?"></div>
-  </figure>
-  <p class="domanda">Anna è amica di Bea e Bea è amica di Carla: allora Anna è amica di Carla?</p>
-
-  <!-- ===================== 5.4 ===================== -->
-  </section>
-  <section class="sez">
-  <h2 id="p4"><span class="num">5.4</span>Formule aperte e insiemi di verità</h2>
+  <h2 id="p3"><span class="num">5.3</span>Formule aperte e insiemi</h2>
   <p>«x è maggiore di 3», o Abbonato(x), non è una proposizione: finché non sappiamo chi è x, non è né vera né falsa.</p>
   <h3 class="con-ic"><i data-ic="square-dashed" class="ic-20"></i>La formula aperta</h3>
   <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Formula aperta</h3>
     <p>Una <b>formula aperta</b> è una formula in cui compare almeno una <b>variabile non legata</b> da «per ogni» o da «esiste» (una variabile <i>libera</i>, come diremo nel capitolo 6). <b>Non è una proposizione</b>, ma <b>lo diventa</b> quando al posto di ogni variabile si mette un oggetto del dominio.</p>
     <div class="parafrasi"><span>In altre parole</span><p>«x è maggiore di 3» è come una frase con un buco. Riempito il buco, si può dire se è vera: «7 è maggiore di 3» è vera, «2 è maggiore di 3» è falsa.</p></div></div>
   <div class="forma"><span>x è maggiore di 3<small>formula aperta</small></span><span class="fr"><i>⟶</i>x = 7</span><span class="out">7 è maggiore di 3<small>proposizione: vera</small></span></div>
-  <h3 class="con-ic"><i data-ic="circle-dot" class="ic-20"></i>L’insieme di verità</h3>
-  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Insieme di verità</h3>
-    <p>L’<b>insieme di verità</b> di una formula aperta P(x) è il <b>sottoinsieme del dominio</b> formato dagli oggetti che, messi al posto di x, <b>rendono vera</b> la formula.</p>
-    <div class="parafrasi"><span>In altre parole</span><p>Se il dominio sono i numeri da 1 a 10, l’insieme di verità di «x è maggiore di 3» è {4, 5, 6, 7, 8, 9, 10}.</p></div></div>
   <h3 class="con-ic"><i data-ic="blend" class="ic-20"></i>I connettivi come operazioni tra insiemi</h3>
-  <p>Grazie agli insiemi di verità, <b>i connettivi diventano operazioni tra insiemi</b>, e si possono vedere con i diagrammi di Venn:</p>
+  <p>Se per ogni formula aperta si guardano gli oggetti che la rendono vera, <b>i connettivi diventano operazioni tra insiemi</b>, e si possono vedere con i diagrammi di Venn:</p>
   <div class="tab"><table>
     <thead><tr><th>Connettivo</th><th>Operazione tra insiemi</th><th>Nel diagramma</th></tr></thead>
     <tbody>
@@ -129,10 +111,10 @@
   <p>L’ultima riga è Roma e l’Italia del capitolo 4: «se sei a Roma sei in Italia» vale per tutti perché Roma sta dentro l’Italia.</p>
   <figure>
     <div class="tela passi-anim" id="f-insiemi" data-titolo="La classe e gli insiemi" data-inizio="Il dominio è la classe. Ogni studente rende vera o falsa la formula aperta “x porta gli occhiali”, O(x), e “x gioca a calcio”, C(x).">
-      <svg viewBox="0 0 720 380" role="img" aria-label="Dodici studenti nel dominio della classe e due cerchi: O, porta gli occhiali, e C, gioca a calcio. A ogni passo si accendono gli studenti che rendono vera una formula: O, C, intersezione, unione, complementare, differenza simmetrica e infine chi non è in nessuno dei due cerchi."></svg>
+      <svg viewBox="0 0 960 500" role="img" aria-label="Dodici studenti nella classe e due cerchi: O, porta gli occhiali, e C, gioca a calcio (con la maglia e il pallone). A ogni passo si accendono gli studenti che rendono vera una formula: O, C, intersezione, unione, complementare, differenza simmetrica e infine chi non è in nessuno dei due cerchi."></svg>
       <ol class="passi-testo">
-        <li>Insieme di verità di O(x): gli studenti con gli occhiali.</li>
-        <li>Insieme di verità di C(x): chi gioca a calcio.</li>
+        <li>O(x) è vera per gli studenti con gli occhiali.</li>
+        <li>C(x) è vera per chi gioca a calcio.</li>
         <li>O(x) ∧ C(x): occhiali e calcio insieme. È l’intersezione dei due insiemi.</li>
         <li>O(x) ∨ C(x): almeno una delle due. È l’unione.</li>
         <li>¬O(x): chi non porta gli occhiali. È il complementare, tutto ciò che sta fuori dal cerchio O.</li>
@@ -145,10 +127,10 @@
     <p class="err-no">«“x è maggiore di 3” è falsa.»</p>
     <p class="err-si">Non è né vera né falsa: è una <b>formula aperta</b>, non una proposizione. Diventa vera o falsa solo quando al posto di x si mette un numero.</p></div>
 
-  <!-- ===================== 5.5 ===================== -->
+  <!-- ===================== 5.4 ===================== -->
   </section>
   <section class="sez">
-  <h2 id="p5"><span class="num">5.5</span>Interpretazioni e mondi</h2>
+  <h2 id="p4"><span class="num">5.4</span>Interpretazioni e mondi</h2>
   <p>Il valore di verità di una formula <b>dipende dal mondo di cui si parla</b>: dal dominio e dal significato che diamo a costanti e predicati.</p>
   <h3 class="con-ic"><i data-ic="globe" class="ic-20"></i>L’interpretazione</h3>
   <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Interpretazione</h3>
@@ -164,9 +146,8 @@
   <div class="box nota"><h3><i data-ic="lightbulb" class="ic-20"></i> Ricorda</h3>
     <ul>
       <li>La logica proposizionale tratta le frasi come blocchi chiusi: non vede <b>oggetti</b>, <b>proprietà</b>, <b>relazioni</b> né le parole «tutti» e «qualcuno». La <b>logica dei predicati</b> (o del primo ordine) analizza l’interno delle proposizioni, ed è il linguaggio delle basi di conoscenza.</li>
-      <li>Il <b>dominio</b> è l’insieme degli oggetti di cui si parla; le <b>costanti</b> indicano oggetti precisi, le <b>variabili</b> oggetti qualsiasi, i <b>predicati</b> esprimono proprietà o relazioni. Una <b>formula atomica</b> è un predicato con i suoi argomenti; l’<b>arità</b> è il numero di argomenti, e il loro <b>ordine conta</b>.</li>
-      <li>Una relazione può essere <b>riflessiva</b>, <b>simmetrica</b> o <b>transitiva</b>; conoscere queste proprietà permette di ricavare fatti nuovi.</li>
-      <li>Una <b>formula aperta</b> diventa una proposizione quando le variabili prendono un valore; gli oggetti che la rendono vera formano il suo <b>insieme di verità</b>. AND, OR, NOT e XOR diventano intersezione, unione, complementare e differenza simmetrica.</li>
+      <li>Le <b>costanti</b> indicano oggetti precisi, le <b>variabili</b> oggetti qualsiasi, i <b>predicati</b> esprimono proprietà o relazioni; l’<b>ordine degli argomenti</b> conta.</li>
+      <li>Una <b>formula aperta</b> diventa una proposizione quando le variabili prendono un valore. Guardando gli oggetti che rendono vere le formule aperte, AND, OR, NOT e XOR diventano intersezione, unione, complementare e differenza simmetrica.</li>
       <li>Il valore di una formula dipende dall’<b>interpretazione</b>, cioè dal mondo di cui si parla; una base di conoscenza è la descrizione di un mondo.</li>
     </ul></div>
   </section>
@@ -178,6 +159,7 @@
 <script src="assets/modulo.js"></script>
 <script src="assets/icone.js"></script>
 <script src="assets/sito.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="assets/scena.js"></script>
 <script src="assets/capitolo-05.js"></script>
 <script src="assets/capitolo-05-aula.js"></script>

@@ -761,3 +761,48 @@
   });
 })();
 
+/* Box model · margin e padding con uno, due, tre o quattro valori (spostato dal cap. 5 il 23/11/2026) */
+(function () {
+  'use strict';
+  var W = window.WIDGET, K = window.KIT;
+  /* ===================== 6.3 · 1, 2, 3 o 4 valori ===================== */
+  var LATI = [
+    { v: ['10px'], css: 'margin: 10px;' },
+    { v: ['10px', '30px'], css: 'margin: 10px 30px;' },
+    { v: ['10px', '30px', '50px'], css: 'margin: 10px 30px 50px;' },
+    { v: ['10px', '20px', '30px', '40px'], css: 'margin: 10px 20px 30px 40px;' }
+  ];
+  function quattro(v) { // [alto, destra, basso, sinistra]
+    if (v.length === 1) return [v[0], v[0], v[0], v[0]];
+    if (v.length === 2) return [v[0], v[1], v[0], v[1]];
+    if (v.length === 3) return [v[0], v[1], v[2], v[1]];
+    return v.slice();
+  }
+  var TINTE = [['#ddf0ed', '#0a6f66'], ['#fcf0d6', '#845403'], ['#e3ecfb', '#1f4fa3'], ['#f6e3f1', '#8a2a75']];
+  K.passi('w2_lati', {
+    titolo: 'Uno, due, tre o quattro valori: a quale lato va ciascuno',
+    inizio: 'Con **un valore** tutti e quattro i lati ricevono `10px`: i lati dello stesso colore hanno lo stesso valore.',
+    passi: [
+      'Con **due valori** il primo va **sopra e sotto**, il secondo **a destra e a sinistra**.',
+      'Con **tre valori**: il primo **sopra**, il secondo **a destra e a sinistra**, il terzo **sotto**.',
+      'Con **quattro valori** si gira come le lancette dell’orologio partendo dall’alto: **sopra, destra, sotto, sinistra**.'
+    ],
+    monta: function (corpo) {
+      corpo.classList.add('kit-griglia');
+      var f = K.file('stile.css', '', 'css');
+      var svgBox = W.h('div', { 'class': 'w2-lati' });
+      corpo.appendChild(f); corpo.appendChild(svgBox);
+      return function (i) {
+        var L = LATI[i], q = quattro(L.v), tinta = {};
+        L.v.forEach(function (x, k) { if (!(x in tinta)) tinta[x] = TINTE[Object.keys(tinta).length]; });
+        f.metti('.scatola {\n  ' + L.css + '\n}', { 2: 'nuova' });
+        var P = [['40,20 320,20 260,80 100,80', 180, 56], ['320,20 320,240 260,180 260,80', 292, 136], ['320,240 40,240 100,180 260,180', 180, 216], ['40,240 40,20 100,80 100,180', 70, 136]];
+        var s = '<svg viewBox="0 0 360 260" role="img" aria-label="I quattro lati della scatola con il valore che ricevono">';
+        P.forEach(function (p, k) { var t = tinta[q[k]]; s += '<polygon points="' + p[0] + '" fill="' + t[0] + '" stroke="' + t[1] + '" stroke-width="2"/><text x="' + p[1] + '" y="' + (p[2] + 5) + '" text-anchor="middle" style="font:600 15px var(--font-mono);fill:' + t[1] + '">' + q[k] + '</text>'; });
+        s += '<rect x="100" y="80" width="160" height="100" fill="#fff" stroke="#78889a" stroke-width="1.5"/><text x="180" y="135" text-anchor="middle" style="font:600 14px var(--font-sans);fill:#46566a">.scatola</text>';
+        if (i === 3) s += '<path d="M300 8 A 168 120 0 0 1 352 120" fill="none" stroke="#845403" stroke-width="2" marker-end="url(#fr2)"/><defs><marker id="fr2" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#845403"/></marker></defs>';
+        svgBox.innerHTML = s + '</svg>';
+      };
+    }
+  });
+})();

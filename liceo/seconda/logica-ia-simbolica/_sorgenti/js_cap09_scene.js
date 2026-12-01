@@ -83,3 +83,72 @@
   }
   costruisci('s-mondi', function (svg, A) { mondi(svg, A, false); });
   costruisci('s-vincolo', function (svg, A) { mondi(svg, A, true); });
+
+  /* ===================== 9.4 · che proprietà ha? (era nel cap. 5 fino al 25/11/2026) ===================== */
+  var NOMI = ['Anna', 'Bea', 'Carla', 'Dario'];
+  var REL = {
+    segue: { nome: 'segue su Instagram', archi: [[0, 1], [1, 2], [2, 0], [3, 0], [0, 3]] },
+    classe: { nome: 'è nella stessa classe di', archi: [[0, 0], [1, 1], [2, 2], [3, 3], [0, 1], [1, 0], [0, 2], [2, 0], [1, 2], [2, 1]] },
+    alto: { nome: 'è più alto di', archi: [[3, 0], [3, 1], [3, 2], [0, 1], [0, 2], [1, 2]] },
+    genitore: { nome: 'è genitore di', archi: [[0, 1], [3, 1], [1, 2]] }
+  };
+  function proprieta(archi) {
+    var has = {}; archi.forEach(function (a) { has[a[0] + '-' + a[1]] = true; });
+    var out = {};
+    var nr = [0, 1, 2, 3].filter(function (x) { return !has[x + '-' + x]; });
+    out.riflessiva = nr.length ? { ok: false, perche: 'manca la freccia da ' + NOMI[nr[0]] + ' a ' + (nr[0] === 3 ? 'sé stesso' : 'sé stessa'), archi: [] } : { ok: true, perche: 'ognuno è in relazione con sé stesso', archi: [] };
+    var ns = archi.filter(function (a) { return !has[a[1] + '-' + a[0]]; });
+    out.simmetrica = ns.length ? { ok: false, perche: NOMI[ns[0][0]] + ' → ' + NOMI[ns[0][1]] + ', ma non ' + NOMI[ns[0][1]] + ' → ' + NOMI[ns[0][0]], archi: [ns[0]] } : { ok: true, perche: 'ogni freccia ha quella di ritorno', archi: [] };
+    var nt = null;
+    archi.forEach(function (a) { archi.forEach(function (b) { if (!nt && a[1] === b[0] && a[0] !== b[1] && a[0] !== a[1] && b[0] !== b[1] && !has[a[0] + '-' + b[1]]) nt = [a, b]; }); });
+    out.transitiva = nt ? { ok: false, perche: NOMI[nt[0][0]] + ' → ' + NOMI[nt[0][1]] + ' e ' + NOMI[nt[1][0]] + ' → ' + NOMI[nt[1][1]] + ', ma non ' + NOMI[nt[0][0]] + ' → ' + NOMI[nt[1][1]], archi: nt } : { ok: true, perche: 'ogni catena di due frecce ha la scorciatoia', archi: [] };
+    return out;
+  }
+  W.registra('relazioni', function (el) {
+    var b = W.base(el, 'Prova tu · che proprietà ha?');
+    var rel = 'segue', vista = 'transitiva';
+    var menu = W.scelta(Object.keys(REL).map(function (k) { return [k, REL[k].nome]; }), rel, function (k) { rel = k; disegna(); });
+    var spie = W.h('div', { 'class': 'rel-spie' });
+    var svg = W.s('svg', { viewBox: '0 0 560 380', 'class': 'rel-svg', role: 'img' });
+    b.ctrl.className = 'wid-rel';
+    b.ctrl.appendChild(menu); b.ctrl.appendChild(W.h('div', { 'class': 'rel-corpo' }, [svg, spie]));
+    b.chiudi();
+    var POS = [[130, 110], [430, 110], [430, 300], [130, 300]];
+    function disegna() {
+      var R = REL[rel], P = proprieta(R.archi);
+      svg.innerHTML = '';
+      svg.setAttribute('aria-label', 'Relazione «' + R.nome + '» tra Anna, Bea, Carla e Dario');
+      var d = S(svg, 'defs', {});
+      [['n', 'var(--ink-muted)'], ['a', 'var(--accent-500)']].forEach(function (c) {
+        var m = S(d, 'marker', { id: 'rel-' + c[0], viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 10, markerHeight: 10, markerUnits: 'userSpaceOnUse', orient: 'auto' });
+        S(m, 'path', { d: 'M0 0 L10 5 L0 10 z', fill: c[1] });
+      });
+      var ev = {}; (P[vista].archi || []).forEach(function (a) { ev[a[0] + '-' + a[1]] = true; });
+      var has = {}; R.archi.forEach(function (a) { has[a[0] + '-' + a[1]] = true; });
+      R.archi.forEach(function (a) {
+        var on = ev[a[0] + '-' + a[1]], col = on ? 'var(--accent-500)' : 'var(--ink-muted)', mk = 'url(#rel-' + (on ? 'a' : 'n') + ')';
+        var p1 = POS[a[0]], p2 = POS[a[1]];
+        if (a[0] === a[1]) {
+          S(svg, 'path', { d: 'M' + (p1[0] - 14) + ' ' + (p1[1] - 52) + ' c-36 -46 64 -46 28 0', fill: 'none', stroke: col, 'stroke-width': on ? 3 : 2, 'marker-end': mk });
+          return;
+        }
+        var dx = p2[0] - p1[0], dy = p2[1] - p1[1], L = Math.sqrt(dx * dx + dy * dy), ux = dx / L, uy = dy / L, t0 = Math.abs(uy) > .5 ? 64 : 50;
+        var off = has[a[1] + '-' + a[0]] ? 7 : 0, nx = -uy * off, ny = ux * off;
+        S(svg, 'path', { d: 'M' + (p1[0] + ux * t0 + nx) + ' ' + (p1[1] + uy * t0 + ny) + ' L' + (p2[0] - ux * t0 + nx) + ' ' + (p2[1] - uy * t0 + ny), stroke: col, 'stroke-width': on ? 3.5 : 2, 'marker-end': mk });
+      });
+      NOMI.forEach(function (n_, i) {
+        var g = S(svg, 'g', { transform: 'translate(' + POS[i][0] + ' ' + (POS[i][1] + 34) + ') scale(.62) translate(' + (-POS[i][0]) + ' ' + (-POS[i][1] - 34) + ')' });
+        persona(g, POS[i][0], POS[i][1] + 34, { capelli: i === 3 ? 'corti' : 'coda', maglia: ['var(--brand-600)', 'var(--accent-500)', 'var(--brand-500)', 'var(--ink-muted)'][i] });
+        S(svg, 'text', { x: POS[i][0], y: POS[i][1] + 58, 'text-anchor': 'middle', 'class': 't' }, n_);
+      });
+      spie.innerHTML = '';
+      ['riflessiva', 'simmetrica', 'transitiva'].forEach(function (k) {
+        var s = W.h('button', { type: 'button', 'class': 'rel-spia ' + (P[k].ok ? 'ok' : 'no') + (k === vista ? ' scelta' : ''), 'aria-pressed': String(k === vista) },
+          [W.h('span', { 'class': 'rel-luce' }), W.h('b', { testo: k }), W.h('span', { 'class': 'rel-perche', testo: (P[k].ok ? 'sì: ' : 'no: ') + P[k].perche })]);
+        s.onclick = function () { vista = k; disegna(); };
+        spie.appendChild(s);
+      });
+      b.dica('«' + R.nome + '»: ' + ['riflessiva', 'simmetrica', 'transitiva'].map(function (k) { return (P[k].ok ? '' : 'non ') + k; }).join(', ') + '. Tocca una spia per vedere le frecce che lo dimostrano.');
+    }
+    disegna();
+  });

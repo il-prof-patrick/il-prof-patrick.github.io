@@ -38,7 +38,7 @@ S = [
  # ------------------------------------------------ 8.2 · domanda: come si scrive ciò che un sistema sa?
  c.SEZ('8.2', 'Con la logica dei predicati, come si scrive ciò che un sistema sa?', 'list'),
  dict(c.SC('F8.2.1', 'La famiglia in fatti e regole'), msg='Nessuno ha scritto «Mario è nonno di Carla», eppure segue dai fatti e dalla regola'),
- definizione('Fatti e regole', 'Un **fatto** è una **formula atomica senza variabili**. Una **regola** (o regola di produzione) è un’**implicazione** che ha come antecedente una **congiunzione di formule atomiche** e come conseguente **una formula atomica**; le sue variabili valgono implicitamente **«per ogni»**.',
+ definizione('Fatti e regole', 'Un **fatto** è un **predicato con i suoi argomenti, senza variabili**. Una **regola** (o regola di produzione) è un’**implicazione** che ha come antecedente una **congiunzione di predicati** e come conseguente **un solo predicato**; le sue variabili valgono implicitamente **«per ogni»**.',
    [['tag', 'Genitore(mario, luigi): un fatto'], ['scroll-text', 'Nonno(X, Z) se Genitore(X, Y) e Genitore(Y, Z): una regola']],
    parafrasi='Per intero la regola sarebbe ∀X ∀Y ∀Z (Genitore(X, Y) ∧ Genitore(Y, Z) → Nonno(X, Z)), ma il ∀ non si scrive. Varrà lo stesso in DLV.'),
  {'tipo': 'tabella', 'titolo': 'Database e base di conoscenza', 'msg': 'Una base di conoscenza **ricava fatti che nessuno ha scritto**', 'righe': [
@@ -47,7 +47,7 @@ S = [
    ['Che cosa sa fare', 'restituire ciò che contiene', '**ricavare fatti nuovi**'],
    ['Se l’informazione non c’è', '«nessun risultato»', 'prova a ricavarla dalle regole']]},
  c.ERR(0),
- definizione('Le clausole di Horn', 'Una **clausola** è una **disgiunzione** di formule atomiche e di negazioni di formule atomiche. Una clausola è **di Horn** se contiene **al più una** formula **non negata**.',
+ definizione('Le clausole di Horn', 'Una **clausola** è una **disgiunzione** di predicati e di negazioni di predicati. Una clausola è **di Horn** se contiene **al più una** formula **non negata**.',
    [['history', '(s ∧ b) → l è diventata ¬s ∨ ¬b ∨ l nel capitolo 3'], ['circle-check', 'Una sola formula non negata: la conclusione']],
    parafrasi='Ogni regola con le condizioni unite da AND e una sola conclusione, senza OR, è una clausola di Horn (Alfred Horn, 1951).'),
  anatomia('Anatomia di una regola', 'Nonno(X, Z) ← Genitore(X, Y) ∧ Genitore(Y, Z)', [
@@ -68,7 +68,7 @@ S = [
  # ------------------------------------------------ 8.3 · domanda: come organizziamo la conoscenza?
  c.SEZ('8.3', 'Oltre a fatti e regole: come organizziamo noi la conoscenza?', 'network'),
  definizione('Rete semantica ed ereditarietà', 'Una **rete semantica** è un **grafo orientato** in cui i nodi rappresentano **concetti** e gli archi, con un’etichetta, **relazioni** tra concetti. L’**ereditarietà** è l’inferenza per cui un concetto **acquisisce le proprietà** dei concetti più generali a cui è collegato da archi «è un».',
-   [['arrow-up', '«è un» (*is-a*): il canarino è un uccello'], ['paperclip', '«ha» (*has-a*): l’uccello ha le ali'], ['repeat', 'Funziona perché «è un» è transitiva (capitolo 5)']],
+   [['arrow-up', '«è un» (*is-a*): il canarino è un uccello'], ['paperclip', '«ha» (*has-a*): l’uccello ha le ali'], ['repeat', 'Funziona perché «è un» è transitiva (capitolo 9)']],
    parafrasi='Un concetto ha le proprietà di quelli più generali senza che nessuno debba scriverle.'),
  c.DOM(0, risposta=''),
  c.AN('F8.3.1', 'La rete che eredita'),

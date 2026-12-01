@@ -10,7 +10,9 @@ P.sez('1.1', 'A cosa serve il CSS', ic='palette',
 P.dom('Una pagina non ha nemmeno una riga di CSS. Perché allora il titolo è grande e in grassetto e il link è blu e sottolineato?',
       'Lo decide il **foglio di stile predefinito del browser** (*user agent stylesheet*). L’HTML dice solo «questo è un titolo di primo livello» e «questo è un link», non come devono apparire.', prima=True)
 P.p('Nei capitoli sull’HTML abbiamo descritto **che cos’è** ogni parte di una pagina: questo è un titolo, questo un paragrafo, questo un elenco, questo un link. Non abbiamo mai detto di che colore deve essere il titolo, con quale carattere va scritto il paragrafo o quanto spazio deve esserci tra un elenco e l’altro. Di questo si occupa un secondo linguaggio.',
-    'Il **CSS** (*Cascading Style Sheets*, «fogli di stile a cascata») è il linguaggio che decide **come appare** una pagina web: colori, caratteri, dimensioni, spazi, impaginazione. In breve: **l’HTML dà il significato, il CSS la presentazione**.')
+)
+P.concetto('CSS', 'Il **CSS** (*Cascading Style Sheets*, «fogli di stile a cascata») è **il linguaggio di stile del Web**: un linguaggio artificiale che descrive **come vanno presentati gli elementi di un documento HTML** (colori, caratteri, dimensioni, spazi, impaginazione) con regole del tipo «a questi elementi dai queste caratteristiche».',
+           parafrasi='l’HTML dice **che cosa c’è** nella pagina, il CSS **come appare**: il significato da una parte, la presentazione dall’altra.', aula=False)
 P.forma('HTML|che cos’è ogni parte', 'più', 'CSS|come appare', 'insieme', 'la pagina che vediamo')
 P.p('Eppure anche una pagina senza una riga di CSS ha un aspetto. Il browser applica il suo [[foglio di stile predefinito]] (*user agent stylesheet*): titoli **grandi e in grassetto**, link **blu e sottolineati**, un po’ di margine intorno al testo. Per questo tutte le pagine senza CSS si somigliano. Il nostro CSS **parte da lì e lo modifica**.')
 P.p('Tenere separati significato e presentazione, in due linguaggi e di solito in due file, ha tre vantaggi. Il primo è la **manutenzione**: per cambiare l’aspetto si modifica il foglio di stile, senza toccare il contenuto delle pagine. Il secondo è la **coerenza**: tutte le pagine che usano lo stesso foglio di stile hanno gli stessi colori, caratteri e spazi. Il terzo è il **riuso**: una regola scritta una volta vale per tutti gli elementi a cui si applica, in tutte le pagine.',
@@ -21,32 +23,27 @@ P.p('L’esempio più famoso di questa idea è il **CSS Zen Garden** (csszengard
     'Il sito è nato nel 2003 per dimostrare che con il CSS si poteva fare **grafica vera senza toccare l’HTML**; è ancora online e ogni progetto si può scaricare per vedere come è fatto. Resta da capire dove si scrive, concretamente, questo CSS e come si aggancia alla pagina.')
 
 # ---------------------------------------------------------------- 1.2
-P.sez('1.2', 'I quattro modi di collegare il CSS', ic='link',
-      R='Per un sito si usa un file CSS esterno collegato con link, perché una modifica vale per tutte le pagine; @import si evita.')
-P.p('Il CSS si può collegare all’HTML in quattro modi, che si distinguono per **quanta parte del sito raggiungono**. Il più piccolo è l’**attributo `style`** su un singolo elemento, come `<h1 style="color: red">`: vale solo per quell’elemento. Poi c’è l’**elemento `<style>`** dentro `<head>`: le regole che contiene valgono per tutta la pagina, ma solo per quella.',
-    'Il terzo modo è il **file esterno**: un file `.css` che contiene **solo regole** e che si collega con `<link rel="stylesheet" href="stile.css">` dentro `<head>`. Tutte le pagine del sito possono collegare lo stesso file. Il quarto è **`@import`**: una riga all’inizio di un foglio di stile che ne carica un altro, per esempio `@import url("colori.css");`.')
-P.schema('s1_quattro', 'La stessa regola (titolo rosso) nei quattro modi', '''      <div class="kit-schema-griglia">
+P.sez('1.2', 'I tre modi di collegare il CSS', ic='link',
+      R='Per un sito si usa un file CSS esterno collegato con link, perché una modifica vale per tutte le pagine.')
+P.p('Il CSS si può collegare all’HTML in tre modi, che si distinguono per **quanta parte del sito raggiungono**. Il più piccolo è l’**attributo `style`** su un singolo elemento, come `<h1 style="color: red">`: vale solo per quell’elemento. Poi c’è l’**elemento `<style>`** dentro `<head>`: le regole che contiene valgono per tutta la pagina, ma solo per quella.',
+    'Il terzo modo è il **file esterno**: un file `.css` che contiene **solo regole** e che si collega con `<link rel="stylesheet" href="stile.css">` dentro `<head>`. Tutte le pagine del sito possono collegare lo stesso file.')
+P.schema('s1_quattro', 'La stessa regola (titolo rosso) nei tre modi', '''      <div class="kit-schema-griglia">
         <div class="kit-cella"><b>1 · Attributo style</b>
 ''' + codice_html('<h1 style="color: red">\n  Club di robotica\n</h1>', 'index.html') + '''          <span>vale per <b>un elemento</b></span></div>
         <div class="kit-cella"><b>2 · Elemento style</b>
 ''' + codice_html('<head>\n  <style>\n    h1 { color: red; }\n  </style>\n</head>', 'index.html') + '''          <span>vale per <b>una pagina</b></span></div>
         <div class="kit-cella"><b>3 · File esterno con link</b>
 ''' + codice_html('<head>\n  <link rel="stylesheet"\n        href="stile.css">\n</head>', 'index.html') + codice_css('h1 { color: red; }', 'stile.css') + '''          <span>vale per <b>tutte le pagine</b> che lo collegano</span></div>
-        <div class="kit-cella"><b>4 · @import</b>
-''' + codice_css('@import url("titoli.css");', 'stile.css') + codice_css('h1 { color: red; }', 'titoli.css') + '''          <span>il secondo file arriva <b>dopo</b> il primo</span></div>
-      </div>''', titolo_aula='Quattro modi per la stessa regola')
-P.p('Per un sito si usa **il file esterno**. Tutte le pagine lo collegano, e **una modifica fatta in un punto vale ovunque**. In più il browser scarica il file una volta e lo tiene in memoria (*cache*) per le pagine successive, che quindi si aprono più in fretta. Gli altri modi hanno usi più ristretti: l’attributo `style` rimescola aspetto e contenuto e va ritoccato tag per tag; `<style>` va bene per una pagina isolata o per una prova veloce.',
-    '`@import` funziona, ma **si evita**, e il motivo sta nell’ordine in cui arrivano i file.')
-P.forma('scarica stile.css', 'legge', '@import', 'solo ora', 'scarica colori.css|la pagina compare più tardi')
-P.p('Il browser scopre il secondo file **solo dopo** aver scaricato e letto il primo: i file arrivano uno dopo l’altro invece che insieme, e la pagina compare più tardi. Se servono più fogli di stile, si scrivono **più `<link>`**, che partono tutti insieme.')
+      </div>''', titolo_aula='Tre modi per la stessa regola')
+P.p('Per un sito si usa **il file esterno**. Tutte le pagine lo collegano, e **una modifica fatta in un punto vale ovunque**. In più il browser scarica il file una volta e lo tiene in memoria (*cache*) per le pagine successive, che quindi si aprono più in fretta. Gli altri modi hanno usi più ristretti: l’attributo `style` rimescola aspetto e contenuto e va ritoccato tag per tag; `<style>` va bene per una pagina isolata o per una prova veloce.')
 P.widget('w1_pagine', 'Un foglio di stile per cinque pagine')
 P.err('«Nel file stile.css devo scrivere anche il tag `<style>`.»',
       'Il file esterno contiene **solo regole CSS**. `<style>` è un elemento HTML: serve solo per scrivere il CSS dentro una pagina HTML. In un file `.css` un tag non è CSS valido e la regola che lo segue viene scartata.')
 
 # ---------------------------------------------------------------- 1.3
-P.sez('1.3', 'Gli strumenti di lavoro', ic='wrench',
+P.sez('1.3', 'Gli strumenti di lavoro', ic='wrench', pratica=True,
       R='VS Code per scrivere, Live Server per vedere gli aggiornamenti, DevTools per ispezionare: ciò che cambi nei DevTools resta solo nel browser.')
-P.p('Una volta scritto il foglio di stile, bisogna **vederne l’effetto** e, quando qualcosa non torna, capire perché. Per scrivere CSS bastano un editor e un browser. In classe usiamo **Visual Studio Code** (VS Code) con l’estensione **Live Server**, che apre la pagina nel browser e la **ricarica da sola a ogni salvataggio**: si vede subito l’effetto di ogni modifica. Due estensioni facoltative: **Prettier**, che riordina il codice, e **CSS Peek**, che dall’HTML porta alla regola di una classe.')
+P.p('Una volta scritto il foglio di stile, bisogna **vederne l’effetto** e, quando qualcosa non torna, capire perché. Per scrivere CSS bastano un editor e un browser. In classe usiamo **Visual Studio Code** (VS Code) con l’estensione **Live Server**, che apre la pagina nel browser e la **ricarica da sola a ogni salvataggio**: si vede subito l’effetto di ogni modifica.')
 P.grande('local:assets/immagini/vscode-live-server.png|https://github.com/ritwickdey/vscode-live-server',
          'VS Code a sinistra e il browser a destra con Live Server: si scrive «I Am Live» nel titolo e, appena si salva il file, la pagina si aggiorna da sola. Osservare l’indirizzo nel browser: comincia con 127.0.0.1, cioè la pagina arriva dal proprio computer.',
          'VS Code con il codice HTML a sinistra e il browser con la pagina aggiornata da Live Server a destra')
@@ -54,13 +51,13 @@ P.p('Per capire come il browser ha interpretato la pagina ci sono gli **strument
 P.grande('local:assets/immagini/devtools-elementi-stili.png|https://developer.chrome.com/docs/devtools/css',
          'I DevTools di Chrome. A destra in alto il pannello **Elementi** con l’elemento scelto evidenziato in azzurro; sotto, la scheda **Styles** con la regola `.aloha` (bordo tratteggiato rosso, `display`, `padding`) e, accanto, il file e la riga da cui viene. Osservare a sinistra l’elemento «Inspect Me!» illuminato nella pagina.',
          'I DevTools di Chrome con il pannello Elementi e la scheda Styles aperti accanto alla pagina')
+P.dom('Cambiate il colore del titolo del sito della scuola nei DevTools e poi premete F5. Che cosa succede? Il compagno di banco vede il nuovo colore?',
+      'Il colore cambia **solo nel vostro browser**; con F5 la pagina viene scaricata di nuovo e torna com’era. Il compagno non ha mai visto la modifica.', aula=False)
 P.p('Nei DevTools si possono anche **cambiare i valori in diretta** e vedere subito il risultato: è il modo più veloce per fare prove. Ma la modifica vive **solo nella copia della pagina che c’è nel tuo browser**: non viene salvata in nessun file e **sparisce al ricaricamento**.')
 P.forma('prova nei DevTools|si vede subito', 'se funziona', 'ricopiala nel file CSS|così resta')
 P.widget('w1_devtools', 'Una modifica nei DevTools')
 P.err('«Ho cambiato il colore nei DevTools del sito della scuola: ora lo vedono tutti.»',
-      'È cambiato **solo nella copia della pagina che c’è nel tuo browser**. Il file sul server non è stato toccato: gli altri vedono il sito come prima, e anche tu lo rivedi come prima appena ricarichi.')
-P.dom('Cambiate il colore del titolo del sito della scuola nei DevTools e poi premete F5. Che cosa succede? Il compagno di banco vede il nuovo colore?',
-      'Il colore cambia **solo nel vostro browser**; con F5 la pagina viene scaricata di nuovo e torna com’era. Il compagno non ha mai visto la modifica.')
+      'È cambiato **solo nella copia della pagina che c’è nel tuo browser**. Il file sul server non è stato toccato: gli altri vedono il sito come prima, e anche tu lo rivedi come prima appena ricarichi.', aula=False)
 P.p('Con l’editor per scrivere e i DevTools per controllare abbiamo tutto quello che serve. Ora possiamo guardare da vicino come è fatto il CSS che scriviamo.')
 
 
@@ -68,7 +65,7 @@ P.p('Con l’editor per scrivere e i DevTools per controllare abbiamo tutto quel
 ZEN = F('local:assets/immagini/zen-garden.jpg', 'CSS Zen Garden', 'Quattro versioni della pagina del CSS Zen Garden')
 SP = {
  '1.1': [
-  definizione('Il CSS', 'Il **CSS** (*Cascading Style Sheets*, «fogli di stile a cascata») è il linguaggio che decide **come appare** una pagina web.',
+  definizione('Il CSS', 'Il **CSS** (*Cascading Style Sheets*, «fogli di stile a cascata») è **il linguaggio di stile del Web**: descrive **come vanno presentati** gli elementi di un documento HTML.',
               [['palette', 'colori'], ['type', 'caratteri'], ['ruler', 'dimensioni e spazi'], ['layout-dashboard', 'impaginazione']],
               nota='L’HTML dà il **significato**, il CSS la **presentazione**.'),
   flusso('Il foglio di stile del browser', [
@@ -94,19 +91,12 @@ SP = {
     ['pencil', 'Una modifica vale ovunque', 'tutte le pagine collegano lo stesso file'],
     ['hard-drive', 'Scaricato una volta', 'il browser lo tiene in *cache*: le pagine successive si aprono più in fretta'],
     ['flask-conical', '`style` e `<style>` solo per prove', 'un elemento o una pagina isolata']],
-    msg='Per un sito si usa il file esterno', occhiello='I quattro modi di collegare il CSS'),
-  flusso('Perché @import si evita', [
-    nd('Scarica stile.css', icona='download'),
-    nd('Legge `@import`', 'scopre solo ora il secondo file', 'file-search'),
-    nd('Scarica colori.css', icona='download'),
-    nd('La pagina compare', 'più tardi', 'clock', tono='no')],
-    riga='Con più `<link>` i file **partono tutti insieme**.'),
+    msg='Per un sito si usa il file esterno', occhiello='I tre modi di collegare il CSS'),
  ],
  '1.3': [
-  gettoni('Editor e Live Server', [['code', 'VS Code'], ['refresh-cw', 'Live Server'], ['sparkles', 'Prettier'], ['search', 'CSS Peek']], [
-    ['refresh-cw', 'Live Server', 'apre la pagina e la ricarica a ogni salvataggio'],
-    ['sparkles', 'Prettier', 'riordina il codice (facoltativa)'],
-    ['search', 'CSS Peek', 'dall’HTML porta alla regola di una classe (facoltativa)']],
+  gettoni('Editor e Live Server', [['code', 'VS Code'], ['refresh-cw', 'Live Server']], [
+    ['code', 'VS Code', 'l’editor in cui si scrivono HTML e CSS'],
+    ['refresh-cw', 'Live Server', 'apre la pagina e la ricarica a ogni salvataggio']],
     foto=F('local:assets/immagini/vscode-live-server.png', 'L’indirizzo comincia con 127.0.0.1: la pagina arriva dal proprio computer', 'VS Code e il browser con Live Server'),
     occhiello='Gli strumenti di lavoro'),
   gettoni('I DevTools', [['keyboard', 'F12'], ['mouse-pointer-click', 'tasto destro › Ispeziona']], [
@@ -115,6 +105,8 @@ SP = {
     ['calculator', 'Calcolati', 'il valore finale che il browser usa davvero']],
     foto=F('local:assets/immagini/devtools-elementi-stili.png', 'Elementi e Styles accanto alla pagina', 'I DevTools di Chrome'),
     occhiello='Gli strumenti di lavoro'),
+  domanda('Cambiate il colore del titolo del sito della scuola nei DevTools e poi premete F5. Che cosa succede? Il compagno di banco vede il nuovo colore?',
+          'Il colore cambia **solo nel vostro browser**; con F5 la pagina viene scaricata di nuovo e torna com’era. Il compagno non ha mai visto la modifica.'),
   flusso('Prove in diretta', [
     nd('Cambi un valore', 'nei DevTools', 'pencil'),
     nd('Lo vedi subito', 'nella copia della pagina del tuo browser', 'eye'),

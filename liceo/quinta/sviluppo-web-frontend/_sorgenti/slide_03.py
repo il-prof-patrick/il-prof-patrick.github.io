@@ -37,8 +37,6 @@ S = [
  c.ERR(11),
  {'tipo': 'punti', 'titolo': 'I menu sono elenchi', 'punti': [
    ['list', 'Una serie di link è un **elenco** di voci senza ordine'], ['link', 'Quasi tutti i menu sono un `ul` con un `li` per ogni link'], ['paintbrush', 'Il CSS li trasforma poi in barre orizzontali (7.1)']]},
- {'tipo': 'punti', 'titolo': 'In laboratorio: il curriculum', 'punti': [
-   ['list', 'Le **competenze** con un `ul` annidato: Informatica › HTML, CSS, JavaScript; Lingue › Inglese, Francese'], ['trophy', 'La **top 5** dei film preferiti con un `ol` `reversed`'], ['book-open', 'Un piccolo **glossario** con `dl`'], ['zap', 'Con Emmet: `ul>li*3>a` genera tre voci con un link ciascuna']]},
  # 3.3 (Word 2.6)
  c.SEZ('2.6', 'Saltare da un documento all’altro'),
  c.COD(['<a href="https://it.wikipedia.org/wiki/World_Wide_Web">La voce di Wikipedia sul Web</a>'], 'I collegamenti', [

@@ -96,7 +96,7 @@ window.AULA = {
   {
    "tipo": "definizione",
    "titolo": "L’*answer set*",
-   "frase": "Un ***answer set*** di un programma è un insieme di formule atomiche che **contiene tutti i fatti** del programma, **rispetta ogni regola** (se il corpo è vero, c’è anche la testa) e ogni vincolo, e **non contiene niente che non sia necessario**.",
+   "frase": "Un ***answer set*** di un programma è un insieme di fatti che **contiene tutti i fatti** del programma, **rispetta ogni regola** (se il corpo è vero, c’è anche la testa) e ogni vincolo, e **non contiene niente che non sia necessario**.",
    "parti": [
     [
      "braces",
@@ -141,7 +141,7 @@ window.AULA = {
    "tipo": "codice",
    "titolo": "I fatti dello zoo",
    "html": "<span class=\"c\">% proprietà: un argomento</span>\n<span class=\"k\">ha_pelo</span>(leone).   <span class=\"k\">ha_piume</span>(aquila).   <span class=\"k\">allatta</span>(delfino).\n<span class=\"c\">% relazioni: più argomenti</span>\n<span class=\"k\">mangia</span>(leone, gazzella).   <span class=\"k\">mangia</span>(serpente, topo).\n<span class=\"k\">peso</span>(leone, <span class=\"a\">190</span>).   <span class=\"k\">vive_in</span>(leone, savana).",
-   "msg": "Un fatto è una formula atomica (capitolo 5) seguita da un **punto**",
+   "msg": "Un fatto è un predicato con i suoi argomenti (capitolo 5) seguito da un **punto**",
    "occhiello": "9.2 · I fatti"
   },
   {
@@ -291,8 +291,51 @@ window.AULA = {
    "tipo": "sezione",
    "num": "9.4",
    "titolo": "Regole riflessive, simmetriche e transitive",
-   "sotto": "Le proprietà delle relazioni del capitolo 5 si possono scrivere come regole?",
+   "sotto": "Anna è più alta di Bea e Bea di Carla: serve scrivere che Anna è più alta di Carla?",
    "icona": "repeat"
+  },
+  {
+   "tipo": "definizione",
+   "titolo": "Le proprietà delle relazioni",
+   "frase": "Una relazione R tra gli oggetti di un dominio è **riflessiva** se **R(x, x)** vale per ogni oggetto x del dominio.\n\nÈ **simmetrica** se, per ogni x e y, **da R(x, y) segue R(y, x)**.\n\nÈ **transitiva** se, per ogni x, y e z, **da R(x, y) e R(y, z) segue R(x, z)**.",
+   "occhiello": "9.4 · Regole ricorsive"
+  },
+  {
+   "tipo": "casi",
+   "titolo": "Tre relazioni",
+   "casi": [
+    {
+     "titolo": "è nella stessa classe di",
+     "testo": "ognuno è nella stessa classe di sé stesso; se Anna con Bea, Bea con Anna",
+     "tono": "si",
+     "etichetta": "Riflessiva, simmetrica, transitiva"
+    },
+    {
+     "titolo": "segue su Instagram",
+     "testo": "Luca può seguire Giulia senza che Giulia segua lui",
+     "tono": "no",
+     "etichetta": "Non simmetrica"
+    },
+    {
+     "titolo": "è più alto di",
+     "testo": "Anna più alta di Bea, Bea di Carla: Anna più alta di Carla",
+     "tono": "forse",
+     "etichetta": "Solo transitiva"
+    }
+   ],
+   "aClic": true,
+   "occhiello": "9.4 · Regole ricorsive"
+  },
+  {
+   "tipo": "widget",
+   "titolo": "Che proprietà ha?",
+   "w": "relazioni",
+   "occhiello": "9.4 · Regole ricorsive"
+  },
+  {
+   "tipo": "domanda",
+   "testo": "Anna è amica di Bea e Bea è amica di Carla: allora Anna è amica di Carla?",
+   "risposta": "Non per forza: l’amicizia non è transitiva (Anna e Carla potrebbero non conoscersi). «Più alto di», invece, è transitiva."
   },
   {
    "tipo": "codice",
@@ -519,7 +562,7 @@ window.AULA = {
   {
    "tipo": "definizione",
    "titolo": "Query chiusa e aperta",
-   "frase": "Una **query** è una formula atomica seguita dal **punto interrogativo**, in fondo al programma. È **chiusa** se **non ha variabili** e chiede se una cosa è vera; è **aperta** se **ha una variabile** e chiede **per quali oggetti** è vera.",
+   "frase": "Una **query** è un predicato con i suoi argomenti seguito dal **punto interrogativo**, in fondo al programma. È **chiusa** se **non ha variabili** e chiede se una cosa è vera; è **aperta** se **ha una variabile** e chiede **per quali oggetti** è vera.",
    "parti": [
     [
      "circle-help",

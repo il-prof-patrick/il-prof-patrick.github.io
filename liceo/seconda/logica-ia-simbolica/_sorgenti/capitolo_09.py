@@ -20,7 +20,7 @@ SCHEMI = {
     'F9.6.2': schema_js(9, 'F9.6.2', 's-vincolo', '0 0 720 290',
                         'Gli stessi otto mondi: il vincolo «non può essere che un animale che canta di giorno sia notturno» scarta i quattro in cui il canarino ha la luna; restano i quattro in cui ha il sole.'),
 }
-WIDGET = {}
+WIDGET = {'F5.3.1': 'relazioni'}   # il widget e le proprietà delle relazioni erano nel 5.3 fino al 25/11/2026 (il nome della figura resta)
 
 IC = {
     'Imperativo e dichiarativo': 'code',
@@ -28,6 +28,7 @@ IC = {
     'I connettivi con le regole': 'git-merge',
     'Regole a strati e confronti': 'layers',
     'Le regole sicure': 'shield-check',
+    'Le proprietà delle relazioni': 'waypoints',
     'Riflessiva': 'refresh-cw',
     'Simmetrica': 'arrow-left-right',
     'Transitiva e ricorsiva': 'repeat',

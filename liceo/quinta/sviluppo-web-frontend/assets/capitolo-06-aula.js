@@ -7,28 +7,6 @@ window.AULA = {
    "tipo": "copertina",
    "titolo": "CSS: base",
    "sotto": "Sfondi, testo, scatole e posizione: l’aspetto di ogni elemento.",
-   "indice": [
-    [
-     "6.1",
-     "Sfondi, bordi e ombre"
-    ],
-    [
-     "6.2",
-     "Testo, link e liste"
-    ],
-    [
-     "6.3",
-     "Il box model"
-    ],
-    [
-     "6.4",
-     "Flusso normale e display"
-    ],
-    [
-     "6.5",
-     "Position e float"
-    ]
-   ],
    "foto": {
     "src": "assets/immagini/atmosfera/c6.jpg",
     "tit": "",
@@ -135,7 +113,7 @@ window.AULA = {
   {
    "tipo": "definizione",
    "titolo": "I gradienti",
-   "frase": "Un **gradiente** è una sfumatura tra due o più colori: per il CSS è un’**immagine generata dal browser**, non un colore.",
+   "frase": "Un **gradiente** è un’**immagine generata dal browser** che passa in modo continuo da un colore a un altro.\n\nSi scrive in `background-image`, mai in `background-color`.",
    "parti": [
     [
      "move-right",
@@ -150,7 +128,6 @@ window.AULA = {
      "`conic-gradient()`: intorno al centro"
     ]
    ],
-   "nota": "Si scrive in `background-image`, mai in `background-color`.",
    "occhiello": "Gradienti"
   },
   {
@@ -231,13 +208,17 @@ window.AULA = {
      "titolo": "`border`",
      "testo": "fa parte della scatola: **occupa spazio** e allontana i vicini",
      "icona": "square",
-     "nota": "anche su un lato solo"
+     "righe": [
+      "anche su un lato solo"
+     ]
     },
     {
      "titolo": "`outline`",
      "testo": "fuori e sopra: **non occupa spazio**, non sposta nulla",
      "icona": "scan",
-     "nota": "segnala il fuoco: non toglierlo senza sostituirlo"
+     "righe": [
+      "segnala il fuoco: non toglierlo senza sostituirlo"
+     ]
     }
    ],
    "occhiello": "Bordi e angoli"
@@ -316,8 +297,12 @@ window.AULA = {
      "tono": "si"
     }
    ],
-   "riga": "`width` e `height` nell’`&lt;img&gt;`: il browser riserva lo spazio **prima** che la foto arrivi.",
    "occhiello": "Immagini nella pagina"
+  },
+  {
+   "tipo": "domanda",
+   "testo": "Una foto 4:3 con `width: 200px; height: 200px`. Come appare?",
+   "risposta": "**Deformata**, schiacciata in un quadrato, perché il valore iniziale di `object-fit` è `fill`. Servono `height: auto` oppure `object-fit: cover`."
   },
   {
    "tipo": "casi",
@@ -340,7 +325,6 @@ window.AULA = {
      "icona": "frame"
     }
    ],
-   "msg": "Come `background-size`, ma per le immagini di contenuto",
    "occhiello": "Immagini nella pagina"
   },
   {
@@ -387,16 +371,6 @@ window.AULA = {
    "occhiello": "Immagini nella pagina"
   },
   {
-   "tipo": "errore",
-   "no": "«`width` e `height` fissi in CSS non danneggiano la foto.»",
-   "si": "Se le proporzioni non sono quelle della foto, `object-fit: fill` la **deforma**. Si fissa una sola misura con `height: auto`, oppure si aggiunge `object-fit: cover`."
-  },
-  {
-   "tipo": "domanda",
-   "testo": "Una foto 4:3 con `width: 200px; height: 200px`. Come appare?",
-   "risposta": "**Deformata**, schiacciata in un quadrato, perché il valore iniziale di `object-fit` è `fill`. Servono `height: auto` oppure `object-fit: cover`."
-  },
-  {
    "tipo": "sezione",
    "num": "6.2",
    "titolo": "Testo, link e liste",
@@ -411,11 +385,6 @@ window.AULA = {
    "tipo": "domanda",
    "testo": "Due computer aprono la stessa pagina: su uno il titolo è in Gill Sans, sull’altro in Arial. Com’è possibile?",
    "risposta": "Il browser usa i font **installati** sul computer di chi legge: dove Gill Sans manca, passa al font successivo della lista."
-  },
-  {
-   "tipo": "domanda",
-   "testo": "Scrivo `font-family: \"Gill Sans\"`. Tutti quelli che aprono la pagina vedranno Gill Sans?",
-   "risposta": "No: solo chi ha quel font **installato**. Gli altri vedranno il carattere predefinito del browser. Serve una lista che finisca con una famiglia generica: `\"Gill Sans\", \"Segoe UI\", sans-serif`."
   },
   {
    "tipo": "flusso",
@@ -442,7 +411,6 @@ window.AULA = {
     "non c’è",
     "non c’è"
    ],
-   "riga": "Il browser usa il **primo font installato** sul computer di chi legge; nomi con spazi tra virgolette.",
    "occhiello": "Famiglie di caratteri"
   },
   {
@@ -459,22 +427,27 @@ window.AULA = {
      "titolo": "`serif`",
      "testo": "con le grazie: Times, Georgia",
      "icona": "book-open",
-     "nota": "i libri"
+     "righe": [
+      "i libri"
+     ]
     },
     {
      "titolo": "`sans-serif`",
      "testo": "senza grazie: Arial, Helvetica, Segoe UI",
      "icona": "monitor",
-     "nota": "gli schermi"
+     "righe": [
+      "gli schermi"
+     ]
     },
     {
      "titolo": "`monospace`",
      "testo": "larghezza fissa: Consolas, Courier",
      "icona": "code",
-     "nota": "il codice"
+     "righe": [
+      "il codice"
+     ]
     }
    ],
-   "msg": "E poi `cursive`, `fantasy`, `system-ui`",
    "occhiello": "Famiglie di caratteri"
   },
   {
@@ -484,9 +457,24 @@ window.AULA = {
    "occhiello": "Famiglie di caratteri"
   },
   {
-   "tipo": "errore",
-   "no": "«Scrivo `font-family: \"Gill Sans\"` e tutti vedranno Gill Sans.»",
-   "si": "Il browser usa solo i font **installati sul computer di chi legge** (o scaricati con `@font-face`, più avanti). Senza alternative e senza famiglia generica, chi non ce l’ha vede il carattere predefinito."
+   "tipo": "codice",
+   "titolo": "Google Fonts",
+   "html": "<span class=\"k\">&lt;link</span> <span class=\"a\">href</span>=<span class=\"s\">\"https://fonts.googleapis.com/css2?family=Inter:wght@400;700&amp;display=swap\"</span>\n      <span class=\"a\">rel</span>=<span class=\"s\">\"stylesheet\"</span><span class=\"k\">&gt;</span>",
+   "note": [
+    [
+     "mouse-pointer-click",
+     "su **fonts.google.com** si scelgono il carattere e i pesi"
+    ],
+    [
+     "clipboard",
+     "si copia il `&lt;link&gt;` nel `&lt;head&gt;`"
+    ],
+    [
+     "type",
+     "si usa il nome in `font-family`: `\"Inter\", sans-serif`"
+    ]
+   ],
+   "occhiello": "Font web"
   },
   {
    "tipo": "anatomia",
@@ -514,7 +502,6 @@ window.AULA = {
      "subito il font di riserva"
     ]
    ],
-   "msg": "Un font che chi legge non ha, scaricato con la pagina",
    "occhiello": "Font web"
   },
   {
@@ -538,7 +525,6 @@ window.AULA = {
      "icona": "circle-check"
     }
    ],
-   "riga": "Senza indicazioni, per qualche istante il testo resta **nascosto**.",
    "occhiello": "Font web"
   },
   {
@@ -548,35 +534,9 @@ window.AULA = {
    "occhiello": "Font web"
   },
   {
-   "tipo": "storia",
-   "titolo": "Un caso di cronaca",
-   "anno": "2022",
-   "icona": "scale",
-   "punti": [
-    [
-     "scale",
-     "20 gennaio, tribunale di Monaco di Baviera: **100 euro** a un visitatore di un sito"
-    ],
-    [
-     "globe",
-     "Il sito caricava un font da Google Fonts e trasmetteva il suo **indirizzo IP** senza consenso"
-    ],
-    [
-     "server",
-     "Per questo molti siti europei **ospitano i font in locale**, come le licenze permettono"
-    ]
-   ],
-   "occhiello": "Font web"
-  },
-  {
    "tipo": "errore",
    "no": "«Più font e più pesi carico, più la pagina è bella.»",
    "si": "Ogni font e ogni peso è un **file da scaricare**: la pagina diventa più lenta, soprattutto sul telefono. Due famiglie e pochi pesi bastano quasi sempre."
-  },
-  {
-   "tipo": "errore",
-   "no": "«Incorporare Google Fonts è solo un link, non cambia nulla per la privacy.»",
-   "si": "Il browser di chi visita il sito si collega ai server di Google e gli **trasmette l’indirizzo IP**. Per questo molti siti ospitano i font in locale."
   },
   {
    "tipo": "schema",
@@ -601,7 +561,6 @@ window.AULA = {
      "tono": "forse"
     }
    ],
-   "msg": "Da 100 a 900: `normal` = 400, `bold` = 700",
    "occhiello": "Dimensione, peso e stile"
   },
   {
@@ -677,7 +636,6 @@ window.AULA = {
      "etichetta": "fa questo"
     }
    ],
-   "msg": "`left`, `right`, `center`, `justify` · con `justify` aiuta `hyphens: auto`",
    "occhiello": "Spaziatura e allineamento"
   },
   {
@@ -690,11 +648,6 @@ window.AULA = {
    "tipo": "errore",
    "no": "«`text-align: center` centra il paragrafo nella pagina.»",
    "si": "Centra le **righe di testo** dentro il paragrafo; la scatola del paragrafo non si sposta. Per centrare un blocco servono `margin: 0 auto` con una larghezza, o Flexbox."
-  },
-  {
-   "tipo": "errore",
-   "no": "«`line-height: 20px` è come `line-height: 1.5`.»",
-   "si": "Con l’unità il valore è **fisso** e viene ereditato già calcolato: un titolo grande ha le righe sovrapposte. Senza unità si moltiplica per il testo di ogni elemento."
   },
   {
    "tipo": "gettoni",
@@ -710,11 +663,6 @@ window.AULA = {
      "case-upper",
      "`text-transform`",
      "cambia l’**aspetto**, non il testo: chi copia trova le lettere dell’HTML"
-    ],
-    [
-     "wrap-text",
-     "`white-space`",
-     "che cosa fare di spazi e a capo dell’HTML"
     ],
     [
      "scissors",
@@ -745,7 +693,6 @@ window.AULA = {
      "html": "<span class=\"k\">text-overflow: ellipsis</span>;"
     }
    ],
-   "riga": "`text-overflow` **da solo non fa niente**.",
    "occhiello": "Decorazioni e trasformazioni"
   },
   {
@@ -755,52 +702,14 @@ window.AULA = {
    "occhiello": "Decorazioni e trasformazioni"
   },
   {
-   "tipo": "tabella",
-   "titolo": "I valori di white-space",
-   "righe": [
-    [
-     "`white-space`",
-     "Spazi multipli",
-     "A capo dell’HTML",
-     "Va a capo da solo"
-    ],
-    [
-     "`normal`",
-     "uniti in uno",
-     "ignorati",
-     "sì"
-    ],
-    [
-     "`nowrap`",
-     "uniti in uno",
-     "ignorati",
-     "**no**"
-    ],
-    [
-     "`pre`",
-     "conservati",
-     "conservati",
-     "no"
-    ],
-    [
-     "`pre-wrap`",
-     "conservati",
-     "conservati",
-     "sì"
-    ],
-    [
-     "`pre-line`",
-     "uniti in uno",
-     "conservati",
-     "sì"
-    ]
-   ],
-   "occhiello": "Decorazioni e trasformazioni"
-  },
-  {
    "tipo": "errore",
    "no": "«`text-overflow: ellipsis` basta per avere i puntini.»",
    "si": "Servono anche `white-space: nowrap`, perché il testo non vada a capo, e `overflow: hidden`, perché la parte in eccesso sia tagliata."
+  },
+  {
+   "tipo": "domanda",
+   "testo": "Un link già visitato, con il mouse sopra. Prima c’è `a:hover { color: red; }`, poi `a:visited { color: purple; }`. Di che colore è?",
+   "risposta": "**Viola**: le due regole hanno la stessa specificità e vince l’ultima. Per questo si scrive nell’ordine LVHA."
   },
   {
    "tipo": "flusso",
@@ -827,7 +736,6 @@ window.AULA = {
      "icona": "pointer"
     }
    ],
-   "riga": "Stessa specificità: vince l’ultima. In inglese si ricorda con *LoVe HAte*.",
    "occhiello": "Stile dei link"
   },
   {
@@ -838,46 +746,26 @@ window.AULA = {
   },
   {
    "tipo": "gettoni",
-   "titolo": "Un limite e due attenzioni",
+   "titolo": "Due attenzioni e il puntatore",
    "gettoni": [],
    "perche": [
     [
-     "eye-off",
-     "`:visited` accetta solo colori",
-     "privacy: un sito non deve scoprire, misurando la pagina, dove sei stato"
-    ],
-    [
      "keyboard",
      "L’`outline` del fuoco",
-     "non toglierlo senza un altro segno ben visibile"
+     "non toglierlo senza un altro segno ben visibile (6.1)"
     ],
     [
      "underline",
      "Non solo il colore",
      "chi non distingue i colori non vede il link: si tiene la sottolineatura"
+    ],
+    [
+     "pointer",
+     "`cursor: pointer`",
+     "la manina dei link su ciò che si clicca"
     ]
    ],
    "occhiello": "Stile dei link"
-  },
-  {
-   "tipo": "errore",
-   "no": "«L’ordine delle regole sui link non conta.»",
-   "si": "Le pseudo-classi dei link hanno la **stessa specificità**: a parità vince l’ultima. Con un ordine diverso da LVHA alcuni stati non si vedono mai."
-  },
-  {
-   "tipo": "errore",
-   "no": "«`a:visited { display: none; }` nasconde i link già visitati.»",
-   "si": "Per privacy `:visited` accetta **solo proprietà di colore**: la dichiarazione viene ignorata."
-  },
-  {
-   "tipo": "errore",
-   "no": "«`outline: none` toglie solo un contorno fastidioso.»",
-   "si": "Toglie l’unico segno che mostra **dove si trova chi usa la tastiera**. Se proprio si toglie, va sostituito con un altro segno ben visibile."
-  },
-  {
-   "tipo": "domanda",
-   "testo": "Un link già visitato, con il mouse sopra. Prima c’è `a:hover { color: red; }`, poi `a:visited { color: purple; }`. Di che colore è?",
-   "risposta": "**Viola**: le due regole hanno la stessa specificità e vince l’ultima. Per questo si scrive nell’ordine LVHA."
   },
   {
    "tipo": "anatomia",
@@ -895,43 +783,12 @@ window.AULA = {
      "il browser dà circa 40px a `ul` e `ol`"
     ]
    ],
-   "msg": "Per una barra di navigazione servono tutte e due",
    "occhiello": "Liste"
   },
   {
    "tipo": "schema",
    "titolo": "Il rientro degli elenchi",
    "sel": "#s7_rientro",
-   "occhiello": "Liste"
-  },
-  {
-   "tipo": "flusso",
-   "titolo": "Numerare con un contatore",
-   "blocchi": [
-    {
-     "titolo": "Crea",
-     "icona": "rotate-ccw",
-     "html": "<span class=\"k\">counter-reset</span>"
-    },
-    {
-     "titolo": "Fai avanzare",
-     "icona": "plus",
-     "html": "<span class=\"k\">counter-increment</span>"
-    },
-    {
-     "titolo": "Mostra",
-     "icona": "hash",
-     "tono": "si",
-     "html": "<span class=\"k\">content: counter(…)</span>"
-    }
-   ],
-   "riga": "Si numera anche ciò che non è un elenco, come i titoli; `::marker` colora il simbolo delle voci.",
-   "occhiello": "Liste"
-  },
-  {
-   "tipo": "widget",
-   "titolo": "Numerare i titoli con un contatore",
-   "w": "w7_contatori",
    "occhiello": "Liste"
   },
   {
@@ -958,7 +815,7 @@ window.AULA = {
   {
    "tipo": "definizione",
    "titolo": "Il box model",
-   "frase": "Per il browser **ogni elemento è una scatola rettangolare**, fatta di quattro strati dal centro verso l’esterno.",
+   "frase": "Il **box model** è il modello con cui il CSS rappresenta **ogni elemento come una scatola rettangolare** fatta di quattro strati concentrici.\n\nLo sfondo arriva fino al bordo; il margine è sempre **trasparente**.",
    "parti": [
     [
      "type",
@@ -977,7 +834,6 @@ window.AULA = {
      "margine: spazio esterno"
     ]
    ],
-   "nota": "Lo sfondo arriva fino al bordo; il margine è sempre **trasparente**.",
    "occhiello": "Content, padding, border, margin"
   },
   {
@@ -1037,11 +893,6 @@ window.AULA = {
    "occhiello": "Content, padding, border, margin"
   },
   {
-   "tipo": "errore",
-   "no": "«Il margine fa parte dello sfondo dell’elemento.»",
-   "si": "Lo sfondo arriva fino al **bordo**. Il margine è sempre **trasparente**: lì si vede lo sfondo del genitore."
-  },
-  {
    "tipo": "casi",
    "titolo": "Larghezza e altezza",
    "casi": [
@@ -1062,7 +913,6 @@ window.AULA = {
      "tono": "si"
     }
    ],
-   "msg": "Di solito si lasciano `auto`; i limiti con `min-` e `max-`",
    "occhiello": "Larghezza e altezza"
   },
   {
@@ -1094,11 +944,6 @@ window.AULA = {
    "tipo": "errore",
    "no": "«Con `width: 100%` e un padding l’elemento sta sempre nel contenitore.»",
    "si": "Con il `box-sizing` predefinito (`content-box`) il padding **si aggiunge** al 100%: l’elemento esce dal contenitore. Serve `box-sizing: border-box` (più avanti)."
-  },
-  {
-   "tipo": "errore",
-   "no": "«`height: 100%` fa riempire tutta la pagina.»",
-   "si": "La percentuale dell’altezza funziona solo se il genitore ha un’**altezza definita**; altrimenti è ignorata. Per occupare almeno la finestra si usa `min-height: 100vh`."
   },
   {
    "tipo": "domanda",
@@ -1136,9 +981,39 @@ window.AULA = {
    "occhiello": "box-sizing: content-box contro border-box"
   },
   {
-   "tipo": "errore",
-   "no": "«Con `width: 200px` l’elemento occupa sempre 200px, anche con padding e bordo.»",
-   "si": "Solo con `box-sizing: border-box`. Con il valore predefinito, `content-box`, padding e bordo **si aggiungono** ai 200px."
+   "tipo": "anatomia",
+   "titolo": "Quattro valori, in senso orario",
+   "codice": "margin: 10px 20px 30px 40px;",
+   "parti": [
+    [
+     "10px",
+     "sopra",
+     "1° valore"
+    ],
+    [
+     "20px",
+     "destra",
+     "2° valore"
+    ],
+    [
+     "30px",
+     "sotto",
+     "3° valore"
+    ],
+    [
+     "40px",
+     "sinistra",
+     "4° valore"
+    ]
+   ],
+   "effetto": "Come le lancette dell’orologio, a partire dall’alto",
+   "occhiello": "Uno, due, tre o quattro valori"
+  },
+  {
+   "tipo": "widget",
+   "titolo": "Uno, due, tre o quattro valori",
+   "w": "w2_lati",
+   "occhiello": "Uno, due, tre o quattro valori"
   },
   {
    "tipo": "domanda",
@@ -1153,7 +1028,9 @@ window.AULA = {
      "titolo": "Verticali, nel flusso normale",
      "testo": "20px e 30px tra due blocchi: distanza **30px**",
      "icona": "merge",
-     "nota": "vale il più grande, non la somma"
+     "righe": [
+      "vale il più grande, non la somma"
+     ]
     },
     {
      "titolo": "Orizzontali, o in flex e grid",
@@ -1193,16 +1070,6 @@ window.AULA = {
    "titolo": "Margini negativi",
    "sel": "#s8_negativi",
    "occhiello": "Margini"
-  },
-  {
-   "tipo": "errore",
-   "no": "«`margin: auto` centra anche in verticale.»",
-   "si": "Nel flusso normale `auto` in verticale vale **zero**: centra solo in orizzontale, e solo un blocco con una larghezza definita."
-  },
-  {
-   "tipo": "errore",
-   "no": "«Due blocchi affiancati con i margini orizzontali: i margini si fondono.»",
-   "si": "Si fondono **solo i margini verticali** tra blocchi uno sopra l’altro. Quelli orizzontali si sommano sempre."
   },
   {
    "tipo": "domanda",
@@ -1283,7 +1150,6 @@ window.AULA = {
      "tono": "si"
     }
    ],
-   "msg": "Il contenuto che non entra · `overflow-x: auto` per una tabella larga sul telefono",
    "occhiello": "overflow"
   },
   {
@@ -1296,11 +1162,6 @@ window.AULA = {
    "tipo": "errore",
    "no": "«`overflow: hidden` fa scorrere il contenuto.»",
    "si": "`hidden` lo **taglia**: la parte in eccesso non si vede e non si raggiunge. Per scorrere servono `auto` o `scroll`."
-  },
-  {
-   "tipo": "errore",
-   "no": "«`overflow: scroll` e `overflow: auto` sono uguali.»",
-   "si": "`scroll` mostra le barre **sempre**, anche quando il contenuto entra; `auto` solo quando servono."
   },
   {
    "tipo": "sezione",
@@ -1319,64 +1180,35 @@ window.AULA = {
    "risposta": "Il browser dà a ogni tag un `display`: `p` è un **blocco** (va a capo), `strong` è **in linea** (scorre nella riga)."
   },
   {
+   "tipo": "definizione",
+   "titolo": "Flusso normale",
+   "frase": "Il **flusso normale** (*normal flow*) è **il modo predefinito con cui il browser dispone le scatole della pagina quando nessuna regola di impaginazione lo cambia**: le prende **nell’ordine in cui compaiono nell’HTML** e mette gli elementi di blocco uno sotto l’altro, quelli in linea uno dopo l’altro nella riga (2.3).",
+   "occhiello": "Il flusso normale (blocco e in linea)"
+  },
+  {
    "tipo": "casi",
-   "titolo": "Il flusso normale",
+   "titolo": "Chi decide il display",
    "casi": [
     {
-     "titolo": "Blocchi",
-     "testo": "vanno a capo e occupano **tutta la larghezza** del contenitore",
-     "icona": "rows-3",
-     "nota": "`div`, `p`, `h1`, `ul`, `section`…"
-    },
-    {
-     "titolo": "In linea",
-     "testo": "scorrono nella riga come parole, larghi quanto il contenuto",
-     "icona": "wrap-text",
-     "nota": "`span`, `a`, `em`, `strong`, `code`"
+     "titolo": "Il foglio del browser",
+     "testo": "`block` a `div`, `p`, `h1`, `ul`…; `inline` a `span`, `a`, `strong`…",
+     "icona": "monitor"
     },
     {
      "titolo": "Sostituiti",
      "testo": "in linea, ma con **misure proprie**: accettano `width` e `height`",
      "icona": "image",
-     "nota": "`img`, `input`, `button`, `video`"
+     "righe": [
+      "`img`, `input`, `button`, `video`"
+     ]
     }
    ],
-   "msg": "Gli elementi nell’ordine dell’HTML, in due modi",
    "occhiello": "Il flusso normale (blocco e in linea)"
   },
   {
    "tipo": "widget",
    "titolo": "Il browser mette in fila",
    "w": "w9_fila",
-   "occhiello": "Il flusso normale (blocco e in linea)"
-  },
-  {
-   "tipo": "schema",
-   "titolo": "Blocchi impilati e elementi in linea che scorrono",
-   "sel": "#s9_flusso",
-   "occhiello": "Il flusso normale (blocco e in linea)"
-  },
-  {
-   "tipo": "tabella",
-   "titolo": "Chi è blocco e chi è in linea",
-   "righe": [
-    [
-     "Comportamento",
-     "Elementi"
-    ],
-    [
-     "di blocco (`display: block`)",
-     "`div`, `p`, `h1`…`h6`, `ul`, `ol`, `section`, `header`, `footer`, `nav`, `main`, `form`"
-    ],
-    [
-     "in linea (`display: inline`)",
-     "`span`, `a`, `em`, `strong`, `code`, `br`"
-    ],
-    [
-     "in linea ma *sostituiti*",
-     "`img`, `input`, `button`, `video`: stanno nella riga ma hanno **dimensioni proprie**"
-    ]
-   ],
    "occhiello": "Il flusso normale (blocco e in linea)"
   },
   {
@@ -1390,16 +1222,6 @@ window.AULA = {
     }
    ],
    "occhiello": "Il flusso normale (blocco e in linea)"
-  },
-  {
-   "tipo": "errore",
-   "no": "«Gli elementi vanno dove li metto io, senza un ordine.»",
-   "si": "Nel flusso normale seguono **l’ordine del codice**: un elemento scritto dopo compare dopo, sotto (se è un blocco) o più avanti nella riga (se è in linea)."
-  },
-  {
-   "tipo": "errore",
-   "no": "«Un `div` è largo quanto il suo testo.»",
-   "si": "Un blocco con `width: auto` occupa **tutta la larghezza del contenitore**, anche con una sola parola. Larghi quanto il contenuto sono gli elementi **in linea**."
   },
   {
    "tipo": "domanda",
@@ -1419,13 +1241,17 @@ window.AULA = {
      "titolo": "`inline`",
      "testo": "nella riga, **ignora** `width` e `height`",
      "icona": "type",
-     "nota": "padding verticale: si vede, ma non sposta le righe"
+     "righe": [
+      "padding verticale: si vede, ma non sposta le righe"
+     ]
     },
     {
      "titolo": "`inline-block`",
      "testo": "nella riga, ma **accetta le misure**",
      "icona": "layout-grid",
-     "nota": "i pulsanti affiancati"
+     "righe": [
+      "i pulsanti affiancati"
+     ]
     },
     {
      "titolo": "`none`",
@@ -1433,7 +1259,6 @@ window.AULA = {
      "icona": "eye-off"
     }
    ],
-   "msg": "Verso l’esterno: blocco o in linea",
    "occhiello": "display (block · inline · inline-block · none)"
   },
   {
@@ -1450,37 +1275,43 @@ window.AULA = {
      "titolo": "Tra due `inline-block`",
      "testo": "è lo **spazio tra i tag** nell’HTML, come tra due parole",
      "icona": "space",
-     "nota": "tag attaccati, o Flexbox con `gap`"
+     "righe": [
+      "tag attaccati, o Flexbox con `gap`"
+     ]
     },
     {
      "titolo": "Sotto un’immagine",
      "testo": "l’`img` sta sulla **linea di base**: sotto resta lo spazio per g e p",
      "icona": "image",
-     "nota": "`display: block` sull’immagine"
+     "righe": [
+      "`display: block`, o `vertical-align: bottom`"
+     ]
     }
    ],
-   "msg": "Vengono dall’HTML, non dal CSS",
    "occhiello": "display (block · inline · inline-block · none)"
   },
   {
-   "tipo": "errore",
-   "no": "«Uno `span` con `width: 200px` diventa largo 200px.»",
-   "si": "Gli elementi **in linea** ignorano `width` e `height`. Lo `span` resta largo quanto il testo, finché non gli si dà `display: inline-block` o `block`."
-  },
-  {
-   "tipo": "errore",
-   "no": "«`inline-block` e `block` sono uguali.»",
-   "si": "Accettano tutti e due le misure, ma `block` va a capo e occupa tutta la riga, `inline-block` **resta nella riga**, largo quanto serve, accanto agli altri."
-  },
-  {
-   "tipo": "errore",
-   "no": "«Tra due `inline-block` c’è uno spazio che non ho messo: è un bug.»",
-   "si": "È lo **spazio tra i tag nell’HTML**, che in linea vale come lo spazio tra due parole. Sparisce scrivendo i tag attaccati, o con Flexbox (`gap` al posto degli spazi)."
-  },
-  {
-   "tipo": "errore",
-   "no": "«Sotto la mia immagine c’è uno spazio: è un margine.»",
-   "si": "L’immagine è **in linea** e si appoggia sulla linea di base del testo: sotto resta lo spazio per le lettere con la gamba. Con `display: block` sparisce."
+   "tipo": "casi",
+   "titolo": "vertical-align",
+   "casi": [
+    {
+     "titolo": "`baseline`",
+     "testo": "il valore iniziale: sulla linea di base del testo",
+     "icona": "baseline"
+    },
+    {
+     "titolo": "`middle`",
+     "testo": "a metà delle lettere: l’icona accanto alla parola",
+     "icona": "align-vertical-justify-center",
+     "tono": "si"
+    },
+    {
+     "titolo": "`top` · `bottom`",
+     "testo": "in cima e in fondo alla riga",
+     "icona": "align-vertical-space-between"
+    }
+   ],
+   "occhiello": "display (block · inline · inline-block · none)"
   },
   {
    "tipo": "domanda",
@@ -1534,16 +1365,6 @@ window.AULA = {
     ]
    ],
    "occhiello": "Differenza tra display: none e visibility: hidden"
-  },
-  {
-   "tipo": "errore",
-   "no": "«`display: none` e `visibility: hidden` sono la stessa cosa.»",
-   "si": "Tutti e due nascondono, ma `display: none` **libera lo spazio** (i vicini si spostano), `visibility: hidden` lo **lascia occupato**."
-  },
-  {
-   "tipo": "errore",
-   "no": "«`opacity: 0` nasconde come `display: none`.»",
-   "si": "Con `opacity: 0` l’elemento è solo trasparente: **occupa lo spazio**, si può ancora **cliccare** e i lettori di schermo lo leggono."
   },
   {
    "tipo": "sezione",
@@ -1625,7 +1446,6 @@ window.AULA = {
      "angolo in alto a destra"
     ]
    ],
-   "msg": "Lo schema più usato",
    "occhiello": "position (static · relative · absolute · fixed · sticky)"
   },
   {
@@ -1641,44 +1461,9 @@ window.AULA = {
    "occhiello": "position (static · relative · absolute · fixed · sticky)"
   },
   {
-   "tipo": "casi",
-   "titolo": "Quando fixed non è fisso",
-   "casi": [
-    {
-     "titolo": "Nessun antenato con `transform`",
-     "testo": "l’elemento `fixed` si colloca rispetto alla **finestra**",
-     "icona": "pin",
-     "tono": "si"
-    },
-    {
-     "titolo": "Un antenato con `transform` o `filter`",
-     "testo": "il riferimento diventa **quell’antenato**: l’elemento scorre con lui",
-     "icona": "triangle-alert",
-     "tono": "forse"
-    }
-   ],
-   "msg": "Se una barra fissa non resta ferma, è la prima cosa da controllare",
-   "occhiello": "position (static · relative · absolute · fixed · sticky)"
-  },
-  {
    "tipo": "errore",
    "no": "«`position: relative` sposta l’elemento e libera il suo posto.»",
    "si": "Con `relative` l’elemento si vede spostato, ma il suo **posto originale resta occupato**: i vicini non si muovono. A liberarlo è `absolute`."
-  },
-  {
-   "tipo": "errore",
-   "no": "«`absolute` si posiziona rispetto al genitore.»",
-   "si": "Rispetto al **più vicino antenato posizionato**. Il genitore è il riferimento solo se ha un `position` diverso da `static` (di solito `relative`)."
-  },
-  {
-   "tipo": "errore",
-   "no": "«`top` funziona su ogni elemento.»",
-   "si": "`top`, `right`, `bottom` e `left` funzionano solo sugli elementi **posizionati**. Su un elemento `static` non hanno effetto."
-  },
-  {
-   "tipo": "errore",
-   "no": "«`sticky` funziona anche senza `top`.»",
-   "si": "Senza una **soglia** (`top`, `bottom`…) l’elemento sticky si comporta come `relative` e scorre via con la pagina."
   },
   {
    "tipo": "tabella",
@@ -1730,22 +1515,7 @@ window.AULA = {
   {
    "tipo": "definizione",
    "titolo": "Il contesto di impilamento",
-   "frase": "`z-index` ordina gli elementi sovrapposti, ma vale solo **dentro il proprio contesto di impilamento**: una pila di fogli chiusa in una cartellina.",
-   "parti": [
-    [
-     "layers",
-     "posizionato con `z-index` ≠ `auto`"
-    ],
-    [
-     "blend",
-     "`opacity` minore di 1"
-    ],
-    [
-     "rotate-cw",
-     "`transform` o `filter`"
-    ]
-   ],
-   "nota": "Si confrontano **prima i contesti**, poi i figli dentro ciascuno; a parità vince chi viene dopo nel codice.",
+   "frase": "Un **contesto di impilamento** è un gruppo di elementi che il browser ordina in profondità **come un blocco unico**: dentro, `z-index` ordina i figli; fuori, il gruppo intero sta sopra o sotto gli altri.",
    "occhiello": "z-index e sovrapposizione"
   },
   {
@@ -1753,16 +1523,6 @@ window.AULA = {
    "titolo": "Chi sta sopra?",
    "w": "w10_zindex",
    "occhiello": "z-index e sovrapposizione"
-  },
-  {
-   "tipo": "errore",
-   "no": "«`z-index: 9999` mette un elemento sopra tutto.»",
-   "si": "Solo **dentro il suo contesto di impilamento**. Se il suo contenitore crea un contesto più in basso di un altro, l’elemento resta sotto, qualunque numero abbia."
-  },
-  {
-   "tipo": "errore",
-   "no": "«`z-index` funziona su qualsiasi elemento.»",
-   "si": "Funziona sugli elementi **posizionati** (non `static`) e sui figli di Flexbox e Grid. Su un paragrafo normale non ha effetto."
   },
   {
    "tipo": "schema",
@@ -1792,7 +1552,6 @@ window.AULA = {
      "tono": "si"
     }
    ],
-   "riga": "Per far ripartire un elemento **sotto** il float: `clear: both`.",
    "occhiello": "Float e clear (testo attorno a un’immagine · contenitore collassato · clearfix)"
   },
   {
@@ -1830,17 +1589,10 @@ window.AULA = {
     "html": "<div class=\"riquadro\" style=\"border:2px solid #0f8d80;padding:8px\">\n  <img src=\"https://upload.wikimedia.org/wikipedia/commons/thumb/4/4d/Cat_November_2010-1a.jpg/500px-Cat_November_2010-1a.jpg\" alt=\"\" style=\"float:left;width:140px;margin-right:10px\">\n  <p>Il riquadro contiene la foto anche se è «float».</p>\n</div>"
    },
    "occhiello": "Float e clear (testo attorno a un’immagine · contenitore collassato · clearfix)"
-  },
-  {
-   "tipo": "errore",
-   "no": "«Il float serve a fare i layout a colonne.»",
-   "si": "Si faceva così prima di Flexbox e Grid, con molti trucchi. Oggi il float serve solo a far **scorrere il testo attorno** a un elemento."
-  },
-  {
-   "tipo": "errore",
-   "no": "«Il genitore si allarga attorno a un figlio in float.»",
-   "si": "Il float **non conta nell’altezza** del genitore, che collassa. Serve `display: flow-root` o il clearfix."
   }
  ],
- "stile": "schema"
+ "stile": "tema",
+ "supporto": "browser",
+ "carattere": "JetBrains Mono",
+ "url": "il-prof-patrick.github.io/liceo/quinta/sviluppo-web-frontend/capitolo-06.html"
 };

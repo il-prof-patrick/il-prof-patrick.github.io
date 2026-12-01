@@ -82,7 +82,7 @@ window.AULA = {
   {
    "tipo": "definizione",
    "titolo": "L’ipotesi del mondo chiuso",
-   "frase": "L’**ipotesi del mondo chiuso** è l’assunzione per cui ogni formula atomica che **non si può ricavare** dalla base di conoscenza si considera **falsa**.",
+   "frase": "L’**ipotesi del mondo chiuso** è l’assunzione per cui ogni fatto che **non si può ricavare** dalla base di conoscenza si considera **falso**.",
    "parti": [
     [
      "train-front",

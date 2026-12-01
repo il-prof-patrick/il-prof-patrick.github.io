@@ -51,7 +51,7 @@ Il problema è più profondo di quanto sembri: dipende da come funziona la logic
 #### L'ipotesi del mondo chiuso
 
 > **[CONCETTO]** *Ipotesi del mondo chiuso*
-> L'**ipotesi del mondo chiuso** è l'assunzione per cui ogni formula atomica che **non si può ricavare** dalla base di conoscenza si considera **falsa**.
+> L'**ipotesi del mondo chiuso** è l'assunzione per cui ogni fatto che **non si può ricavare** dalla base di conoscenza si considera **falso**.
 >
 > In altre parole: ciò che non risulta, non è. È ciò che facciamo leggendo l'orario dei treni: se un treno per Milano alle 10:15 non c'è, diamo per scontato che non esista, anche se l'orario non lo dice esplicitamente.
 

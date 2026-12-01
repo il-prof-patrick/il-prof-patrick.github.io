@@ -21,7 +21,9 @@
   <h3 id="s1-1" class="con-ic"><i data-ic="palette" class="ic-20"></i>A cosa serve il CSS</h3>
   <p class="domanda">Una pagina non ha nemmeno una riga di CSS. Perché allora il titolo è grande e in grassetto e il link è blu e sottolineato?</p>
   <p>Nei capitoli sull’HTML abbiamo descritto <b>che cos’è</b> ogni parte di una pagina: questo è un titolo, questo un paragrafo, questo un elenco, questo un link. Non abbiamo mai detto di che colore deve essere il titolo, con quale carattere va scritto il paragrafo o quanto spazio deve esserci tra un elenco e l’altro. Di questo si occupa un secondo linguaggio.</p>
-  <p>Il <b>CSS</b> (<i>Cascading Style Sheets</i>, «fogli di stile a cascata») è il linguaggio che decide <b>come appare</b> una pagina web: colori, caratteri, dimensioni, spazi, impaginazione. In breve: <b>l’HTML dà il significato, il CSS la presentazione</b>.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · CSS</h3>
+    <p>Il <b>CSS</b> (<i>Cascading Style Sheets</i>, «fogli di stile a cascata») è <b>il linguaggio di stile del Web</b>: un linguaggio artificiale che descrive <b>come vanno presentati gli elementi di un documento HTML</b> (colori, caratteri, dimensioni, spazi, impaginazione) con regole del tipo «a questi elementi dai queste caratteristiche».</p>
+    <div class="parafrasi"><span>In altre parole</span><p>l’HTML dice <b>che cosa c’è</b> nella pagina, il CSS <b>come appare</b>: il significato da una parte, la presentazione dall’altra.</p></div></div>
   <div class="forma"><span>HTML<small>che cos’è ogni parte</small></span><span class="fr"><i>⟶</i>più</span><span>CSS<small>come appare</small></span><span class="fr"><i>⟶</i>insieme</span><span class="out">la pagina che vediamo</span></div>
   <p>Eppure anche una pagina senza una riga di CSS ha un aspetto. Il browser applica il suo <span class="termine">foglio di stile predefinito</span> (<i>user agent stylesheet</i>): titoli <b>grandi e in grassetto</b>, link <b>blu e sottolineati</b>, un po’ di margine intorno al testo. Per questo tutte le pagine senza CSS si somigliano. Il nostro CSS <b>parte da lì e lo modifica</b>.</p>
   <p>Tenere separati significato e presentazione, in due linguaggi e di solito in due file, ha tre vantaggi. Il primo è la <b>manutenzione</b>: per cambiare l’aspetto si modifica il foglio di stile, senza toccare il contenuto delle pagine. Il secondo è la <b>coerenza</b>: tutte le pagine che usano lo stesso foglio di stile hanno gli stessi colori, caratteri e spazi. Il terzo è il <b>riuso</b>: una regola scritta una volta vale per tutti gli elementi a cui si applica, in tutte le pagine.</p>
@@ -32,11 +34,11 @@
   <figure class="foto-margine"><a class="fonte" href="https://www.csszengarden.com/" target="_blank" rel="noopener"><img src="assets/immagini/zen-garden.jpg" alt="Quattro versioni della pagina del CSS Zen Garden: stesso HTML, quattro fogli di stile diversi" referrerpolicy="no-referrer"></a><figcaption class="foto-tit">CSS Zen Garden</figcaption></figure>
   <p>L’esempio più famoso di questa idea è il <b>CSS Zen Garden</b> (csszengarden.com): <b>una sola pagina HTML</b>, sempre la stessa, e <b>centinaia di fogli di stile</b> diversi scritti da designer di tutto il mondo. Cambiando solo il CSS, la stessa pagina diventa un giardino giapponese, un manifesto a colori, una struttura d’acciaio, una pergamena in fondo al mare.</p>
   <p>Il sito è nato nel 2003 per dimostrare che con il CSS si poteva fare <b>grafica vera senza toccare l’HTML</b>; è ancora online e ogni progetto si può scaricare per vedere come è fatto. Resta da capire dove si scrive, concretamente, questo CSS e come si aggancia alla pagina.</p>
-  <h3 id="s1-2" class="con-ic"><i data-ic="link" class="ic-20"></i>I quattro modi di collegare il CSS</h3>
-  <p>Il CSS si può collegare all’HTML in quattro modi, che si distinguono per <b>quanta parte del sito raggiungono</b>. Il più piccolo è l’<b>attributo <code>style</code></b> su un singolo elemento, come <code>&lt;h1 style="color: red"&gt;</code>: vale solo per quell’elemento. Poi c’è l’<b>elemento <code>&lt;style&gt;</code></b> dentro <code>&lt;head&gt;</code>: le regole che contiene valgono per tutta la pagina, ma solo per quella.</p>
-  <p>Il terzo modo è il <b>file esterno</b>: un file <code>.css</code> che contiene <b>solo regole</b> e che si collega con <code>&lt;link rel="stylesheet" href="stile.css"&gt;</code> dentro <code>&lt;head&gt;</code>. Tutte le pagine del sito possono collegare lo stesso file. Il quarto è <b><code>@import</code></b>: una riga all’inizio di un foglio di stile che ne carica un altro, per esempio <code>@import url("colori.css");</code>.</p>
+  <h3 id="s1-2" class="con-ic"><i data-ic="link" class="ic-20"></i>I tre modi di collegare il CSS</h3>
+  <p>Il CSS si può collegare all’HTML in tre modi, che si distinguono per <b>quanta parte del sito raggiungono</b>. Il più piccolo è l’<b>attributo <code>style</code></b> su un singolo elemento, come <code>&lt;h1 style="color: red"&gt;</code>: vale solo per quell’elemento. Poi c’è l’<b>elemento <code>&lt;style&gt;</code></b> dentro <code>&lt;head&gt;</code>: le regole che contiene valgono per tutta la pagina, ma solo per quella.</p>
+  <p>Il terzo modo è il <b>file esterno</b>: un file <code>.css</code> che contiene <b>solo regole</b> e che si collega con <code>&lt;link rel="stylesheet" href="stile.css"&gt;</code> dentro <code>&lt;head&gt;</code>. Tutte le pagine del sito possono collegare lo stesso file.</p>
   <figure>
-    <div class="tela schema" id="s1_quattro"><p class="passi-titolo">La stessa regola (titolo rosso) nei quattro modi</p>
+    <div class="tela schema" id="s1_quattro"><p class="passi-titolo">La stessa regola (titolo rosso) nei tre modi</p>
       <div class="kit-schema-griglia">
         <div class="kit-cella"><b>1 · Attributo style</b>
   <pre class="codice"><span class="kit-pre-nome">index.html</span><code><span class="k">&lt;h1</span> <span class="a">style</span>=<span class="s">"color: red"</span><span class="k">&gt;</span>
@@ -57,28 +59,24 @@
 <span class="k">&lt;/head</span><span class="k">&gt;</span></code></pre>
   <pre class="codice"><span class="kit-pre-nome">stile.css</span><code><span class="k">h1 </span>{<span class="a"> color</span>:<span class="s"> red</span>; }</code></pre>
           <span>vale per <b>tutte le pagine</b> che lo collegano</span></div>
-        <div class="kit-cella"><b>4 · @import</b>
-  <pre class="codice"><span class="kit-pre-nome">stile.css</span><code><span class="k">@import url("titoli.css")</span>;</code></pre>
-  <pre class="codice"><span class="kit-pre-nome">titoli.css</span><code><span class="k">h1 </span>{<span class="a"> color</span>:<span class="s"> red</span>; }</code></pre>
-          <span>il secondo file arriva <b>dopo</b> il primo</span></div>
       </div>
     </div>
   </figure>
   <p>Per un sito si usa <b>il file esterno</b>. Tutte le pagine lo collegano, e <b>una modifica fatta in un punto vale ovunque</b>. In più il browser scarica il file una volta e lo tiene in memoria (<i>cache</i>) per le pagine successive, che quindi si aprono più in fretta. Gli altri modi hanno usi più ristretti: l’attributo <code>style</code> rimescola aspetto e contenuto e va ritoccato tag per tag; <code>&lt;style&gt;</code> va bene per una pagina isolata o per una prova veloce.</p>
-  <p><code>@import</code> funziona, ma <b>si evita</b>, e il motivo sta nell’ordine in cui arrivano i file.</p>
-  <div class="forma"><span>scarica stile.css</span><span class="fr"><i>⟶</i>legge</span><span>@import</span><span class="fr"><i>⟶</i>solo ora</span><span class="out">scarica colori.css<small>la pagina compare più tardi</small></span></div>
-  <p>Il browser scopre il secondo file <b>solo dopo</b> aver scaricato e letto il primo: i file arrivano uno dopo l’altro invece che insieme, e la pagina compare più tardi. Se servono più fogli di stile, si scrivono <b>più <code>&lt;link&gt;</code></b>, che partono tutti insieme.</p>
   <figure>
     <div class="tela" data-widget="w1_pagine"></div>
   </figure>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«Nel file stile.css devo scrivere anche il tag <code>&lt;style&gt;</code>.»</p>
     <p class="err-si">Il file esterno contiene <b>solo regole CSS</b>. <code>&lt;style&gt;</code> è un elemento HTML: serve solo per scrivere il CSS dentro una pagina HTML. In un file <code>.css</code> un tag non è CSS valido e la regola che lo segue viene scartata.</p></div>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
   <h3 id="s1-3" class="con-ic"><i data-ic="wrench" class="ic-20"></i>Gli strumenti di lavoro</h3>
-  <p>Una volta scritto il foglio di stile, bisogna <b>vederne l’effetto</b> e, quando qualcosa non torna, capire perché. Per scrivere CSS bastano un editor e un browser. In classe usiamo <b>Visual Studio Code</b> (VS Code) con l’estensione <b>Live Server</b>, che apre la pagina nel browser e la <b>ricarica da sola a ogni salvataggio</b>: si vede subito l’effetto di ogni modifica. Due estensioni facoltative: <b>Prettier</b>, che riordina il codice, e <b>CSS Peek</b>, che dall’HTML porta alla regola di una classe.</p>
+  <p>Una volta scritto il foglio di stile, bisogna <b>vederne l’effetto</b> e, quando qualcosa non torna, capire perché. Per scrivere CSS bastano un editor e un browser. In classe usiamo <b>Visual Studio Code</b> (VS Code) con l’estensione <b>Live Server</b>, che apre la pagina nel browser e la <b>ricarica da sola a ogni salvataggio</b>: si vede subito l’effetto di ogni modifica.</p>
   <figure class="foto-grande"><a class="fonte" href="https://github.com/ritwickdey/vscode-live-server" target="_blank" rel="noopener"><img src="assets/immagini/vscode-live-server.png" alt="VS Code con il codice HTML a sinistra e il browser con la pagina aggiornata da Live Server a destra" referrerpolicy="no-referrer"></a><figcaption>VS Code a sinistra e il browser a destra con Live Server: si scrive «I Am Live» nel titolo e, appena si salva il file, la pagina si aggiorna da sola. Osservare l’indirizzo nel browser: comincia con 127.0.0.1, cioè la pagina arriva dal proprio computer.</figcaption></figure>
   <p>Per capire come il browser ha interpretato la pagina ci sono gli <b>strumenti per sviluppatori</b> (<i>DevTools</i>), che si aprono con il tasto F12 oppure con tasto destro › <i>Ispeziona</i>. Il pannello <b>Elementi</b> (<i>Elements</i>) mostra l’albero degli elementi della pagina: passando sopra a un elemento, quello si illumina nella pagina. Accanto, la scheda <b>Stili</b> (<i>Styles</i>) elenca tutte le regole che si applicano all’elemento scelto, con il file e la riga da cui vengono; le dichiarazioni battute da altre sono <b>barrate</b>. La scheda <b>Calcolati</b> (<i>Computed</i>) mostra infine il <b>valore finale</b> di ogni proprietà, quello che il browser usa davvero.</p>
   <figure class="foto-grande"><a class="fonte" href="https://developer.chrome.com/docs/devtools/css" target="_blank" rel="noopener"><img src="assets/immagini/devtools-elementi-stili.png" alt="I DevTools di Chrome con il pannello Elementi e la scheda Styles aperti accanto alla pagina" referrerpolicy="no-referrer"></a><figcaption>I DevTools di Chrome. A destra in alto il pannello <b>Elementi</b> con l’elemento scelto evidenziato in azzurro; sotto, la scheda <b>Styles</b> con la regola <code>.aloha</code> (bordo tratteggiato rosso, <code>display</code>, <code>padding</code>) e, accanto, il file e la riga da cui viene. Osservare a sinistra l’elemento «Inspect Me!» illuminato nella pagina.</figcaption></figure>
+  <p class="domanda">Cambiate il colore del titolo del sito della scuola nei DevTools e poi premete F5. Che cosa succede? Il compagno di banco vede il nuovo colore?</p>
   <p>Nei DevTools si possono anche <b>cambiare i valori in diretta</b> e vedere subito il risultato: è il modo più veloce per fare prove. Ma la modifica vive <b>solo nella copia della pagina che c’è nel tuo browser</b>: non viene salvata in nessun file e <b>sparisce al ricaricamento</b>.</p>
   <div class="forma"><span>prova nei DevTools<small>si vede subito</small></span><span class="fr"><i>⟶</i>se funziona</span><span class="out">ricopiala nel file CSS<small>così resta</small></span></div>
   <figure>
@@ -87,8 +85,8 @@
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«Ho cambiato il colore nei DevTools del sito della scuola: ora lo vedono tutti.»</p>
     <p class="err-si">È cambiato <b>solo nella copia della pagina che c’è nel tuo browser</b>. Il file sul server non è stato toccato: gli altri vedono il sito come prima, e anche tu lo rivedi come prima appena ricarichi.</p></div>
-  <p class="domanda">Cambiate il colore del titolo del sito della scuola nei DevTools e poi premete F5. Che cosa succede? Il compagno di banco vede il nuovo colore?</p>
   <p>Con l’editor per scrivere e i DevTools per controllare abbiamo tutto quello che serve. Ora possiamo guardare da vicino come è fatto il CSS che scriviamo.</p>
+  </div>
 
   <!-- ===================== 5.2 ===================== -->
   </section>
@@ -103,7 +101,11 @@
   color: navy;
   font-size: 32px;
 }</code></pre></div>
-  <p>All’inizio c’è il <span class="termine">selettore</span>, <code>h1</code>, che sceglie gli elementi a cui la regola si applica: qui tutti i titoli di primo livello. Segue, tra parentesi graffe <code>{ }</code>, il <b>blocco di dichiarazioni</b>, che contiene le istruzioni. Ogni <span class="termine">dichiarazione</span> è una coppia <b><code>proprietà: valore;</code></b>: la <b>proprietà</b> (<code>color</code>) dice che cosa cambiare, il <b>valore</b> (<code>navy</code>) dice come. I due punti separano proprietà e valore, il punto e virgola chiude la dichiarazione.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Regola, selettore, dichiarazione</h3>
+    <p>Una <b>regola</b> CSS è <b>l’unità di un foglio di stile formata da un selettore e da un blocco di dichiarazioni</b> tra parentesi graffe <code>{ }</code>.</p>
+    <p>Il <b>selettore</b> è <b>l’espressione che individua gli elementi della pagina a cui la regola si applica</b>: qui <code>h1</code>, tutti i titoli di primo livello.</p>
+    <p>Una <b>dichiarazione</b> è <b>una coppia <code>proprietà: valore;</code> che assegna un valore a una caratteristica degli elementi scelti</b>: la <b>proprietà</b> (<code>color</code>) dice che cosa cambiare, il <b>valore</b> (<code>navy</code>) dice come.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>il selettore dice <b>a chi</b>, le dichiarazioni dicono <b>come</b>. I due punti separano proprietà e valore, il punto e virgola chiude la dichiarazione.</p></div></div>
   <figure>
     <div class="tela schema" id="s2_anatomia"><p class="passi-titolo">Anatomia di una regola</p>
       <svg viewBox="0 0 720 290" role="img" aria-label="La regola h1 { color: navy; font-size: 32px; } con indicati il selettore, le proprietà, i valori, le due dichiarazioni e il blocco di dichiarazioni tra graffe"></svg>
@@ -116,7 +118,10 @@
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«Le proprietà si scrivono come in Java: <code>fontSize</code>.»</p>
     <p class="err-si">In CSS si scrive <code>font-size</code>, minuscolo con il trattino; <code>fontSize</code> non esiste e viene ignorata. La forma con la maiuscola in mezzo (<i>camelCase</i>) si usa solo quando si cambia lo stile da JavaScript (cap. 8).</p></div>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
   <h3 id="s2-2" class="con-ic"><i data-ic="message-square" class="ic-20"></i>Commenti e formattazione</h3>
+  <p class="domanda">Scrivo <code>// ricordati di cambiare il colore</code> sopra la regola dei titoli. La regola funziona ancora?</p>
   <p>Una regola si può scrivere in modo che il browser la capisca, ma anche in modo che <b>la capisca una persona</b>: chi la rilegge tra un mese, o un compagno che lavora allo stesso sito. A questo servono i commenti e la formattazione.</p>
   <p>Un <span class="termine">commento</span> si scrive tra <code>/*</code> e <code>*/</code>, anche su più righe, e il browser lo ignora. È <b>l’unico commento del CSS</b>: la doppia barra <code>//</code>, comune in JavaScript e in Java, qui non esiste. I commenti inoltre <b>non si possono annidare</b>: il primo <code>*/</code> chiude il commento, anche se dentro ce n’era un altro aperto.</p>
   <div class="casi"><div class="si"><b>✓ commento CSS</b><p>Tra <code>/*</code> e <code>*/</code>, anche su più righe: il browser lo ignora.</p><pre class="codice"><code><span class="c">/* Titoli della pagina */</span></code></pre></div><div class="no"><b>✗ non è un commento</b><p>La doppia barra viene da JavaScript e Java: in CSS il testo finisce nel selettore e la regola viene scartata.</p><pre class="codice"><code><span class="k">// Titoli della pagina</span></code></pre></div></div>
@@ -159,15 +164,13 @@ h1 {
       </div>
     </div>
   </figure>
-  <p class="domanda">Scrivo <code>// ricordati di cambiare il colore</code> sopra la regola dei titoli. La regola funziona ancora?</p>
+  </div>
   <h3 id="s2-3" class="con-ic"><i data-ic="layers" class="ic-20"></i>Proprietà abbreviate</h3>
-  <p>Scrivere una dichiarazione per ogni dettaglio può diventare lungo: per dare un margine ai quattro lati di un elemento servirebbero quattro righe. Per questo alcune proprietà ne raggruppano altre: sono le <span class="termine">proprietà abbreviate</span> (<i>shorthand</i>). <code>margin</code> imposta in un colpo solo <code>margin-top</code>, <code>margin-right</code>, <code>margin-bottom</code> e <code>margin-left</code>; <code>border</code> imposta <b>spessore, stile e colore</b> del bordo; <code>font</code> lo stile, il peso, la dimensione, l’interlinea e la famiglia del carattere; <code>background</code> il colore, l’immagine, la posizione e la ripetizione dello sfondo.</p>
-  <p><code>margin</code> e <code>padding</code> accettano <b>da uno a quattro valori</b>, letti <b>in senso orario a partire dall’alto</b>, come le lancette dell’orologio. Con un valore solo, quello vale per tutti e quattro i lati; con due, il primo vale sopra e sotto, il secondo a destra e a sinistra; con tre, il primo vale sopra, il secondo a destra e a sinistra, il terzo sotto; con quattro, si va sopra, destra, sotto, sinistra.</p>
-  <div class="ese"><b>Esempio</b><ul><li><code>margin: 10px</code> · 10px su tutti e quattro i lati</li><li><code>margin: 10px 30px</code> · 10px sopra e sotto, 30px a destra e a sinistra</li><li><code>margin: 10px 30px 50px</code> · 10px sopra, 30px a destra e a sinistra, 50px sotto</li><li><code>margin: 10px 20px 30px 40px</code> · sopra, destra, sotto, sinistra</li></ul></div>
-  <figure>
-    <div class="tela" data-widget="w2_lati"></div>
-  </figure>
-  <p>La comodità ha però un prezzo: una proprietà abbreviata imposta <b>tutte</b> le sue proprietà, anche quelle che non scrivi, e quelle mancanti <b>tornano al loro <span class="termine">valore iniziale</span></b>.</p>
+  <p>Scrivere una dichiarazione per ogni dettaglio può diventare lungo: per dare un margine ai quattro lati di un elemento servirebbero quattro righe. Per questo alcune proprietà ne raggruppano altre.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Proprietà abbreviata</h3>
+    <p>Una <b>proprietà abbreviata</b> (<i>shorthand</i>) è <b>una proprietà che imposta in una sola dichiarazione più proprietà collegate</b>; quelle che non vengono scritte tornano al loro <b>valore iniziale</b>, quello che la proprietà ha quando nessuno la imposta.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>è una scorciatoia comoda, ma imposta <b>tutto</b> il gruppo: ciò che non scrivi si azzera.</p></div></div>
+  <p><code>margin</code> imposta in un colpo solo <code>margin-top</code>, <code>margin-right</code>, <code>margin-bottom</code> e <code>margin-left</code> (i quattro valori si vedono nel 6.3); <code>border</code> imposta <b>spessore, stile e colore</b> del bordo; <code>font</code> lo stile, il peso, la dimensione, l’interlinea e la famiglia del carattere; <code>background</code> il colore, l’immagine, la posizione e la ripetizione dello sfondo.</p>
   <div class="forma"><span><code>background: url(foto.jpg)</code><small>c’è un’immagine</small></span><span class="fr"><i>⟶</i>poi</span><span><code>background: red</code></span><span class="fr"><i>⟶</i>risultato</span><span class="out">sfondo rosso<small>l’immagine sparisce</small></span></div>
   <p>Alcune parti, poi, sono <b>obbligatorie</b>. <code>border</code> senza lo <b>stile</b> (<code>solid</code>, <code>dashed</code>, <code>dotted</code>…) non disegna niente, perché lo stile iniziale è <code>none</code>. <code>font</code> senza <b>dimensione e famiglia</b> non è valida e viene scartata. Per cambiare una cosa sola, conviene la proprietà estesa: <code>background-color: red</code> cambia il colore e lascia stare l’immagine.</p>
   <div class="tab"><table>
@@ -176,7 +179,6 @@ h1 {
       <tr><td><code>border: 2px solid red</code></td><td><code>border-width: 2px</code> · <code>border-style: solid</code> · <code>border-color: red</code></td><td>senza lo stile il bordo non si vede</td></tr>
       <tr><td><code>font: italic bold 18px/1.5 Georgia, serif</code></td><td><code>font-style</code> · <code>font-weight</code> · <code>font-size</code>/<code>line-height</code> · <code>font-family</code></td><td>dimensione e famiglia obbligatorie, in quest’ordine, in fondo</td></tr>
       <tr><td><code>background: #eee url(foto.jpg) no-repeat center</code></td><td><code>background-color</code> · <code>background-image</code> · <code>background-repeat</code> · <code>background-position</code></td><td>ciò che manca torna al valore iniziale</td></tr>
-      <tr><td><code>margin: 10px 30px 50px</code></td><td><code>margin-top: 10px</code> · <code>margin-right: 30px</code> · <code>margin-bottom: 50px</code> · <code>margin-left: 30px</code></td><td>con tre valori il secondo vale a destra e a sinistra</td></tr>
     </tbody></table></div>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«<code>border: 2px red</code> disegna un bordo rosso di 2 pixel.»</p>
@@ -196,7 +198,7 @@ h1 {
     <div class="tela" data-widget="w2_errori"></div>
   </figure>
   <p>Per fortuna gli errori si possono cercare in tre posti. Il primo è l’<b>editor</b>: VS Code colora in modo diverso e sottolinea le proprietà sconosciute e le graffe che non tornano. Il secondo sono i <b>DevTools</b>: nella scheda Stili una dichiarazione non valida è <b>barrata</b> e ha accanto un <b>triangolo giallo</b> di avviso.</p>
-  <p>Il terzo è il <span class="termine">validatore</span> del W3C (jigsaw.w3.org/css-validator): si incolla il CSS o si carica il file, e restituisce <b>l’elenco degli errori con il numero di riga</b>. Il profilo predefinito è «CSS livello 3 + SVG»; conviene provarlo, ma alcune novità recenti possono risultare errori anche se i browser le capiscono.</p>
+  <p>Il terzo è il <span class="termine">validatore</span> del W3C (jigsaw.w3.org/css-validator): si incolla il CSS o si carica il file, e restituisce <b>l’elenco degli errori con il numero di riga</b>. Alcune novità recenti del CSS possono risultare errori anche se i browser le capiscono.</p>
   <div class="foto-coppia">
     <figure><a class="fonte" href="https://developer.chrome.com/docs/devtools/css/issues" target="_blank" rel="noopener"><img src="assets/immagini/devtools-non-valida.png" alt="I DevTools con due dichiarazioni non valide barrate e segnalate da un triangolo giallo" referrerpolicy="no-referrer"></a><figcaption>Nei DevTools <code>color: unicornpink</code> (un colore che non esiste) e <code>colour: deeppink</code> (la proprietà scritta all’inglese) sono <b>barrate</b> con il triangolo giallo; vale solo l’ultima, <code>color: deeppink</code>.</figcaption></figure>
     <figure><a class="fonte" href="https://jigsaw.w3.org/css-validator/" target="_blank" rel="noopener"><img src="assets/immagini/validatore-w3c.png" alt="Il validatore CSS del W3C con l’elenco di tre errori e i numeri di riga" referrerpolicy="no-referrer"></a><figcaption>Il validatore del W3C su un foglio con tre errori: il punto e virgola mancante dopo <code>color</code> (riga 3), la proprietà <code>colour</code> che non esiste, con il suggerimento <code>color</code> (riga 6), il <code>18</code> senza unità (riga 7).</figcaption></figure>
@@ -233,6 +235,7 @@ h1 {
     <p class="err-no">«Lo stesso id si può dare a più elementi che devono avere lo stesso stile.»</p>
     <p class="err-si">L’id è <b>unico</b> nella pagina. Per dare lo stesso stile a più elementi si usa una <b>classe</b>, che si può ripetere quante volte si vuole.</p></div>
   <h3 id="s3-2" class="con-ic"><i data-ic="git-fork" class="ic-20"></i>Raggruppare e combinare</h3>
+  <p class="domanda"><code>.card .big</code> e <code>.card.big</code>: sono lo stesso selettore?</p>
   <p>I selettori di base si possono mettere insieme in tre modi, e la differenza sta tutta in un carattere: una virgola, nessuno spazio, oppure uno spazio o un simbolo.</p>
   <p>La <b>virgola</b> crea una <b>lista di selettori</b> che condividono le stesse dichiarazioni: <code>h1, h2, h3 { font-family: Georgia, serif; }</code> vale per tutti e tre i titoli. Attenzione: se <b>uno solo</b> dei selettori della lista non è valido, <b>l’intera regola viene scartata</b>, anche per gli altri.</p>
   <p>Più selettori <b>scritti di seguito, senza spazio</b>, sono condizioni sullo <b>stesso elemento</b> e formano un <span class="termine">selettore composto</span>: <code>p.nota</code> prende i paragrafi con la classe <code>nota</code>, <code>.card.big</code> gli elementi che hanno entrambe le classi.</p>
@@ -256,7 +259,6 @@ h1 {
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«Se un selettore della lista è sbagliato, funzionano comunque gli altri.»</p>
     <p class="err-si">Basta un selettore non valido nella lista perché <b>l’intera regola venga scartata</b>, per tutti i selettori.</p></div>
-  <p class="domanda"><code>.card .big</code> e <code>.card.big</code>: sono lo stesso selettore?</p>
   <h3 id="s3-3" class="con-ic"><i data-ic="brackets" class="ic-20"></i>Selettori di attributo</h3>
   <p>Spesso l’informazione che serve per scegliere un elemento <b>c’è già nell’HTML</b>: un link esterno ha un <code>href</code> che comincia con <code>https</code>, un link a un documento finisce con <code>.pdf</code>, un campo email ha <code>type="email"</code>. I <span class="termine">selettori di attributo</span> scelgono gli elementi proprio in base ai loro attributi e ai loro valori, scritti <b>tra parentesi quadre</b>. Così si dà uno stile a tutti i link esterni o a tutti i campi email <b>senza aggiungere classi a mano</b>.</p>
   <div class="tab"><table>
@@ -267,9 +269,7 @@ h1 {
       <tr><td><code>[attr^="v"]</code></td><td>valore che <b>inizia</b> con v</td><td><code>a[href^="https"]</code>: link esterni sicuri</td></tr>
       <tr><td><code>[attr$="v"]</code></td><td>valore che <b>finisce</b> con v</td><td><code>a[href$=".pdf"]</code>: link ai PDF</td></tr>
       <tr><td><code>[attr*="v"]</code></td><td>valore che <b>contiene</b> v</td><td><code>a[href*="arduino"]</code></td></tr>
-      <tr><td><code>[attr~="v"]</code></td><td>v è una delle <b>parole</b> del valore</td><td><code>[class~="big"]</code></td></tr>
     </tbody></table></div>
-  <p>Dopo il valore si può aggiungere una <code>i</code> per <b>ignorare maiuscole e minuscole</b>: <code>a[href$=".pdf" i]</code> prende anche un link a <code>PROGRAMMA.PDF</code>.</p>
   <div class="vivo" id="v-dda543b0" data-widget="vivo" data-lingua="css" data-codice="a[href^=&quot;https&quot;]    { color: #0a6f66; }     /* link esterni */
 a[href$=&quot;.pdf&quot;]     { font-weight: bold; }  /* link ai PDF */
 input[type=&quot;email&quot;] { border-color: #0a6f66; }" data-html="&lt;p&gt;&lt;a href=&quot;https://arduino.cc&quot;&gt;Sito di Arduino&lt;/a&gt; · &lt;a href=&quot;regolamento.pdf&quot;&gt;Regolamento&lt;/a&gt; · &lt;a href=&quot;soci.html&quot;&gt;Soci&lt;/a&gt;&lt;/p&gt;
@@ -284,12 +284,15 @@ input[type="email"] { border-color: #0a6f66; }</code></pre></div>
     <p class="err-si"><code>=</code> vuole il valore <b>esatto</b>: prenderebbe solo un link con <code>href=".pdf"</code>. Per «finisce con» serve <code>$=</code>: <code>a[href$=".pdf"]</code>.</p></div>
   <h3 id="s3-4" class="con-ic"><i data-ic="mouse-pointer" class="ic-20"></i>Pseudo-classi</h3>
   <p>Finora abbiamo scelto gli elementi per quello che <b>sono</b>: un tag, una classe, un attributo. Ma un link sotto il puntatore del mouse, un campo in cui si sta scrivendo, il primo elemento di un elenco non hanno niente di scritto nell’HTML che li distingua. Per sceglierli servono le pseudo-classi.</p>
-  <p>Una <span class="termine">pseudo-classe</span> (due punti seguiti da un nome) sceglie un elemento <b>che esiste già</b> nell’HTML quando si trova <b>in un certo stato</b> o <b>in una certa posizione</b>, oppure quando <b>non</b> soddisfa una condizione. Sono quindi tre famiglie.</p>
-  <p>Le pseudo-classi di <b>stato</b> dipendono da che cosa sta facendo l’utente: <code>:hover</code> (il puntatore è sopra), <code>:focus</code> (l’elemento ha il fuoco, dopo un clic o con il tasto Tab), <code>:active</code> (mentre lo si preme), <code>:checked</code> (casella spuntata), <code>:disabled</code> (elemento disattivato). Quelle di <b>posizione</b> guardano il posto dell’elemento tra i fratelli: <code>:first-child</code>, <code>:last-child</code>, <code>:nth-child()</code>, <code>:nth-of-type()</code>, <code>:only-child</code> (figlio unico), <code>:empty</code> (senza contenuto). Infine la <b>negazione</b> <code>:not()</code> prende gli elementi che <b>non</b> corrispondono al selettore tra parentesi, per esempio <code>.card:not(.big)</code>.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Pseudo-classe</h3>
+    <p>Una <b>pseudo-classe</b> è <b>un selettore che sceglie un elemento già presente nell’HTML in base al suo stato, alla sua posizione tra i fratelli o a una condizione che non soddisfa</b>. Si scrive con un due punti seguiti da un nome: <code>:hover</code>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>serve a scegliere ciò che nell’HTML non è scritto: il link su cui sta il mouse, il primo elemento di un elenco, le card che non sono grandi.</p></div></div>
+  <p>Le pseudo-classi sono quindi di tre famiglie. Quelle di <b>stato</b> dipendono da che cosa sta facendo l’utente: <code>:hover</code> (il puntatore è sopra), <code>:focus</code> (l’elemento ha il fuoco, dopo un clic o con il tasto Tab), <code>:active</code> (mentre lo si preme), <code>:checked</code> (casella spuntata), <code>:disabled</code> (elemento disattivato). Quelle di <b>posizione</b> guardano il posto dell’elemento tra i fratelli: <code>:first-child</code>, <code>:last-child</code>, <code>:nth-child()</code>, <code>:nth-of-type()</code>, <code>:only-child</code> (figlio unico), <code>:empty</code> (senza contenuto). Infine la <b>negazione</b> <code>:not()</code> prende gli elementi che <b>non</b> corrispondono al selettore tra parentesi, per esempio <code>.card:not(.big)</code>.</p>
   <figure>
     <div class="tela" data-widget="w3_stati"></div>
   </figure>
   <p>Sugli schermi touch un vero <code>:hover</code> <b>non esiste</b>: non c’è un puntatore che passa sopra senza toccare. Le informazioni importanti non devono quindi comparire solo al passaggio del mouse.</p>
+  <p class="domanda">In un <code>div</code> ci sono un <code>h2</code> seguito da tre <code>p</code>. Che cosa colora <code>p:nth-child(2)</code>?</p>
   <p>Tra le pseudo-classi di posizione, due si confondono spesso. <code>:nth-child()</code> conta <b>tutti i fratelli</b>, di qualunque tag; <code>:nth-of-type()</code> conta solo i fratelli <b>dello stesso tag</b>.</p>
   <div class="ese"><b>Esempio</b><p>In un <code>div</code> ci sono un <code>h2</code> e poi tre <code>p</code>. <code>p:nth-child(2)</code> vuol dire «un <code>p</code> che è il secondo figlio del suo genitore»: è il primo paragrafo, perché il primo figlio è l’<code>h2</code>. Il secondo paragrafo si prende con <code>p:nth-of-type(2)</code>.</p></div>
   <p>Tra le parentesi si scrive un numero, una parola chiave o un’espressione con <code>n</code>, che vale 0, 1, 2, 3…:</p>
@@ -310,10 +313,12 @@ input[type="email"] { border-color: #0a6f66; }</code></pre></div>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«<code>p:nth-child(2)</code> colora il secondo paragrafo.»</p>
     <p class="err-si">Colora un <code>p</code> <b>solo se è il secondo figlio</b> del suo genitore, contando tutti i fratelli. Per il secondo paragrafo tra i soli paragrafi serve <code>p:nth-of-type(2)</code>.</p></div>
-  <p class="domanda">In un <code>div</code> ci sono un <code>h2</code> seguito da tre <code>p</code>. Che cosa colora <code>p:nth-child(2)</code>?</p>
   <h3 id="s3-5" class="con-ic"><i data-ic="sparkles" class="ic-20"></i>Pseudo-elementi</h3>
   <p>Le pseudo-classi scelgono elementi che esistono. A volte invece vogliamo dare uno stile a qualcosa che <b>non è un elemento</b>: la prima lettera di un paragrafo, il testo selezionato, un’etichetta «NUOVO» che nell’HTML non c’è.</p>
-  <p>Un <span class="termine">pseudo-elemento</span> (con due volte i due punti, <code>::</code>) sceglie una <b>parte</b> di un elemento, oppure crea un <b>contenuto generato</b> che nell’HTML non c’è. <code>::first-letter</code> sceglie la prima lettera e <code>::first-line</code> la prima riga di un blocco di testo; <code>::selection</code> il testo selezionato dall’utente e <code>::placeholder</code> il testo segnaposto di un campo. <code>::before</code> e <code>::after</code>, infine, creano un elemento finto all’inizio e alla fine del contenuto, che compare <b>solo se ha la proprietà <code>content</code></b> (anche vuota: <code>content: ""</code>).</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Pseudo-elemento</h3>
+    <p>Un <b>pseudo-elemento</b> è <b>un selettore che sceglie una parte di un elemento, oppure un contenuto generato che nell’HTML non c’è</b>. Si scrive con due volte i due punti: <code>::before</code>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>permette di dare uno stile alla prima lettera di un paragrafo o di aggiungere un’etichetta «NUOVO» senza toccare l’HTML.</p></div></div>
+  <p><code>::first-letter</code> sceglie la prima lettera e <code>::first-line</code> la prima riga di un blocco di testo; <code>::selection</code> il testo selezionato dall’utente e <code>::placeholder</code> il testo segnaposto di un campo. <code>::before</code> e <code>::after</code>, infine, creano un elemento finto all’inizio e alla fine del contenuto, che compare <b>solo se ha la proprietà <code>content</code></b> (anche vuota: <code>content: ""</code>).</p>
   <figure>
     <div class="tela" data-widget="w3_pseudoel"></div>
   </figure>
@@ -396,7 +401,10 @@ input[type="email"] { border-color: #0a6f66; }</code></pre></div>
   <section class="sez">
   <h2 id="p4"><span class="num">5.4</span>Cascata, ereditarietà, specificità</h2>
   <h3 id="s4-1" class="con-ic"><i data-ic="git-branch" class="ic-20"></i>Ereditarietà</h3>
-  <p>Il valore di una proprietà non arriva sempre da una regola scritta per quell’elemento. Alcune proprietà date a un elemento <b>passano da sole ai suoi discendenti</b>: è l’<span class="termine">ereditarietà</span>. Se il <code>body</code> ha <code>color: navy</code>, anche i paragrafi, i titoli e le voci degli elenchi sono blu scuro, senza bisogno di una regola per ciascuno.</p>
+  <p>Il valore di una proprietà non arriva sempre da una regola scritta per quell’elemento.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Ereditarietà</h3>
+    <p>L’<b>ereditarietà</b> è <b>il meccanismo per cui un elemento, per una proprietà a cui nessuna regola dà un valore, prende il valore che quella proprietà ha nel genitore</b>. Vale solo per alcune proprietà.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>se il <code>body</code> ha <code>color: navy</code>, anche i paragrafi, i titoli e le voci degli elenchi sono blu scuro, senza bisogno di una regola per ciascuno.</p></div></div>
   <p>Si ereditano soprattutto le <b>proprietà del testo</b>: <code>color</code>, le <code>font-*</code> (famiglia, dimensione, peso, stile), <code>line-height</code>, <code>text-align</code>, <code>letter-spacing</code>. <b>Non</b> si ereditano le <b>proprietà della scatola</b>: <code>margin</code>, <code>padding</code>, <code>border</code>, <code>background</code>, <code>width</code>, <code>height</code>. È una scelta sensata: se il bordo di un articolo passasse a tutti i paragrafi e ai link che contiene, ci sarebbero cornici dappertutto.</p>
   <figure>
     <div class="tela" data-widget="w4_eredita"></div>
@@ -410,6 +418,7 @@ input[type="email"] { border-color: #0a6f66; }</code></pre></div>
       <tr><td><code>text-align</code>, <code>text-indent</code>, <code>text-transform</code></td><td><code>width</code>, <code>height</code>, <code>display</code></td></tr>
       <tr><td><code>list-style</code>, <code>visibility</code>, <code>cursor</code></td><td><code>box-shadow</code>, <code>opacity</code>, <code>position</code></td></tr>
     </tbody></table></div>
+  <p class="domanda">Metto <code>color: green</code> sul <code>body</code>. Titoli e link diventano verdi?</p>
   <p>Un caso che sorprende: il <code>color</code> del <code>body</code> <b>non arriva ai link</b>. Il foglio di stile del browser dà ai link un colore loro, e una regola che prende direttamente l’elemento <b>batte sempre un valore ereditato</b>. Per colorare i link serve una regola per <code>a</code>.</p>
   <p>Con il valore <code>inherit</code> si può però <b>forzare l’ereditarietà</b>, anche per una proprietà che normalmente non si eredita o che il browser ha già impostato.</p>
   <div class="ese"><b>Esempio</b><p><code>a { color: inherit; }</code> dà ai link il colore del testo che li circonda: in un paragrafo blu scuro, i link diventano blu scuro anche loro.</p></div>
@@ -419,23 +428,14 @@ input[type="email"] { border-color: #0a6f66; }</code></pre></div>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«Il <code>color</code> del <code>body</code> vale per tutto il testo, link compresi.»</p>
     <p class="err-si">I link hanno un colore <b>dal foglio di stile del browser</b>, che batte il valore ereditato dal <code>body</code>. Serve una regola per <code>a</code> (o <code>a { color: inherit; }</code>).</p></div>
-  <p class="domanda">Metto <code>color: green</code> sul <code>body</code>. Titoli e link diventano verdi?</p>
-  <h3 id="s4-2" class="con-ic"><i data-ic="undo-2" class="ic-20"></i>Valori speciali</h3>
-  <p><code>inherit</code> non è l’unica parola di questo tipo. Quattro parole chiave valgono per <b>qualunque proprietà</b> e, invece di dare un valore, dicono <b>da dove prenderlo</b>. <code>inherit</code> prende il valore del <b>genitore</b>. <code>initial</code> prende il <span class="termine">valore iniziale</span> scritto nella specifica della proprietà, <b>uguale per tutti gli elementi</b>. <code>unset</code> si comporta come <code>inherit</code> se la proprietà si eredita (come <code>color</code>), altrimenti come <code>initial</code> (come <code>display</code> o <code>border</code>). <code>revert</code>, infine, prende il valore che darebbe il <b>foglio di stile del browser</b>, come se le nostre regole per quella proprietà non ci fossero.</p>
-  <p>Attenzione a <code>initial</code>: <b>non</b> è il valore che il browser dà a quell’elemento.</p>
-  <div class="ese"><b>Esempio</b><p>Il valore iniziale di <code>display</code> è <code>inline</code> per tutti gli elementi, quindi un <code>div</code> con <code>display: initial</code> diventa <b>in linea</b> e non torna a blocco. Per riavere il blocco che gli dà il browser serve <code>display: revert</code>.</p></div>
-  <figure>
-    <div class="tela" data-widget="w4_valori"></div>
-  </figure>
-  <p>La proprietà <code>all</code> le imposta tutte insieme (tranne pochissime): <code>all: unset</code> toglie a un elemento <b>ogni stile</b>, <code>all: revert</code> lo riporta <b>all’aspetto che gli dà il browser</b>. Esiste anche <code>revert-layer</code>, che si capisce con i livelli della cascata (<code>@layer</code>), di cui parliamo subito.</p>
-  <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
-    <p class="err-no">«<code>display: initial</code> rimette il <code>block</code> dei <code>div</code>.»</p>
-    <p class="err-si">Il valore iniziale di <code>display</code> è <code>inline</code> per tutti: il <code>div</code> diventa <b>in linea</b>. Per riavere il <code>block</code> del foglio del browser serve <code>display: revert</code>.</p></div>
   <h3 id="s4-3" class="con-ic"><i data-ic="list-ordered" class="ic-20"></i>La cascata</h3>
-  <p>Ereditarietà e valori speciali dicono che cosa succede quando <b>nessuna regola</b> dà un valore a un elemento. Più spesso succede il contrario: <b>più dichiarazioni</b> cercano di dare un valore alla <b>stessa proprietà dello stesso elemento</b>. Per scegliere, il browser applica la <span class="termine">cascata</span> (la «C» di CSS): mette in fila le dichiarazioni in conflitto e le confronta con dei criteri, <b>in ordine</b>. Il criterio successivo serve <b>solo se il precedente finisce in parità</b>.</p>
-  <div class="forma"><span>origine e importanza</span><span class="fr"><i>⟶</i>parità?</span><span>livelli</span><span class="fr"><i>⟶</i>parità?</span><span>specificità</span><span class="fr"><i>⟶</i>parità?</span><span class="out">ordine di scrittura<small>vince l’ultima</small></span></div>
-  <p>Il primo criterio è l’<b>origine e importanza</b>, cioè da dove viene la dichiarazione. Le origini sono tre: il <b>browser</b> (il suo foglio predefinito), l’<b>utente</b> (le preferenze impostate nel browser, per esempio caratteri più grandi) e l’<b>autore</b> (chi ha scritto il sito). Tra le dichiarazioni normali vale <b>browser &lt; utente &lt; autore</b>; con <code>!important</code>, come vedremo, l’ordine si inverte.</p>
-  <p>Vengono poi i <b>livelli</b> (<i>cascade layers</i>, <code>@layer</code>), un modo moderno per ordinare interi gruppi di regole. Il terzo criterio è la <b>specificità</b>, cioè quanto è preciso il selettore, che vedremo nella prossima sezione; una dichiarazione nell’attributo <code>style</code> batte tutti i selettori. L’ultimo è l’<b>ordine di apparizione</b>: a parità di tutto il resto vince la dichiarazione <b>scritta per ultima</b>.</p>
+  <p>L’ereditarietà dice che cosa succede quando <b>nessuna regola</b> dà un valore a un elemento. Più spesso succede il contrario: <b>più dichiarazioni</b> cercano di dare un valore alla <b>stessa proprietà dello stesso elemento</b>.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Cascata</h3>
+    <p>La <b>cascata</b> (la «C» di CSS) è <b>il procedimento con cui il browser sceglie, tra più dichiarazioni in conflitto sulla stessa proprietà dello stesso elemento, quella che vince</b>: le confronta con dei criteri in un ordine fisso, e passa al criterio successivo <b>solo se il precedente finisce in parità</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>quando due regole litigano, il browser non tira a sorte: segue sempre la stessa scaletta di domande.</p></div></div>
+  <div class="forma"><span>origine e importanza</span><span class="fr"><i>⟶</i>parità?</span><span>specificità</span><span class="fr"><i>⟶</i>parità?</span><span class="out">ordine di scrittura<small>vince l’ultima</small></span></div>
+  <p>Il primo criterio è l’<b>origine e importanza</b>, cioè da dove viene la dichiarazione. Le origini sono tre: il <b>browser</b> (il suo foglio predefinito), l’<b>utente</b> (le preferenze impostate nel browser, per esempio caratteri più grandi) e l’<b>autore</b> (chi ha scritto il sito). Tra le dichiarazioni normali vale <b>browser &lt; utente &lt; autore</b>; una dichiarazione con <code>!important</code>, che vediamo tra poco, le scavalca.</p>
+  <p>Il secondo criterio è la <b>specificità</b>, cioè quanto è preciso il selettore, che vedremo nella prossima sezione; una dichiarazione nell’attributo <code>style</code> batte tutti i selettori. L’ultimo è l’<b>ordine di apparizione</b>: a parità di tutto il resto vince la dichiarazione <b>scritta per ultima</b>.</p>
   <figure>
     <div class="tela" data-widget="w4_cascata"></div>
   </figure>
@@ -443,9 +443,11 @@ input[type="email"] { border-color: #0a6f66; }</code></pre></div>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«Vince sempre la regola scritta per ultima.»</p>
     <p class="err-si">L’ordine conta <b>solo a parità</b> di origine, importanza e specificità. Una regola più specifica vince anche se è scritta prima.</p></div>
-  <p class="domanda">Prima <code>.nota { color: red; }</code>, poi <code>p { color: blue; }</code>. Di che colore è un paragrafo con <code>class="nota"</code>?</p>
   <h3 id="s4-4" class="con-ic"><i data-ic="calculator" class="ic-20"></i>Calcolo della specificità</h3>
-  <p>Tra i criteri della cascata, quello che decide più spesso è la <span class="termine">specificità</span>, che misura <b>quanto è preciso</b> un selettore. Si scrive come una <b>terna di numeri</b> (a, b, c): <b>a</b> conta gli <b>id</b>; <b>b</b> conta le <b>classi</b>, i <b>selettori di attributo</b> e le <b>pseudo-classi</b>; <b>c</b> conta i <b>tipi</b> (nomi di tag) e i <b>pseudo-elementi</b>.</p>
+  <p>Tra i criteri della cascata, quello che decide più spesso è la specificità.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Specificità</h3>
+    <p>La <b>specificità</b> è <b>il peso di un selettore nella cascata, espresso da una terna di numeri (a, b, c)</b>: <b>a</b> conta gli <b>id</b>; <b>b</b> le <b>classi</b>, i <b>selettori di attributo</b> e le <b>pseudo-classi</b>; <b>c</b> i <b>tipi</b> (nomi di tag) e i <b>pseudo-elementi</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>più un selettore è preciso, più pesa: un id pesa più di qualunque numero di classi, una classe più di qualunque numero di tag.</p></div></div>
   <div class="ese"><b>Esempio</b><p><code>#avviso .nota p::first-line</code> ha un id, una classe, un tipo e un pseudo-elemento: la sua specificità è (1,1,2).</p></div>
   <p>Due terne si confrontano <b>colonna per colonna, da sinistra</b>: vince chi ha più id; a parità di id, chi ha più classi; a parità anche di quelle, chi ha più tipi. <b>Non si fa una somma e non c’è riporto</b>: undici tipi (0,0,11) non battono una classe (0,1,0), così come nel dizionario «b» viene dopo «azzzz».</p>
   <p>Alcuni pezzi di selettore hanno regole proprie. Il selettore universale <code>*</code> e i combinatori (spazio, <code>&gt;</code>, <code>+</code>, <code>~</code>) <b>valgono zero</b>, e anche <code>:where()</code> vale sempre zero. <code>:not()</code>, <code>:is()</code> e <code>:has()</code> non contano per sé: valgono quanto il selettore <b>più specifico</b> che hanno tra parentesi. E una dichiarazione nell’<b>attributo <code>style</code></b> batte qualunque selettore.</p>
@@ -469,23 +471,7 @@ input[type="email"] { border-color: #0a6f66; }</code></pre></div>
     <p class="err-si">Conta <b>che cosa</b> scrivi, non quanto: <code>div div div p</code> vale (0,0,4) e perde contro <code>.nota</code>, che vale (0,1,0).</p></div>
   <h3 id="s4-5" class="con-ic"><i data-ic="zap" class="ic-20"></i>!important e perché evitarlo</h3>
   <p>C’è un modo per scavalcare la specificità. Scritto alla fine di un valore, <code>!important</code> (<code>color: red !important;</code>) fa vincere la dichiarazione su <b>tutte quelle normali</b>, prima ancora di guardare la specificità. Tra più dichiarazioni con <code>!important</code> si torna a confrontare specificità e ordine.</p>
-  <p>Con <code>!important</code> l’ordine delle origini <b>si inverte</b>: le dichiarazioni importanti dell’utente battono quelle importanti dell’autore. Non è un caso: <code>!important</code> esiste soprattutto per l’<b>accessibilità</b>. Chi vede poco può imporre i propri caratteri o i propri colori, e <b>nessun sito glieli può togliere</b>.</p>
-  <figure>
-    <div class="tela schema" id="s4_scala"><p class="passi-titolo">Chi batte chi: la precedenza delle origini</p>
-      <div class="s4s">
-        <div class="s4s-gr"><span class="s4s-t">più forte</span>
-          <div class="s4s-p imp">browser · <b>!important</b></div>
-          <div class="s4s-p imp">utente · <b>!important</b></div>
-          <div class="s4s-p imp">autore · <b>!important</b></div>
-          <div class="s4s-sep">con !important l’ordine si capovolge</div>
-          <div class="s4s-p">autore · normale</div>
-          <div class="s4s-p">utente · normale</div>
-          <div class="s4s-p">browser · normale</div>
-          <span class="s4s-t">più debole</span></div>
-        <p class="s4s-nota">Dentro ogni gradino decidono la <b>specificità</b> e poi l’<b>ordine</b> di scrittura. Il sito (autore) batte le preferenze normali dell’utente, ma non quelle che l’utente ha reso importanti.</p>
-      </div>
-    </div>
-  </figure>
+  <p>Serve anche all’<b>accessibilità</b>: chi vede poco può imporre ai siti, dalle impostazioni del browser, i propri caratteri e i propri colori.</p>
   <p>Nel lavoro normale, invece, <code>!important</code> è quasi sempre il segno di un <b>conflitto di specificità non risolto</b>. Funziona subito, ma la prossima volta che bisognerà battere quella regola ci vorrà un altro <code>!important</code> più specifico, poi un altro ancora: è la «<b>guerra degli <code>!important</code></b>», e il foglio di stile diventa impossibile da modificare.</p>
   <div class="forma"><span><code>!important</code><small>funziona subito</small></span><span class="fr"><i>⟶</i>per batterlo</span><span>un altro <code>!important</code><small>più specifico</small></span><span class="fr"><i>⟶</i>e poi</span><span class="out">un altro ancora<small>foglio impossibile da modificare</small></span></div>
   <p>Gli usi legittimi sono pochi: le <b>classi di utilità</b> che devono valere sempre (<code>.nascosto { display: none !important; }</code>) e il bisogno di <b>battere stili scritti da altri</b>, per esempio un attributo <code>style</code> inserito da un programma che non si può modificare.</p>
@@ -537,31 +523,27 @@ input[type="email"] { border-color: #0a6f66; }</code></pre></div>
   <div class="casi"><div class="si"><b>✓ numero senza unità</b><p>Ogni elemento ha un’interlinea di 1,5 volte il suo testo: un titolo a 40px ha righe di 60px, proporzionate.</p><pre class="codice"><code><span class="k">body </span>{<span class="a"> line-height</span>:<span class="s"> 1.5</span>; }</code></pre></div><div class="no"><b>✗ lunghezza</b><p>Tutti i discendenti ereditano 24px: un titolo a 40px ha righe di 24px, che si sovrappongono.</p><pre class="codice"><code><span class="k">body </span>{<span class="a"> line-height</span>:<span class="s"> 24px</span>; }</code></pre></div></div>
   <p>Tra tutti i tipi di valore, le lunghezze sono quelle con più possibilità di scelta, perché hanno molte unità di misura diverse.</p>
   <h3 id="s5-2" class="con-ic"><i data-ic="ruler" class="ic-20"></i>Unità di misura</h3>
-  <p>Le unità di lunghezza sono di due famiglie. Le <b>unità assolute</b> hanno una <b>misura fissa</b>: <code>px</code>, <code>cm</code>, <code>mm</code>, <code>in</code> (pollice), <code>pt</code> (punto tipografico), legate tra loro (1in = 96px = 2,54cm). Ma il <span class="termine">pixel CSS</span> <b>non è un pixel dello schermo</b>: è un’unità di riferimento, e su uno schermo ad alta densità un pixel CSS corrisponde a due, tre o più pixel fisici. Per lo schermo, delle assolute si usa praticamente solo <code>px</code>; <code>cm</code> e <code>pt</code> hanno senso per la stampa.</p>
-  <p>Le <b>unità relative</b> dipendono <b>da un’altra grandezza</b>, e per questo si adattano a schermi e preferenze diverse:</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Unità assolute e relative</h3>
+    <p>Un’<b>unità assoluta</b> è <b>un’unità di lunghezza che ha una misura fissa</b>, indipendente da qualunque altro elemento: <code>px</code>, <code>cm</code>, <code>mm</code>, <code>in</code> (pollice), <code>pt</code> (punto tipografico).</p>
+    <p>Un’<b>unità relativa</b> è <b>un’unità di lunghezza il cui valore dipende da un’altra grandezza</b>: la dimensione del testo, la larghezza del contenitore, la finestra.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>le assolute restano uguali dappertutto; le relative si adattano a schermi diversi e alle preferenze di chi legge.</p></div></div>
+  <p>Le unità assolute sono legate tra loro (1in = 96px = 2,54cm). Ma il <span class="termine">pixel CSS</span> <b>non è un pixel dello schermo</b>: è un’unità di riferimento, e su uno schermo ad alta densità un pixel CSS corrisponde a due, tre o più pixel fisici. Per lo schermo, delle assolute si usa praticamente solo <code>px</code>; <code>cm</code> e <code>pt</code> hanno senso per la stampa.</p>
+  <p>Le unità relative più usate sono queste:</p>
   <div class="tab"><table>
     <thead><tr><th>Unità</th><th>Rispetto a che cosa</th><th>Esempio</th></tr></thead>
     <tbody>
       <tr><td><code>%</code></td><td>dipende dalla proprietà (vedi sotto)</td><td><code>width: 50%</code></td></tr>
       <tr><td><code>em</code></td><td>dimensione del testo dell’elemento (per <code>font-size</code>: del genitore)</td><td><code>padding: 0.5em</code></td></tr>
       <tr><td><code>rem</code></td><td>dimensione del testo della radice, <code>html</code> (di solito 16px)</td><td><code>font-size: 1.25rem</code></td></tr>
-      <tr><td><code>ch</code></td><td>larghezza del carattere «0» nel font dell’elemento</td><td><code>max-width: 65ch</code></td></tr>
       <tr><td><code>vw</code> · <code>vh</code></td><td>1% della larghezza · dell’altezza della finestra</td><td><code>width: 50vw</code></td></tr>
-      <tr><td><code>vmin</code> · <code>vmax</code></td><td>1% del lato più corto · più lungo della finestra</td><td><code>font-size: 5vmin</code></td></tr>
-      <tr><td><code>svh</code> · <code>lvh</code> · <code>dvh</code></td><td>1% dell’altezza della finestra piccola, grande, attuale (sul telefono)</td><td><code>min-height: 100dvh</code></td></tr>
     </tbody></table></div>
   <p>La <b>percentuale</b> cambia significato secondo la proprietà: in <code>width</code> è la larghezza del <b>contenitore</b>; in <code>font-size</code> è il testo del <b>genitore</b>; in <code>margin</code> e <code>padding</code> è sempre la <b>larghezza</b> del contenitore, anche per l’alto e il basso. Quindi <code>padding-top: 50%</code> <b>non</b> è metà dell’altezza.</p>
-  <p>Anche le unità della finestra hanno due trappole. Sui telefoni <code>100vh</code> è <b>più alto dello schermo visibile</b>, perché è calcolato come se la barra degli indirizzi fosse nascosta: per questo sono nate <code>svh</code> (finestra piccola, barre visibili), <code>lvh</code> (finestra grande) e <code>dvh</code> (quella del momento), supportate da tutti i browser principali dal 2025. E <code>100vw</code> comprende anche la <b>barra di scorrimento verticale</b>: un elemento largo <code>100vw</code> è un po’ più largo della pagina e fa comparire lo scorrimento orizzontale.</p>
-  <p>L’unità <code>ch</code>, infine, è comoda per il testo: <code>max-width: 65ch</code> tiene le righe intorno ai <b>60–70 caratteri</b>, la lunghezza più facile da leggere.</p>
   <figure>
     <div class="tela" data-widget="w5_unita"></div>
   </figure>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«<code>padding-top: 50%</code> è metà dell’altezza dell’elemento.»</p>
     <p class="err-si">Nel <code>padding</code> e nel <code>margin</code> la percentuale si calcola sempre sulla <b>larghezza del contenitore</b>, anche in verticale.</p></div>
-  <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
-    <p class="err-no">«<code>width: 100vw</code> riempie esattamente la pagina.»</p>
-    <p class="err-si"><code>100vw</code> comprende anche la barra di scorrimento verticale: l’elemento <b>esce</b> di qualche pixel e compare lo scorrimento orizzontale. Per tutta la larghezza disponibile basta <code>width: 100%</code> (o lasciare <code>auto</code>).</p></div>
   <h3 id="s5-3" class="con-ic"><i data-ic="type" class="ic-20"></i>Differenza tra px, em e rem</h3>
   <p class="domanda">Lista dentro lista dentro lista, ognuna con <code>font-size: 1.2em</code>. Il terzo livello è grande quanto il primo?</p>
   <p>Tra tutte queste unità, tre si usano più delle altre, e conviene confrontarle da vicino. <code>px</code> è <b>fisso</b>: 16px restano 16px qualunque cosa succeda. <code>rem</code> (<i>root em</i>) moltiplica la <b>dimensione del testo della radice</b>, cioè dell’elemento <code>html</code>: di solito 16px, ma <b>l’utente la può cambiare</b> nelle impostazioni del browser per leggere meglio. <code>em</code> moltiplica la <b>dimensione del testo dell’elemento stesso</b>; dentro <code>font-size</code>, che non può riferirsi a sé stessa, moltiplica quella del <b>genitore</b>. Per questo con gli <code>em</code> le dimensioni <b>si accumulano</b> negli elementi annidati.</p>
@@ -577,7 +559,10 @@ input[type="email"] { border-color: #0a6f66; }</code></pre></div>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«Con <code>html { font-size: 10px; }</code> i conti sono più facili e non cambia nulla.»</p>
     <p class="err-si">Cambia per l’utente: la radice in pixel <b>ignora la dimensione del testo scelta nel browser</b>, e chi ha bisogno di caratteri più grandi non li ottiene.</p></div>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
   <h3 id="s5-4" class="con-ic"><i data-ic="sigma" class="ic-20"></i>Funzioni di calcolo</h3>
+  <p class="domanda"><code>width: min(100%, 600px)</code>: è una larghezza minima o massima?</p>
   <p>Unità diverse servono a cose diverse, e a volte bisogna metterle insieme: tutta la larghezza meno un margine in rem, un testo che cresce con la finestra ma non oltre un certo limite. Il CSS <b>sa fare i conti</b>, anche tra unità diverse, che il browser converte al momento.</p>
   <p><code>calc()</code> fa un calcolo: <code>width: calc(100% - 2rem)</code> è tutta la larghezza meno 2rem. Gli spazi attorno a <code>+</code> e <code>-</code> sono <b>obbligatori</b> (attorno a <code>*</code> e <code>/</code> no). <code>min()</code> sceglie il valore <b>più piccolo</b> dell’elenco, quindi fa da <b>limite massimo</b>: <code>width: min(100%, 600px)</code> non supera mai 600px. <code>max()</code> sceglie il <b>più grande</b>, quindi fa da <b>limite minimo</b>: <code>font-size: max(1rem, 2vw)</code> non scende mai sotto 1rem.</p>
   <p><code>clamp(minimo, preferito, massimo)</code> usa il valore preferito, ma <b>lo tiene tra minimo e massimo</b>; equivale a <code>max(minimo, min(preferito, massimo))</code>. Serve soprattutto per un <b>testo fluido</b>, che cresce con la finestra ma entro dei limiti.</p>
@@ -599,15 +584,15 @@ input[type="email"] { border-color: #0a6f66; }</code></pre></div>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«<code>min()</code> mette un minimo.»</p>
     <p class="err-si"><code>min()</code> sceglie il valore più piccolo, quindi impedisce di superare l’altro: è un <b>limite massimo</b>. Il limite minimo si ottiene con <code>max()</code>.</p></div>
-  <p class="domanda"><code>width: min(100%, 600px)</code>: è una larghezza minima o massima?</p>
   <p>Lunghezze e calcoli sono una parte dei valori. L’altra grande famiglia, quella che si nota per prima in ogni pagina, sono i colori.</p>
+  </div>
   <h3 id="s6-1" class="con-ic"><i data-ic="palette" class="ic-20"></i>Formati dei colori</h3>
   <p class="domanda"><code>#ff0000</code>, <code>rgb(255 0 0)</code>, <code>hsl(0 100% 50%)</code> e <code>red</code>: quanti colori diversi sono?</p>
   <p>Lo stesso colore si può scrivere in più formati. Il più semplice sono i <b>nomi</b>: circa 140 parole chiave in inglese, da <code>red</code> a <code>rebeccapurple</code> (aggiunto nel 2014 in ricordo della figlia di Eric Meyer, uno dei padri del CSS).</p>
   <p>Il formato più diffuso è l’<b>esadecimale</b> <code>#rrggbb</code>: tre coppie di cifre da <code>00</code> a <code>ff</code> per <b>rosso, verde e blu</b>, come in <code>#0a6f66</code>. La <b>forma breve</b> <code>#rgb</code> raddoppia ogni cifra: <code>#fc0</code> vale <code>#ffcc00</code>. Con una quarta coppia, <code>#rrggbbaa</code>, si aggiunge la trasparenza.</p>
   <p><code>rgb()</code> scrive gli stessi tre canali di luce in decimale, <b>da 0 a 255</b>: <code>rgb(10 111 102)</code>. <code>hsl()</code> descrive invece il colore come lo pensiamo: <b>tinta</b> in gradi sulla ruota dei colori (0 rosso, 120 verde, 240 blu), <b>saturazione</b> in percentuale (0% grigio, 100% colore pieno), <b>luminosità</b> in percentuale (0% nero, 50% colore puro, 100% bianco): <code>hsl(175 83% 24%)</code>. Ci sono infine due parole speciali: <code>currentColor</code>, il valore attuale di <code>color</code> dell’elemento, e <code>transparent</code>, del tutto trasparente.</p>
   <div class="ese"><b>Esempio</b><p><code>#0a6f66</code>, <code>rgb(10 111 102)</code> e <code>hsl(175 83% 24%)</code> sono lo stesso verde acqua di questo sito. Per una palette con HSL basta tenere la tinta, 175, e cambiare la luminosità: più alta per un verde chiaro di sfondo, più bassa per un verde scuro per il testo.</p></div>
-  <p>La <b>sintassi moderna</b> separa i valori con spazi e aggiunge la trasparenza <b>dopo una barra</b>: <code>rgb(10 111 102 / 0.5)</code>. Per questo <code>rgba()</code> e <code>hsla()</code> non servono più, anche se le vecchie forme con le virgole restano valide. Esistono anche formati più recenti come <code>hwb()</code> e <code>oklch()</code>, che descrivono il colore in modo più vicino a come lo percepiamo; prima di usarli conviene verificare che i browser a cui ci si rivolge li supportino.</p>
+  <p>La <b>sintassi moderna</b> separa i valori con spazi e aggiunge la trasparenza <b>dopo una barra</b>: <code>rgb(10 111 102 / 0.5)</code>. Per questo <code>rgba()</code> e <code>hsla()</code> non servono più, anche se le vecchie forme con le virgole restano valide.</p>
   <figure>
     <div class="tela" data-widget="w6_colori"></div>
   </figure>
@@ -626,6 +611,7 @@ input[type="email"] { border-color: #0a6f66; }</code></pre></div>
     <p class="err-si">Nella forma breve <b>ogni cifra si raddoppia</b>: <code>#fc0</code> vale <code>#ffcc00</code>, un giallo oro; <code>#fc0000</code> è un rosso.</p></div>
   <h3 id="s6-2" class="con-ic"><i data-ic="droplet" class="ic-20"></i>Trasparenza: opacity contro canale alfa</h3>
   <p>Abbiamo visto che un colore può avere una trasparenza. Ma c’è anche un secondo modo per rendere trasparente qualcosa, e i due <b>non fanno la stessa cosa</b>.</p>
+  <p class="domanda">Card con sfondo blu e testo bianco, poi <code>opacity: 0.5</code>. Che cosa diventa trasparente?</p>
   <div class="casi"><div class=""><b><code>opacity: 0.5</code></b><p>Da 0 a 1, agisce su <b>tutto l’elemento</b>: sfondo, testo, bordi e anche tutti i figli.</p></div><div class=""><b>canale alfa: <code>rgb(30 80 200 / 0.5)</code></b><p>Agisce <b>solo su quel colore</b>: se è il colore di sfondo, il testo resta pieno. Si scrive anche <code>#1e50c880</code>.</p></div></div>
   <p>Attenzione: un elemento con <code>opacity: 0</code> è invisibile ma <b>c’è ancora</b>: occupa il suo posto nell’impaginazione e si può cliccare. Per toglierlo davvero serve <code>display: none</code> (6.4).</p>
   <figure>
@@ -634,12 +620,11 @@ input[type="email"] { border-color: #0a6f66; }</code></pre></div>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«<code>opacity: 0.5</code> rende trasparente solo lo sfondo.»</p>
     <p class="err-si"><code>opacity</code> rende trasparente <b>tutto</b> l’elemento, testo compreso. Per lo sfondo soltanto si usa l’alfa nel colore: <code>background: rgb(30 80 200 / 0.5)</code>.</p></div>
-  <p class="domanda">Card con sfondo blu e testo bianco, poi <code>opacity: 0.5</code>. Che cosa diventa trasparente?</p>
   <p>Con i valori abbiamo tutti gli ingredienti di una dichiarazione. Nel prossimo capitolo li useremo per dare forma a sfondi, bordi, testi e scatole.</p>
   <div class="box nota"><h3><i data-ic="lightbulb" class="ic-20"></i> Ricorda</h3>
     <ul>
       <li>L’HTML dice cos’è ogni parte della pagina, il CSS come appare; separarli permette di cambiare l’aspetto senza toccare il contenuto.</li>
-      <li>Per un sito si usa un file CSS esterno collegato con link, perché una modifica vale per tutte le pagine; @import si evita.</li>
+      <li>Per un sito si usa un file CSS esterno collegato con link, perché una modifica vale per tutte le pagine.</li>
       <li>VS Code per scrivere, Live Server per vedere gli aggiornamenti, DevTools per ispezionare: ciò che cambi nei DevTools resta solo nel browser.</li>
       <li>Una regola ha un selettore, che dice a chi si applica, e un blocco di dichiarazioni <code>proprietà: valore;</code> che dice come.</li>
       <li>L’unico commento valido è <code>/* */</code>; la formattazione non cambia nulla per il browser ma serve a chi legge.</li>
@@ -653,7 +638,6 @@ input[type="email"] { border-color: #0a6f66; }</code></pre></div>
       <li>La classe si riusa, l’id è unico; la pseudo-classe sceglie uno stato, il pseudo-elemento una parte o un contenuto generato.</li>
       <li>Il nome dice a che cosa serve l’elemento, non com’è fatto; BEM lo struttura come blocco__elemento--modificatore.</li>
       <li>Molte proprietà del testo passano ai discendenti, quelle della scatola no; <code>inherit</code> forza l’ereditarietà.</li>
-      <li><code>inherit</code> prende dal genitore, <code>initial</code> il valore iniziale della specifica, <code>unset</code> uno dei due, <code>revert</code> quello del browser.</li>
       <li>Il browser ordina le dichiarazioni in conflitto per origine e importanza, specificità, ordine di scrittura.</li>
       <li>La specificità è una terna (id, classi, tipi) confrontata da sinistra; non si somma e l’ordine conta solo a parità.</li>
       <li>!important batte le regole normali prima di ogni calcolo, ma nel lavoro normale segnala un conflitto di specificità non risolto.</li>

@@ -28,36 +28,26 @@ Lo stesso problema c'è nella casa smart: per dire chi è in casa servirebbe una
 
 Per parlare di oggetti servono simboli nuovi, accanto ai connettivi che già conosciamo.
 
-#### Dominio, costanti, variabili, predicati
+#### Costanti, variabili, predicati
 
 > **[CONCETTO]** *I simboli della logica dei predicati*
 > Nella logica dei predicati:
-> - il **dominio** è l'**insieme non vuoto** degli oggetti di cui parlano le formule;
-> - una **costante** è un simbolo che indica **un oggetto determinato** del dominio;
-> - una **variabile** è un simbolo che può indicare **un oggetto qualsiasi** del dominio;
+> - una **costante** è un simbolo che indica **un oggetto determinato**;
+> - una **variabile** è un simbolo che può indicare **un oggetto qualsiasi**;
 > - un **predicato** è un simbolo che, applicato a un numero fissato di argomenti, forma una frase vera o falsa: con un argomento esprime una **proprietà**, con più argomenti una **relazione**.
 >
-> In altre parole: il dominio può essere l'insieme degli studenti della classe, delle città d'Italia o dei numeri naturali. Le costanti sono i nomi (anna, roma, 7) e si scrivono con la minuscola; le variabili (x, y, z) stanno al posto di un oggetto qualsiasi, come la x in algebra; i predicati si scrivono con la maiuscola: Abbonato(anna), Genitore(anna, marco).
+> In altre parole: le costanti sono i nomi (anna, roma, 7) e si scrivono con la minuscola; le variabili (x, y, z) stanno al posto di un oggetto qualsiasi, come la x in algebra; i predicati si scrivono con la maiuscola: Abbonato(anna), Genitore(anna, marco).
 
-#### La formula atomica
+> **[SCHEMA F5.2.1]** *Il predicato e i suoi argomenti*
+> La formula Genitore(anna, marco) in grande. Sopra «Genitore» l'etichetta «predicato» (ambra); sopra «anna» e «marco» l'etichetta «argomenti» (verde acqua), con i numeri 1 e 2. Sotto, la lettura in italiano: «Anna è genitore di Marco».
 
-> **[CONCETTO]** *Formula atomica e arità*
-> Una **formula atomica** è un **predicato** seguito, tra parentesi, da **tanti argomenti quanti ne richiede**. Il numero di argomenti di un predicato è la sua **arità**.
->
-> In altre parole: Genitore(anna, marco) è una formula atomica. È il «mattone» della logica dei predicati, come la proposizione atomica lo era della logica proposizionale. Genitore ha arità 2, come i connettivi binari del capitolo 2.
-
-> **[SCHEMA F5.2.1]** *Anatomia di una formula atomica*
-> La formula Genitore(anna, marco) in grande. Sopra «Genitore» l'etichetta «predicato» (ambra); sopra «anna» e «marco» l'etichetta «argomenti» (verde acqua), con i numeri 1 e 2; sotto, «arità 2». Sotto ancora, la lettura in italiano: «Anna è genitore di Marco».
-
-| Arità | Esempio | Che cosa dice |
+| Argomenti | Esempio | Che cosa dice |
 |---|---|---|
 | 1 (proprietà) | Abbonato(anna) | Anna è abbonata |
 | 2 (relazione) | Genitore(anna, marco) | Anna è genitore di Marco |
 | 3 (relazione) | Tra(firenze, bologna, roma) | Firenze sta tra Bologna e Roma |
 
 **L'ordine degli argomenti conta**: Genitore(anna, marco) e Genitore(marco, anna) dicono cose diverse. Chi scrive una base di conoscenza deve decidere un ordine e usarlo sempre.
-
-Le convenzioni di scrittura (maiuscole per i predicati, minuscole per le costanti) sono quelle dei libri di logica; in DLV, nel capitolo 9, saranno un po' diverse.
 
 > **[DOMANDA ALLA CLASSE]** · scopo: errore
 > «Segue(luca, giulia): vuol dire anche che Giulia segue Luca?»
@@ -76,35 +66,7 @@ Le convenzioni di scrittura (maiuscole per i predicati, minuscole per le costant
 > ![Giuseppe Peano](https://upload.wikimedia.org/wikipedia/commons/3/3a/Giuseppe_Peano.jpg)
 > Fonte: commons:Giuseppe Peano.jpg
 
-### 5.3 Le proprietà delle relazioni
-
-Alcune relazioni hanno proprietà che permettono di **ricavare fatti nuovi senza scriverli**.
-
-#### Riflessiva, simmetrica, transitiva
-
-> **[CONCETTO]** *Relazione riflessiva, simmetrica, transitiva*
-> Una relazione R tra gli oggetti di un dominio è:
-> - **riflessiva** se **R(x, x)** vale per ogni oggetto x del dominio;
-> - **simmetrica** se, per ogni x e y, **da R(x, y) segue R(y, x)**;
-> - **transitiva** se, per ogni x, y e z, **da R(x, y) e R(y, z) segue R(x, z)**.
->
-> In altre parole: riflessiva vuol dire che ogni oggetto è in relazione con sé stesso; simmetrica, che la relazione vale nei due versi; transitiva, che si può «saltare» un passaggio.
-
-> **[ESEMPIO]** *Tre relazioni*
-> - «È nella stessa classe di» è riflessiva (ognuno è nella stessa classe di sé stesso), simmetrica (se Anna è nella stessa classe di Bea, Bea è nella stessa classe di Anna) e transitiva.
-> - «Segue su Instagram» non è simmetrica: Luca può seguire Giulia senza che Giulia segua lui.
-> - «È più alto di» è transitiva (se Anna è più alta di Bea e Bea di Carla, Anna è più alta di Carla), ma non è né riflessiva né simmetrica.
-
-Se un sistema sa che una relazione è transitiva, da pochi fatti ne ricava molti altri. È così che nel capitolo 9, in DLV, una sola regola ricaverà tutta la **catena alimentare** di uno zoo dai soli fatti «chi mangia chi».
-
-> **[WIDGET F5.3.1]** *Prova tu · che proprietà ha?*
-> Quattro persone (Anna, Bea, Carla, Dario) disegnate in cerchio. Un menu per scegliere la relazione: «segue su Instagram», «è nella stessa classe di», «è più alto di», «è genitore di». Scelta la relazione, il widget disegna le frecce tra le persone (anche le frecce da una persona a sé stessa) e accende tre spie, «riflessiva», «simmetrica», «transitiva», verdi se la proprietà vale e rosse se non vale, con la coppia di frecce che lo dimostra evidenziata.
-
-> **[DOMANDA ALLA CLASSE]** · scopo: errore
-> «Anna è amica di Bea e Bea è amica di Carla: allora Anna è amica di Carla?»
-> **Risposta:** non per forza: l'amicizia non è transitiva (Anna e Carla potrebbero non conoscersi). «Più alto di», invece, è transitiva.
-
-### 5.4 Formule aperte e insiemi di verità
+### 5.3 Formule aperte e insiemi
 
 «x è maggiore di 3», o Abbonato(x), non è una proposizione: finché non sappiamo chi è x, non è né vera né falsa.
 
@@ -117,16 +79,9 @@ Se un sistema sa che una relazione è transitiva, da pochi fatti ne ricava molti
 > **[SCHEMA F5.4.1]** *Dalla formula aperta alla proposizione* · in una riga
 > Blocco «x è maggiore di 3» (sottotitolo «formula aperta») ⟶ freccia con sotto «x = 7» ⟶ blocco «7 è maggiore di 3» (sottotitolo «proposizione: vera»).
 
-#### L'insieme di verità
-
-> **[CONCETTO]** *Insieme di verità*
-> L'**insieme di verità** di una formula aperta P(x) è il **sottoinsieme del dominio** formato dagli oggetti che, messi al posto di x, **rendono vera** la formula.
->
-> In altre parole: se il dominio sono i numeri da 1 a 10, l'insieme di verità di «x è maggiore di 3» è {4, 5, 6, 7, 8, 9, 10}.
-
 #### I connettivi come operazioni tra insiemi
 
-Grazie agli insiemi di verità, **i connettivi diventano operazioni tra insiemi**, e si possono vedere con i diagrammi di Venn:
+Se per ogni formula aperta si guardano gli oggetti che la rendono vera, **i connettivi diventano operazioni tra insiemi**, e si possono vedere con i diagrammi di Venn:
 
 | Connettivo | Operazione tra insiemi | Nel diagramma |
 |---|---|---|
@@ -139,10 +94,10 @@ Grazie agli insiemi di verità, **i connettivi diventano operazioni tra insiemi*
 L'ultima riga è Roma e l'Italia del capitolo 4: «se sei a Roma sei in Italia» vale per tutti perché Roma sta dentro l'Italia.
 
 > **[ANIMAZIONE F5.4.2]** *La classe e gli insiemi*
-> **Fa capire:** che una formula aperta ha un insieme di verità e che i connettivi corrispondono a intersezione, unione, complementare e differenza simmetrica.
-> **Scena iniziale (passo 0):** un rettangolo «Dominio: la classe» con dodici studenti disegnati come piccole persone; due cerchi che si sovrappongono, «O = porta gli occhiali» (viola) e «C = gioca a calcio» (verde acqua); alcuni studenti in O, alcuni in C, due nell'intersezione, alcuni fuori da tutti e due. Descrizione: «Il dominio è la classe. Ogni studente rende vera o falsa la formula aperta "x porta gli occhiali", O(x), e "x gioca a calcio", C(x).»
-> **Passo 1:** si accendono (ambra) gli studenti in O, gli altri si sbiadiscono. Descrizione: «Insieme di verità di O(x): gli studenti con gli occhiali.»
-> **Passo 2:** si accendono quelli in C. Descrizione: «Insieme di verità di C(x): chi gioca a calcio.»
+> **Fa capire:** che, guardando gli oggetti che rendono vere le formule aperte, i connettivi corrispondono a intersezione, unione, complementare e differenza simmetrica.
+> **Scena iniziale (passo 0):** un rettangolo «Dominio: la classe» con dodici studenti disegnati come piccole persone (chi gioca a calcio ha la maglia da calcio e un pallone ai piedi); due cerchi che si sovrappongono, «O = porta gli occhiali» (viola) e «C = gioca a calcio» (verde acqua); alcuni studenti in O, alcuni in C, due nell'intersezione, alcuni fuori da tutti e due. Descrizione: «Il dominio è la classe. Ogni studente rende vera o falsa la formula aperta "x porta gli occhiali", O(x), e "x gioca a calcio", C(x).»
+> **Passo 1:** si accendono (ambra) gli studenti in O, gli altri si sbiadiscono. Descrizione: «O(x) è vera per gli studenti con gli occhiali.»
+> **Passo 2:** si accendono quelli in C. Descrizione: «C(x) è vera per chi gioca a calcio.»
 > **Passo 3:** si accendono solo i due nell'intersezione. Descrizione: «O(x) ∧ C(x): occhiali e calcio insieme. È l'intersezione dei due insiemi.»
 > **Passo 4:** si accendono tutti quelli in almeno un cerchio. Descrizione: «O(x) ∨ C(x): almeno una delle due. È l'unione.»
 > **Passo 5:** si accendono tutti quelli fuori da O. Descrizione: «¬O(x): chi non porta gli occhiali. È il complementare, tutto ciò che sta fuori dal cerchio O.»
@@ -153,7 +108,7 @@ L'ultima riga è Roma e l'Italia del capitolo 4: «se sei a Roma sei in Italia»
 > ✗ «"x è maggiore di 3" è falsa.»
 > ✓ Non è né vera né falsa: è una **formula aperta**, non una proposizione. Diventa vera o falsa solo quando al posto di x si mette un numero.
 
-### 5.5 Interpretazioni e mondi
+### 5.4 Interpretazioni e mondi
 
 Il valore di verità di una formula **dipende dal mondo di cui si parla**: dal dominio e dal significato che diamo a costanti e predicati.
 
@@ -180,7 +135,6 @@ Per allenarsi a leggere le formule in un mondo si usa spesso il **mondo dei bloc
 
 > **[RICORDA]**
 > - La logica proposizionale tratta le frasi come blocchi chiusi: non vede **oggetti**, **proprietà**, **relazioni** né le parole «tutti» e «qualcuno». La **logica dei predicati** (o del primo ordine) analizza l'interno delle proposizioni, ed è il linguaggio delle basi di conoscenza.
-> - Il **dominio** è l'insieme degli oggetti di cui si parla; le **costanti** indicano oggetti precisi, le **variabili** oggetti qualsiasi, i **predicati** esprimono proprietà o relazioni. Una **formula atomica** è un predicato con i suoi argomenti; l'**arità** è il numero di argomenti, e il loro **ordine conta**.
-> - Una relazione può essere **riflessiva**, **simmetrica** o **transitiva**; conoscere queste proprietà permette di ricavare fatti nuovi.
-> - Una **formula aperta** diventa una proposizione quando le variabili prendono un valore; gli oggetti che la rendono vera formano il suo **insieme di verità**. AND, OR, NOT e XOR diventano intersezione, unione, complementare e differenza simmetrica.
+> - Le **costanti** indicano oggetti precisi, le **variabili** oggetti qualsiasi, i **predicati** esprimono proprietà o relazioni; l'**ordine degli argomenti** conta.
+> - Una **formula aperta** diventa una proposizione quando le variabili prendono un valore. Guardando gli oggetti che rendono vere le formule aperte, AND, OR, NOT e XOR diventano intersezione, unione, complementare e differenza simmetrica.
 > - Il valore di una formula dipende dall'**interpretazione**, cioè dal mondo di cui si parla; una base di conoscenza è la descrizione di un mondo.

@@ -15,6 +15,17 @@ RICORDA = [
     'Le tabelle servono per i dati, mai per impaginare: si costruiscono riga per riga con tr, td e th, caption, thead, tbody, tfoot; colspan e rowspan uniscono le celle.',
 ]
 
+# per la pratica, non per la verifica (Patrick, 01/12/2026): numeri e blocchi sono quelli del Word (capitolo 2)
+PRATICA = [
+    ('2.3', 13),                              # Enfasi e significato: la tabella
+    ('2.3', 16),                              # Entità: la tabella
+    ('2.5', 1, 'Elenco di definizioni'),      # la riga dell'elenco di definizioni (dl)
+    ('2.5', 3),                               # gli attributi utili di ol
+    ('2.6', 14),                              # Altri attributi e link speciali: la tabella
+    ('2.7', 2),                               # la tabella degli attributi di img
+    'I formati delle immagini', 'Peso e ottimizzazione', 'figure e figcaption', 'La favicon',
+]
+
 if __name__ == '__main__':
     OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(QUI, '..')
-    capitolo(3, dict(DA=2, SEZ=SEZ, TITOLO=TITOLO, JS=JS, ANIM=ANIM, SCHEMI=SCHEMI, FOTO=FOTO, RICORDA=RICORDA, CORREZIONI=CORREZIONI, RESA=RESA, SENZA_RESA=SENZA_RESA), OUT)
+    capitolo(3, dict(DA=2, SEZ=SEZ, TITOLO=TITOLO, JS=JS, ANIM=ANIM, SCHEMI=SCHEMI, FOTO=FOTO, RICORDA=RICORDA, CORREZIONI=CORREZIONI, RESA=RESA, SENZA_RESA=SENZA_RESA, PRATICA=PRATICA), OUT)

@@ -27,25 +27,22 @@ P.p('Tra tutti i tipi di valore, le lunghezze sono quelle con più possibilità 
 # ---------------------------------------------------------------- 5.2
 P.sez('5.2', 'Unità di misura', ic='ruler',
       R='Le unità sono assolute o relative a un’altra grandezza; la percentuale dipende dalla proprietà.')
-P.p('Le unità di lunghezza sono di due famiglie. Le **unità assolute** hanno una **misura fissa**: `px`, `cm`, `mm`, `in` (pollice), `pt` (punto tipografico), legate tra loro (1in = 96px = 2,54cm). Ma il [[pixel CSS]] **non è un pixel dello schermo**: è un’unità di riferimento, e su uno schermo ad alta densità un pixel CSS corrisponde a due, tre o più pixel fisici. Per lo schermo, delle assolute si usa praticamente solo `px`; `cm` e `pt` hanno senso per la stampa.',
-    'Le **unità relative** dipendono **da un’altra grandezza**, e per questo si adattano a schermi e preferenze diverse:')
+P.concetto('Unità assolute e relative',
+           'Un’**unità assoluta** è **un’unità di lunghezza che ha una misura fissa**, indipendente da qualunque altro elemento: `px`, `cm`, `mm`, `in` (pollice), `pt` (punto tipografico).',
+           'Un’**unità relativa** è **un’unità di lunghezza il cui valore dipende da un’altra grandezza**: la dimensione del testo, la larghezza del contenitore, la finestra.',
+           parafrasi='le assolute restano uguali dappertutto; le relative si adattano a schermi diversi e alle preferenze di chi legge.', aula=False)
+P.p('Le unità assolute sono legate tra loro (1in = 96px = 2,54cm). Ma il [[pixel CSS]] **non è un pixel dello schermo**: è un’unità di riferimento, e su uno schermo ad alta densità un pixel CSS corrisponde a due, tre o più pixel fisici. Per lo schermo, delle assolute si usa praticamente solo `px`; `cm` e `pt` hanno senso per la stampa.',
+    'Le unità relative più usate sono queste:')
 P.tab([['Unità', 'Rispetto a che cosa', 'Esempio'],
        ['`%`', 'dipende dalla proprietà (vedi sotto)', '`width: 50%`'],
        ['`em`', 'dimensione del testo dell’elemento (per `font-size`: del genitore)', '`padding: 0.5em`'],
        ['`rem`', 'dimensione del testo della radice, `html` (di solito 16px)', '`font-size: 1.25rem`'],
-       ['`ch`', 'larghezza del carattere «0» nel font dell’elemento', '`max-width: 65ch`'],
-       ['`vw` · `vh`', '1% della larghezza · dell’altezza della finestra', '`width: 50vw`'],
-       ['`vmin` · `vmax`', '1% del lato più corto · più lungo della finestra', '`font-size: 5vmin`'],
-       ['`svh` · `lvh` · `dvh`', '1% dell’altezza della finestra piccola, grande, attuale (sul telefono)', '`min-height: 100dvh`']],
+       ['`vw` · `vh`', '1% della larghezza · dell’altezza della finestra', '`width: 50vw`']],
       'Le unità relative')
-P.p('La **percentuale** cambia significato secondo la proprietà: in `width` è la larghezza del **contenitore**; in `font-size` è il testo del **genitore**; in `margin` e `padding` è sempre la **larghezza** del contenitore, anche per l’alto e il basso. Quindi `padding-top: 50%` **non** è metà dell’altezza.',
-    'Anche le unità della finestra hanno due trappole. Sui telefoni `100vh` è **più alto dello schermo visibile**, perché è calcolato come se la barra degli indirizzi fosse nascosta: per questo sono nate `svh` (finestra piccola, barre visibili), `lvh` (finestra grande) e `dvh` (quella del momento), supportate da tutti i browser principali dal 2025. E `100vw` comprende anche la **barra di scorrimento verticale**: un elemento largo `100vw` è un po’ più largo della pagina e fa comparire lo scorrimento orizzontale.',
-    'L’unità `ch`, infine, è comoda per il testo: `max-width: 65ch` tiene le righe intorno ai **60–70 caratteri**, la lunghezza più facile da leggere.')
-P.widget('w5_unita', 'Sei larghezze, sei unità')
+P.p('La **percentuale** cambia significato secondo la proprietà: in `width` è la larghezza del **contenitore**; in `font-size` è il testo del **genitore**; in `margin` e `padding` è sempre la **larghezza** del contenitore, anche per l’alto e il basso. Quindi `padding-top: 50%` **non** è metà dell’altezza.')
+P.widget('w5_unita', 'Cinque larghezze, cinque unità')
 P.err('«`padding-top: 50%` è metà dell’altezza dell’elemento.»',
       'Nel `padding` e nel `margin` la percentuale si calcola sempre sulla **larghezza del contenitore**, anche in verticale.')
-P.err('«`width: 100vw` riempie esattamente la pagina.»',
-      '`100vw` comprende anche la barra di scorrimento verticale: l’elemento **esce** di qualche pixel e compare lo scorrimento orizzontale. Per tutta la larghezza disponibile basta `width: 100%` (o lasciare `auto`).')
 
 # ---------------------------------------------------------------- 5.3
 P.sez('5.3', 'Differenza tra px, em e rem', ic='type',
@@ -63,8 +60,10 @@ P.err('«Con `html { font-size: 10px; }` i conti sono più facili e non cambia n
       'Cambia per l’utente: la radice in pixel **ignora la dimensione del testo scelta nel browser**, e chi ha bisogno di caratteri più grandi non li ottiene.')
 
 # ---------------------------------------------------------------- 5.4
-P.sez('5.4', 'Funzioni di calcolo', ic='sigma',
+P.sez('5.4', 'Funzioni di calcolo', ic='sigma', pratica=True,
       R='calc() combina unità, min() e max() fissano limiti, clamp() tiene un valore tra minimo e massimo.')
+P.dom('`width: min(100%, 600px)`: è una larghezza minima o massima?',
+      '**Massima**: `min()` sceglie il più piccolo dei due, quindi la larghezza non supera mai 600px (e su uno schermo stretto è il 100%).', prima=True)
 P.p('Unità diverse servono a cose diverse, e a volte bisogna metterle insieme: tutta la larghezza meno un margine in rem, un testo che cresce con la finestra ma non oltre un certo limite. Il CSS **sa fare i conti**, anche tra unità diverse, che il browser converte al momento.',
     '`calc()` fa un calcolo: `width: calc(100% - 2rem)` è tutta la larghezza meno 2rem. Gli spazi attorno a `+` e `-` sono **obbligatori** (attorno a `*` e `/` no). `min()` sceglie il valore **più piccolo** dell’elenco, quindi fa da **limite massimo**: `width: min(100%, 600px)` non supera mai 600px. `max()` sceglie il **più grande**, quindi fa da **limite minimo**: `font-size: max(1rem, 2vw)` non scende mai sotto 1rem.',
     '`clamp(minimo, preferito, massimo)` usa il valore preferito, ma **lo tiene tra minimo e massimo**; equivale a `max(minimo, min(preferito, massimo))`. Serve soprattutto per un **testo fluido**, che cresce con la finestra ma entro dei limiti.')
@@ -79,9 +78,7 @@ P.tab([['Funzione', 'Che cosa fa', 'Esempio'],
 P.err('«`calc(100%-2rem)` funziona.»',
       'Senza spazi attorno al meno il browser legge `100%-2rem` come un unico valore non valido e **scarta la dichiarazione**. Si scrive `calc(100% - 2rem)`.')
 P.err('«`min()` mette un minimo.»',
-      '`min()` sceglie il valore più piccolo, quindi impedisce di superare l’altro: è un **limite massimo**. Il limite minimo si ottiene con `max()`.')
-P.dom('`width: min(100%, 600px)`: è una larghezza minima o massima?',
-      '**Massima**: `min()` sceglie il più piccolo dei due, quindi la larghezza non supera mai 600px (e su uno schermo stretto è il 100%).')
+      '`min()` sceglie il valore più piccolo, quindi impedisce di superare l’altro: è un **limite massimo**. Il limite minimo si ottiene con `max()`.', aula=False)
 P.p('Lunghezze e calcoli sono una parte dei valori. L’altra grande famiglia, quella che si nota per prima in ogni pagina, sono i colori.')
 
 # ---------------------------------------------------------------- 6.1
@@ -93,7 +90,7 @@ P.p('Lo stesso colore si può scrivere in più formati. Il più semplice sono i 
     'Il formato più diffuso è l’**esadecimale** `#rrggbb`: tre coppie di cifre da `00` a `ff` per **rosso, verde e blu**, come in `#0a6f66`. La **forma breve** `#rgb` raddoppia ogni cifra: `#fc0` vale `#ffcc00`. Con una quarta coppia, `#rrggbbaa`, si aggiunge la trasparenza.',
     '`rgb()` scrive gli stessi tre canali di luce in decimale, **da 0 a 255**: `rgb(10 111 102)`. `hsl()` descrive invece il colore come lo pensiamo: **tinta** in gradi sulla ruota dei colori (0 rosso, 120 verde, 240 blu), **saturazione** in percentuale (0% grigio, 100% colore pieno), **luminosità** in percentuale (0% nero, 50% colore puro, 100% bianco): `hsl(175 83% 24%)`. Ci sono infine due parole speciali: `currentColor`, il valore attuale di `color` dell’elemento, e `transparent`, del tutto trasparente.')
 P.es('`#0a6f66`, `rgb(10 111 102)` e `hsl(175 83% 24%)` sono lo stesso verde acqua di questo sito. Per una palette con HSL basta tenere la tinta, 175, e cambiare la luminosità: più alta per un verde chiaro di sfondo, più bassa per un verde scuro per il testo.')
-P.p('La **sintassi moderna** separa i valori con spazi e aggiunge la trasparenza **dopo una barra**: `rgb(10 111 102 / 0.5)`. Per questo `rgba()` e `hsla()` non servono più, anche se le vecchie forme con le virgole restano valide. Esistono anche formati più recenti come `hwb()` e `oklch()`, che descrivono il colore in modo più vicino a come lo percepiamo; prima di usarli conviene verificare che i browser a cui ci si rivolge li supportino.')
+P.p('La **sintassi moderna** separa i valori con spazi e aggiunge la trasparenza **dopo una barra**: `rgb(10 111 102 / 0.5)`. Per questo `rgba()` e `hsla()` non servono più, anche se le vecchie forme con le virgole restano valide.')
 P.widget('w6_colori', 'Un colore, due scritture')
 P.tab([['Formato', 'Esempio', 'Quando conviene'],
        ['nome', '`tomato`', 'prove veloci, esempi'],
@@ -110,14 +107,14 @@ P.err('«`#fc0` è uguale a `#fc0000`.»',
 P.sez('6.2', 'Trasparenza: opacity contro canale alfa', ic='droplet',
       R='opacity rende trasparente tutto l’elemento, l’alfa di un colore solo quel colore.')
 P.p('Abbiamo visto che un colore può avere una trasparenza. Ma c’è anche un secondo modo per rendere trasparente qualcosa, e i due **non fanno la stessa cosa**.')
+P.dom('Card con sfondo blu e testo bianco, poi `opacity: 0.5`. Che cosa diventa trasparente?',
+      '**Tutto**: sfondo, testo e bordo. Per rendere trasparente solo lo sfondo serve il canale alfa nel colore di sfondo.', prima=True)
 P.casi(('', '`opacity: 0.5`', 'Da 0 a 1, agisce su **tutto l’elemento**: sfondo, testo, bordi e anche tutti i figli.'),
        ('', 'canale alfa: `rgb(30 80 200 / 0.5)`', 'Agisce **solo su quel colore**: se è il colore di sfondo, il testo resta pieno. Si scrive anche `#1e50c880`.'))
 P.p('Attenzione: un elemento con `opacity: 0` è invisibile ma **c’è ancora**: occupa il suo posto nell’impaginazione e si può cliccare. Per toglierlo davvero serve `display: none` (6.4).')
 P.widget('w6_alfa', 'opacity o canale alfa?')
 P.err('«`opacity: 0.5` rende trasparente solo lo sfondo.»',
-      '`opacity` rende trasparente **tutto** l’elemento, testo compreso. Per lo sfondo soltanto si usa l’alfa nel colore: `background: rgb(30 80 200 / 0.5)`.')
-P.dom('Card con sfondo blu e testo bianco, poi `opacity: 0.5`. Che cosa diventa trasparente?',
-      '**Tutto**: sfondo, testo e bordo. Per rendere trasparente solo lo sfondo serve il canale alfa nel colore di sfondo.')
+      '`opacity` rende trasparente **tutto** l’elemento, testo compreso. Per lo sfondo soltanto si usa l’alfa nel colore: `background: rgb(30 80 200 / 0.5)`.', aula=False)
 P.p('Con i valori abbiamo tutti gli ingredienti di una dichiarazione. Nel prossimo capitolo li useremo per dare forma a sfondi, bordi, testi e scatole.')
 
 # ---------------------------------------------------------------- slide
@@ -133,17 +130,14 @@ SP = {
     msg='Il numero si moltiplica, la lunghezza si eredita già calcolata'),
  ],
  '5.2': [
-  casi('Assolute e relative', [
+  casi('Unità assolute e relative', [
     nd('Assolute', righe=['`px`, `cm`, `mm`, `in`, `pt`', '1in = 96px = 2,54cm', 'il pixel CSS **non** è un pixel dello schermo'], icona='ruler', nota='per lo schermo, in pratica solo `px`'),
-    nd('Relative', righe=['`%`, `em`, `rem`, `ch`', '`vw`, `vh`, `vmin`, `vmax`', '`svh`, `lvh`, `dvh` per i telefoni'], icona='scaling', nota='si adattano a schermi e preferenze', tono='si')],
+    nd('Relative', righe=['`%`, `em`, `rem`', '`vw`, `vh`: la finestra'], icona='scaling', nota='si adattano a schermi e preferenze', tono='si')],
     msg='Misura fissa o misura che dipende da un’altra grandezza'),
   casi('La percentuale dipende dalla proprietà', [
     nd('`width: 50%`', 'metà della larghezza del **contenitore**', 'move-horizontal'),
     nd('`font-size: 120%`', '1,2 × il testo del **genitore**', 'type'),
     nd('`padding-top: 50%`', 'metà della **larghezza** del contenitore, non dell’altezza', 'triangle-alert', tono='forse')]),
-  casi('Le trappole della finestra', [
-    nd('`100vh` sul telefono', 'più alto dello schermo visibile: calcolato con la barra degli indirizzi nascosta', 'smartphone', nota='`100dvh`: l’altezza del momento'),
-    nd('`100vw`', 'comprende la barra di scorrimento: l’elemento esce e scorre in orizzontale', 'scroll', nota='`width: 100%`, o lasciare `auto`')]),
   'w5_unita',
  ],
  '5.3': [

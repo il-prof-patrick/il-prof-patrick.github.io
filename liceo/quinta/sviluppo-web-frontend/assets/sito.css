@@ -151,6 +151,11 @@ li{margin-bottom:var(--space-2)}
 .attenzione{background:var(--attenzione-bg);border-color:var(--attenzione-border);color:var(--attenzione-ink)}
 .errore{background:var(--errore-bg);border-color:var(--errore-border);color:var(--errore-ink)}
 .esempio{background:var(--esempio-bg);border-color:var(--esempio-border);color:var(--esempio-ink)}
+/* concetto chiave: bordo pieno verde acqua, così si distingue dagli esempi (grigi) e dal Ricorda (come Logica e ML) */
+.concetto{background:var(--surface-000);border:2px solid var(--brand-600);border-left-width:8px;color:var(--ink)}
+.concetto h3{color:var(--brand-ink)}
+.concetto p,.concetto li{font-size:17px;line-height:28px}
+.lezione .concetto b{color:var(--brand-ink)}
 .box code{font-size:13px}
 
 /* domanda alla classe: esiste solo in Presenta in aula */
@@ -316,7 +321,7 @@ a.riga .stato-l{color:var(--brand-ink)}
 .foto-lato.testa{margin-top:var(--space-8)}
 .box .foto-lato.testa{margin-top:var(--space-1)}
 .foto-lato .foto-tit{font-weight:500;font-size:13px;line-height:18px;color:var(--ink-muted)}
-.sez>h3,.sez>figure:not(.foto-lato):not(.foto-margine),.sez>.tab,.sez>.box,.sez>.domanda,.sez>.foto-riga,.sez>.formula{clear:both}
+.sez>h3,.pratica>h3,.sez>figure:not(.foto-lato):not(.foto-margine),.sez>.tab,.sez>.box,.sez>.domanda,.sez>.foto-riga,.sez>.formula{clear:both}
 @media (max-width:700px){.foto-lato,.foto-lato.sx,.box .foto-lato{float:none;width:100%;max-width:420px;margin:var(--space-4) auto}}
 .formula{text-align:center;font-family:var(--font-mono);font-size:18px;line-height:28px;font-weight:600;margin:var(--space-4) 0}
 .tela.schema{display:grid;gap:var(--space-3)}
@@ -616,7 +621,7 @@ mark{background:none;color:inherit;padding:0}
 .box .video iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 
 /* titoletti dei paragrafi dentro un sottocapitolo (es. «Client-server» nel 2.4): barra laterale */
-.sez>h3{font-size:21px;line-height:28px;font-weight:700;margin:var(--space-6) 0 var(--space-2);padding-left:12px;border-left:4px solid var(--brand-500);color:var(--ink-forte);scroll-margin-top:72px}
+.sez>h3,.pratica>h3{font-size:21px;line-height:28px;font-weight:700;margin:var(--space-6) 0 var(--space-2);padding-left:12px;border-left:4px solid var(--brand-500);color:var(--ink-forte);scroll-margin-top:72px}
 /* nell'indice a lato: i titoletti del sottocapitolo in corso, rientrati */
 
 /* blocchi di codice (modulo Sviluppo Web): pagina e slide */
@@ -1076,7 +1081,7 @@ pre.w13m-r.on{opacity:1;border-left-color:#78889a}pre.w13m-r.vince{border-left-c
 .w13v .kit-file pre.codice{font-size:12px;line-height:19px}
 
 /* ---------- scrittura e forma (2 novembre 2026): icona sui sotto-titoli, Esempio, schema in una riga, due casi ---------- */
-.sez>h3.con-ic{display:flex;align-items:center;gap:10px;padding-left:0;border-left:0}
+.sez>h3.con-ic,.pratica>h3.con-ic{display:flex;align-items:center;gap:10px;padding-left:0;border-left:0}
 h3.con-ic>.ic{width:22px;height:22px;color:var(--brand-600);stroke-width:2}
 .ese{border-left:3px solid #9aa8b6;padding:2px 0 2px 14px;margin:0 0 var(--space-4);font-size:16px;line-height:26px;color:var(--ink-muted);clear:both}
 .ese>b:first-child{display:block;font-size:11px;line-height:18px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-soft);font-weight:700}
@@ -1183,5 +1188,37 @@ mark.cerca-segno.via{background:transparent;box-shadow:none;color:inherit}
   .dove{order:3;flex:1 1 100%;max-width:none}
   .dove:has(.dove-par:not([hidden])) .dove-cap{display:none}
   .dove-par::before{content:none}
-  h2,.sez>h3,.sez>h4{scroll-margin-top:110px}
+  h2,.sez>h3,.pratica>h3,.sez>h4{scroll-margin-top:110px}
 }
+/* «In altre parole» in fondo al riquadro Concetto (scrittura-e-forma §7) */
+.concetto .parafrasi{margin:var(--space-4) calc(-1 * var(--space-4)) calc(-1 * var(--space-4));padding:var(--space-3) var(--space-4) var(--space-4);background:var(--brand-100);border-radius:0 0 calc(var(--radius-md) - 2px) 0}
+.concetto .parafrasi>span{display:block;font-size:11px;line-height:18px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:var(--brand-ink);margin-bottom:2px}
+.concetto .parafrasi p{font-size:16px;line-height:26px;color:var(--ink-testo, var(--ink));margin:0}
+/* widget a carte (come Logica e IA simbolica) */
+.wid-carte{display:grid;gap:var(--space-3);justify-items:start}
+.wid-carte [hidden]{display:none!important}
+.carta-frase{margin:0;padding:var(--space-4) var(--space-5);border-left:3px solid var(--brand-600);background:var(--surface-100);font-size:18px;line-height:28px;width:100%;box-sizing:border-box;min-height:84px}
+
+/* ---------- parti «per la pratica, non per la verifica» (01/12/2026): {pratica} nel titolo di testi/cap-NN.md ----------
+   Una riga grigia tratteggiata a sinistra per tutta la parte e un occhiello sotto il titolo; con il pulsante «Solo verifica»
+   (html.solo-verifica, sito.js) restano solo il titolo e l'occhiello, e la parte si apre di nuovo togliendo il filtro. */
+.sez.pratica,div.pratica{border-left:2px dashed #9aa8b6;padding-left:16px;margin-left:-18px}
+.sez.pratica{margin-top:var(--space-8)}
+.sez.pratica>h2{margin-top:0}
+div.pratica{display:flow-root;clear:both;margin-top:var(--space-6)}
+div.pratica>h3:first-of-type,h2+div.pratica{margin-top:0}
+.occ-pratica{display:flex;align-items:center;gap:6px;margin:-6px 0 var(--space-3);font-size:11px;line-height:18px;text-transform:uppercase;letter-spacing:.06em;font-weight:700;color:var(--ink-soft)}
+div.pratica>.occ-pratica{margin:0 0 2px}
+.occ-pratica .ic{width:14px;height:14px;stroke-width:2.2}
+html.solo-verifica .sez.pratica>:not(h2):not(.occ-pratica),html.solo-verifica div.pratica>:not(h3):not(.occ-pratica){display:none}
+html.solo-verifica .sez.pratica>h2,html.solo-verifica div.pratica>h3{color:var(--ink-soft)}
+html.solo-verifica .occ-pratica::after{content:"· nascosta"}
+/* una sola riga di tabella per la pratica: la stessa riga grigia tratteggiata, sul bordo sinistro, e testo più chiaro;
+   righe vicine fanno una riga continua; con «Solo verifica» sparisce */
+tr.pratica-riga td{color:var(--ink-muted)}
+tr.pratica-riga td:first-child{border-left:2px dashed #9aa8b6}
+html.solo-verifica tr.pratica-riga{display:none}
+.paragrafi .ic-pratica{width:13px;height:13px;margin-left:5px;vertical-align:-2px;color:var(--ink-soft)}
+html.solo-verifica .paragrafi li.pratica>a,html.solo-verifica .paragrafi ol.sotto li.pratica>a{opacity:.5}
+#b-verifica[aria-pressed="true"]{background:var(--brand-500);border-color:var(--brand-500);color:#fff}
+@media print{.sez.pratica,div.pratica{border-left:0;padding-left:0;margin-left:0}}

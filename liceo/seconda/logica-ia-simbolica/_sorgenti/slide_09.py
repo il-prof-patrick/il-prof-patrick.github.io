@@ -37,7 +37,7 @@ S = [
    ['1972', '**Prolog**, il primo; poi **Datalog**, usato nelle basi di dati'],
    ['Anni ’90', 'nasce l’***Answer Set Programming***'],
    ['Fine anni ’90', '**DLV**: Università della Calabria (gruppo di Nicola Leone) e Politecnico di Vienna']]},
- definizione('L’*answer set*', 'Un ***answer set*** di un programma è un insieme di formule atomiche che **contiene tutti i fatti** del programma, **rispetta ogni regola** (se il corpo è vero, c’è anche la testa) e ogni vincolo, e **non contiene niente che non sia necessario**.',
+ definizione('L’*answer set*', 'Un ***answer set*** di un programma è un insieme di fatti che **contiene tutti i fatti** del programma, **rispetta ogni regola** (se il corpo è vero, c’è anche la testa) e ogni vincolo, e **non contiene niente che non sia necessario**.',
    [['braces', 'DLV lo stampa tra parentesi graffe']],
    parafrasi='È l’insieme di tutto ciò che è vero secondo il programma: i fatti scritti più quelli ricavati dalle regole.'),
  flusso('Come si usa DLV', [
@@ -50,7 +50,7 @@ S = [
  c.SEZ('9.2', 'Come si scrive un fatto perché DLV lo capisca?', 'tag'),
  cod('I fatti dello zoo', ['% proprietà: un argomento', 'ha_pelo(leone).   ha_piume(aquila).   allatta(delfino).', '% relazioni: più argomenti',
                            'mangia(leone, gazzella).   mangia(serpente, topo).', 'peso(leone, 190).   vive_in(leone, savana).'],
-     msg='Un fatto è una formula atomica (capitolo 5) seguita da un **punto**'),
+     msg='Un fatto è un predicato con i suoi argomenti (capitolo 5) seguito da un **punto**'),
  casi('Le regole di scrittura', [
    caso('si', 'Minuscolo', icona='case-lower', testo='predicati e costanti: `ha_pelo`, `leone`; le parole composte con il trattino basso'),
    caso('si', 'Il punto', icona='circle-dot', testo='ogni fatto termina con un punto'),
@@ -83,7 +83,17 @@ S = [
  c.ERR(1),
 
  # ------------------------------------------------ 9.4 · domanda: una regola può usare sé stessa?
- c.SEZ('9.4', 'Le proprietà delle relazioni del capitolo 5 si possono scrivere come regole?', 'repeat'),
+ c.SEZ('9.4', 'Anna è più alta di Bea e Bea di Carla: serve scrivere che Anna è più alta di Carla?', 'repeat'),
+ # 25/11/2026: le proprietà delle relazioni vengono dal 5.3 (Patrick: «mi serve quando si parla di DLV»)
+ definizione('Le proprietà delle relazioni', 'Una relazione R tra gli oggetti di un dominio è **riflessiva** se **R(x, x)** vale per ogni oggetto x del dominio.\n\n'
+   'È **simmetrica** se, per ogni x e y, **da R(x, y) segue R(y, x)**.\n\n'
+   'È **transitiva** se, per ogni x, y e z, **da R(x, y) e R(y, z) segue R(x, z)**.'),
+ casi('Tre relazioni', [
+   caso('si', 'Riflessiva, simmetrica, transitiva', titolo='è nella stessa classe di', testo='ognuno è nella stessa classe di sé stesso; se Anna con Bea, Bea con Anna'),
+   caso('no', 'Non simmetrica', titolo='segue su Instagram', testo='Luca può seguire Giulia senza che Giulia segua lui'),
+   caso('forse', 'Solo transitiva', titolo='è più alto di', testo='Anna più alta di Bea, Bea di Carla: Anna più alta di Carla')], aClic=True),
+ c.WG('relazioni', 'Che proprietà ha?'),
+ c.DOM(2),
  cod('Riflessiva e simmetrica', ['stesso_habitat(X, Y) :- vive_in(X, H), vive_in(Y, H), X != Y.', 'stesso_habitat(X, X) :- vive_in(X, H).', '',
                                  'confina(savana, foresta).   confina(foresta, montagna).', 'confina(X, Y) :- confina(Y, X).'],
      note=[['refresh-cw', 'Riflessiva: ogni animale è nello stesso habitat di sé stesso'], ['arrow-left-right', 'Simmetrica: ricava `confina(foresta, savana)` e `confina(montagna, foresta)`, che nessuno ha scritto']],
@@ -109,7 +119,7 @@ S = [
  cod('La regola del pinguino', ['vola(X) :- uccello(X), not -vola(X).'],
      note=[['bird', '«Un uccello vola, **a meno che non risulti che non vola**»'], ['plus', 'Un altro uccello che non vola? Basta un fatto, senza toccare la regola']],
      msg='Le due negazioni insieme: aquila e canarino volano, il pinguino no'),
- c.DOM(2),
+ c.DOM(3),
  c.ERR(3),
 
  # ------------------------------------------------ 9.6 · domanda: diurno o notturno?
@@ -123,11 +133,11 @@ S = [
  dict(c.SC('F9.6.2', 'Il vincolo che scarta'), msg='Degli 8 answer set restano i 4 in cui il canarino è diurno'),
  cod('Vincoli di coerenza', [':- peso(X, P), P <= 0.', ':- pianta(X), animale(X).'],
      note=[['scale', '«Nessun animale può pesare zero o meno»; «niente è insieme pianta e animale»'], ['circle-x', 'Violato in **tutti** i casi: nessun answer set, la base è **incoerente**']]),
- c.DOM(3),
+ c.DOM(4),
 
  # ------------------------------------------------ 9.7 · domanda: come si fa una domanda precisa?
  c.SEZ('9.7', 'L’answer set può essere lunghissimo: come si fa a DLV una domanda precisa?', 'search'),
- definizione('Query chiusa e aperta', 'Una **query** è una formula atomica seguita dal **punto interrogativo**, in fondo al programma. È **chiusa** se **non ha variabili** e chiede se una cosa è vera; è **aperta** se **ha una variabile** e chiede **per quali oggetti** è vera.',
+ definizione('Query chiusa e aperta', 'Una **query** è un predicato con i suoi argomenti seguito dal **punto interrogativo**, in fondo al programma. È **chiusa** se **non ha variabili** e chiede se una cosa è vera; è **aperta** se **ha una variabile** e chiede **per quali oggetti** è vera.',
    [['circle-help', '`carnivoro(leone)?` «il leone è carnivoro?»'], ['search', '`carnivoro(X)?` «chi è carnivoro?»']],
    parafrasi='DLV considera **una sola query per volta**: se ce ne sono due, usa l’ultima.'),
  casi('*Brave* e *cautious*', [
@@ -140,7 +150,7 @@ S = [
    ['`diurno(pinguino)?`', 'bravely true', 'cautiously **false**'],
    ['`carnivoro(X)?`', 'leone aquila pinguino serpente delfino', 'leone aquila pinguino serpente delfino'],
    ['`notturno(X)?`', 'aquila pinguino', '(nessuno)']]},
- c.DOM(4),
+ c.DOM(5),
  c.ERR(4),
 ]
 

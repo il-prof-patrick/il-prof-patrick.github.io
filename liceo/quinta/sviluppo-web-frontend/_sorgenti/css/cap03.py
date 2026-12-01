@@ -24,6 +24,8 @@ P.err('«Lo stesso id si può dare a più elementi che devono avere lo stesso st
 # ---------------------------------------------------------------- 3.2
 P.sez('3.2', 'Raggruppare e combinare', ic='git-fork',
       R='Virgola raggruppa, spazio prende i discendenti, `>` i figli diretti, `+` e `~` i fratelli; senza spazio le condizioni valgono sullo stesso elemento.')
+P.dom('`.card .big` e `.card.big`: sono lo stesso selettore?',
+      'No. Con lo spazio `.big` è un elemento **dentro** un `.card`; senza spazio è **lo stesso elemento** che ha entrambe le classi.', prima=True)
 P.p('I selettori di base si possono mettere insieme in tre modi, e la differenza sta tutta in un carattere: una virgola, nessuno spazio, oppure uno spazio o un simbolo.',
     'La **virgola** crea una **lista di selettori** che condividono le stesse dichiarazioni: `h1, h2, h3 { font-family: Georgia, serif; }` vale per tutti e tre i titoli. Attenzione: se **uno solo** dei selettori della lista non è valido, **l’intera regola viene scartata**, anche per gli altri.',
     'Più selettori **scritti di seguito, senza spazio**, sono condizioni sullo **stesso elemento** e formano un [[selettore composto]]: `p.nota` prende i paragrafi con la classe `nota`, `.card.big` gli elementi che hanno entrambe le classi.')
@@ -39,11 +41,9 @@ P.tab([['Combinatore', 'Si legge', 'Che cosa prende'],
 P.p('Un selettore con i combinatori si legge **da destra a sinistra**: l’elemento preso è sempre **l’ultimo** (in `main p` sono i `p`), quelli prima sono condizioni. E il CSS sceglie solo in base a ciò che sta **sopra** o **prima** nell’albero: non c’è un combinatore per «il genitore di B» o per «l’elemento che viene prima di B». Per questi casi oggi esiste `:has()`.')
 P.widget('w3_cacc_comb', 'Combinatori nella pagina campione')
 P.err('«`.card .big` e `.card.big` sono lo stesso selettore.»',
-      'Con lo spazio, `.big` deve stare **dentro** un `.card` (discendente); senza spazio, lo **stesso elemento** deve avere entrambe le classi. Nella pagina campione il primo non prende niente, il secondo prende la card «Stampa 3D».')
+      'Con lo spazio, `.big` deve stare **dentro** un `.card` (discendente); senza spazio, lo **stesso elemento** deve avere entrambe le classi. Nella pagina campione il primo non prende niente, il secondo prende la card «Stampa 3D».', aula=False)
 P.err('«Se un selettore della lista è sbagliato, funzionano comunque gli altri.»',
       'Basta un selettore non valido nella lista perché **l’intera regola venga scartata**, per tutti i selettori.')
-P.dom('`.card .big` e `.card.big`: sono lo stesso selettore?',
-      'No. Con lo spazio `.big` è un elemento **dentro** un `.card`; senza spazio è **lo stesso elemento** che ha entrambe le classi.')
 
 # ---------------------------------------------------------------- 3.3
 P.sez('3.3', 'Selettori di attributo', ic='brackets',
@@ -54,10 +54,8 @@ P.tab([['Selettore', 'Significato', 'Esempio'],
        ['`[attr="v"]`', 'valore **esattamente** uguale a v', '`input[type="email"]`'],
        ['`[attr^="v"]`', 'valore che **inizia** con v', '`a[href^="https"]`: link esterni sicuri'],
        ['`[attr$="v"]`', 'valore che **finisce** con v', '`a[href$=".pdf"]`: link ai PDF'],
-       ['`[attr*="v"]`', 'valore che **contiene** v', '`a[href*="arduino"]`'],
-       ['`[attr~="v"]`', 'v è una delle **parole** del valore', '`[class~="big"]`']],
+       ['`[attr*="v"]`', 'valore che **contiene** v', '`a[href*="arduino"]`']],
       'I selettori di attributo')
-P.p('Dopo il valore si può aggiungere una `i` per **ignorare maiuscole e minuscole**: `a[href$=".pdf" i]` prende anche un link a `PROGRAMMA.PDF`.')
 P.css('a[href^="https"]    { color: #0a6f66; }   /* link esterni */\na[href$=".pdf"]     { font-weight: bold; } /* link ai PDF */\ninput[type="email"] { border-color: #0a6f66; }', prova='<p><a href="https://arduino.cc">Sito di Arduino</a> · <a href="regolamento.pdf">Regolamento</a> · <a href="soci.html">Soci</a></p>\n<p><input type="email" placeholder="La tua e-mail" style="border:2px solid #9aa8b6;padding:4px"></p>')
 P.widget('w3_cacc_attr', 'Selettori di attributo nella pagina campione')
 P.err('«`[href=".pdf"]` prende i link ai PDF.»',
@@ -67,11 +65,17 @@ P.err('«`[href=".pdf"]` prende i link ai PDF.»',
 P.sez('3.4', 'Pseudo-classi', ic='mouse-pointer',
       R='La pseudo-classe sceglie un elemento esistente in un certo stato, posizione o che non soddisfa una condizione.')
 P.p('Finora abbiamo scelto gli elementi per quello che **sono**: un tag, una classe, un attributo. Ma un link sotto il puntatore del mouse, un campo in cui si sta scrivendo, il primo elemento di un elenco non hanno niente di scritto nell’HTML che li distingua. Per sceglierli servono le pseudo-classi.',
-    'Una [[pseudo-classe]] (due punti seguiti da un nome) sceglie un elemento **che esiste già** nell’HTML quando si trova **in un certo stato** o **in una certa posizione**, oppure quando **non** soddisfa una condizione. Sono quindi tre famiglie.',
-    'Le pseudo-classi di **stato** dipendono da che cosa sta facendo l’utente: `:hover` (il puntatore è sopra), `:focus` (l’elemento ha il fuoco, dopo un clic o con il tasto Tab), `:active` (mentre lo si preme), `:checked` (casella spuntata), `:disabled` (elemento disattivato). Quelle di **posizione** guardano il posto dell’elemento tra i fratelli: `:first-child`, `:last-child`, `:nth-child()`, `:nth-of-type()`, `:only-child` (figlio unico), `:empty` (senza contenuto). Infine la **negazione** `:not()` prende gli elementi che **non** corrispondono al selettore tra parentesi, per esempio `.card:not(.big)`.')
+)
+P.concetto('Pseudo-classe',
+           'Una **pseudo-classe** è **un selettore che sceglie un elemento già presente nell’HTML in base al suo stato, alla sua posizione tra i fratelli o a una condizione che non soddisfa**. Si scrive con un due punti seguiti da un nome: `:hover`.',
+           parafrasi='serve a scegliere ciò che nell’HTML non è scritto: il link su cui sta il mouse, il primo elemento di un elenco, le card che non sono grandi.', aula=False)
+P.p('Le pseudo-classi sono quindi di tre famiglie. Quelle di **stato** dipendono da che cosa sta facendo l’utente: `:hover` (il puntatore è sopra), `:focus` (l’elemento ha il fuoco, dopo un clic o con il tasto Tab), `:active` (mentre lo si preme), `:checked` (casella spuntata), `:disabled` (elemento disattivato). Quelle di **posizione** guardano il posto dell’elemento tra i fratelli: `:first-child`, `:last-child`, `:nth-child()`, `:nth-of-type()`, `:only-child` (figlio unico), `:empty` (senza contenuto). Infine la **negazione** `:not()` prende gli elementi che **non** corrispondono al selettore tra parentesi, per esempio `.card:not(.big)`.')
 P.widget('w3_stati', 'Le pseudo-classi di stato')
 P.p('Sugli schermi touch un vero `:hover` **non esiste**: non c’è un puntatore che passa sopra senza toccare. Le informazioni importanti non devono quindi comparire solo al passaggio del mouse.',
-    'Tra le pseudo-classi di posizione, due si confondono spesso. `:nth-child()` conta **tutti i fratelli**, di qualunque tag; `:nth-of-type()` conta solo i fratelli **dello stesso tag**.')
+)
+P.dom('In un `div` ci sono un `h2` seguito da tre `p`. Che cosa colora `p:nth-child(2)`?',
+      'Il **primo paragrafo**: è il secondo figlio del `div`, perché il primo è l’`h2`.', aula=False)
+P.p('Tra le pseudo-classi di posizione, due si confondono spesso. `:nth-child()` conta **tutti i fratelli**, di qualunque tag; `:nth-of-type()` conta solo i fratelli **dello stesso tag**.')
 P.es('In un `div` ci sono un `h2` e poi tre `p`. `p:nth-child(2)` vuol dire «un `p` che è il secondo figlio del suo genitore»: è il primo paragrafo, perché il primo figlio è l’`h2`. Il secondo paragrafo si prende con `p:nth-of-type(2)`.')
 P.p('Tra le parentesi si scrive un numero, una parola chiave o un’espressione con `n`, che vale 0, 1, 2, 3…:')
 P.tab([['Espressione', 'Posizioni prese'],
@@ -85,15 +89,17 @@ P.tab([['Espressione', 'Posizioni prese'],
 P.widget('w3_cacc_pseudo', 'Pseudo-classi di posizione nella pagina campione')
 P.p('Altre pseudo-classi arriveranno più avanti: `:link` e `:visited` con i link (6.2), `:valid` e `:invalid` con i moduli (7.5). Ne esistono altre ancora, come `:is()`, `:where()`, `:has()` e `:focus-visible`.')
 P.err('«`p:nth-child(2)` colora il secondo paragrafo.»',
-      'Colora un `p` **solo se è il secondo figlio** del suo genitore, contando tutti i fratelli. Per il secondo paragrafo tra i soli paragrafi serve `p:nth-of-type(2)`.')
-P.dom('In un `div` ci sono un `h2` seguito da tre `p`. Che cosa colora `p:nth-child(2)`?',
-      'Il **primo paragrafo**: è il secondo figlio del `div`, perché il primo è l’`h2`.')
+      'Colora un `p` **solo se è il secondo figlio** del suo genitore, contando tutti i fratelli. Per il secondo paragrafo tra i soli paragrafi serve `p:nth-of-type(2)`.', aula=False)
 
 # ---------------------------------------------------------------- 3.5
 P.sez('3.5', 'Pseudo-elementi', ic='sparkles',
       R='I pseudo-elementi sono parti di un elemento o contenuti generati che nell’HTML non ci sono; servono a decorare.')
 P.p('Le pseudo-classi scelgono elementi che esistono. A volte invece vogliamo dare uno stile a qualcosa che **non è un elemento**: la prima lettera di un paragrafo, il testo selezionato, un’etichetta «NUOVO» che nell’HTML non c’è.',
-    'Un [[pseudo-elemento]] (con due volte i due punti, `::`) sceglie una **parte** di un elemento, oppure crea un **contenuto generato** che nell’HTML non c’è. `::first-letter` sceglie la prima lettera e `::first-line` la prima riga di un blocco di testo; `::selection` il testo selezionato dall’utente e `::placeholder` il testo segnaposto di un campo. `::before` e `::after`, infine, creano un elemento finto all’inizio e alla fine del contenuto, che compare **solo se ha la proprietà `content`** (anche vuota: `content: ""`).')
+)
+P.concetto('Pseudo-elemento',
+           'Un **pseudo-elemento** è **un selettore che sceglie una parte di un elemento, oppure un contenuto generato che nell’HTML non c’è**. Si scrive con due volte i due punti: `::before`.',
+           parafrasi='permette di dare uno stile alla prima lettera di un paragrafo o di aggiungere un’etichetta «NUOVO» senza toccare l’HTML.', aula=False)
+P.p('`::first-letter` sceglie la prima lettera e `::first-line` la prima riga di un blocco di testo; `::selection` il testo selezionato dall’utente e `::placeholder` il testo segnaposto di un campo. `::before` e `::after`, infine, creano un elemento finto all’inizio e alla fine del contenuto, che compare **solo se ha la proprietà `content`** (anche vuota: `content: ""`).')
 P.widget('w3_pseudoel', 'I pseudo-elementi uno alla volta')
 P.p('La forma con un solo due punti (`:before`) è un’eredità del CSS 2 e funziona ancora, ma la regola è: **due due punti** per i pseudo-elementi, **un due punti** per le pseudo-classi.',
     'Il contenuto generato serve a **decorare**: non si può selezionare né copiare e non tutti gli screen reader lo leggono. **Un’informazione importante va nell’HTML.**')
@@ -174,27 +180,27 @@ SP = {
   'w3_cacc_comb',
  ],
  '3.3': [
-  anatomia('Un selettore di attributo', 'a[href$=".pdf" i]', [
+  anatomia('Un selettore di attributo', 'a[href$=".pdf"]', [
     ['a', 'tipo', 'i link'],
     ['href', 'attributo', 'tra parentesi quadre'],
     ['$=', 'confronto', '«finisce con»'],
-    ['".pdf"', 'valore', 'cercato nel valore dell’attributo'],
-    [' i', 'maiuscole', 'prende anche PROGRAMMA.PDF']],
+    ['".pdf"', 'valore', 'cercato nel valore dell’attributo']],
     msg='Lo stile dai dati che l’elemento ha già, senza classi a mano'),
   'w3_cacc_attr',
  ],
  '3.4': [
-  definizione('Le pseudo-classi', 'Una **pseudo-classe** sceglie un elemento **che esiste già** nell’HTML quando si trova in un certo **stato** o in una certa **posizione**, oppure quando **non** soddisfa una condizione.',
+  definizione('Le pseudo-classi', 'Una **pseudo-classe** è un selettore che sceglie un elemento **già presente** nell’HTML in base al suo **stato**, alla sua **posizione** tra i fratelli o a una condizione che **non** soddisfa.',
               [['mouse-pointer', 'stato: `:hover` `:focus` `:checked`'], ['list-ordered', 'posizione: `:first-child` `:nth-child()`'], ['ban', 'negazione: `:not(.big)`']],
               nota='Sul touch non c’è un vero `:hover`: le informazioni importanti non vanno solo lì.'),
   'w3_stati',
+  domanda('In un `div` ci sono un `h2` seguito da tre `p`. Che cosa colora `p:nth-child(2)`?', 'Il **primo paragrafo**: è il secondo figlio del `div`, perché il primo è l’`h2`.'),
   casi('nth-child e nth-of-type', [
     nd('`p:nth-child(2)`', 'un `p` che è il **secondo figlio**, contando tutti i fratelli', 'list-ordered', nota='div con h2 + tre p → il primo paragrafo'),
     nd('`p:nth-of-type(2)`', 'il **secondo tra i soli `p`**', 'filter', nota='div con h2 + tre p → il secondo paragrafo')],
     msg='Tutti i fratelli contro i fratelli dello stesso tag'),
  ],
  '3.5': [
-  definizione('I pseudo-elementi', 'Un **pseudo-elemento** (`::`) sceglie una **parte** di un elemento, oppure crea un **contenuto generato** che nell’HTML non c’è.',
+  definizione('I pseudo-elementi', 'Un **pseudo-elemento** (`::`) è un selettore che sceglie una **parte** di un elemento, oppure un **contenuto generato** che nell’HTML non c’è.',
               [['type', '`::first-letter` `::first-line`'], ['text-cursor', '`::selection` `::placeholder`'], ['plus', '`::before` `::after`, solo con `content`']],
               nota='Servono a **decorare**: un’informazione importante va nell’HTML.'),
   'w3_pseudoel',

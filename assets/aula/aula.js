@@ -41,6 +41,7 @@
         document.head.appendChild(lk);
       }
       if (A.carattere) palco.style.setProperty('--pl-disp', '"' + A.carattere + '",Georgia,serif');
+      if (A.url) palco.style.setProperty('--pl-url', JSON.stringify(String(A.url)));   // supporto «browser»: l'indirizzo nella barra in alto
     }
     var scena = palco.querySelector('.pl-scena'), tela = palco.querySelector('.pl-tela'), vaiIn = palco.querySelector('#pl-vai'), tot = palco.querySelector('.pl-tot'),
         com = palco.querySelector('.pl-com'), binario = palco.querySelector('.pl-binario'), riempi = binario.querySelector('i');

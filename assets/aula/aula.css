@@ -603,6 +603,7 @@ body.presenta #palco{
 /* nelle slide il contatore «passo n di m» non serve (c'è già il numero della slide) e copriva il numero di pagina */
 .st-tema .pl-figura .passi-conta{display:none}
 .st-tema .pl-figura .passi-anim>svg{height:100%;max-height:none;width:100%;min-height:0}
+.st-tema .pl-figura .tela.passi-anim>svg:not(.ic){max-height:400px}   /* 23/11: le animazioni larghe (960) restavano a 370 px d'altezza; 400 = lo spazio tra descrizione e pulsanti */
 .st-tema .pl-figura .passi-com{justify-content:center;gap:8px;margin:0}
 .st-tema .pl-figura .passi-com .tasto{padding:2px 12px;font-size:14px;min-height:0}
 .st-tema .pl-figura .schema svg{max-height:480px}
@@ -668,6 +669,20 @@ body.presenta #palco{
 /* storie: la data nel cerchio al posto dell'icona */
 .pl-gt-perche>div:has(>.pl-data){grid-template-columns:104px 1fr;align-items:center}
 .pl-data{width:104px;height:104px;border-radius:50%;border:3px solid var(--brand-600);display:grid;place-items:center;align-content:center;font-family:var(--pl-disp,inherit);font-size:27px;line-height:1.08;font-weight:600;text-align:center;color:var(--pl-k,var(--brand-ink));background:var(--pl-carta,var(--surface-000))}
+
+/* 23/11/2026 · supporto «browser» (Sviluppo Web - Front end): ogni slide è una finestra del browser, con la barra in alto
+   (tre pallini e l'indirizzo, AULA.url) e il fondo a griglia fine come il righello dei DevTools. Titoli nel carattere del
+   codice (AULA.carattere = 'JetBrains Mono'); definizioni, domande e frasi lunghe restano nel sans del sito. */
+.st-tema.sup-browser .pl:not(.pl-t-copertina):not(.pl-t-sezione){background-image:linear-gradient(var(--pl-quadretto) 1px,transparent 1px),linear-gradient(90deg,var(--pl-quadretto) 1px,transparent 1px);background-size:16px 16px;background-position:-1px -1px}
+#palco.st-tema.sup-browser:not(.campo){background-image:linear-gradient(var(--pl-quadretto) 1px,transparent 1px),linear-gradient(90deg,var(--pl-quadretto) 1px,transparent 1px);background-size:16px 16px;background-position:center}
+.st-tema.sup-browser .pl:not(.pl-t-copertina):not(.pl-t-sezione)::before{content:"";position:absolute;left:0;right:0;top:0;height:34px;z-index:1;pointer-events:none;
+  background:radial-gradient(circle at 24px 17px,#f87171 5.5px,transparent 6px),radial-gradient(circle at 43px 17px,#fbbf24 5.5px,transparent 6px),radial-gradient(circle at 62px 17px,#34d399 5.5px,transparent 6px),var(--pl-carta);
+  border-bottom:2px solid var(--pl-filo)}
+.st-tema.sup-browser .pl:not(.pl-t-copertina):not(.pl-t-sezione)::after{content:var(--pl-url,"");position:absolute;left:84px;right:240px;top:6px;height:22px;z-index:1;pointer-events:none;box-sizing:border-box;
+  padding:0 14px;border-radius:11px;background:var(--pl-fondo);border:1.5px solid var(--pl-filo);font:500 13px/19px var(--font-mono,monospace);color:var(--ink-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.st-tema.sup-browser .pl-tit{letter-spacing:-.02em}
+.pl-galleria .pl-cornice img{object-fit:contain}   /* 23/11: le foto didattiche si vedono intere (slide.md, Regole); prima le schermate alte uscivano tagliate */
+.st-tema.sup-browser .pl-def-frase,.st-tema.sup-browser .pl-dom p,.st-tema.sup-browser .pl-cop-sotto,.st-tema.sup-browser .pl-sez-testo p,.st-tema.sup-browser .pl-e2-no p,.st-tema.sup-browser .pl-gt-med span{font-family:var(--font-sans)}
 
 @media (prefers-reduced-motion:reduce){
   .pl,.pl *{animation:none!important}

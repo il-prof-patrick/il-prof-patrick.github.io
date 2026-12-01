@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>9. Git, GitHub e pubblicazione · Sviluppo Web - Front end</title>
+<link rel="stylesheet" href="assets/sito.css">
+</head>
+<body data-capitolo="9">
+<div class="corpo">
+<nav class="menu" id="menu" aria-label="Capitoli del modulo"></nav>
+<main class="lezione" lang="it">
+  <div class="meta"><span><i data-ic="layers" class="ic-16"></i> Sviluppo Web - Front end · Capitolo 09</span></div>
+  <h1>Git, GitHub e pubblicazione</h1>
+
+  <div class="contenuto">
+
+  <!-- ===================== 9.1 ===================== -->
+  <section class="sez">
+  <h2 id="p1"><span class="num">9.1</span>Tenere traccia delle versioni</h2>
+  <p class="domanda">Lavorate in tre allo stesso sito e vi passate la cartella con una chiavetta, o la tenete su Google Drive. Che cosa può andare storto?</p>
+  <p>Chi ha scritto una relazione al computer conosce i file «relazione», «relazione_finale», «relazione_DEFINITIVA_vera». Con un sito è peggio: <b>i file sono decine, cambiano insieme e a cambiarli sono spesso più persone</b>. Per questo chi scrive codice usa un <b>sistema di controllo di versione</b>.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Controllo di versione, repository, commit</h3>
+    <p>Un <b>sistema di controllo di versione</b> (<i>version control system</i>) è <b>un programma che registra nel tempo le modifiche a un insieme di file</b>, così che si possa sapere chi ha cambiato che cosa e quando, e tornare a qualunque versione precedente.</p>
+    <p>Un <b>repository</b> (in breve <i>repo</i>) è <b>la cartella di un progetto messa sotto controllo di versione</b>: contiene i file e tutta la loro storia.</p>
+    <p>Un <b>commit</b> è <b>un’istantanea del repository salvata in un certo momento</b>, con un <b>messaggio</b> che descrive la modifica, l’autore e la data. La sequenza dei commit è la <b>cronologia</b> (<i>history</i>) del progetto.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Un commit è un «salva» che non sovrascrive niente. Ogni versione resta nella cronologia, e a qualunque versione si può tornare.</p></div></div>
+  <div class="ese"><b>Esempio · La cronologia di un sito</b><p>Il 3 marzo Giulia fa il commit «Prima versione della home»; il 4 marzo Marco fa «Aggiunta la pagina dei contatti»; il 6 marzo Giulia fa «Colori del menu più leggibili». Se il 6 marzo il menu non funziona più, nella cronologia si vede <b>che cosa è cambiato in quel commit</b>, riga per riga, e si può tornare alla versione del 4. Per questo il messaggio deve dire che cosa cambia: «modifiche» non aiuta nessuno.</p></div>
+  <div class="box storia"><figure class="foto-lato testa dx"><a class="fonte" href="https://commons.wikimedia.org/wiki/File:LinuxCon_Europe_Linus_Torvalds_03_%28cropped%29.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/0/01/LinuxCon_Europe_Linus_Torvalds_03_%28cropped%29.jpg" alt="Linus Torvalds, autore di Linux e di Git" referrerpolicy="no-referrer"></a><figcaption class="foto-tit">Linus Torvalds</figcaption></figure><h3><i data-ic="history" class="ic-20"></i> Nella storia · Git e Linus Torvalds</h3>
+    <p>Nel <b>2005</b> il finlandese <b>Linus Torvalds</b>, l’autore del sistema operativo Linux, non poté più usare gratis il programma con cui migliaia di sviluppatori gestivano il codice di Linux. In poche settimane ne scrisse uno nuovo, <b>Git</b>, gratuito e <i>open source</i>. Il nome è uno scherzo: in inglese britannico <i>git</i> vuol dire «persona sgradevole», e Torvalds disse di dare ai suoi progetti il proprio nome. Oggi Git è <b>il sistema di controllo di versione più usato al mondo</b>.</p></div>
+
+  <!-- ===================== 9.2 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p2"><span class="num">9.2</span>Git e GitHub</h2>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Git e GitHub</h3>
+    <p><b>Git</b> è <b>un sistema di controllo di versione distribuito</b>: ogni persona che lavora al progetto ha sul proprio computer <b>una copia completa del repository</b>, con tutta la cronologia.</p>
+    <p><b>GitHub</b> è <b>un servizio web che ospita repository Git sui propri server</b> e aggiunge gli strumenti per lavorare insieme: account, permessi, pagine dei progetti e pubblicazione dei siti.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Git è il programma che tiene la storia dei file; GitHub è il posto online dove quella storia si mette in comune.</p></div></div>
+  <p>Il repository sul proprio computer è il <b>repository locale</b>; la sua copia su GitHub è il <b>repository remoto</b>, che nei programmi compare con il nome <i>origin</i>. <b>Si lavora sempre in locale; il remoto è la versione comune</b>, quella che vedono tutti.</p>
+  <div class="tab"><table>
+    <thead><tr><th></th><th>Git</th><th>GitHub</th></tr></thead>
+    <tbody>
+      <tr><td>Che cos’è</td><td>Un programma</td><td>Un servizio web (un sito)</td></tr>
+      <tr><td>Dove sta</td><td>Sul tuo computer</td><td>Sui server di GitHub</td></tr>
+      <tr><td>Da dove viene</td><td>Linus Torvalds, 2005, <i>open source</i></td><td>Un’azienda fondata nel 2008, di Microsoft dal 2018</td></tr>
+      <tr><td>A che cosa serve</td><td>Tenere la storia dei file, anche senza Internet</td><td>Condividere i repository, collaborare, pubblicare</td></tr>
+    </tbody></table></div>
+  <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
+    <p class="err-no">«Git e GitHub sono la stessa cosa.»</p>
+    <p class="err-si"><b>Git è un programma che si installa sul proprio computer</b>: registra i commit nella cartella nascosta .git del repository e funziona anche <b>senza Internet e senza un account</b>. <b>GitHub è un sito dove si carica una copia del repository per condividerla</b>, con account, permessi e pubblicazione dei siti. Come le foto e Google Foto: si scattano con il telefono anche senza rete, il servizio online serve a conservarle e a condividerle. Anche GitLab e Bitbucket ospitano repository Git, come GitHub.</p></div>
+  <h3 class="con-ic"><i data-ic="arrow-left-right" class="ic-20"></i>Clone, push e pull</h3>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Clone, push e pull</h3>
+    <p><b>Clonare</b> un repository significa <b>creare sul proprio computer un repository locale che è la copia completa di un repository remoto e resta collegato a esso</b>.</p>
+    <p>Il <b>push</b> è <b>l’operazione che invia al repository remoto i commit locali che il remoto non ha ancora</b>.</p>
+    <p>Il <b>pull</b> è <b>l’operazione che scarica dal repository remoto i commit che il locale non ha e li unisce ai file locali</b>. Il <b>fetch</b> controlla soltanto se sul remoto ci sono novità, senza scaricarle nei file.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Con il commit salvo nella mia storia, con il push la mando a tutti, con il pull prendo quello che hanno fatto gli altri.</p></div></div>
+  <figure>
+    <div class="tela passi-anim" id="f-giro" data-titolo="Il giro di un commit" data-inizio="Giulia, GitHub e Marco hanno la stessa cronologia: due commit.">
+      <svg viewBox="0 0 960 450" role="img" aria-label="Giulia modifica index.html e fa il commit, che resta solo nella sua cronologia; con il push il commit arriva su GitHub; Marco fa fetch e vede il commit nuovo, e con il pull il commit arriva anche nella sua cronologia."></svg>
+      <ol class="passi-testo">
+        <li>Giulia modifica <code>index.html</code>: il file è cambiato, ma non c’è ancora un commit.</li>
+        <li>Giulia fa il commit: nella sua cronologia c’è un commit in più. Su GitHub e sul computer di Marco non è cambiato niente.</li>
+        <li>Push: il commit viaggia fino a GitHub, che ora ha la stessa cronologia di Giulia.</li>
+        <li>Marco fa fetch: vede che su GitHub c’è un commit nuovo, ma i suoi file non cambiano ancora.</li>
+        <li>Pull: il commit arriva sul computer di Marco e il suo <code>index.html</code> si aggiorna.</li>
+      </ol>
+    </div>
+  </figure>
+  <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
+    <p class="err-no">«Ho fatto commit: adesso il mio lavoro è su GitHub.»</p>
+    <p class="err-si">Il commit salva <b>solo nel repository locale</b>. Finché non si fa <b>push</b>, su GitHub e sui computer dei compagni non arriva niente; e se il computer si rompe, quel lavoro è perso.</p></div>
+
+  <!-- ===================== 9.3 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p3"><span class="num">9.3</span>Unire il lavoro: merge e conflitti</h2>
+  <p>Quando due persone hanno fatto commit diversi partendo dalla stessa versione, al pull Git deve <b>unire le due storie</b>. Se le modifiche toccano file diversi, o righe diverse dello stesso file, Git le unisce da solo.</p>
+  <p class="domanda">Giulia cambia il colore dei titoli alla riga 3 di <code>style.css</code>; Marco, nello stesso file, cambia il carattere del testo alla riga 20. Quando Marco fa pull, che cosa succede?</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Merge e merge conflict</h3>
+    <p>Un <b>merge</b> è <b>l’unione in un’unica versione di due serie di commit nate dalla stessa versione di partenza</b>.</p>
+    <p>Un <b>merge conflict</b> (conflitto) è <b>la situazione in cui Git non riesce a fare il merge da solo perché due commit hanno modificato in modo diverso le stesse righe dello stesso file</b>, oppure uno ha cancellato un file che l’altro ha modificato: la scelta spetta a una persona.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Git sa mettere insieme lavori su parti diverse; se due persone hanno riscritto la stessa riga, non sa quale tenere e lo chiede a voi.</p></div></div>
+  <figure>
+    <div class="tela passi-anim" id="f-conflitto" data-titolo="Come nasce un conflitto" data-inizio="Giulia, Marco e GitHub hanno la stessa versione di <code>style.css</code>.">
+      <svg viewBox="0 0 960 450" role="img" aria-label="Giulia cambia la riga h1 di style.css in rosso e fa push; Marco, senza pull, cambia la stessa riga in verde e fa commit. Il suo push viene respinto; al pull le due versioni della stessa riga vanno in conflitto. Marco sceglie con Giulia la riga da tenere, toglie i segni del conflitto, fa il commit del merge e il push."></svg>
+      <ol class="passi-testo">
+        <li>Giulia cambia la riga in color: red, fa commit e push: GitHub ora ha la sua versione.</li>
+        <li>Intanto Marco, che non ha fatto pull, cambia la stessa riga in color: green e fa commit.</li>
+        <li>Marco prova a fare push: Git lo rifiuta, perché su GitHub c’è un commit che lui non ha. Prima deve fare pull.</li>
+        <li>Pull: Git prova a unire le due versioni, ma la stessa riga è diversa nelle due. È un merge conflict: nel file compaiono i segni &lt;&lt;&lt;&lt;&lt;&lt;&lt;, ======= e &gt;&gt;&gt;&gt;&gt;&gt;&gt;.</li>
+        <li>Marco, d’accordo con Giulia, sceglie la riga da tenere, cancella i segni, fa il commit del merge e il push: la storia è di nuovo una sola.</li>
+      </ol>
+    </div>
+  </figure>
+  <figure>
+    <div class="tela" data-widget="conflitto" data-titolo="Prova tu · conflitto o no?" data-carte="{&quot;carte&quot;: [{&quot;testo&quot;: &quot;«Giulia modifica index.html, Marco modifica contatti.html.»&quot;, &quot;giusta&quot;: &quot;nessun conflitto&quot;, &quot;spiega&quot;: &quot;Nessun conflitto, file diversi: Git unisce le modifiche da solo.&quot;}, {&quot;testo&quot;: &quot;«Giulia e Marco cambiano in due colori diversi la stessa regola h1 di style.css.»&quot;, &quot;giusta&quot;: &quot;conflitto&quot;, &quot;spiega&quot;: &quot;Conflitto, le stesse righe hanno due contenuti diversi: deve scegliere una persona.&quot;}, {&quot;testo&quot;: &quot;«Giulia aggiunge una regola in fondo a style.css, Marco ne cambia una all’inizio dello stesso file.»&quot;, &quot;giusta&quot;: &quot;nessun conflitto&quot;, &quot;spiega&quot;: &quot;Nessun conflitto, righe lontane dello stesso file: Git le unisce da solo.&quot;}, {&quot;testo&quot;: &quot;«Marco cancella foto.jpg; intanto Giulia la sostituisce con una versione più leggera.»&quot;, &quot;giusta&quot;: &quot;conflitto&quot;, &quot;spiega&quot;: &quot;Conflitto, uno ha cancellato un file che l’altro ha modificato.&quot;}, {&quot;testo&quot;: &quot;«Giulia cambia il titolo della home e fa push; Marco fa pull e solo dopo cambia lo stesso titolo.»&quot;, &quot;giusta&quot;: &quot;nessun conflitto&quot;, &quot;spiega&quot;: &quot;Nessun conflitto, Marco è partito dalla versione di Giulia: le modifiche sono una dopo l’altra, non in parallelo.&quot;}, {&quot;testo&quot;: &quot;«Giulia e Marco aggiungono tutti e due una voce nello stesso punto del menu, nello stesso file.»&quot;, &quot;giusta&quot;: &quot;conflitto&quot;, &quot;spiega&quot;: &quot;Conflitto, due righe nuove nello stesso punto: Git non sa quale mettere prima.&quot;}, {&quot;testo&quot;: &quot;«Marco ha modificato index.html senza fare commit; fa pull di un commit di Giulia che cambia solo contatti.html.»&quot;, &quot;giusta&quot;: &quot;nessun conflitto&quot;, &quot;spiega&quot;: &quot;Nessun conflitto, il commit di Giulia tocca un altro file: il pull va a buon fine.&quot;}], &quot;fine&quot;: &quot;Regola pratica: il conflitto nasce solo quando due persone, partite dalla stessa versione, cambiano le stesse righe dello stesso file.&quot;}"></div>
+  </figure>
+
+  <!-- ===================== 9.4 ===================== -->
+  </section>
+  <section class="sez pratica">
+  <h2 id="p4"><span class="num">9.4</span>In pratica: GitHub Desktop</h2>
+  <!--pratica-->
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
+  <p>Git si può usare scrivendo comandi nel terminale. <b>GitHub Desktop</b> è <b>un programma gratuito di GitHub, per Windows e macOS, che fa le stesse operazioni con i pulsanti</b>. È in inglese: i nomi dei pulsanti qui sono scritti come compaiono nel programma.</p>
+  <h3 class="con-ic"><i data-ic="book-marked" class="ic-20"></i>Com’è fatto un repository su GitHub</h3>
+  <figure class="foto-grande"><a class="fonte" href="https://github.com/octocat/Spoon-Knife" target="_blank" rel="noopener"><img src="assets/immagini/cap-09-repository.png" alt="La pagina del repository octocat/Spoon-Knife su GitHub, con l’elenco dei file e il numero dei commit" referrerpolicy="no-referrer"></a><figcaption>Il repository di esempio octocat/Spoon-Knife su GitHub. Osservare il nome nella forma proprietario/repository, l’etichetta <i>Public</i>, l’elenco dei file con il messaggio dell’ultimo commit che li ha cambiati, il numero dei commit e, sotto, il README.</figcaption></figure>
+  <p>Ogni repository ha un indirizzo della forma github.com/proprietario/nome. Può essere <b>pubblico</b>, e allora chiunque lo vede ma solo i collaboratori lo modificano, oppure <b>privato</b>, e allora lo vedono solo le persone invitate. Il file README.md è la presentazione del progetto: GitHub lo mostra sotto l’elenco dei file.</p>
+  <h3 class="con-ic"><i data-ic="folder-plus" class="ic-20"></i>Creare il repository</h3>
+  <ol>
+    <li>Su github.com, in alto a destra, <b>+</b> → <i>New repository</i>.</li>
+    <li>In <i>Repository <code>name</code></i> si scrive un nome breve, senza spazi (per esempio sito-classe). Si sceglie <b>Public</b>, perché GitHub Pages è gratuito solo per i repository pubblici, e si attiva <i>Add README</i>.</li>
+    <li><i>Create repository</i>.</li>
+  </ol>
+  <h3 class="con-ic"><i data-ic="refresh-cw" class="ic-20"></i>Collegare la cartella: clone, commit, push e pull</h3>
+  <figure class="foto-grande"><a class="fonte" href="https://docs.github.com/en/desktop/adding-and-cloning-repositories/cloning-and-forking-repositories-from-github-desktop" target="_blank" rel="noopener"><img src="https://docs.github.com/assets/images/help/desktop/windows-clone-repository-list.png" alt="La finestra Clone a repository di GitHub Desktop con l’elenco dei repository e il campo Local path" referrerpolicy="no-referrer"></a><figcaption>La finestra <i>Clone a repository</i> di GitHub Desktop. Osservare l’elenco dei repository dell’account e, in basso, <i>Local path</i>: la cartella del computer che diventerà il repository locale.</figcaption></figure>
+  <ol>
+    <li>In GitHub Desktop: <i>File</i> → <i>Clone repository</i>, scheda <i>GitHub</i>, e si sceglie il repository dall’elenco.</li>
+    <li>In <i>Local path</i>, con <i>Choose…</i>, si sceglie la cartella del computer in cui metterlo (per esempio Documenti\GitHub\sito-classe), poi <i>Clone</i>.</li>
+    <li>Si copiano nella cartella i file del sito, con <code>index.html</code> nella cartella principale.</li>
+  </ol>
+  <p>Se il sito esiste già in una cartella si parte dall’altra parte: <i>File</i> → <i>Add local repository</i>; se la cartella non è ancora un repository, GitHub Desktop propone di crearlo, e poi <i>Publish repository</i> lo crea su GitHub con quei file.</p>
+  <figure class="foto-margine"><a class="fonte" href="https://docs.github.com/en/desktop/making-changes-in-a-branch/committing-and-reviewing-changes-to-your-project-in-github-desktop" target="_blank" rel="noopener"><img src="https://docs.github.com/assets/images/help/desktop/create-commit-details.png" alt="Il riquadro del commit in GitHub Desktop: il messaggio nel campo Summary e il pulsante Commit to main" referrerpolicy="no-referrer"></a><figcaption class="foto-tit">Summary e Commit to main</figcaption></figure>
+  <p>Da quel momento si lavora sempre allo stesso modo:</p>
+  <ol>
+    <li>Nella scheda <i>Changes</i> compaiono i file modificati, con le righe tolte in rosso e quelle aggiunte in verde.</li>
+    <li>In basso a sinistra, in <i>Summary</i>, si scrive il messaggio del commit, poi si preme <i>Commit to <code>main</code></i>.</li>
+    <li>In alto, <i>Push origin</i> manda i commit su GitHub. Il pulsante accanto, <i>Fetch origin</i>, controlla se ci sono novità; se ce ne sono diventa <i>Pull origin</i> e le scarica.</li>
+  </ol>
+
+  <!-- ===================== 9.5 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p5"><span class="num">9.5</span>Pubblicare il sito con GitHub Pages</h2>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · GitHub Pages</h3>
+    <p><b>GitHub Pages</b> è <b>il servizio di hosting di GitHub che pubblica come sito statico i file di un repository</b>, a un indirizzo del tipo https://nomeutente.github.io/nome-repository/.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>GitHub fa da web server ai file del repository. Ciò che sta nel repository diventa un sito raggiungibile da tutti: è l’hosting del 1.5, gratuito per i repository pubblici.</p></div></div>
+  <p>GitHub Pages <b>invia i file così come sono e non fa girare programmi né database</b>: va bene per i siti statici, come quelli di questo modulo (1.5).</p>
+  <ol>
+    <li>Sul repository, scheda <i>Settings</i> → nella colonna a sinistra <i>Pages</i>.</li>
+    <li>In <i>Build and deployment</i>, alla voce <i>Source</i>, si sceglie <i>Deploy from a branch</i>.</li>
+    <li>In <i>Branch</i> si sceglie <code>main</code> e la cartella / (root), poi <i>Save</i>.</li>
+    <li>Dopo qualche minuto, in cima alla stessa pagina compare l’indirizzo del sito, con il pulsante <i>Visit site</i>.</li>
+  </ol>
+  <figure class="foto-grande"><a class="fonte" href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site" target="_blank" rel="noopener"><img src="https://docs.github.com/assets/images/help/pages/publishing-source-folder-drop-down.png" alt="Le impostazioni di GitHub Pages: il branch main e la cartella / (root)" referrerpolicy="no-referrer"></a><figcaption>La sezione <i>Branch</i> delle impostazioni di GitHub Pages. Osservare i due menu, il branch (<code>main</code>) e la cartella da pubblicare (/ (root)), e il pulsante <i>Save</i>.</figcaption></figure>
+  <p>La pagina principale deve chiamarsi <b><code>index.html</code></b> e stare nella cartella principale del repository: è il file che il server manda quando l’indirizzo finisce con il nome del repository (1.2). Da quel momento <b>ogni push aggiorna il sito</b>: si lavora in locale, si fa commit e push e, dopo qualche minuto, il sito online è cambiato. Un repository che si chiama nomeutente.github.io diventa il sito principale dell’account, all’indirizzo https://nomeutente.github.io.</p>
+  <p>Online valgono le regole già viste: <b>i nomi dei file vanno scritti con le stesse maiuscole e minuscole</b> usate nel codice (2.2), perché il server le distingue, e <b>i percorsi devono essere relativi</b> (3.3), perché un percorso come C:\Users\… esiste solo sul computer di chi l’ha scritto.</p>
+  <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
+    <p class="err-no">«Ho fatto push ma il sito non è cambiato: GitHub Pages non funziona.»</p>
+    <p class="err-si">La pubblicazione richiede <b>qualche minuto, fino a una decina</b>: l’avanzamento si vede nella scheda <i>Actions</i> del repository. Poi il browser può star mostrando la <b>copia nella cache</b> (1.2): si ricarica con Ctrl+F5. E il push deve esserci stato davvero: un commit senza push non arriva.</p></div>
+  </div>
+  <h3 class="con-ic"><i data-ic="globe" class="ic-20"></i>Le CDN</h3>
+  <p>Una <span class="termine">CDN</span>, <i>Content Delivery Network</i>, è <b>una rete di server sparsi nel mondo che conservano copie dei file di un sito</b> e li consegnano <b>dal server più vicino</b> a chi li chiede. Un visitatore in Giappone riceve i file da Tokyo invece che dall’Europa, con meno ritardo. GitHub Pages, Netlify e Cloudflare usano già una CDN; anche le librerie come Bootstrap si caricano spesso da una CDN pubblica (7.6).</p>
+
+  <!-- ===================== 9.6 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p6"><span class="num">9.6</span>Lavorare in gruppo senza conflitti</h2>
+  <p>In un gruppo <b>ognuno ha il proprio repository locale e il repository su GitHub è la versione comune</b>. Il proprietario invita i compagni da <i>Settings</i> → <i>Collaborators</i> (<i>Add people</i>): una volta accettato l’invito, possono fare push anche loro.</p>
+  <h3 class="con-ic"><i data-ic="git-merge" class="ic-20"></i>Risolvere un conflitto</h3>
+  <p>Nel file in conflitto Git scrive tutte e due le versioni, separate da tre segni:</p>
+  <pre class="codice"><code>&lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD
+h1 { color: green; }
+=======
+h1 { color: red; }
+&gt;&gt;&gt;&gt;&gt;&gt;&gt; a1b2c3d</code></pre>
+  <p>Tra &lt;&lt;&lt;&lt;&lt;&lt;&lt; HEAD e ======= c’è <b>la propria versione</b>, tra ======= e &gt;&gt;&gt;&gt;&gt;&gt;&gt; quella <b>arrivata da GitHub</b>, seguita dal codice del suo commit. <b>Si risolve lasciando nel file la versione giusta</b> (una delle due, o un’unione delle due) <b>e cancellando i tre segni</b>. In VS Code, sopra il conflitto, compaiono i comandi <i>Accept Current Change</i> (tiene la propria), <i>Accept Incoming Change</i> (tiene quella arrivata) e <i>Accept Both Changes</i> (tiene tutte e due). GitHub Desktop elenca i file in conflitto; quando in tutti i segni sono stati tolti, si conclude il merge con il suo commit e si fa push.</p>
+  <h3 class="con-ic"><i data-ic="users" class="ic-20"></i>Le regole del gruppo</h3>
+  <p>Un conflitto si risolve, ma fa perdere tempo e, se risolto in fretta, cancella il lavoro di qualcuno. <b>Il modo migliore per gestire i conflitti è non crearli</b>, e per non crearli il gruppo deve lavorare in modo coordinato, con poche regole rispettate da tutti.</p>
+  <div class="forma"><span>Fetch e pull<small>l’ultima versione comune</small></span><span class="fr"><i>⟶</i>si lavora</span><span>Commit<small>un messaggio chiaro</small></span><span class="fr"><i>⟶</i>subito</span><span class="out">Push<small>il lavoro è di tutti</small></span></div>
+  <ol>
+    <li><b>Pull prima di cominciare.</b> All’inizio di ogni sessione <i>Fetch origin</i> e, se serve, <i>Pull origin</i>: si parte sempre dall’ultima versione comune.</li>
+    <li><b>Ognuno i suoi file.</b> Il gruppo si divide il lavoro per file, per esempio una pagina a testa. I file che servono a tutti (<code>style.css</code>, il menu ripetuto in ogni pagina) li modifica <b>una persona alla volta</b>, avvisando gli altri prima e dopo.</li>
+    <li><b>Commit piccoli e frequenti, push subito.</b> Un commit per ogni modifica che ha senso da sola, con un messaggio chiaro, e il push appena finito: <b>più a lungo una modifica resta solo sul proprio computer, più è probabile che qualcun altro tocchi le stesse righe</b>.</li>
+    <li><b>Commit prima del pull.</b> Prima di scaricare il lavoro degli altri, le proprie modifiche si salvano in un commit.</li>
+    <li><span class="termine">Mai il repository in una cartella sincronizzata</span> (OneDrive, Google Drive, Dropbox) o su una chiavetta passata di mano in mano: due sistemi che copiano gli stessi file si danneggiano a vicenda. A sincronizzare ci pensano push e pull.</li>
+    <li><b>Un conflitto si risolve parlando.</b> Chi lo trova chiede al compagno quale versione tenere, invece di premere <i>Accept Current Change</i> per fare prima e cancellare così il suo lavoro.</li>
+  </ol>
+  <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
+    <p class="err-no">«Il merge conflict è un errore di GitHub: il programma ha sbagliato.»</p>
+    <p class="err-si">Non è un errore: <b>Git si rifiuta di scegliere al posto delle persone</b> tra due modifiche diverse delle stesse righe. Il conflitto si previene coordinandosi e si risolve scegliendo insieme la versione giusta.</p></div>
+  <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
+    <p class="err-no">«GitHub Desktop non mi fa fare push: uso Force push origin e risolvo.»</p>
+    <p class="err-si">Il <i>force push</i> <b>sostituisce la cronologia di GitHub con la propria</b> e cancella i commit dei compagni che non si hanno. Si fa pull, si risolvono gli eventuali conflitti e poi si fa push normalmente.</p></div>
+  <p>Nei gruppi grandi e nelle aziende ognuno lavora su un <b>branch</b> (ramo), una linea di commit separata da <code>main</code>, e chiede di unirla con una <b>pull request</b>, che i compagni leggono prima del merge. In un gruppo di classe basta <code>main</code> con le regole di sopra; <code>main</code> è anche il ramo che GitHub Pages pubblica.</p>
+  <div class="box nota"><h3><i data-ic="lightbulb" class="ic-20"></i> Ricorda</h3>
+    <ul>
+      <li>Un sistema di controllo di versione registra ogni modifica ai file di un repository: ogni commit è un’istantanea con messaggio, autore e data, e si può sempre tornare indietro.</li>
+      <li>Git è il programma che tiene la storia dei file sul computer di ciascuno; GitHub è il servizio web che ospita i repository e li mette in comune.</li>
+      <li>Si lavora nel repository locale; il repository remoto su GitHub è la versione comune.</li>
+      <li>Un merge conflict nasce quando due persone, partite dalla stessa versione, cambiano le stesse righe dello stesso file: lo risolve una persona, scegliendo la versione e cancellando i segni.</li>
+      <li>Con GitHub Desktop si clona il repository in una cartella del computer, poi si fa commit (salva in locale), push (manda su GitHub) e pull (prende il lavoro degli altri).</li>
+      <li>GitHub Pages pubblica gratis come sito statico i file di un repository pubblico; ogni push aggiorna il sito dopo qualche minuto.</li>
+      <li>Una CDN è una rete di server sparsi nel mondo che conservano copie dei file di un sito e li consegnano dal server più vicino a chi li chiede; GitHub Pages ne usa già una.</li>
+      <li>Per non creare conflitti: pull prima di cominciare, ognuno i suoi file, commit piccoli e push subito, mai cartelle sincronizzate, e i conflitti si risolvono parlando.</li>
+    </ul></div>
+  </section>
+
+  </div>
+  <nav class="fine" data-auto aria-label="Capitoli vicini"></nav>
+</main>
+</div>
+<script src="assets/modulo.js"></script>
+<script src="assets/icone.js"></script>
+<script src="assets/sito.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="assets/scena.js"></script>
+<script src="assets/kit.js"></script>
+<script src="assets/capitolo-09.js"></script>
+<script src="assets/capitolo-09-aula.js"></script>
+</body>
+</html>

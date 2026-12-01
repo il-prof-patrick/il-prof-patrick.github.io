@@ -26,7 +26,7 @@ S = [
    parafrasi='Regole che valgono «di solito, salvo eccezioni»: per questo il ragionamento per *default* è non monotono.'),
  c.DOM(0, risposta=''),
  c.AN('F7.2.1', 'Tweety vola?'),
- definizione('L’ipotesi del mondo chiuso', 'L’**ipotesi del mondo chiuso** è l’assunzione per cui ogni formula atomica che **non si può ricavare** dalla base di conoscenza si considera **falsa**.',
+ definizione('L’ipotesi del mondo chiuso', 'L’**ipotesi del mondo chiuso** è l’assunzione per cui ogni fatto che **non si può ricavare** dalla base di conoscenza si considera **falso**.',
    [['train-front', 'Un treno per Milano alle 10:15 non è in orario: non esiste'], ['door-closed', 'Molti sistemi a regole la usano per dire «a meno che non risulti»']],
    parafrasi='Ciò che non risulta, non è.'),
  {'tipo': 'codice', 'titolo': 'La regola del pinguino in DLV', 'msg': 'Con il mondo chiuso la regola diventa semplice (capitolo 9)',

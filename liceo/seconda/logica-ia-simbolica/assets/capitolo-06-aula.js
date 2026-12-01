@@ -17,13 +17,18 @@ window.AULA = {
    "tipo": "sezione",
    "num": "6.1",
    "titolo": "Tutti e qualcuno: ∀ ed ∃",
-   "sotto": "«Tutti hanno la giustificazione», «qualcuno ha dimenticato il libretto»: come si scrivono in formula?",
-   "icona": "users"
+   "sotto": "Come si scrivono in formula «tutti» e «qualcuno»?",
+   "icona": "layers",
+   "foto": {
+    "src": "assets/foto-slide/cap-06-classe.jpg",
+    "tit": "",
+    "alt": "Studenti in classe, seduti ai banchi"
+   }
   },
   {
    "tipo": "definizione",
    "titolo": "I quantificatori",
-   "frase": "Il **quantificatore universale ∀** e il **quantificatore esistenziale ∃**, messi davanti a una variabile x e a una formula, ne formano una nuova: **∀x P(x)** è vera se P(x) è vera **per ogni oggetto del dominio**; **∃x P(x)** è vera se lo è **per almeno un oggetto**.",
+   "frase": "Il **quantificatore universale ∀** e il **quantificatore esistenziale ∃** sono simboli che, messi davanti a una variabile x e a una formula, ne formano una nuova.\n\n**∀x P(x)** è vera se P(x) è vera **per ogni oggetto del dominio**; **∃x P(x)** è vera se lo è **per almeno un oggetto**.",
    "parti": [
     [
      "users",
@@ -34,14 +39,12 @@ window.AULA = {
      "∃ «esiste almeno un»: una E rovesciata, da *Exists* (Peano)"
     ]
    ],
-   "parafrasi": "∀x Giustificato(x): «per ogni x, x è giustificato». ∃x Giustificato(x): «esiste almeno un x tale che x è giustificato».",
    "occhiello": "6.1 · ∀ ed ∃"
   },
   {
    "tipo": "anim",
    "titolo": "Il controllore",
    "id": "f-controllore",
-   "msg": "Per falsificare «tutti» basta **un controesempio**, per verificare «qualcuno» basta **un esempio**",
    "occhiello": "6.1 · ∀ ed ∃"
   },
   {
@@ -66,7 +69,7 @@ window.AULA = {
   {
    "tipo": "definizione",
    "titolo": "Vincolata, libera, chiusa",
-   "frase": "Una variabile è **vincolata** se compare nel **campo d’azione** di un quantificatore sulla stessa variabile, **libera** altrimenti. Una formula **senza variabili libere** si dice **chiusa**.",
+   "frase": "Il **campo d’azione** di un quantificatore è la formula a cui si applica. Una variabile è **vincolata** se compare nel campo d’azione di un quantificatore sulla stessa variabile, **libera** altrimenti.\n\nUna formula **senza variabili libere** si dice **chiusa**: è una **proposizione**, vera o falsa.",
    "parti": [
     [
      "lock",
@@ -78,10 +81,9 @@ window.AULA = {
     ],
     [
      "square-dashed",
-     "Giustificato(x): aperta"
+     "Giustificato(x): aperta (capitolo 5)"
     ]
    ],
-   "parafrasi": "Una formula chiusa è una **proposizione**: in un’interpretazione è vera o falsa.",
    "occhiello": "6.1 · ∀ ed ∃"
   },
   {
@@ -103,10 +105,9 @@ window.AULA = {
      "x",
      "Variabile vincolata",
      "sta nel campo d’azione di ∀x",
-     2
+     1
     ]
    ],
-   "msg": "∀x Giustificato(x), pezzo per pezzo",
    "occhiello": "6.1 · ∀ ed ∃"
   },
   {
@@ -114,12 +115,17 @@ window.AULA = {
    "num": "6.2",
    "titolo": "Tradurre con i quantificatori",
    "sotto": "Tutti, nessuno, qualcuno: in quanti modi si possono collegare due classi?",
-   "icona": "shapes"
+   "icona": "layers",
+   "foto": {
+    "src": "assets/foto-slide/cap-06-aristotele.jpg",
+    "tit": "",
+    "alt": "Busto di Aristotele"
+   }
   },
   {
    "tipo": "definizione",
    "titolo": "Le forme categoriche",
-   "frase": "Le **forme categoriche** sono le quattro forme di proposizione che collegano **due classi** con un quantificatore: **universali** o **particolari**, **affermative** o **negative**. Si indicano con le lettere A, E, I, O.",
+   "frase": "Le **forme categoriche** sono le quattro forme di proposizione che collegano **due classi** con un quantificatore: **universali** («tutti», «nessuno») o **particolari** («qualche»), **affermative** o **negative**.",
    "parti": [
     [
      "history",
@@ -130,7 +136,6 @@ window.AULA = {
      "Quasi tutte le frasi con «tutti», «nessuno», «qualcuno» seguono una delle quattro"
     ]
    ],
-   "parafrasi": "«Tutti gli studenti sono promossi» è universale e affermativa, «qualche studente non è promosso» è particolare e negativa.",
    "occhiello": "6.2 · Tradurre"
   },
   {
@@ -141,34 +146,35 @@ window.AULA = {
     [
      "Forma",
      "Frase",
-     "Formula",
-     "Nel diagramma"
+     "Formula"
     ],
     [
-     "**A** universale affermativa",
+     "universale affermativa",
      "«Tutti gli studenti sono promossi»",
-     "∀x(Studente(x) → Promosso(x))",
-     "studenti dentro promossi"
+     "∀x(Studente(x) → Promosso(x))"
     ],
     [
-     "**E** universale negativa",
+     "universale negativa",
      "«Nessuno studente è bocciato»",
-     "∀x(Studente(x) → ¬Bocciato(x))",
-     "i cerchi non si toccano"
+     "∀x(Studente(x) → ¬Bocciato(x))"
     ],
     [
-     "**I** particolare affermativa",
+     "particolare affermativa",
      "«Qualche studente è promosso»",
-     "∃x(Studente(x) ∧ Promosso(x))",
-     "almeno un punto in comune"
+     "∃x(Studente(x) ∧ Promosso(x))"
     ],
     [
-     "**O** particolare negativa",
+     "particolare negativa",
      "«Qualche studente non è promosso»",
-     "∃x(Studente(x) ∧ ¬Promosso(x))",
-     "uno studente fuori dai promossi"
+     "∃x(Studente(x) ∧ ¬Promosso(x))"
     ]
    ],
+   "occhiello": "6.2 · Tradurre"
+  },
+  {
+   "tipo": "anim",
+   "titolo": "Le quattro forme nel diagramma",
+   "id": "f-forme",
    "occhiello": "6.2 · Tradurre"
   },
   {
@@ -188,7 +194,6 @@ window.AULA = {
      "etichetta": "∃ con ∧"
     }
    ],
-   "msg": "La regola pratica per tradurre",
    "occhiello": "6.2 · Tradurre"
   },
   {
@@ -224,8 +229,13 @@ window.AULA = {
    "tipo": "sezione",
    "num": "6.3",
    "titolo": "Negare i quantificatori",
-   "sotto": "Il contrario di «tutti hanno lo smartphone» è «nessuno ha lo smartphone»?",
-   "icona": "repeat"
+   "sotto": "Qual è il contrario di una frase con «tutti»?",
+   "icona": "layers",
+   "foto": {
+    "src": "assets/foto-slide/cap-06-telefono.jpg",
+    "tit": "",
+    "alt": "Uno smartphone in mano"
+   }
   },
   {
    "tipo": "domanda",
@@ -233,119 +243,41 @@ window.AULA = {
    "risposta": "No. La negazione è «**almeno uno** non ce l’ha». «Nessuno ce l’ha» è un’altra frase, che può essere falsa insieme alla prima (per esempio se metà della classe ha lo smartphone)."
   },
   {
+   "tipo": "anim",
+   "titolo": "La negazione entra",
+   "id": "f-negare",
+   "occhiello": "6.3 · Negare i quantificatori"
+  },
+  {
    "tipo": "casi",
-   "titolo": "Negare un quantificatore",
+   "titolo": "De Morgan su tutto il dominio",
    "casi": [
     {
+     "titolo": "¬(p ∧ q) ≡ ¬p ∨ ¬q",
+     "testo": "negando un AND si ottiene un OR delle negazioni",
+     "tono": "si",
+     "etichetta": "Capitolo 3"
+    },
+    {
      "titolo": "¬∀x P(x) ≡ ∃x ¬P(x)",
-     "testo": "«non tutti hanno la giustificazione» = «qualcuno non ce l’ha»",
+     "testo": "∀ è un grande AND, ∃ un grande OR: è la stessa legge, **allargata a tutto il dominio**",
      "tono": "si",
-     "etichetta": "«Non tutti» = «qualcuno no»"
-    },
-    {
-     "titolo": "¬∃x P(x) ≡ ∀x ¬P(x)",
-     "testo": "«nessuno ha la giustificazione» = «ognuno ne è senza»",
-     "tono": "si",
-     "etichetta": "«Nessuno» = «ognuno no»"
+     "etichetta": "Con i quantificatori"
     }
    ],
-   "msg": "Si **cambia quantificatore** e si **sposta la negazione dentro**",
-   "riga": "Sono le leggi di De Morgan del capitolo 3, allargate a tutto il dominio: ∀ è un grande AND, ∃ un grande OR.",
    "occhiello": "6.3 · Negare i quantificatori"
-  },
-  {
-   "tipo": "linea",
-   "titolo": "Il quadrato delle opposizioni",
-   "occhiello": "6.3 · Nella storia",
-   "punti": [
-    [
-     "Aristotele",
-     "l’inventore del sillogismo studia come le forme A, E, I, O si oppongono"
-    ],
-    [
-     "Apuleio e Boezio",
-     "nella tarda antichità le dispongono ai quattro angoli di un quadrato"
-    ],
-    [
-     "Dal Medioevo",
-     "il quadrato delle opposizioni si studia nelle scuole, per secoli"
-    ]
-   ]
-  },
-  {
-   "tipo": "definizione",
-   "titolo": "Contraddittorie e contrarie",
-   "frase": "Due proposizioni sono **contraddittorie** se una è vera **esattamente quando** l’altra è falsa; sono **contrarie** se **non possono essere vere insieme**, ma possono essere **false insieme**.",
-   "parti": [
-    [
-     "circle-slash",
-     "Contraddittorie: come una frase e la sua negazione"
-    ],
-    [
-     "users",
-     "Contrarie: «tutti» e «nessuno» sono false se ce l’ha metà della classe"
-    ]
-   ],
-   "parafrasi": "Di due contraddittorie ne è vera sempre una e una sola; due contrarie si escludono, ma possono sbagliare tutte e due.",
-   "occhiello": "6.3 · Negare i quantificatori"
-  },
-  {
-   "tipo": "schema",
-   "titolo": "Il quadrato delle opposizioni",
-   "sel": "#s-opposizioni",
-   "msg": "Le diagonali sono contraddittorie, il lato in alto unisce due contrarie",
-   "occhiello": "6.3 · Negare i quantificatori"
-  },
-  {
-   "tipo": "bivio",
-   "titolo": "Tutti… non…",
-   "frase": "«**Tutti** gli studenti **non** hanno fatto i compiti»",
-   "rami": [
-    {
-     "titolo": "Nessuno li ha fatti",
-     "testo": "∀x ¬Compiti(x)",
-     "icona": "circle-x"
-    },
-    {
-     "titolo": "Non tutti li hanno fatti",
-     "testo": "¬∀x Compiti(x): qualcuno sì e qualcuno no",
-     "icona": "circle-help"
-    }
-   ],
-   "msg": "L’ambiguità del capitolo 1: la formula costringe a scegliere",
-   "occhiello": "6.3 · Negare i quantificatori"
-  },
-  {
-   "tipo": "domanda",
-   "testo": "“Tutti gli studenti non hanno fatto i compiti”: quanti li hanno fatti?",
-   "risposta": "La frase è ambigua. Può voler dire «nessuno li ha fatti», ∀x ¬Compiti(x), oppure «non tutti li hanno fatti», ¬∀x Compiti(x), cioè qualcuno sì e qualcuno no. La formula costringe a scegliere."
   },
   {
    "tipo": "sezione",
    "num": "6.4",
    "titolo": "Più quantificatori nella stessa frase",
-   "sotto": "«Ognuno ha un compagno di banco», «c’è un professore che conosce tutti»: se i quantificatori sono due, l’ordine conta?",
-   "icona": "arrow-left-right"
-  },
-  {
-   "tipo": "casi",
-   "titolo": "L’ordine dei quantificatori",
-   "casi": [
-    {
-     "titolo": "∀x ∃y CompagnoDiBanco(y, x)",
-     "testo": "per ogni studente esiste un compagno di banco",
-     "tono": "si",
-     "etichetta": "Ognuno ha il suo"
-    },
-    {
-     "titolo": "∃y ∀x CompagnoDiBanco(y, x)",
-     "testo": "esiste uno studente compagno di banco di tutti",
-     "tono": "forse",
-     "etichetta": "Uno solo per tutti"
-    }
-   ],
-   "msg": "**L’ordine dei quantificatori cambia il significato**",
-   "occhiello": "6.4 · Più quantificatori"
+   "sotto": "Se in una frase i quantificatori sono due, l’ordine conta?",
+   "icona": "layers",
+   "foto": {
+    "src": "assets/foto-slide/cap-06-valzer.jpg",
+    "tit": "",
+    "alt": "Una coppia che balla il valzer"
+   }
   },
   {
    "tipo": "domanda",
@@ -353,9 +285,28 @@ window.AULA = {
    "risposta": "No. La prima dice che ognuno ha almeno un follower, magari diverso per ciascuno; la seconda che esiste una persona che segue tutti. L’ordine dei quantificatori cambia il significato."
   },
   {
+   "tipo": "casi",
+   "titolo": "L’ordine dei quantificatori",
+   "casi": [
+    {
+     "titolo": "∀x ∃y Piace(x, y)",
+     "testo": "per ogni x esiste una y che gli piace: **a ciascuno piace una ragazza**, magari diversa",
+     "tono": "si",
+     "etichetta": "A ciascuno la sua"
+    },
+    {
+     "titolo": "∃y ∀x Piace(x, y)",
+     "testo": "esiste una y che piace a ogni x: **c’è una ragazza che piace a tutti**",
+     "tono": "forse",
+     "etichetta": "La stessa per tutti"
+    }
+   ],
+   "occhiello": "6.4 · Più quantificatori"
+  },
+  {
    "tipo": "anim",
-   "titolo": "Ognuno ha il suo compagno di banco",
-   "id": "f-compagni",
+   "titolo": "Una ragazza per ciascuno, una per tutti",
+   "id": "f-ragazze",
    "occhiello": "6.4 · Più quantificatori"
   },
   {
@@ -367,8 +318,25 @@ window.AULA = {
    "tipo": "sezione",
    "num": "6.5",
    "titolo": "Ragionare con i quantificatori",
-   "sotto": "«Tutti gli abbonati entrano gratis; Anna è abbonata»: ora si può dimostrare che Anna entra gratis?",
-   "icona": "arrow-down-to-dot"
+   "sotto": "Come si ragiona con le frasi che dicono «tutti» e «qualcuno»?",
+   "icona": "layers",
+   "foto": {
+    "src": "assets/foto-slide/cap-06-socrate.jpg",
+    "tit": "",
+    "alt": "Busto di Socrate"
+   }
+  },
+  {
+   "tipo": "definizione",
+   "titolo": "Eliminare ∀: l’istanziazione universale",
+   "frase": "L’**istanziazione universale** (o eliminazione di ∀) è la regola di inferenza che da **∀x P(x)** permette di ricavare **P(c)** per **qualunque costante c**.",
+   "parti": [
+    [
+     "arrow-down",
+     "da ∀x(Uomo(x) → Mortale(x)) a Uomo(socrate) → Mortale(socrate)"
+    ]
+   ],
+   "occhiello": "6.5 · Ragionare con i quantificatori"
   },
   {
    "tipo": "anim",
@@ -378,54 +346,30 @@ window.AULA = {
   },
   {
    "tipo": "definizione",
-   "titolo": "L’istanziazione universale",
-   "frase": "L’**istanziazione universale** (o eliminazione di ∀) è la regola di inferenza che da **∀x P(x)** permette di ricavare **P(c)** per **qualunque costante c**.",
+   "titolo": "Introdurre ∃: la generalizzazione esistenziale",
+   "frase": "La **generalizzazione esistenziale** (o introduzione di ∃) è la regola di inferenza che da **P(c)**, per una costante c, permette di ricavare **∃x P(x)**.",
    "parti": [
     [
-     "users",
-     "Se vale per tutti…"
-    ],
-    [
-     "user",
-     "…vale anche per ciascuno"
+     "arrow-up",
+     "da EntraGratis(anna) a ∃x EntraGratis(x)"
     ]
    ],
-   "parafrasi": "Da «per ogni x, se x è abbonato entra gratis» si passa a «se Anna è abbonata, Anna entra gratis»: con lei si dimostra finalmente il sillogismo di Socrate.",
    "occhiello": "6.5 · Ragionare con i quantificatori"
   },
   {
-   "tipo": "tabella",
-   "titolo": "Le quattro regole dei quantificatori",
-   "msg": "**La sostituzione della variabile è il cuore dei motori inferenziali** (capitolo 8) e di DLV (capitolo 9)",
-   "righe": [
-    [
-     "Regola",
-     "Che cosa permette",
-     "Esempio"
-    ],
-    [
-     "**eliminazione di ∀** (istanziazione universale)",
-     "da «vale per ogni x» a «vale per questo oggetto»",
-     "da ∀x(Uomo(x) → Mortale(x)) a Uomo(socrate) → Mortale(socrate)"
-    ],
-    [
-     "**introduzione di ∃** (generalizzazione esistenziale)",
-     "da «vale per questo oggetto» a «esiste qualcuno per cui vale»",
-     "da EntraGratis(anna) a ∃x EntraGratis(x)"
-    ],
-    [
-     "**introduzione di ∀**",
-     "dimostrata per un x **qualsiasi**, vale per tutti",
-     "«preso un triangolo qualsiasi, la somma degli angoli è 180°»"
-    ],
-    [
-     "**eliminazione di ∃**",
-     "se esiste qualcuno con una proprietà, gli si dà un nome nuovo",
-     "da ∃x HaDimenticatoIlLibretto(x): «chiamiamolo c»"
-    ]
-   ],
+   "tipo": "anim",
+   "titolo": "Da Anna a qualcuno",
+   "id": "f-esiste",
+   "occhiello": "6.5 · Ragionare con i quantificatori"
+  },
+  {
+   "tipo": "disegno",
+   "titolo": "Il cuore dei motori inferenziali",
+   "svg": "<svg viewBox=\"0 0 1136 470\" role=\"img\" aria-label=\"La regola per ogni x, se x è un uomo allora è mortale. Si sostituisce x con socrate: se Socrate è un uomo, è mortale. Con il fatto Uomo(socrate), il modus ponens dà Mortale(socrate). Così lavorano i motori inferenziali e DLV.\"><defs><marker id=\"mo-fr\" viewBox=\"0 0 10 10\" refX=\"9\" refY=\"5\" markerWidth=\"7\" markerHeight=\"7\" orient=\"auto\"><path d=\"M0 0L10 5L0 10z\" fill=\"var(--brand-600)\"/></marker></defs><rect x=\"230\" y=\"12\" width=\"676\" height=\"76\" rx=\"38\" fill=\"var(--pl-carta)\" stroke=\"var(--brand-600)\" stroke-width=\"3\"/><text x=\"210\" y=\"56\" text-anchor=\"end\" font-size=\"18\" font-weight=\"700\" letter-spacing=\"2\" fill=\"var(--pl-k)\">REGOLA</text><text class=\"f\" x=\"568\" y=\"62\" text-anchor=\"middle\" font-size=\"34\" fill=\"var(--ink)\">∀x ( Uomo(x) → Mortale(x) )</text><g class=\"rv\"><path d=\"M568 92 V132\" stroke=\"var(--brand-600)\" stroke-width=\"4\" marker-end=\"url(#mo-fr)\"/><text x=\"596\" y=\"120\" font-size=\"22\" fill=\"var(--pl-k)\">x = socrate</text><rect x=\"230\" y=\"140\" width=\"676\" height=\"76\" rx=\"38\" fill=\"var(--pl-carta)\" stroke=\"var(--brand-600)\" stroke-width=\"3\"/><text x=\"210\" y=\"184\" text-anchor=\"end\" font-size=\"18\" font-weight=\"700\" letter-spacing=\"2\" fill=\"var(--pl-k)\">CASO</text><text class=\"f\" x=\"568\" y=\"190\" text-anchor=\"middle\" font-size=\"34\" fill=\"var(--ink)\">Uomo(socrate) → Mortale(socrate)</text></g><g class=\"rv\"><path d=\"M568 220 V260\" stroke=\"var(--brand-600)\" stroke-width=\"4\" marker-end=\"url(#mo-fr)\"/><text x=\"596\" y=\"248\" font-size=\"22\" fill=\"var(--pl-k)\">con il fatto Uomo(socrate): <tspan font-style=\"italic\">modus ponens</tspan></text><rect x=\"230\" y=\"268\" width=\"676\" height=\"76\" rx=\"38\" fill=\"var(--pl-carta)\" stroke=\"var(--brand-600)\" stroke-width=\"3\"/><text x=\"210\" y=\"312\" text-anchor=\"end\" font-size=\"18\" font-weight=\"700\" letter-spacing=\"2\" fill=\"var(--pl-k)\">CONCLUSIONE</text><text class=\"f\" x=\"568\" y=\"318\" text-anchor=\"middle\" font-size=\"34\" font-weight=\"700\" fill=\"var(--pl-k)\">Mortale(socrate)</text></g><g class=\"rv\"><text x=\"568\" y=\"420\" text-anchor=\"middle\" font-size=\"25\" fill=\"var(--ink)\">Così lavorano i <tspan font-weight=\"700\" fill=\"var(--pl-k)\">motori inferenziali</tspan> (capitolo 8) e <tspan font-weight=\"700\" fill=\"var(--pl-k)\">DLV</tspan> (capitolo 9):</text><text x=\"568\" y=\"454\" text-anchor=\"middle\" font-size=\"25\" fill=\"var(--ink)\">ogni regola con le variabili si applica a tutti i fatti che le corrispondono</text></g></svg>",
    "occhiello": "6.5 · Ragionare con i quantificatori"
   }
  ],
- "stile": "schema"
+ "stile": "tema",
+ "supporto": "quadretti",
+ "carattere": "STIX Two Text"
 };

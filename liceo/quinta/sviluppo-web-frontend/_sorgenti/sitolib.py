@@ -144,9 +144,12 @@ def schema(titolo, svg, id):
     return f'  <figure>\n    <div class="tela schema" id="{id}"><p class="passi-titolo">{titolo}</p>\n{svg}\n    </div>\n  </figure>\n'
 
 
-def widget(nome):
-    """Widget «Prova tu» registrato in assets/capitolo-NN.js con WIDGET.registra(nome, fn)."""
-    return f'  <figure>\n    <div class="tela" data-widget="{nome}"></div>\n  </figure>\n'
+def widget(nome, titolo=None, dati=None):
+    """Widget «Prova tu» registrato in assets/capitolo-NN.js con WIDGET.registra(nome, fn).
+    titolo (dal testo del capitolo) sta nell'attributo: resta anche quando le slide copiano il widget."""
+    at = f' data-titolo="{_html.escape(titolo)}"' if titolo else ''
+    if dati: at += f' data-carte="{_html.escape(json.dumps(dati, ensure_ascii=False))}"'   # carte del widget, dal testo del capitolo
+    return f'  <figure>\n    <div class="tela" data-widget="{nome}"{at}></div>\n  </figure>\n'
 
 
 # ---------------------------------------------------------------- pagina
@@ -170,7 +173,7 @@ def pagina(n, titolo, corpo, js):
         out.append(l)
     corpo = '\n'.join(out)
     parti = corpo.split('  <div class="stacco"></div>\n')
-    corpo = parti[0] + ''.join('  <section class="sez">\n' + p + '  </section>\n' for p in parti[1:])
+    corpo = parti[0] + ''.join('  <section class="sez' + (' pratica' if '<!--pratica-->' in p else '') + '">\n' + p + '  </section>\n' for p in parti[1:])
     _controlla_margine(corpo)
     m = CONF['modulo']
     aula = 'capitolo-%02d-aula.js' % n   # le slide sono sempre del capitolo; js può essere condiviso (HTML 2–4)

@@ -6,32 +6,30 @@ from lib import *
 P.capo('Position e float', 10)
 
 # ---------------------------------------------------------------- 10.1
-P.sez('10.1', 'position (static · relative · absolute · fixed · sticky)', ic='crosshair',
+P.sez('10.1', 'position (static · relative · absolute · fixed · sticky)', ic='crosshair', pratica=True,
       R='position decide come si colloca un elemento: relative rispetto al suo posto, absolute al più vicino antenato posizionato, fixed alla finestra, sticky fino a una soglia.')
 P.p('Il flusso normale (6.4) va bene per quasi tutto, ma a volte un elemento deve stare **in un punto preciso**: un’etichetta «Nuovo» sull’angolo di una card, una barra che resta in alto mentre si scorre, un pulsante «torna su» fisso in un angolo. Per questo c’è la proprietà `position`, con cinque valori.',
     'Il valore iniziale è `static`: l’elemento sta nel flusso normale. Con gli altri quattro l’elemento diventa [[posizionato]] e si possono usare le proprietà di spostamento `top`, `right`, `bottom` e `left` (oppure la scorciatoia `inset`, che le imposta tutte e quattro come `margin`). Su un elemento `static` queste proprietà **non hanno effetto**.')
 P.p('Con `relative` l’elemento si sposta **rispetto alla posizione che avrebbe** nel flusso: `top: 20px` lo abbassa di 20px, `left: 30px` lo sposta di 30px a destra. Il suo **posto originale resta occupato**: i vicini non se ne accorgono.',
     'Con `absolute` l’elemento **esce dal flusso** (i vicini si comportano come se non ci fosse e ne prendono il posto) e si colloca rispetto al **più vicino antenato posizionato**, cioè il primo antenato con `position` diverso da `static`. Se non ce n’è nessuno, si colloca rispetto alla **pagina**. La sua larghezza, con `width: auto`, diventa quella del **contenuto**.',
-    '`fixed` funziona come `absolute`, ma il riferimento è la **finestra del browser**: quando la pagina scorre, l’elemento **resta fermo**. `sticky`, infine, scorre con la pagina finché l’elemento non raggiunge la soglia indicata (per esempio `top: 0`); da lì **resta attaccato** al bordo, ma solo **finché il suo genitore è visibile**: quando il genitore esce, se lo porta via. Senza soglia (`top`, `bottom`…) non fa niente, e non funziona se un antenato ha `overflow` diverso da `visible`.')
+    '`fixed` funziona come `absolute`, ma il riferimento è la **finestra del browser**: quando la pagina scorre, l’elemento **resta fermo**. `sticky`, infine, scorre con la pagina finché l’elemento non raggiunge la soglia indicata (per esempio `top: 0`); da lì **resta attaccato** al bordo, ma solo **finché il suo genitore è visibile**: quando il genitore esce, se lo porta via. Senza soglia (`top`, `bottom`…) non fa niente.')
 P.dom('Un `div` con `position: absolute` sta dentro un genitore **senza** `position`. Rispetto a che cosa si colloca?',
       'Al **più vicino antenato posizionato** (con `position` diverso da `static`). Se non c’è, alla **pagina**: il genitore, da solo, non basta.', prima=True)
 P.p('Da qui nasce lo schema più usato, la coppia **genitore `relative` + figlio `absolute`**: il genitore resta nel flusso e non si sposta (nessun `top` né `left`), ma diventa il riferimento del figlio, che si può mettere in un suo angolo con `top: 0; right: 0`.')
 P.css('.card {\n  position: relative;   /* il riferimento */\n}\n.card .etichetta {\n  position: absolute;\n  top: 8px;\n  right: 8px;            /* angolo in alto a destra della card */\n}', 'stile.css', prova='<div class="card" style="width:240px;border:1px solid #9aa8b6;border-radius:8px;padding:10px 14px;background:#f4f7fa">\n  <h3>Stampa 3D</h3>\n  <p>Venerdì, laboratorio 2</p>\n  <span class="etichetta" style="background:crimson;color:#fff;padding:2px 8px;border-radius:4px;font:700 12px sans-serif">NUOVO</span>\n</div>')
 P.widget('w10_position', 'position')
-P.p('Il widget non ha `fixed`, perché dentro una pagina che scorre in un riquadro si comporterebbe come `absolute`. L’animazione seguente mostra `static`, `sticky` e `fixed` mentre la pagina scorre.')
 P.widget('w10_scroll', 'Tre barre mentre la pagina scorre')
-P.approfondimento('Un elemento `fixed` si colloca rispetto alla finestra **solo se nessun suo antenato ha un `transform`** (7.4) o un `filter`: in quel caso il riferimento diventa quell’antenato e l’elemento scorre con lui. Se una barra fissa «non resta ferma», è la prima cosa da controllare.', 'Quando fixed non è fisso')
 P.err('«`position: relative` sposta l’elemento e libera il suo posto.»',
       'Con `relative` l’elemento si vede spostato, ma il suo **posto originale resta occupato**: i vicini non si muovono. A liberarlo è `absolute`.')
 P.err('«`absolute` si posiziona rispetto al genitore.»',
-      'Rispetto al **più vicino antenato posizionato**. Il genitore è il riferimento solo se ha un `position` diverso da `static` (di solito `relative`).')
+      'Rispetto al **più vicino antenato posizionato**. Il genitore è il riferimento solo se ha un `position` diverso da `static` (di solito `relative`).', aula=False)
 P.err('«`top` funziona su ogni elemento.»',
-      '`top`, `right`, `bottom` e `left` funzionano solo sugli elementi **posizionati**. Su un elemento `static` non hanno effetto.')
+      '`top`, `right`, `bottom` e `left` funzionano solo sugli elementi **posizionati**. Su un elemento `static` non hanno effetto.', aula=False)
 P.err('«`sticky` funziona anche senza `top`.»',
-      'Senza una **soglia** (`top`, `bottom`…) l’elemento sticky si comporta come `relative` e scorre via con la pagina.')
+      'Senza una **soglia** (`top`, `bottom`…) l’elemento sticky si comporta come `relative` e scorre via con la pagina.', aula=False)
 
 # ---------------------------------------------------------------- 10.2
-P.sez('10.2', 'Differenza tra relative, absolute, fixed e sticky', ic='scale',
+P.sez('10.2', 'Differenza tra relative, absolute, fixed e sticky', ic='scale', pratica=True,
       R='I quattro valori differiscono per riferimento, spazio lasciato nel flusso e comportamento allo scroll.')
 P.p('Quattro valori sono tanti da ricordare. Si distinguono bene rispondendo a tre domande: **rispetto a che cosa** si colloca l’elemento? **Lascia il suo spazio** nel flusso? Che cosa fa **quando la pagina scorre**?')
 P.tab([['Valore', 'Riferimento', 'Spazio nel flusso', 'Allo scroll', 'Uso tipico'],
@@ -42,22 +40,23 @@ P.tab([['Valore', 'Riferimento', 'Spazio nel flusso', 'Allo scroll', 'Uso tipico
       'I quattro valori a confronto')
 
 # ---------------------------------------------------------------- 10.3
-P.sez('10.3', 'z-index e sovrapposizione', ic='layers',
+P.sez('10.3', 'z-index e sovrapposizione', ic='layers', pratica=True,
       R='z-index ordina gli elementi sovrapposti ma vale solo dentro il proprio contesto di impilamento.')
 P.dom('A ha `z-index: 100` dentro un contenitore con `z-index: 1`; B ha `z-index: 5` dentro un contenitore con `z-index: 2`. Chi sta sopra?',
       '**B**. I contenitori creano due contesti: si confrontano prima loro (2 batte 1), e tutto il contenuto del secondo sta sopra tutto il contenuto del primo.', prima=True)
 P.p('Gli elementi posizionati, usciti dal flusso, possono **sovrapporsi**. Chi sta sopra? A parità di condizioni, l’elemento che **viene dopo nel codice**. Per cambiare l’ordine c’è `z-index`: un numero intero (anche negativo); **più è alto, più l’elemento sta in primo piano**. Funziona sugli elementi **posizionati** e sui figli di un contenitore Flexbox o Grid.',
-    'C’è però una regola che sorprende: `z-index` non vale per tutta la pagina, ma **dentro il proprio** [[contesto di impilamento]] (*stacking context*).')
-P.es('Un contesto è come una **pila di fogli chiusa in una cartellina**: i fogli si possono riordinare dentro la cartellina, ma la cartellina intera sta sopra o sotto le altre cartelline.')
-P.p('Un contesto nuovo lo crea, tra l’altro, un elemento posizionato con un `z-index` diverso da `auto`, un elemento con `opacity` minore di 1, un elemento con un `transform` o un `filter`. I contesti si confrontano **tra loro** come blocchi unici: il `z-index` di un figlio conta solo dentro il suo contenitore. Per questo un elemento con `z-index: 100` può restare **sotto** un altro con `z-index: 5`.')
+    'C’è però una regola che sorprende: `z-index` non vale per tutta la pagina.')
+P.concetto('Contesto di impilamento',
+           'Un **contesto di impilamento** (*stacking context*) è **un gruppo di elementi che il browser ordina in profondità come un blocco unico**: dentro il gruppo `z-index` ordina i figli, fuori il gruppo intero sta sopra o sotto gli altri. Lo crea, per esempio, un elemento posizionato con un `z-index` diverso da `auto`.',
+           parafrasi='è come una **pila di fogli chiusa in una cartellina**: i fogli si riordinano dentro la cartellina, ma la cartellina intera sta sopra o sotto le altre. Per questo un elemento con `z-index: 100` può restare **sotto** un altro con `z-index: 5`.', aula=False)
 P.widget('w10_zindex', 'Chi sta sopra?')
 P.err('«`z-index: 9999` mette un elemento sopra tutto.»',
-      'Solo **dentro il suo contesto di impilamento**. Se il suo contenitore crea un contesto più in basso di un altro, l’elemento resta sotto, qualunque numero abbia.')
+      'Solo **dentro il suo contesto di impilamento**. Se il suo contenitore crea un contesto più in basso di un altro, l’elemento resta sotto, qualunque numero abbia.', aula=False)
 P.err('«`z-index` funziona su qualsiasi elemento.»',
-      'Funziona sugli elementi **posizionati** (non `static`) e sui figli di Flexbox e Grid. Su un paragrafo normale non ha effetto.')
+      'Funziona sugli elementi **posizionati** (non `static`) e sui figli di Flexbox e Grid. Su un paragrafo normale non ha effetto.', aula=False)
 
 # ---------------------------------------------------------------- 10.4
-P.sez('10.4', 'Float e clear (testo attorno a un’immagine · contenitore collassato · clearfix)', ic='wrap-text',
+P.sez('10.4', 'Float e clear (testo attorno a un’immagine · contenitore collassato · clearfix)', ic='wrap-text', pratica=True,
       R='float porta un elemento a lato con il testo attorno, ma il genitore collassa: si risolve con clearfix o flow-root.')
 P.p('C’è un ultimo modo di spostare un elemento dal suo posto, più antico di `position`. `float: left` (o `right`) porta un elemento sul lato sinistro (o destro) del contenitore e fa **scorrere il testo attorno**, come in un giornale. È nato proprio per questo: un’immagine dentro un articolo.')
 P.schema('s10_float', 'Il testo scorre attorno all’immagine in float', '''      <div class="s10f">
@@ -71,9 +70,9 @@ P.p('Il secondo effetto: gli elementi che seguono il float gli scorrono accanto.
 P.widget('w10_flowroot', 'Il genitore che collassa')
 P.p('Per anni i float sono stati usati anche per affiancare le colonne di una pagina, con molti trucchi. Oggi quel lavoro lo fanno **Flexbox e Grid**: il float resta per ciò per cui è nato, il testo attorno a un’immagine.')
 P.err('«Il float serve a fare i layout a colonne.»',
-      'Si faceva così prima di Flexbox e Grid, con molti trucchi. Oggi il float serve solo a far **scorrere il testo attorno** a un elemento.')
+      'Si faceva così prima di Flexbox e Grid, con molti trucchi. Oggi il float serve solo a far **scorrere il testo attorno** a un elemento.', aula=False)
 P.err('«Il genitore si allarga attorno a un figlio in float.»',
-      'Il float **non conta nell’altezza** del genitore, che collassa. Serve `display: flow-root` o il clearfix.')
+      'Il float **non conta nell’altezza** del genitore, che collassa. Serve `display: flow-root` o il clearfix.', aula=False)
 P.p('Flexbox e Grid sono proprio il punto di partenza del prossimo capitolo: gli strumenti con cui oggi si impagina davvero una pagina.')
 
 
@@ -94,15 +93,9 @@ SP = {
     msg='Lo schema più usato'),
   'w10_position',
   'w10_scroll',
-  casi('Quando fixed non è fisso', [
-    nd('Nessun antenato con `transform`', 'l’elemento `fixed` si colloca rispetto alla **finestra**', 'pin', tono='si'),
-    nd('Un antenato con `transform` o `filter`', 'il riferimento diventa **quell’antenato**: l’elemento scorre con lui', 'triangle-alert', tono='forse')],
-    msg='Se una barra fissa non resta ferma, è la prima cosa da controllare'),
  ],
  '10.3': [
-  definizione('Il contesto di impilamento', '`z-index` ordina gli elementi sovrapposti, ma vale solo **dentro il proprio contesto di impilamento**: una pila di fogli chiusa in una cartellina.',
-              [['layers', 'posizionato con `z-index` ≠ `auto`'], ['blend', '`opacity` minore di 1'], ['rotate-cw', '`transform` o `filter`']],
-              nota='Si confrontano **prima i contesti**, poi i figli dentro ciascuno; a parità vince chi viene dopo nel codice.'),
+  definizione('Il contesto di impilamento', 'Un **contesto di impilamento** è un gruppo di elementi che il browser ordina in profondità **come un blocco unico**: dentro, `z-index` ordina i figli; fuori, il gruppo intero sta sopra o sotto gli altri.'),
   'w10_zindex',
  ],
  '10.4': [

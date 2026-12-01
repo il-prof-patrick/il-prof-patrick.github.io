@@ -51,6 +51,8 @@
     <p class="err-si">Lo spazio tra i blocchi <b>si regola con il CSS</b> (<code>margin</code>), non con i <code>&lt;br&gt;</code>. I <code>&lt;br&gt;</code> vanno usati solo dove l’a capo fa parte del contenuto (un indirizzo, i versi di una poesia).</p></div>
   <h3>Enfasi e significato</h3>
   <p>Alcuni tag danno al testo un <b>significato</b>, altri solo un <b>aspetto</b>. <code>&lt;strong&gt;</code> indica <b>importanza</b> e <code>&lt;em&gt;</code> <b>enfasi</b> (l’accento che si darebbe leggendo ad alta voce): gli screen reader possono pronunciarli diversamente. <code>&lt;b&gt;</code> e <code>&lt;i&gt;</code> danno solo grassetto e corsivo <b>senza significato aggiunto</b>: <code>&lt;i&gt;</code> si usa per termini stranieri, nomi scientifici, titoli di opere.</p>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
   <div class="tab"><table>
     <thead><tr><th>Tag</th><th>Significato</th><th>Esempio</th></tr></thead>
     <tbody>
@@ -69,8 +71,11 @@
       <tr><td><code>&lt;time&gt;</code></td><td>Data od ora leggibile anche dalle macchine</td><td><code>&lt;time datetime="2026-10-07"&gt;7 ottobre&lt;/time&gt;</code></td></tr>
       <tr><td><code>&lt;del&gt;</code>, <code>&lt;ins&gt;</code></td><td>Testo cancellato e inserito</td><td>Prezzo: <code>&lt;del&gt;30 €&lt;/del&gt;</code> <code>&lt;ins&gt;20 €&lt;/ins&gt;</code></td></tr>
     </tbody></table></div>
+  </div>
   <h3>Entità</h3>
   <p>Alcuni caratteri hanno un significato speciale in HTML e non si possono scrivere direttamente: se si scrive &lt; il browser crede che inizi un tag. Si usano allora le <b>entità</b> (<i>character references</i>), <b>codici che iniziano con &amp; e finiscono con ;</b>.</p>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
   <div class="tab"><table>
     <thead><tr><th>Entità</th><th>Carattere</th><th>Quando serve</th></tr></thead>
     <tbody>
@@ -81,6 +86,7 @@
       <tr><td><code>&amp;copy;</code>, <code>&amp;reg;</code>, <code>&amp;trade;</code></td><td>©, ®, ™</td><td>Simboli di diritti e marchi</td></tr>
       <tr><td><code>&amp;euro;</code></td><td>€</td><td>Simbolo dell’euro (con UTF-8 si può anche scrivere direttamente)</td></tr>
     </tbody></table></div>
+  </div>
   <p><b>Con la codifica UTF-8 le lettere accentate e quasi tutti i simboli si scrivono direttamente</b>: le entità servono soprattutto per &lt;, &gt;, &amp; e lo spazio indivisibile.</p>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«Uso <code>&amp;nbsp;&amp;nbsp;&amp;nbsp;&amp;nbsp;</code> per spostare il testo a destra.»</p>
@@ -97,7 +103,7 @@
     <tbody>
       <tr><td>Elenco puntato (non ordinato)</td><td><code>&lt;ul&gt;</code> (<i>unordered list</i>) + <code>&lt;li&gt;</code></td><td>L’ordine delle voci non conta: ingredienti, caratteristiche, menu</td></tr>
       <tr><td>Elenco numerato (ordinato)</td><td><code>&lt;ol&gt;</code> (<i>ordered list</i>) + <code>&lt;li&gt;</code></td><td>L’ordine conta: passaggi di una ricetta, classifica, istruzioni</td></tr>
-      <tr><td>Elenco di definizioni</td><td><code>&lt;dl&gt;</code> (<i>description list</i>) + <code>&lt;dt&gt;</code> termine + <code>&lt;dd&gt;</code> descrizione</td><td>Glossari, coppie nome–valore (scheda tecnica)</td></tr>
+      <tr class="pratica-riga" title="Per la pratica, non per la verifica"><td>Elenco di definizioni</td><td><code>&lt;dl&gt;</code> (<i>description list</i>) + <code>&lt;dt&gt;</code> termine + <code>&lt;dd&gt;</code> descrizione</td><td>Glossari, coppie nome–valore (scheda tecnica)</td></tr>
     </tbody></table></div>
   <div class="vivo" id="v-2cd1d4c7" data-widget="vivo" data-lingua="html" data-codice="&lt;ol&gt;
   &lt;li&gt;Cuocere la pasta.&lt;/li&gt;
@@ -120,7 +126,10 @@
   <span class="k">&lt;dt</span><span class="k">&gt;</span>CSS<span class="k">&lt;/dt</span><span class="k">&gt;</span>
   <span class="k">&lt;dd</span><span class="k">&gt;</span>Linguaggio per l’aspetto delle pagine.<span class="k">&lt;/dd</span><span class="k">&gt;</span>
 <span class="k">&lt;/dl</span><span class="k">&gt;</span></code></pre></div>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
   <p>Attributi utili di <code>&lt;ol&gt;</code>: <code>start="5"</code> fa iniziare la numerazione da 5, reversed la fa scendere (classifiche dal decimo al primo), <code>type</code> cambia lo stile (a, A, i, I per lettere e numeri romani). <b>Lo stile dei puntini e dei numeri si cambia però di solito con il CSS</b> (<code>list-style</code>).</p>
+  </div>
   <h3>Elenchi annidati</h3>
   <p>Un elenco può contenere un altro elenco, <b>ma il sottoelenco va dentro un <code>&lt;li&gt;</code></b>, non direttamente dentro <code>&lt;ul&gt;</code>: <b><code>ul</code> e <code>ol</code> possono avere come figli solo elementi li</b>.</p>
   <div class="vivo" id="v-c0afff6c" data-widget="vivo" data-lingua="html" data-codice="&lt;ul&gt;
@@ -144,8 +153,6 @@
     <p class="err-no">«Ho messo il sottoelenco tra un <code>&lt;/li&gt;</code> e il successivo <code>&lt;li&gt;</code>.»</p>
     <p class="err-si">Dentro <code>ul</code> e <code>ol</code> ci possono essere <b>solo elementi li</b>. Il sottoelenco va <b>dentro</b> la voce a cui appartiene, prima del suo <code>&lt;/li&gt;</code>.</p></div>
   <p><b>I menu di navigazione sono elenchi</b>: una serie di link è un elenco di voci il cui ordine non conta, e infatti quasi tutti i menu dei siti sono scritti come <code>ul</code> con un li per ogni link e poi trasformati dal CSS in barre orizzontali (7.1).</p>
-  <div class="box lab"><h3><i data-ic="users" class="ic-20"></i> In laboratorio</h3>
-    <p>Nel curriculum aggiungere: le competenze con un <code>ul</code> annidato (Informatica › HTML, CSS, JavaScript; Lingue › Inglese, Francese), la top 5 dei film preferiti con un <code>ol</code> reversed, un piccolo glossario con <code>dl</code>. Con Emmet: <code>ul&gt;li*3&gt;a</code> genera tre voci con un link ciascuna.</p></div>
 
   <!-- ===================== 3.3 ===================== -->
   </section>
@@ -195,6 +202,8 @@
 …
 <span class="k">&lt;a</span> <span class="a">href</span>=<span class="s">"#"</span><span class="k">&gt;</span>Torna su<span class="k">&lt;/a</span><span class="k">&gt;</span></code></pre></div>
   <h3>Altri attributi e link speciali</h3>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
   <div class="tab"><table>
     <thead><tr><th>Codice</th><th>Che cosa fa</th></tr></thead>
     <tbody>
@@ -203,6 +212,7 @@
       <tr><td><code>href="tel:+390612345678"</code></td><td>Sul telefono avvia la chiamata</td></tr>
       <tr><td>download</td><td>Scarica il file invece di aprirlo: <code>&lt;a href="programma.pdf" download&gt;</code></td></tr>
     </tbody></table></div>
+  </div>
   <p><b>Un link porta da qualche parte; un pulsante fa qualcosa.</b> Per un’azione nella stessa pagina (aprire un menu, inviare un modulo, cambiare tema) si usa <code>&lt;button&gt;</code>, non un <code>&lt;a href="#"&gt;</code>: è più corretto e funziona meglio con tastiera e screen reader.</p>
   <p class="domanda">Che differenza c’è tra <code>href="contatti.html"</code> e <code>href="https://www.miosito.it/contatti.html"</code>? Quale conviene usare tra le pagine del vostro sito?</p>
 
@@ -216,6 +226,8 @@
      width=&quot;800&quot; height=&quot;600&quot;&gt;" data-resa="&lt;img src=&quot;https://upload.wikimedia.org/wikipedia/commons/thumb/5/58/Tiramisu_-_Raffaele_Diomede.jpg/500px-Tiramisu_-_Raffaele_Diomede.jpg&quot; alt=&quot;Fetta di tiramisù con cacao in polvere su un piattino bianco&quot; width=&quot;800&quot; height=&quot;600&quot;&gt;"><pre class="codice"><code><span class="k">&lt;img</span> <span class="a">src</span>=<span class="s">"img/tiramisu.jpg"</span>
      <span class="a">alt</span>=<span class="s">"Fetta di tiramisù con cacao in polvere su un piattino bianco"</span>
      <span class="a">width</span>=<span class="s">"800"</span> <span class="a">height</span>=<span class="s">"600"</span><span class="k">&gt;</span></code></pre></div>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
   <div class="tab"><table>
     <thead><tr><th>Attributo</th><th>A che cosa serve</th></tr></thead>
     <tbody>
@@ -224,6 +236,7 @@
       <tr><td><code>width</code>, <code>height</code></td><td>Le dimensioni originali in pixel, <b>senza unità</b>. Servono al browser per <b>riservare lo spazio</b> prima che l’immagine arrivi, così il testo non “salta” quando l’immagine compare. Le dimensioni visualizzate si decidono poi con il CSS.</td></tr>
       <tr><td><code>loading="lazy"</code></td><td>Carica l’immagine <b>solo quando l’utente sta per arrivarci scorrendo</b>: le pagine lunghe diventano più leggere</td></tr>
     </tbody></table></div>
+  </div>
   <h3>Il testo alternativo</h3>
   <p>L’attributo <b><code>alt</code> è obbligatorio</b>. Viene <b>letto dagli screen reader</b> alle persone cieche, <b>mostrato al posto dell’immagine</b> se questa non si carica e <b>usato dai motori di ricerca</b> per capire che cosa rappresenta. Un buon <code>alt</code> <b>descrive ciò che l’immagine comunica nel contesto</b>, in poche parole, senza iniziare con “immagine di”.</p>
   <div class="tab"><table>
@@ -237,6 +250,8 @@
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«L’<code>alt</code> lo lascio vuoto, tanto l’immagine si vede.»</p>
     <p class="err-si">Non si vede per <b>chi è cieco</b>, per chi ha una connessione lenta o se il percorso è sbagliato. Un <code>alt</code> mancante viene letto dagli screen reader con il nome del file (“d-s-c-zero-zero-quattro-due punto jpg”). <b>L’<code>alt</code> vuoto <code>alt=""</code> si usa solo per le immagini decorative</b>.</p></div>
+  <div class="pratica">
+  <p class="occ-pratica"><i data-ic="wrench" class="ic-16"></i>Per la pratica · non per la verifica</p>
   <h3>I formati delle immagini</h3>
   <p>Ogni formato <b>comprime</b> l’immagine in modo diverso. La <b>compressione con perdita</b> (<i>lossy</i>) butta via dettagli che l’occhio nota poco, ottenendo file molto più piccoli; la <b>compressione senza perdita</b> (<i>lossless</i>) conserva ogni pixel. Le immagini <b>raster</b> sono griglie di pixel; le immagini <b>vettoriali</b> sono descritte da forme geometriche e si possono ingrandire all’infinito senza sgranare.</p>
   <div class="tab"><table>
@@ -271,6 +286,7 @@
   <p><code>alt</code> e didascalia hanno compiti diversi: <b><code>alt</code> sostituisce l’immagine</b> per chi non la vede, <b>la didascalia la commenta</b> per tutti.</p>
   <h3>La favicon</h3>
   <p>La <span class="termine">favicon</span> è <b>l’iconcina che compare nella scheda del browser e nei preferiti</b>. Si collega nel <code>head</code>: <code>&lt;link rel="icon" href="img/favicon.svg"&gt;</code>. Può essere un file .ico, .png (32×32 pixel) o .svg.</p>
+  </div>
 
   <!-- ===================== 3.5 ===================== -->
   </section>
