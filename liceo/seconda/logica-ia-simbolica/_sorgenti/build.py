@@ -18,7 +18,7 @@ r = subprocess.run([py, 'controlla_icone.py', n], cwd=QUI, capture_output=True, 
 mancano = r.stdout.split() if r.returncode == 0 else []
 if mancano:
     print('icone mancanti (forse falsi positivi):', ' '.join(mancano))
-    r = subprocess.run([py, 'icone.py', '..', *mancano], cwd=QUI, capture_output=True, text=True, encoding='utf8')
+    r = subprocess.run([py, 'icone.py', '..', *mancano], cwd=QUI, capture_output=True, text=True, encoding='utf8', errors='replace')   # icone.py stampa nella codifica di Windows
     agg = [x for x in r.stdout.splitlines() if 'aggiunte:' in x and 'aggiunte: []' not in x]
     if agg: print(agg[0])
 # il testo della pagina deve essere quello di testi/cap-NN.md (stampa le differenze, non ferma)

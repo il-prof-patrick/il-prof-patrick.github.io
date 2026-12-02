@@ -177,7 +177,7 @@ def leggi_testo(testo):
     while i < len(L):
         r = L[i]
         if m := re.match(r'^## (\d+)\. (.+)$', r):
-            cap = {'n': int(m.group(1)), 'titolo': m.group(2).strip(), 'intro': '', 'sezioni': [], 'ricorda': []}
+            cap = {'n': int(m.group(1)), 'titolo': m.group(2).strip(), 'intro': '', 'apertura': [], 'sezioni': [], 'ricorda': []}
             capitoli.append(cap); sez = None; i += 1; continue
         if cap is None or not r.strip() or r.strip() == '---':
             i += 1; continue
@@ -186,8 +186,14 @@ def leggi_testo(testo):
             cap['sezioni'].append(sez); i += 1; continue
         if sez is None:
             if re.fullmatch(r'\*[^*].*\*', r.strip()) and not cap['intro']: cap['intro'] = r.strip()[1:-1]
-            elif not r.startswith('> **Nota'):    # le note «> **Nota per la fase 2:**» sono indicazioni, non testo
-                raise ValueError('riga %d: prima del primo «### N.1» ci va solo il sottotitolo in corsivo (questa riga non andrebbe sulla pagina)' % (i + 1))
+            elif r.startswith('> **Nota'): pass    # le note «> **Nota per la fase 2:**» sono indicazioni, non testo
+            elif cap['intro'] and r.startswith('- '):    # apertura del capitolo: paragrafi ed elenchi dopo il sottotitolo
+                if cap['apertura'] and cap['apertura'][-1]['t'] == 'list' and L[i - 1].startswith('- '): cap['apertura'][-1]['items'].append(r[2:].strip())
+                else: cap['apertura'].append({'t': 'list', 'items': [r[2:].strip()]})
+            elif cap['intro'] and not re.match(r'[#>|`]', r):
+                cap['apertura'].append({'t': 'p', 'x': r.strip()})
+            else:
+                raise ValueError('riga %d: prima del primo «### N.1» ci vanno solo il sottotitolo in corsivo e, sotto, paragrafi o elenchi di apertura (questa riga non andrebbe sulla pagina)' % (i + 1))
             i += 1; continue
         if r.startswith('#### '):
             agg({'t': 'h3', 'x': r[5:].strip()}); i += 1; continue

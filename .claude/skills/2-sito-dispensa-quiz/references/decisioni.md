@@ -91,6 +91,9 @@ Revisione su esempi veri (Logica cap. 1 e 4.6, Reti e Internet 6.4–6.6). Tutto
 - **Slide come discorso**: domanda → esempio → definizione formale → domanda successiva, ogni idea una volta sola (`scrittura-e-forma.md`, parte 2, punto 6).
 - **Metodo**: prima la proposta di risistemazione dei contenuti, poi l'esecuzione.
 
+## Tabelle: iniziale maiuscola (1 dicembre 2026, Logica cap. 7)
+- **Ogni cella di una tabella comincia con la maiuscola** («Sì (Post, 1921)», «Ritirare una conclusione…», «Niente: …»), nella pagina e nelle slide, anche dentro il grassetto («**Eccezioni**»). Restano come sono solo le formule, il codice e i simboli (`p → q`, `∀x(…)`, V/F).
+
 ## Tabelle di formule ed esempi (5 novembre 2026, Logica cap. 3)
 - **Una formula (una legge) sta tutta su una riga e non va mai a capo**: piuttosto si restringono le altre colonne. Se ha **due facce** (∧ e ∨), le due formule vanno **una sotto l'altra con un po' di spazio**, mai separate da «·». Nel brainstorming le facce si separano con `<br>` nella cella; nella pagina la colonna «Formula» non va a capo; nelle slide la cella è una lista e la colonna è `fissa`.
 - **Niente esempi con «è venuto»** («Marco e Luca sono venuti»): Patrick non li vuole. Meglio situazioni di tutti i giorni (piove, fa freddo, il bus, studiare storia e geografia, le regole della casa).

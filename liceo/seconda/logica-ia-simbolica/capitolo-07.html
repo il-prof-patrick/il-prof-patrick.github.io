@@ -14,16 +14,23 @@
   <h1>I limiti della logica classica</h1>
 
   <div class="contenuto">
+  <p>Nei capitoli precedenti abbiamo costruito una logica che dà <b>conclusioni certe e definitive</b>: ogni affermazione è vera o falsa, una regola vale sempre, e ciò che si è dimostrato resta dimostrato. È la logica delle basi di conoscenza. Basta per far ragionare una macchina come ragioniamo noi?</p>
+  <p>Questo capitolo mostra <b>cinque limiti</b>, di due tipi:</p>
+  <ul>
+    <li>tre riguardano il modo di descrivere il mondo di tutti i giorni, cioè le <b>eccezioni</b>, le <b>parole vaghe</b> e l’<b>incertezza</b>, e si aggirano cambiando logica;</li>
+    <li>due sono <b>limiti di principio</b>, cioè l’<b>incompletezza</b> e l’<b>indecidibilità</b>, e nessuna logica li supera.</li>
+  </ul>
 
   <!-- ===================== 7.1 ===================== -->
   <section class="sez">
-  <h2 id="p1"><span class="num">7.1</span>Le eccezioni</h2>
+  <h2 id="p1"><span class="num">7.1</span>Le eccezioni e il ragionamento non monotono</h2>
+  <h3 class="con-ic"><i data-ic="list" class="ic-20"></i>Una regola con un’eccezione</h3>
   <p>«Tutti gli uccelli volano» è falsa: i pinguini non volano. Per scrivere una regola con un’eccezione, <b>l’eccezione si aggiunge alla condizione</b>:</p>
   <p><b>∀x(Uccello(x) ∧ ¬Pinguino(x) → Vola(x))</b>: «ogni uccello che non è un pinguino vola».</p>
   <p>Il problema è che le eccezioni non finiscono mai: gli struzzi, i kiwi, un uccello con l’ala rotta, un pulcino appena nato… <b>Ogni eccezione va scritta a mano nella condizione</b>, e chi scrive la regola deve conoscerle tutte in anticipo.</p>
   <figure>
     <div class="tela passi-anim" id="f-eccezioni" data-titolo="La regola che non finisce mai" data-inizio="Una regola semplice: tutti gli uccelli volano.">
-      <svg viewBox="0 0 720 310" role="img" aria-label="La regola «per ogni x, se x è un uccello allora vola» si allunga a ogni passo: non è un pinguino, non è uno struzzo, non è un kiwi, non ha l’ala rotta, non è appena nato… e chissà quante altre eccezioni."></svg>
+      <svg viewBox="0 0 960 460" role="img" aria-label="La regola «per ogni x, se x è un uccello allora vola» si allunga a ogni passo: non è un pinguino, non è uno struzzo, non è un kiwi, non ha l’ala rotta, non è appena nato… e chissà quante altre eccezioni. Accanto, il conto delle eccezioni scritte: 0, 1, 3, 5 e poi un punto di domanda."></svg>
       <ol class="passi-testo">
         <li>Ma i pinguini non volano: l’eccezione va aggiunta alla condizione.</li>
         <li>E nemmeno gli struzzi e i kiwi.</li>
@@ -32,47 +39,55 @@
       </ol>
     </div>
   </figure>
-  <p>Il problema è più profondo di quanto sembri: dipende da come funziona la logica classica.</p>
-
-  <!-- ===================== 7.2 ===================== -->
-  </section>
-  <section class="sez">
-  <h2 id="p2"><span class="num">7.2</span>Il pinguino: mondo chiuso e ragionamento non monotono</h2>
-  <h3 class="con-ic"><i data-ic="trending-up" class="ic-20"></i>La logica classica è monotona</h3>
-  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Logica monotona e ragionamento non monotono</h3>
-    <p>Una logica è <b>monotona</b> se ogni conseguenza logica di un insieme di premesse <b>resta</b> conseguenza logica quando si <b>aggiungono premesse nuove</b>. Un ragionamento è <b>non monotono</b> se una premessa in più può <b>far ritirare</b> una conclusione.</p>
-    <div class="parafrasi"><span>In altre parole</span><p>Nella logica classica, che è monotona, aggiungere fatti nuovi non toglie mai una conclusione già ricavata: ciò che segue da certe premesse segue anche da premesse in più. Il buon senso invece funziona in un altro modo.</p></div></div>
-  <h3 class="con-ic"><i data-ic="bird" class="ic-20"></i>Il ragionamento per <i>default</i></h3>
-  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Ragionamento per default</h3>
-    <p>Il <b>ragionamento per <i>default</b></i> è un’inferenza che usa regole valide <b>in mancanza di informazioni contrarie</b> e <b>ritira le conclusioni</b> quando un’eccezione si presenta.</p>
-    <div class="parafrasi"><span>In altre parole</span><p>Sono le regole che valgono «di solito, salvo eccezioni». «Gli uccelli volano» si usa finché non si scopre che l’uccello è un pinguino; allora la conclusione si ritira. Per questo il ragionamento per <i>default</i> è non monotono.</p></div></div>
+  <p>E non è l’unico problema. Nella regola ¬Pinguino(x) vuol dire «<b>è falso che</b> x sia un pinguino», e la regola si applica solo se la base di conoscenza <b>lo sa</b>. Per concludere che un pappagallo vola, bisognerebbe scrivere che non è un pinguino, che non è uno struzzo, che non è un kiwi… e lo stesso per ogni altro uccello.</p>
+  <figure>
+    <div class="tela passi-anim" id="f-pappagallo" data-titolo="Un pappagallo vola?" data-inizio="La base di conoscenza sa soltanto che Polly è un uccello. Con la regola classica, si può concludere che vola?">
+      <svg viewBox="0 0 960 460" role="img" aria-label="Per concludere che il pappagallo Polly vola con la regola classica, la base di conoscenza deve sapere che non è un pinguino, né uno struzzo, né un kiwi, che non ha l’ala rotta, che non è appena nato: cinque fatti negativi per un solo uccello, e lo stesso per ogni altro uccello."></svg>
+      <ol class="passi-testo">
+        <li>No: la regola chiede che Polly non sia un pinguino, e la base di conoscenza deve saperlo. Va scritto un fatto.</li>
+        <li>E poi che non è uno struzzo, né un kiwi, che non ha l’ala rotta, che non è appena nato…</li>
+        <li>Solo ora la regola si applica. E lo stesso elenco andrebbe scritto per ogni canarino, ogni passero, ogni aquila: non ha senso.</li>
+      </ol>
+    </div>
+  </figure>
+  <p>Con la logica classica, quindi, le eccezioni costano due volte: vanno <b>elencate tutte nella regola</b>, in anticipo, e per ogni uccello bisogna <b>scrivere che non è nessuna di esse</b>. Noi non ragioniamo così. Diciamo «gli uccelli volano» senza elencare le eccezioni e, quando ne incontriamo una, cambiamo idea. Proviamo a far fare lo stesso a una base di conoscenza.</p>
   <p class="domanda">La base di conoscenza ha concluso “Tweety vola”. Poi scopre che Tweety è un pinguino: che cosa deve fare?</p>
   <figure>
     <div class="tela passi-anim" id="f-tweety" data-titolo="Tweety vola?" data-inizio="La base di conoscenza sa che Tweety è un uccello e ha una regola: gli uccelli volano.">
-      <svg viewBox="0 0 720 320" role="img" aria-label="La base di conoscenza sa che Tweety è un uccello e che gli uccelli volano: conclude che Tweety vola. Poi scopre che Tweety è un pinguino e che i pinguini non volano: nella logica classica nasce una contraddizione. Con una regola di default la conclusione «Tweety vola» viene ritirata."></svg>
+      <svg viewBox="0 0 960 480" role="img" aria-label="La base di conoscenza sa che Tweety è un uccello e che gli uccelli volano: conclude che Tweety vola. Poi scopre che Tweety è un pinguino e che i pinguini non volano: nella logica classica nasce una contraddizione. Con una regola di default la conclusione «Tweety vola» viene ritirata."></svg>
       <ol class="passi-testo">
         <li>Con il <i>modus ponens</i> la conclusione è immediata: Tweety vola.</li>
         <li>Arriva un fatto nuovo: Tweety è un pinguino, e i pinguini non volano.</li>
         <li>Nella logica classica le conclusioni vecchie restano: ora la base dice che Tweety vola e che non vola. È una contraddizione.</li>
-        <li>Con una regola di <i>default</i>, “un uccello vola, a meno che non risulti un pinguino”, la conclusione vecchia viene ritirata. Il ragionamento non è monotono.</li>
+        <li>Con una regola di <i>default</i>, “un uccello vola, a meno che non risulti che non vola”, la conclusione vecchia viene ritirata. Il ragionamento non è monotono.</li>
       </ol>
     </div>
   </figure>
+  <h3 class="con-ic"><i data-ic="trending-up" class="ic-20"></i>La logica classica è monotona</h3>
+  <p>Al passo 3 la base di conoscenza non riesce a ritirare «Vola(tweety)»: nella logica classica ciò che si è dimostrato resta dimostrato, qualunque fatto si aggiunga. È una proprietà che ha un nome.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Logica monotona e ragionamento non monotono</h3>
+    <p>Una logica è <b>monotona</b> se ogni conseguenza logica di un insieme di premesse <b>resta</b> conseguenza logica quando si <b>aggiungono premesse nuove</b>. Un ragionamento è <b>non monotono</b> se una premessa in più può <b>far ritirare</b> una conclusione.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Nella logica classica, che è monotona, aggiungere fatti nuovi non toglie mai una conclusione già ricavata: ciò che segue da certe premesse segue anche da premesse in più. Il buon senso invece funziona in un altro modo.</p></div></div>
+  <h3 class="con-ic"><i data-ic="bird" class="ic-20"></i>Il ragionamento per <i>default</i></h3>
+  <p>Il passo 4 mostra l’altra strada, quella del buon senso: una regola che vale «di solito» permette di concludere con ciò che si sa, <b>senza conoscere le eccezioni in anticipo</b>, e di <b>ritirare la conclusione</b> quando l’eccezione arriva.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Ragionamento per default</h3>
+    <p>Il <b>ragionamento per <i>default</b></i> è un’inferenza che usa regole valide <b>in mancanza di informazioni contrarie</b> e <b>ritira le conclusioni</b> quando un’eccezione si presenta.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Sono le regole che valgono «di solito, salvo eccezioni». «Gli uccelli volano» si usa finché non si scopre che l’uccello è un pinguino; allora la conclusione si ritira. Per questo il ragionamento per <i>default</i> è non monotono.</p></div></div>
+  <p>Così si risolve il primo problema. La regola di <i>default</i> non nomina le eccezioni: dice «un uccello vola, <b>a meno che non risulti che non vola</b>». Le eccezioni escono dalla regola e diventano <b>regole a parte</b>, una per eccezione: «i pinguini non volano», «gli struzzi non volano»… La regola principale <b>non cambia mai</b>, e un’eccezione nuova si aggiunge quando la si scopre: le conclusioni che non valgono più si ritirano.</p>
   <h3 class="con-ic"><i data-ic="door-closed" class="ic-20"></i>L’ipotesi del mondo chiuso</h3>
+  <p>Resta il secondo problema: come può una macchina usare «a meno che non risulti», senza che per ogni uccello si scriva che non è un’eccezione? Una regola di <i>default</i> chiede di meno della logica classica: basta che <b>non risulti</b> che l’uccello non vola. Per passare da «non risulta» a «è falso» serve un’ipotesi.</p>
   <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Ipotesi del mondo chiuso</h3>
     <p>L’<b>ipotesi del mondo chiuso</b> è l’assunzione per cui ogni fatto che <b>non si può ricavare</b> dalla base di conoscenza si considera <b>falso</b>.</p>
     <div class="parafrasi"><span>In altre parole</span><p>Ciò che non risulta, non è. È ciò che facciamo leggendo l’orario dei treni: se un treno per Milano alle 10:15 non c’è, diamo per scontato che non esista, anche se l’orario non lo dice esplicitamente.</p></div></div>
-  <p>Per scrivere «a meno che non risulti», molti sistemi a regole usano proprio l’ipotesi del mondo chiuso. Con questa ipotesi la regola del pinguino diventa semplice, e in DLV (capitolo 9) si scrive così:</p>
-  <p><code>vola(X) :- uccello(X), not pinguino(X).</code></p>
-  <p>«X vola se X è un uccello e non risulta che X sia un pinguino.»</p>
+  <p>Con questa ipotesi la regola «un uccello vola, a meno che non risulti che non vola» funziona anche per una macchina, e risolve il secondo problema. Per Polly basta il fatto Uccello(polly): nessuna regola dice che Polly non vola, quindi ¬Vola(polly) <b>non risulta</b>, e Polly vola.</p>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«Se la base di conoscenza non sa che Marco è in casa, allora di sicuro Marco non è in casa.»</p>
     <p class="err-si">È un’<b>ipotesi</b>, quella del mondo chiuso: comoda, ma sbaglia se la base di conoscenza è incompleta, per esempio se il sensore non ha visto entrare Marco.</p></div>
 
-  <!-- ===================== 7.3 ===================== -->
+  <!-- ===================== 7.2 ===================== -->
   </section>
   <section class="sez">
-  <h2 id="p3"><span class="num">7.3</span>Tra vero e falso: parole vaghe e probabilità</h2>
+  <h2 id="p2"><span class="num">7.2</span>Tra vero e falso: parole vaghe e incertezza</h2>
   <p>La logica classica ha solo due valori, vero e falso: è il principio di bivalenza del capitolo 1. Ma non tutto ciò che diciamo si lascia dividere così.</p>
   <h3 class="con-ic"><i data-ic="thermometer" class="ic-20"></i>Le parole vaghe</h3>
   <p>Molte parole che usiamo ogni giorno sono <b>vaghe</b>: «caldo», «alto», «vicino». A che temperatura l’acqua diventa «calda»? Con la logica classica bisogna scegliere una soglia, per esempio 40 °C, e a 39,9 °C l’acqua è «non calda».</p>
@@ -86,50 +101,102 @@
   </figure>
   <h3 class="con-ic"><i data-ic="percent" class="ic-20"></i>Il «probabilmente»</h3>
   <p>La logica classica non sa esprimere nemmeno l’<b>incertezza</b>: una proposizione è vera o falsa, non «probabile». Per questo i sistemi esperti hanno inventato i <b>fattori di certezza</b> (capitolo 8), e oggi si usano modelli basati sul calcolo delle probabilità.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Probabilità</h3>
+    <p>La <b>probabilità</b> di un evento è un <b>numero tra 0 e 1</b> che misura <b>quanto ci si può aspettare</b> che l’evento si verifichi: 0 se è impossibile, 1 se è certo.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>«domani pioverà» è vera o falsa, ma oggi non lo sappiamo; le previsioni del tempo dicono «70% di pioggia», cioè 0,7. E la probabilità cambia quando arrivano dati nuovi: se il cielo si copre, sale.</p></div></div>
+  <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
+    <p class="err-no">«L’acqua calda “al 70%” e il 70% di probabilità di pioggia sono la stessa cosa.»</p>
+    <p class="err-si">«Calda» è una parola <b>vaga</b>: la logica <i>fuzzy</i> dice <b>quanto è vera</b>. «Domani pioverà» invece è vera o falsa, ma <b>non si sa ancora</b>: la probabilità dice <b>quanto ci si può aspettare</b> che lo sia. Vago e incerto sono due cose diverse.</p></div>
 
-  <!-- ===================== 7.4 ===================== -->
+  <!-- ===================== 7.3 ===================== -->
   </section>
   <section class="sez">
-  <h2 id="p4"><span class="num">7.4</span>Che cosa può fare un algoritmo</h2>
-  <p>Restano due domande sulla logica stessa. Le regole di inferenza bastano a dimostrare tutto ciò che segue dalle premesse? E un programma può sempre dire se una conclusione segue?</p>
-  <h3 class="con-ic"><i data-ic="circle-check" class="ic-20"></i>Correttezza e completezza</h3>
+  <h2 id="p3"><span class="num">7.3</span>I limiti di principio: il sogno di Hilbert</h2>
+  <p>Le eccezioni, le parole vaghe e l’incertezza si aggirano cambiando logica. Gli ultimi due limiti invece riguardano la logica stessa, e nessuna logica li supera.</p>
+  <figure class="foto-margine"><a class="fonte" href="https://commons.wikimedia.org/wiki/File:Hilbert.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/7/79/Hilbert.jpg" alt="David Hilbert" referrerpolicy="no-referrer"></a><figcaption class="foto-tit">David Hilbert</figcaption></figure>
+  <p>Negli anni ’20 il matematico tedesco <b>David Hilbert</b> sognava di ridurre tutta la matematica a un calcolo: scrivere gli assiomi, applicare le regole e lasciare che le dimostrazioni si facessero quasi a macchina. Perché il sogno si avverasse, tre domande dovevano avere risposta sì:</p>
+  <ul>
+    <li>Con le regole di inferenza si riesce a dimostrare ogni conclusione che segue dalle premesse?</li>
+    <li>Partendo da un insieme di formule date per vere, gli assiomi, si riesce a dimostrare ogni affermazione vera su ciò che descrivono?</li>
+    <li>Esiste un procedimento meccanico, oggi diremmo un algoritmo, che dice sempre se una conclusione segue?</li>
+  </ul>
+  <p>Le risposte arrivarono tra il 1921 e il 1936. Vediamole una alla volta.</p>
+  <h3 class="con-ic"><i data-ic="circle-check" class="ic-20"></i>Prima domanda: correttezza e completezza</h3>
+  <p>La prima domanda mette a confronto le due strade del capitolo 4 per stabilire che una conclusione segue dalle premesse: la <b>conseguenza logica</b>, che guarda tutti i casi, e la <b>derivazione</b>, che costruisce una catena di regole. Chiede se ogni conclusione raggiunta dalla prima strada si raggiunge anche con la seconda.</p>
   <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Logica corretta e completa</h3>
     <p>Una logica, con le sue regole di inferenza, è <b>corretta</b> se <b>tutto ciò che si dimostra</b> con una derivazione è <b>conseguenza logica</b> delle premesse; è <b>completa</b> se <b>tutto ciò che è conseguenza logica</b> delle premesse <b>si può dimostrare</b> con una derivazione.</p>
     <div class="parafrasi"><span>In altre parole</span><p>Le due strade del capitolo 4, la conseguenza logica (vera in tutti i casi in cui lo sono le premesse) e la derivazione (una catena di regole), danno sempre la stessa risposta. Corretta: le regole non portano mai a una conclusione sbagliata. Completa: le regole bastano per arrivare a ogni conclusione giusta. Nella logica dei predicati, al posto delle righe della tavola, i casi sono le interpretazioni del capitolo 5.</p></div></div>
-  <p>La <span class="termine">logica proposizionale</span> è corretta e completa: lo dimostrò il logico americano Emil Post nel 1921. Anche la <b>logica dei predicati</b> lo è: lo dimostrò il logico austriaco <b>Kurt Gödel</b> nel 1929, nella sua tesi di dottorato. Non vale per tutte le logiche: quelle <b>del secondo ordine</b> (capitolo 5), che parlano anche di «ogni proprietà», non sono complete.</p>
-  <h3 class="con-ic"><i data-ic="cpu" class="ic-20"></i>Decidibile e indecidibile</h3>
-  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Problema decidibile, indecidibile, semidecidibile</h3>
-    <p>Un problema è <b>decidibile</b> se esiste un <b>algoritmo</b> che, <b>in ogni caso</b>, si ferma e risponde correttamente <b>sì</b> o <b>no</b>; altrimenti è <b>indecidibile</b>. È <b>semidecidibile</b> se esiste un algoritmo che risponde <b>sì</b> in ogni caso in cui la risposta è sì, ma quando la risposta è no <b>può non fermarsi mai</b>.</p>
-    <div class="parafrasi"><span>In altre parole</span><p>Un problema è decidibile se basta un programma per avere sempre la risposta, prima o poi. Il problema qui è: «questa conclusione segue da queste premesse?».</p></div></div>
-  <figure class="foto-margine"><a class="fonte" href="https://commons.wikimedia.org/wiki/File:Alan_Turing_%281951%29.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f8/Alan_Turing_%281951%29.jpg" alt="Alan Turing" referrerpolicy="no-referrer"></a><figcaption class="foto-tit">Alan Turing</figcaption></figure>
-  <p>Per la logica proposizionale il problema è <b>decidibile</b>: la tavola di verità ha un numero finito di righe, 2ⁿ, e prima o poi risponde, anche se con molte variabili ci mette moltissimo. Per la logica dei predicati no: nel 1936 <b>Alonzo Church</b> e <b>Alan Turing</b> dimostrarono che <b>non può esistere un programma che, date delle premesse e una conclusione, dica sempre se la conclusione segue</b>. Il problema è soltanto <b>semidecidibile</b>, e proprio grazie alla completezza: se la conclusione segue, una dimostrazione esiste, e un programma che prova tutte le derivazioni una dopo l’altra prima o poi la trova; se non segue, il programma potrebbe cercare per sempre, senza mai poter dire «no».</p>
-  <div class="tab"><table>
-    <thead><tr><th></th><th>Logica proposizionale</th><th>Logica dei predicati</th></tr></thead>
-    <tbody>
-      <tr><td>Corretta e completa?</td><td>sì (Post, 1921)</td><td>sì (Gödel, 1929)</td></tr>
-      <tr><td>Decidibile?</td><td>sì: la tavola di verità risponde sempre</td><td>no: solo semidecidibile (Church e Turing, 1936)</td></tr>
-    </tbody></table></div>
-  <h3 class="con-ic"><i data-ic="puzzle" class="ic-20"></i>L’incompletezza delle teorie</h3>
-  <p>Con la logica si scrivono le <b>teorie</b>: la geometria di Euclide, l’aritmetica. Qui «completo» cambia significato.</p>
+  <figure>
+    <div class="tela passi-anim" id="f-corcom" data-titolo="Corretta e completa" data-inizio="Quattro formule e due domande per ciascuna: è conseguenza logica delle premesse? Si dimostra con una derivazione?">
+      <svg viewBox="0 0 960 460" role="img" aria-label="Tabella con quattro formule, q, p e q, p o r, non q, e due colonne: conseguenza logica delle premesse p implica q e p, e derivazione con le regole. Le prime tre hanno sì in entrambe le colonne, non q ha no in entrambe: le due colonne coincidono, la logica è corretta e completa."></svg>
+      <ol class="passi-testo">
+        <li>Con la tavola di verità: q, p ∧ q e p ∨ r sono vere in tutti i casi in cui lo sono le premesse; ¬q no.</li>
+        <li>Con le regole del capitolo 4: q, p ∧ q e p ∨ r si dimostrano; ¬q no.</li>
+        <li>Corretta: tutto ciò che si dimostra è conseguenza logica. Le regole non portano mai a una conclusione sbagliata.</li>
+        <li>Completa: ogni conseguenza logica si può dimostrare. Le regole bastano.</li>
+        <li>Corretta e completa: le due strade danno sempre la stessa risposta. Lo sono la logica proposizionale e quella dei predicati.</li>
+      </ol>
+    </div>
+  </figure>
+  <p>Alla prima domanda la risposta è <b>sì</b>. La <b>logica proposizionale</b> è corretta e completa: lo dimostrò il logico americano Emil Post nel 1921. Anche la <b>logica dei predicati</b> lo è: lo dimostrò il logico austriaco <b>Kurt Gödel</b> nel 1929, nella sua tesi di dottorato. Non vale per tutte le logiche: quelle <b>del secondo ordine</b> (capitolo 6), che parlano anche di «ogni proprietà», non sono complete.</p>
+  <h3 class="con-ic"><i data-ic="puzzle" class="ic-20"></i>Seconda domanda: l’incompletezza delle teorie</h3>
+  <p>La seconda domanda non riguarda più le regole, ma gli <b>assiomi</b> da cui si parte. Con la logica si scrivono le <b>teorie</b>, come la geometria di Euclide. Anche per una teoria si parla di «completezza», ma con un significato diverso.</p>
   <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Teoria</h3>
     <p>Una <b>teoria</b> (o sistema di assiomi) è un insieme di formule prese come punto di partenza, gli <b>assiomi</b>, da cui si ricavano le altre con le regole di inferenza. È <b>coerente</b> se non permette di dimostrare una formula e anche la sua negazione; è <b>completa</b> se, per ogni formula chiusa del suo linguaggio, permette di dimostrare <b>o la formula o la sua negazione</b>.</p>
     <div class="parafrasi"><span>In altre parole</span><p>Gli assiomi sono le premesse fisse da cui si dimostrano tutti i teoremi, come i postulati della geometria. Attenzione: una <b>logica completa</b> dimostra tutto ciò che segue dalle premesse; una <b>teoria completa</b> sa rispondere a ogni domanda del suo linguaggio. Sono due cose diverse.</p></div></div>
+  <p>Anche una <b>base di conoscenza</b> è una teoria: i fatti e le regole fanno da assiomi, e le conclusioni che se ne ricavano sono i suoi teoremi.</p>
   <figure class="foto-margine"><a class="fonte" href="https://commons.wikimedia.org/wiki/File:Kurt_G%C3%B6del.png" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/d/d7/Kurt_G%C3%B6del.png" alt="Kurt Gödel" referrerpolicy="no-referrer"></a><figcaption class="foto-tit">Kurt Gödel</figcaption></figure>
-  <p>Nel 1931 Gödel dimostrò il <b>teorema di incompletezza</b>: <b>ogni teoria coerente abbastanza potente da contenere l’aritmetica è incompleta</b>: esistono affermazioni vere che <b>non si possono dimostrare</b> dentro quella teoria. Non è un difetto della logica dei predicati, che è completa: è un limite di ogni sistema di assiomi per l’aritmetica.</p>
+  <p>Alla seconda domanda la risposta è <b>no</b>: qualunque insieme di assiomi si scelga, resta sempre qualche affermazione vera che <b>non si riesce a dimostrare</b>. Nel 1931 Gödel dimostrò il <b>teorema di incompletezza</b>: <b>ogni teoria coerente abbastanza potente da contenere l’aritmetica è incompleta</b>: esistono affermazioni vere che <b>non si possono dimostrare</b> dentro quella teoria. Non è un difetto della logica dei predicati, che è completa: è un limite delle teorie, e quindi anche di ogni base di conoscenza abbastanza ricca.</p>
+  <figure>
+    <div class="tela passi-anim" id="f-godel" data-titolo="La frase di Gödel" data-inizio="Gödel costruì, con le formule della teoria, una frase che parla di sé stessa: “questa frase non si può dimostrare”. Ricorda il paradosso del mentitore del capitolo 2.">
+      <svg viewBox="0 0 960 460" role="img" aria-label="La frase G dice: questa frase non si può dimostrare dagli assiomi. Se la teoria la dimostrasse, dimostrerebbe una cosa falsa, e con regole corrette non può succedere. Quindi non la dimostra, e allora G è vera: vera ma non dimostrabile. Aggiunta agli assiomi, nasce una nuova frase G primo dello stesso tipo."></svg>
+      <ol class="passi-testo">
+        <li>Se la teoria dimostrasse G, dimostrerebbe una cosa falsa: con regole corrette non può succedere.</li>
+        <li>Quindi la teoria non dimostra G. Ma è proprio ciò che G dice: G è vera. Ecco un’affermazione vera che non si può dimostrare.</li>
+        <li>Aggiungere G agli assiomi non basta: con i nuovi assiomi si costruisce una nuova frase dello stesso tipo. Una verità sfugge sempre.</li>
+      </ol>
+    </div>
+  </figure>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«Gödel ha dimostrato che la matematica è sbagliata.»</p>
     <p class="err-si">Ha dimostrato che in ogni teoria coerente abbastanza potente <b>esistono affermazioni vere che non si possono dimostrare</b>. La matematica non è sbagliata: è incompleta.</p></div>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«Gödel ha dimostrato che la logica è incompleta.»</p>
-    <p class="err-si">La <b>logica dei predicati è completa</b>: lo ha dimostrato Gödel stesso nel 1929. Incomplete sono le <b>teorie</b> coerenti abbastanza potenti da contenere l’aritmetica.</p></div>
+    <p class="err-si">La <b>logica dei predicati è completa</b>: lo ha dimostrato Gödel stesso nel 1929. Incomplete sono certe <b>teorie</b>, cioè certi insiemi di assiomi scritti con quella logica.</p></div>
+  <h3 class="con-ic"><i data-ic="cpu" class="ic-20"></i>Terza domanda: decidibile e indecidibile</h3>
+  <p>La terza domanda chiede un programma che, date le premesse e una conclusione, risponda sempre, prima o poi, se la conclusione segue. Per dirlo con precisione servono alcuni termini nuovi.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Problema decidibile, indecidibile, semidecidibile</h3>
+    <p>Un problema è <b>decidibile</b> se esiste un <b>algoritmo</b> che, <b>in ogni caso</b>, si ferma e risponde correttamente <b>sì</b> o <b>no</b>; altrimenti è <b>indecidibile</b>. È <b>semidecidibile</b> se esiste un algoritmo che risponde <b>sì</b> in ogni caso in cui la risposta è sì, ma quando la risposta è no <b>può non fermarsi mai</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Un problema è decidibile se basta un programma per avere sempre la risposta, prima o poi. Il problema qui è: «questa conclusione segue da queste premesse?».</p></div></div>
+  <figure class="foto-margine"><a class="fonte" href="https://commons.wikimedia.org/wiki/File:Alan_Turing_%281951%29.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/f/f8/Alan_Turing_%281951%29.jpg" alt="Alan Turing" referrerpolicy="no-referrer"></a><figcaption class="foto-tit">Alan Turing</figcaption></figure>
+  <p>Per la logica proposizionale il problema è <b>decidibile</b>: la tavola di verità ha un numero finito di righe, 2ⁿ, e prima o poi risponde, anche se con molte variabili ci mette moltissimo. Per la logica dei predicati no: nel 1936 <b>Alonzo Church</b> e <b>Alan Turing</b> dimostrarono che <b>non può esistere un programma che, date delle premesse e una conclusione, dica sempre se la conclusione segue</b>. Così anche alla terza domanda la risposta è <b>no</b>.</p>
+  <p>Per dimostrarlo Turing partì da un problema che oggi si chiama <b>problema dell’arresto</b>: non può esistere un programma che, dato un programma qualsiasi con i suoi dati, dica sempre se quel programma <b>prima o poi si ferma</b> o <b>va avanti all’infinito</b>. Non è una questione di computer più veloci: è impossibile in assoluto.</p>
+  <p>Qualcosa però si può fare, grazie alla risposta alla prima domanda. Il problema è <b>semidecidibile</b>: se la conclusione segue, per la completezza una dimostrazione esiste, e un programma che prova tutte le derivazioni una dopo l’altra prima o poi la trova; se non segue, il programma potrebbe cercare per sempre, senza mai poter dire «no».</p>
+  <figure>
+    <div class="tela passi-anim" id="f-cerca" data-titolo="Cercare una dimostrazione" data-inizio="Un programma prova le derivazioni una dopo l’altra: ognuna parte dalle premesse e, con le regole, ricava una formula. Se ricava la conclusione, la dimostrazione è trovata.">
+      <svg viewBox="0 0 960 460" role="img" aria-label="Un programma prova le derivazioni una dopo l’altra e controlla la formula che ciascuna ricava dalle premesse. Se la conclusione Vola(tweety) segue, alla quarta derivazione la trova e risponde sì; se la conclusione è Nuota(tweety), che non segue, ricava sempre formule diverse, il conto sale senza fine e la risposta non arriva mai."></svg>
+      <ol class="passi-testo">
+        <li>Se la conclusione segue, una dimostrazione esiste, per la completezza: prima o poi il programma la trova e risponde sì.</li>
+        <li>Se la conclusione non segue, il programma cerca per sempre e non arriva mai a dire no: il problema è solo semidecidibile.</li>
+      </ol>
+    </div>
+  </figure>
+  <p>Le tre risposte, per le due logiche:</p>
+  <div class="tab"><table>
+    <thead><tr><th></th><th>Logica proposizionale</th><th>Logica dei predicati</th></tr></thead>
+    <tbody>
+      <tr><td>1. Corretta e completa?</td><td>Sì (Post, 1921)</td><td>Sì (Gödel, 1929)</td></tr>
+      <tr><td>2. Dagli assiomi si dimostra ogni affermazione vera?</td><td>Sì: non è abbastanza potente da contenere l’aritmetica in nessun modo (il limite di Gödel non si presenta)</td><td>No, per le teorie abbastanza potenti da esprimere somme e prodotti di numeri (Gödel, 1931)</td></tr>
+      <tr><td>3. Decidibile?</td><td>Sì: la tavola di verità risponde sempre</td><td>No: solo semidecidibile (Church e Turing, 1936)</td></tr>
+    </tbody></table></div>
   <div class="box nota"><h3><i data-ic="lightbulb" class="ic-20"></i> Ricorda</h3>
     <ul>
       <li>Con la logica classica ogni <b>eccezione</b> va scritta a mano nella condizione della regola, e le eccezioni non finiscono mai.</li>
-      <li>La logica classica è <b>monotona</b>: un fatto nuovo non toglie mai una conclusione. Il buon senso ragiona per <b><i>default</b></i> e ritira le conclusioni: è un ragionamento <b>non monotono</b>. Con l’<b>ipotesi del mondo chiuso</b> ciò che non risulta si considera falso: è il <code>not</code> di DLV.</li>
-      <li>La logica classica non gestisce le <b>parole vaghe</b>: la logica <b><i>fuzzy</b></i>, non classica, dà a ogni proposizione un grado di verità tra 0 e 1. Non gestisce nemmeno il «probabilmente».</li>
+      <li>La logica classica è <b>monotona</b>: un fatto nuovo non toglie mai una conclusione. Il buon senso ragiona per <b><i>default</b></i> («un uccello vola, a meno che non risulti che non vola», con le eccezioni in regole a parte) e ritira le conclusioni: è un ragionamento <b>non monotono</b>. Con l’<b>ipotesi del mondo chiuso</b> ciò che non risulta si considera falso: non serve scrivere per ogni uccello che non è un’eccezione.</li>
+      <li>La logica classica non gestisce le <b>parole vaghe</b>: la logica <b><i>fuzzy</b></i>, non classica, dà a ogni proposizione un grado di verità tra 0 e 1. Non gestisce nemmeno l’<b>incertezza</b>: la <b>probabilità</b> è un numero tra 0 e 1 che dice quanto ci si può aspettare che un evento si verifichi. Vago e incerto sono due cose diverse.</li>
       <li>Le logiche proposizionale e dei predicati sono <b>corrette e complete</b>: tutto ciò che si dimostra segue dalle premesse, e tutto ciò che segue si può dimostrare (Post, 1921; Gödel, 1929).</li>
-      <li>La logica proposizionale è <b>decidibile</b> (la tavola risponde sempre); quella dei predicati è <b>indecidibile</b>, solo <b>semidecidibile</b> (Church e Turing, 1936).</li>
-      <li>Per il <b>teorema di incompletezza</b> (Gödel, 1931) ogni <b>teoria</b> coerente che contiene l’aritmetica ha affermazioni vere che non si possono dimostrare.</li>
+      <li>Per il <b>teorema di incompletezza</b> (Gödel, 1931) ogni <b>teoria</b> coerente abbastanza potente, e quindi anche ogni base di conoscenza così ricca, ha affermazioni vere che non si possono dimostrare.</li>
+      <li>La logica proposizionale è <b>decidibile</b> (la tavola risponde sempre); quella dei predicati è <b>indecidibile</b>, solo <b>semidecidibile</b> (Church e Turing, 1936). Il più famoso dei problemi indecidibili è il <b>problema dell’arresto</b>.</li>
     </ul></div>
   </section>
 
@@ -140,6 +207,7 @@
 <script src="assets/modulo.js"></script>
 <script src="assets/icone.js"></script>
 <script src="assets/sito.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="assets/scena.js"></script>
 <script src="assets/capitolo-07.js"></script>
 <script src="assets/capitolo-07-aula.js"></script>

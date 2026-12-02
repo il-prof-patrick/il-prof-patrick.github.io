@@ -16,28 +16,42 @@ window.AULA = {
   {
    "tipo": "sezione",
    "num": "7.1",
-   "titolo": "Le eccezioni",
-   "sotto": "«Tutti gli uccelli volano»: e i pinguini?",
-   "icona": "bird"
+   "titolo": "Le eccezioni e il ragionamento non monotono",
+   "sotto": "Che cosa fa la logica quando una regola ha delle eccezioni?",
+   "icona": "layers",
+   "foto": {
+    "src": "assets/foto-slide/cap-07-pinguino.jpg",
+    "tit": "",
+    "alt": "Un pinguino imperatore sul ghiaccio"
+   }
   },
   {
    "tipo": "anim",
    "titolo": "La regola che non finisce mai",
    "id": "f-eccezioni",
-   "msg": "Ogni eccezione va **scritta a mano nella condizione**, e chi scrive la regola deve conoscerle tutte in anticipo",
-   "occhiello": "7.1 · Le eccezioni"
+   "occhiello": "7.1 · Eccezioni e non monotonia"
   },
   {
-   "tipo": "sezione",
-   "num": "7.2",
-   "titolo": "Il pinguino: mondo chiuso e ragionamento non monotono",
-   "sotto": "Tweety è un uccello, quindi vola. Poi si scopre che è un pinguino: e adesso?",
-   "icona": "trending-up"
+   "tipo": "anim",
+   "titolo": "Un pappagallo vola?",
+   "id": "f-pappagallo",
+   "occhiello": "7.1 · Eccezioni e non monotonia"
+  },
+  {
+   "tipo": "domanda",
+   "testo": "La base di conoscenza ha concluso “Tweety vola”. Poi scopre che Tweety è un pinguino: che cosa deve fare?",
+   "risposta": ""
+  },
+  {
+   "tipo": "anim",
+   "titolo": "Tweety vola?",
+   "id": "f-tweety",
+   "occhiello": "7.1 · Eccezioni e non monotonia"
   },
   {
    "tipo": "definizione",
    "titolo": "Monotono e non monotono",
-   "frase": "Una logica è **monotona** se ogni conseguenza logica di un insieme di premesse **resta** conseguenza logica quando si **aggiungono premesse nuove**. Un ragionamento è **non monotono** se una premessa in più può **far ritirare** una conclusione.",
+   "frase": "Una logica è **monotona** se ogni conseguenza logica di un insieme di premesse **resta** conseguenza logica quando si **aggiungono premesse nuove**.\n\nUn ragionamento è **non monotono** se una premessa in più può **far ritirare** una conclusione.",
    "parti": [
     [
      "trending-up",
@@ -48,8 +62,7 @@ window.AULA = {
      "Il buon senso no"
     ]
    ],
-   "parafrasi": "Nella logica classica un fatto nuovo non toglie mai una conclusione già ricavata.",
-   "occhiello": "7.2 · Mondo chiuso e non monotonia"
+   "occhiello": "7.1 · Eccezioni e non monotonia"
   },
   {
    "tipo": "definizione",
@@ -65,19 +78,7 @@ window.AULA = {
      "Ritirata se l’uccello è un pinguino"
     ]
    ],
-   "parafrasi": "Regole che valgono «di solito, salvo eccezioni»: per questo il ragionamento per *default* è non monotono.",
-   "occhiello": "7.2 · Mondo chiuso e non monotonia"
-  },
-  {
-   "tipo": "domanda",
-   "testo": "La base di conoscenza ha concluso “Tweety vola”. Poi scopre che Tweety è un pinguino: che cosa deve fare?",
-   "risposta": ""
-  },
-  {
-   "tipo": "anim",
-   "titolo": "Tweety vola?",
-   "id": "f-tweety",
-   "occhiello": "7.2 · Mondo chiuso e non monotonia"
+   "occhiello": "7.1 · Eccezioni e non monotonia"
   },
   {
    "tipo": "definizione",
@@ -86,32 +87,32 @@ window.AULA = {
    "parti": [
     [
      "train-front",
-     "Un treno per Milano alle 10:15 non è in orario: non esiste"
+     "Nell’orario non c’è un treno per Milano alle 10:15: pensiamo che non esista, anche se l’orario non lo dice"
     ],
     [
      "door-closed",
      "Molti sistemi a regole la usano per dire «a meno che non risulti»"
     ]
    ],
-   "parafrasi": "Ciò che non risulta, non è.",
-   "occhiello": "7.2 · Mondo chiuso e non monotonia"
+   "occhiello": "7.1 · Eccezioni e non monotonia"
   },
   {
-   "tipo": "codice",
-   "titolo": "La regola del pinguino in DLV",
-   "msg": "Con il mondo chiuso la regola diventa semplice (capitolo 9)",
-   "html": "<span class=\"k\">vola</span>(<span class=\"s\">X</span>) <span class=\"k\">:-</span> <span class=\"k\">uccello</span>(<span class=\"s\">X</span>), <span class=\"k\">not</span> <span class=\"k\">pinguino</span>(<span class=\"s\">X</span>).",
-   "note": [
+   "tipo": "gettoni",
+   "titolo": "I due problemi, risolti",
+   "gettoni": [],
+   "perche": [
     [
-     "bird",
-     "«X vola se X è un uccello…»"
+     "list",
+     "Le eccezioni nella regola",
+     "la regola dice «a meno che non risulti che **non vola**»; le eccezioni diventano **regole a parte** («i pinguini non volano»…), da aggiungere quando le si scopre"
     ],
     [
-     "door-closed",
-     "«…e **non risulta** che X sia un pinguino»"
+     "bird",
+     "Le negazioni per ogni uccello",
+     "con il mondo chiuso basta che ¬Vola(polly) **non risulti**: per Polly basta Uccello(polly)"
     ]
    ],
-   "occhiello": "7.2 · Mondo chiuso e non monotonia"
+   "occhiello": "7.1 · Eccezioni e non monotonia"
   },
   {
    "tipo": "errore",
@@ -120,10 +121,15 @@ window.AULA = {
   },
   {
    "tipo": "sezione",
-   "num": "7.3",
-   "titolo": "Tra vero e falso: parole vaghe e probabilità",
+   "num": "7.2",
+   "titolo": "Tra vero e falso: parole vaghe e incertezza",
    "sotto": "Vero o falso: due valori bastano sempre?",
-   "icona": "thermometer"
+   "icona": "layers",
+   "foto": {
+    "src": "assets/foto-slide/cap-07-termometro.jpg",
+    "tit": "",
+    "alt": "Un termometro a 38,7 gradi"
+   }
   },
   {
    "tipo": "definizione",
@@ -139,27 +145,7 @@ window.AULA = {
      "La logica non classica promessa nel capitolo 1"
     ]
    ],
-   "parafrasi": "Le parole vaghe, «caldo», «alto», «vicino», non costringono più a scegliere una soglia.",
-   "occhiello": "7.3 · Parole vaghe e probabilità"
-  },
-  {
-   "tipo": "linea",
-   "titolo": "La logica *fuzzy* al lavoro",
-   "punti": [
-    [
-     "1965",
-     "l’ingegnere Lotfi Zadeh propone la logica *fuzzy*"
-    ],
-    [
-     "1987",
-     "la metropolitana di Sendai, in Giappone, frena e accelera dolcemente con un controllo *fuzzy*"
-    ],
-    [
-     "Oggi",
-     "lavatrici, condizionatori e altri controlli automatici"
-    ]
-   ],
-   "occhiello": "7.3 · Parole vaghe e probabilità"
+   "occhiello": "7.2 · Parole vaghe e incertezza"
   },
   {
    "tipo": "domanda",
@@ -170,8 +156,7 @@ window.AULA = {
    "tipo": "widget",
    "titolo": "L’acqua è calda?",
    "w": "calda",
-   "msg": "Logica classica: un gradino a 40 °C. Logica *fuzzy*: una rampa",
-   "occhiello": "7.3 · Parole vaghe e probabilità"
+   "occhiello": "7.2 · Parole vaghe e incertezza"
   },
   {
    "tipo": "casi",
@@ -190,18 +175,50 @@ window.AULA = {
      "etichetta": "Per l’incertezza"
     }
    ],
-   "occhiello": "7.3 · Parole vaghe e probabilità"
+   "occhiello": "7.2 · Parole vaghe e incertezza"
+  },
+  {
+   "tipo": "definizione",
+   "titolo": "Probabilità",
+   "frase": "La **probabilità** di un evento è un **numero tra 0 e 1** che misura **quanto ci si può aspettare** che l’evento si verifichi: 0 se è impossibile, 1 se è certo.",
+   "parti": [
+    [
+     "percent",
+     "«Domani pioverà»: vera o falsa, ma oggi non si sa. «70% di pioggia» = 0,7"
+    ],
+    [
+     "trending-up",
+     "Cambia con i dati: se il cielo si copre, sale"
+    ]
+   ],
+   "occhiello": "7.2 · Parole vaghe e incertezza"
+  },
+  {
+   "tipo": "errore",
+   "no": "«L’acqua calda “al 70%” e il 70% di probabilità di pioggia sono la stessa cosa.»",
+   "si": "«Calda» è una parola **vaga**: la logica *fuzzy* dice **quanto è vera**. «Domani pioverà» invece è vera o falsa, ma **non si sa ancora**: la probabilità dice **quanto ci si può aspettare** che lo sia. Vago e incerto sono due cose diverse."
   },
   {
    "tipo": "sezione",
-   "num": "7.4",
-   "titolo": "Che cosa può fare un algoritmo",
-   "sotto": "Le regole bastano a dimostrare tutto ciò che segue? E un programma può sempre dire se una conclusione segue?",
-   "icona": "cpu"
+   "num": "7.3",
+   "titolo": "I limiti di principio: il sogno di Hilbert",
+   "sotto": "Si può ridurre tutta la matematica a un calcolo?",
+   "icona": "layers",
+   "foto": {
+    "src": "assets/foto-slide/cap-07-hilbert.jpg",
+    "tit": "",
+    "alt": "Ritratto di David Hilbert"
+   }
+  },
+  {
+   "tipo": "disegno",
+   "titolo": "Le tre domande di Hilbert",
+   "svg": "<svg viewBox=\"0 0 1136 440\" role=\"img\" aria-label=\"Le tre domande di Hilbert, ognuna con la risposta ancora da scoprire: con le regole di inferenza si dimostra ogni conclusione che segue dalle premesse? Partendo dagli assiomi, si dimostra ogni affermazione vera? Esiste un algoritmo che dice sempre se una conclusione segue?\"><rect x=\"40\" y=\"14\" width=\"1056\" height=\"112\" rx=\"18\" fill=\"var(--pl-carta)\" stroke=\"var(--brand-600)\" stroke-width=\"3\"/><text class=\"f\" x=\"100\" y=\"90\" text-anchor=\"middle\" font-size=\"56\" font-weight=\"700\" fill=\"var(--pl-k)\">1</text><text x=\"160\" y=\"62\" font-size=\"31\" font-weight=\"700\" fill=\"var(--ink)\">Le regole bastano?</text><text x=\"160\" y=\"100\" font-size=\"23\" fill=\"var(--ink)\">a dimostrare ogni conclusione che segue dalle premesse</text><rect x=\"962\" y=\"34\" width=\"104\" height=\"72\" rx=\"12\" fill=\"none\" stroke=\"var(--pl-k)\" stroke-width=\"3\" stroke-dasharray=\"8 6\"/><text class=\"f\" x=\"1014\" y=\"86\" text-anchor=\"middle\" font-size=\"46\" font-weight=\"700\" fill=\"var(--pl-k)\">?</text><g class=\"rv\"><rect x=\"40\" y=\"162\" width=\"1056\" height=\"112\" rx=\"18\" fill=\"var(--pl-carta)\" stroke=\"var(--brand-600)\" stroke-width=\"3\"/><text class=\"f\" x=\"100\" y=\"238\" text-anchor=\"middle\" font-size=\"56\" font-weight=\"700\" fill=\"var(--pl-k)\">2</text><text x=\"160\" y=\"210\" font-size=\"31\" font-weight=\"700\" fill=\"var(--ink)\">Si dimostra ogni verità?</text><text x=\"160\" y=\"248\" font-size=\"23\" fill=\"var(--ink)\">partendo dagli assiomi, ogni affermazione vera</text><rect x=\"962\" y=\"182\" width=\"104\" height=\"72\" rx=\"12\" fill=\"none\" stroke=\"var(--pl-k)\" stroke-width=\"3\" stroke-dasharray=\"8 6\"/><text class=\"f\" x=\"1014\" y=\"234\" text-anchor=\"middle\" font-size=\"46\" font-weight=\"700\" fill=\"var(--pl-k)\">?</text></g><g class=\"rv\"><rect x=\"40\" y=\"310\" width=\"1056\" height=\"112\" rx=\"18\" fill=\"var(--pl-carta)\" stroke=\"var(--brand-600)\" stroke-width=\"3\"/><text class=\"f\" x=\"100\" y=\"386\" text-anchor=\"middle\" font-size=\"56\" font-weight=\"700\" fill=\"var(--pl-k)\">3</text><text x=\"160\" y=\"358\" font-size=\"31\" font-weight=\"700\" fill=\"var(--ink)\">Un algoritmo che decide?</text><text x=\"160\" y=\"396\" font-size=\"23\" fill=\"var(--ink)\">un procedimento meccanico che dica sempre se una conclusione segue</text><rect x=\"962\" y=\"330\" width=\"104\" height=\"72\" rx=\"12\" fill=\"none\" stroke=\"var(--pl-k)\" stroke-width=\"3\" stroke-dasharray=\"8 6\"/><text class=\"f\" x=\"1014\" y=\"382\" text-anchor=\"middle\" font-size=\"46\" font-weight=\"700\" fill=\"var(--pl-k)\">?</text></g></svg>",
+   "occhiello": "7.3 · I limiti di principio"
   },
   {
    "tipo": "casi",
-   "titolo": "Due strade, la stessa risposta?",
+   "titolo": "Le due strade del capitolo 4",
    "casi": [
     {
      "testo": "vera **in tutti i casi** in cui lo sono le premesse",
@@ -216,13 +233,12 @@ window.AULA = {
      "etichetta": "Derivazione"
     }
    ],
-   "msg": "Le due strade del capitolo 4",
-   "occhiello": "7.4 · Che cosa può fare un algoritmo"
+   "occhiello": "7.3 · I limiti di principio"
   },
   {
    "tipo": "definizione",
    "titolo": "Logica corretta e completa",
-   "frase": "Una logica, con le sue regole di inferenza, è **corretta** se **tutto ciò che si dimostra** è **conseguenza logica** delle premesse; è **completa** se **tutto ciò che è conseguenza logica** delle premesse **si può dimostrare**.",
+   "frase": "Una logica, con le sue regole di inferenza, è **corretta** se **tutto ciò che si dimostra** è **conseguenza logica** delle premesse.\n\nÈ **completa** se **tutto ciò che è conseguenza logica** delle premesse **si può dimostrare**.",
    "parti": [
     [
      "shield-check",
@@ -233,12 +249,17 @@ window.AULA = {
      "Completa: le regole bastano"
     ]
    ],
-   "parafrasi": "Le due strade danno sempre la stessa risposta. Nella logica dei predicati, al posto delle righe della tavola, i casi sono le interpretazioni.",
-   "occhiello": "7.4 · Che cosa può fare un algoritmo"
+   "occhiello": "7.3 · I limiti di principio"
+  },
+  {
+   "tipo": "anim",
+   "titolo": "Corretta e completa",
+   "id": "f-corcom",
+   "occhiello": "7.3 · I limiti di principio"
   },
   {
    "tipo": "linea",
-   "titolo": "Che cosa è stato dimostrato",
+   "titolo": "Prima domanda: sì",
    "punti": [
     [
      "1921",
@@ -246,107 +267,45 @@ window.AULA = {
     ],
     [
      "1929",
-     "Kurt Gödel: anche la logica dei predicati lo è"
+     "Kurt Gödel: anche la logica dei predicati lo è. Il **secondo ordine** («ogni proprietà», capitolo 6) invece no"
     ]
    ],
-   "riga": "Le logiche del secondo ordine, che parlano anche di «ogni proprietà», non sono complete.",
-   "occhiello": "7.4 · Che cosa può fare un algoritmo"
-  },
-  {
-   "tipo": "definizione",
-   "titolo": "Decidibile e indecidibile",
-   "frase": "Un problema è **decidibile** se esiste un **algoritmo** che, **in ogni caso**, si ferma e risponde correttamente **sì** o **no**; altrimenti è **indecidibile**. È **semidecidibile** se un algoritmo risponde **sì** quando la risposta è sì, ma quando è no **può non fermarsi mai**.",
-   "parti": [
-    [
-     "circle-help",
-     "Il problema: «questa conclusione segue da queste premesse?»"
-    ]
-   ],
-   "parafrasi": "Decidibile: basta un programma per avere sempre la risposta, prima o poi.",
-   "occhiello": "7.4 · Che cosa può fare un algoritmo"
-  },
-  {
-   "tipo": "gettoni",
-   "titolo": "Semidecidibile, grazie alla completezza",
-   "gettoni": [],
-   "perche": [
-    [
-     "circle-check",
-     "Se la conclusione segue",
-     "una dimostrazione esiste, e provando tutte le derivazioni prima o poi la si trova"
-    ],
-    [
-     "infinity",
-     "Se non segue",
-     "il programma potrebbe cercare per sempre, senza mai poter dire «no»"
-    ]
-   ],
-   "foto": {
-    "src": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Alan_Turing_%281951%29.jpg",
-    "tit": "Alan Turing",
-    "alt": "Alan Turing"
-   },
-   "msg": "Nel 1936 Alonzo Church e Alan Turing: nessun programma dice sempre se una conclusione segue",
-   "occhiello": "7.4 · Che cosa può fare un algoritmo"
-  },
-  {
-   "tipo": "tabella",
-   "titolo": "Decidibile o no?",
-   "righe": [
-    [
-     "",
-     "Logica proposizionale",
-     "Logica dei predicati"
-    ],
-    [
-     "Corretta e completa?",
-     "sì (Post, 1921)",
-     "sì (Gödel, 1929)"
-    ],
-    [
-     "Decidibile?",
-     "**sì**: la tavola ha 2ⁿ righe e prima o poi risponde",
-     "**no**: solo semidecidibile (Church e Turing, 1936)"
-    ]
-   ],
-   "occhiello": "7.4 · Che cosa può fare un algoritmo"
+   "occhiello": "7.3 · I limiti di principio"
   },
   {
    "tipo": "definizione",
    "titolo": "Teoria",
-   "frase": "Una **teoria** (o sistema di assiomi) è un insieme di formule prese come punto di partenza, gli **assiomi**, da cui si ricavano le altre con le regole di inferenza. È **coerente** se non dimostra una formula e anche la sua negazione; è **completa** se, per ogni formula chiusa, dimostra **o la formula o la sua negazione**.",
+   "frase": "Una **teoria** (o sistema di assiomi) è un insieme di formule prese come punto di partenza, gli **assiomi**, da cui si ricavano le altre con le regole di inferenza.\n\nÈ **coerente** se non dimostra una formula e anche la sua negazione; è **completa** se, per ogni formula chiusa, dimostra **o la formula o la sua negazione**.",
    "parti": [
     [
      "ruler",
-     "La geometria di Euclide, l’aritmetica"
+     "La geometria di Euclide"
+    ],
+    [
+     "book-open",
+     "Anche una base di conoscenza: fatti e regole fanno da assiomi"
     ],
     [
      "triangle-alert",
      "Logica completa e teoria completa: due cose diverse"
     ]
    ],
-   "parafrasi": "Gli assiomi sono le premesse fisse da cui si dimostrano tutti i teoremi.",
-   "occhiello": "7.4 · Che cosa può fare un algoritmo"
+   "occhiello": "7.3 · I limiti di principio"
   },
   {
    "tipo": "gettoni",
-   "titolo": "Il teorema di incompletezza",
+   "titolo": "Seconda domanda: no",
    "gettoni": [],
    "perche": [
     [
-     "puzzle",
-     "Ogni teoria coerente",
-     "abbastanza potente da contenere l’aritmetica è incompleta"
+     "1931",
+     "Il teorema di incompletezza",
+     "qualunque insieme di assiomi si scelga, resta qualche affermazione vera che **non si dimostra**: ogni teoria coerente **abbastanza potente**, cioè capace di esprimere somme e prodotti di numeri, è **incompleta**"
     ],
     [
      "circle-help",
-     "Affermazioni vere",
-     "che non si possono dimostrare dentro quella teoria"
-    ],
-    [
-     "shield-check",
      "Non un difetto della logica",
-     "la logica dei predicati è completa"
+     "la logica dei predicati è completa; il limite vale per le teorie, anche per le basi di conoscenza abbastanza ricche"
     ]
    ],
    "foto": {
@@ -354,8 +313,13 @@ window.AULA = {
     "tit": "Kurt Gödel",
     "alt": "Kurt Gödel"
    },
-   "msg": "Kurt Gödel, 1931",
-   "occhiello": "7.4 · Che cosa può fare un algoritmo"
+   "occhiello": "7.3 · I limiti di principio"
+  },
+  {
+   "tipo": "anim",
+   "titolo": "La frase di Gödel",
+   "id": "f-godel",
+   "occhiello": "7.3 · I limiti di principio"
   },
   {
    "tipo": "errore",
@@ -365,8 +329,78 @@ window.AULA = {
   {
    "tipo": "errore",
    "no": "«Gödel ha dimostrato che la logica è incompleta.»",
-   "si": "La **logica dei predicati è completa**: lo ha dimostrato Gödel stesso nel 1929. Incomplete sono le **teorie** coerenti abbastanza potenti da contenere l’aritmetica."
+   "si": "La **logica dei predicati è completa**: lo ha dimostrato Gödel stesso nel 1929. Incomplete sono certe **teorie**, cioè certi insiemi di assiomi scritti con quella logica."
+  },
+  {
+   "tipo": "definizione",
+   "titolo": "Decidibile e indecidibile",
+   "frase": "Un problema è **decidibile** se esiste un **algoritmo** che, **in ogni caso**, si ferma e risponde correttamente **sì** o **no**; altrimenti è **indecidibile**.\n\nÈ **semidecidibile** se un algoritmo risponde **sì** quando la risposta è sì, ma quando è no **può non fermarsi mai**.",
+   "parti": [
+    [
+     "circle-help",
+     "Il problema: «questa conclusione segue da queste premesse?»"
+    ]
+   ],
+   "occhiello": "7.3 · I limiti di principio"
+  },
+  {
+   "tipo": "gettoni",
+   "titolo": "Terza domanda: no",
+   "gettoni": [],
+   "perche": [
+    [
+     "1936",
+     "Church e Turing",
+     "non può esistere un programma che dica sempre se una conclusione segue"
+    ],
+    [
+     "infinity",
+     "Il problema dell’arresto",
+     "Turing partì da qui: nessun programma dice sempre se un programma qualsiasi **si ferma** o **va avanti all’infinito**"
+    ]
+   ],
+   "foto": {
+    "src": "https://upload.wikimedia.org/wikipedia/commons/f/f8/Alan_Turing_%281951%29.jpg",
+    "tit": "Alan Turing",
+    "alt": "Alan Turing"
+   },
+   "occhiello": "7.3 · I limiti di principio"
+  },
+  {
+   "tipo": "anim",
+   "titolo": "Cercare una dimostrazione",
+   "id": "f-cerca",
+   "occhiello": "7.3 · I limiti di principio"
+  },
+  {
+   "tipo": "tabella",
+   "titolo": "Le tre risposte",
+   "righe": [
+    [
+     "",
+     "Logica proposizionale",
+     "Logica dei predicati"
+    ],
+    [
+     "1. Corretta e completa?",
+     "Sì (Post, 1921)",
+     "Sì (Gödel, 1929)"
+    ],
+    [
+     "2. Dagli assiomi si dimostra ogni affermazione vera?",
+     "**Sì**: non è abbastanza potente da contenere l’aritmetica in nessun modo (il limite di Gödel non si presenta)",
+     "**No**, per le teorie abbastanza potenti da esprimere somme e prodotti di numeri (Gödel, 1931)"
+    ],
+    [
+     "3. Decidibile?",
+     "**Sì**: la tavola ha 2ⁿ righe e prima o poi risponde",
+     "**No**: solo semidecidibile (Church e Turing, 1936)"
+    ]
+   ],
+   "occhiello": "7.3 · I limiti di principio"
   }
  ],
- "stile": "schema"
+ "stile": "tema",
+ "supporto": "quadretti",
+ "carattere": "STIX Two Text"
 };

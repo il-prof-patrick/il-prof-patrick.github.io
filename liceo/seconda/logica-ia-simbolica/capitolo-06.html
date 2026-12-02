@@ -49,6 +49,10 @@
   <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Variabile vincolata e libera, formula chiusa</h3>
     <p>Il <b>campo d’azione</b> di un quantificatore è la formula a cui si applica, e si indica con le parentesi. Una variabile è <b>vincolata</b> se compare nel campo d’azione di un quantificatore sulla stessa variabile, <b>libera</b> altrimenti. Una formula <b>senza variabili libere</b> si dice <b>chiusa</b>.</p>
     <div class="parafrasi"><span>In altre parole</span><p>In ∀x Giustificato(x) la x è vincolata, perché il quantificatore dice di quali oggetti si parla; in Giustificato(x) da sola è libera, e la formula è una formula aperta (capitolo 5). Una formula chiusa, come ∀x Giustificato(x) o Giustificato(anna), è una <b>proposizione</b>: in un’interpretazione è vera o falsa.</p></div></div>
+  <h3>Oggetti, non proprietà</h3>
+  <p>I quantificatori parlano solo di <b>oggetti</b>: la variabile x sta al posto di Anna, di Bea, di uno studente del dominio, <b>mai al posto di una proprietà</b>. Per questo la logica dei predicati si dice <b>del primo ordine</b>: si può dire «per ogni persona», non «per ogni proprietà».</p>
+  <div class="ese"><b>Esempio · «Hanno qualcosa in comune»</b><p>«Anna e Bea hanno qualcosa in comune» vuol dire «esiste una proprietà P che vale sia per Anna sia per Bea»: <b>∃P (P(anna) ∧ P(bea))</b>. Qui il quantificatore sta davanti a un predicato, e nella logica dei predicati non si può.</p></div>
+  <p>Una logica che permette di quantificare anche sulle proprietà si dice <b>del secondo ordine</b>.</p>
 
   <!-- ===================== 6.2 ===================== -->
   </section>
@@ -180,6 +184,7 @@
     <ul>
       <li><b>∀x P(x)</b> è vera se P vale per ogni oggetto del dominio (basta un controesempio per falsificarla); <b>∃x P(x)</b> se vale per almeno uno (basta un esempio). ∀ è come un grande AND, ∃ un grande OR.</li>
       <li>Una variabile è <b>vincolata</b> se sta nel campo d’azione di un quantificatore, <b>libera</b> altrimenti; una formula <b>chiusa</b>, senza variabili libere, è una proposizione.</li>
+      <li>I quantificatori parlano solo di <b>oggetti</b>: per questo la logica dei predicati è <b>del primo ordine</b>. «Per ogni proprietà» si può dire solo in una logica <b>del secondo ordine</b>.</li>
       <li>Le frasi con «tutti», «nessuno», «qualcuno» seguono le quattro <b>forme categoriche</b> (universali o particolari, affermative o negative): <b>∀ va con →, ∃ va con ∧</b>; «solo» rovescia la freccia.</li>
       <li><b>¬∀x P(x) ≡ ∃x ¬P(x)</b> e <b>¬∃x P(x) ≡ ∀x ¬P(x)</b>: la negazione di «tutti» è «almeno uno no», non «nessuno».</li>
       <li>Con più quantificatori <b>l’ordine conta</b>: ∀x ∃y («a ciascuno piace una ragazza») è diverso da ∃y ∀x («c’è una ragazza che piace a tutti»).</li>

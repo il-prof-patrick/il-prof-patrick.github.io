@@ -38,7 +38,7 @@ window.AULA = {
    "parti": [
     [
      "layers",
-     "«Del primo ordine»: i quantificatori parlano soltanto di **oggetti**, non di proprietà (quello è il **secondo ordine**)"
+     "«Del primo ordine»: i quantificatori parlano soltanto di **oggetti** (capitolo 6)"
     ]
    ],
    "occhiello": "5.1 · La logica dei predicati"

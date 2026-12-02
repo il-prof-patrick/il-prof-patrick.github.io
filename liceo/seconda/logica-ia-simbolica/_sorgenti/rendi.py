@@ -108,6 +108,9 @@ def capitolo(n, conf, out):
     DOPO, FORMULE, PRIMA = conf.get('DOPO', {}), conf.get('FORMULE', []), conf.get('PRIMA', {})
     TOGLI = conf.get('TOGLI', [])
     corpo = ''
+    for b in C.get('apertura', []):     # paragrafi d'apertura del capitolo, prima del primo paragrafo numerato
+        corpo += ('  <p>' + termini(html(b['x'])) + '</p>\n') if b['t'] == 'p' else \
+                 '  <ul>\n' + ''.join(f'    <li>{termini(html(i))}</li>\n' for i in b['items']) + '  </ul>\n'
     for si, S in enumerate(C['sezioni']):
         corpo += h2(S['num'], 'p%d' % (si + 1), html(S['titolo']))
         B = S['blocchi']

@@ -20,7 +20,7 @@ Il problema è quello visto nel capitolo 2: **la logica proposizionale tratta og
 > **[CONCETTO]** *Logica dei predicati*
 > La **logica dei predicati** (o **logica del primo ordine**) è la parte della logica classica che **analizza la struttura interna delle proposizioni**: vi distingue gli **oggetti** di cui si parla, le loro **proprietà** e le **relazioni** tra loro, e con i **quantificatori** («per ogni», «esiste», capitolo 6) parla di molti oggetti in una volta.
 >
-> In altre parole: dove la logica proposizionale vede un blocco chiuso, q, la logica dei predicati vede Abbonato(anna): un oggetto e una sua proprietà. Comprende tutta la logica proposizionale, perché i connettivi restano gli stessi, e in più guarda dentro le frasi. Si dice «del primo ordine» perché i suoi quantificatori parlano soltanto di **oggetti**: si può dire «per ogni persona», non «per ogni proprietà». Una logica che permette anche questo si dice **del secondo ordine**.
+> In altre parole: dove la logica proposizionale vede un blocco chiuso, q, la logica dei predicati vede Abbonato(anna): un oggetto e una sua proprietà. Comprende tutta la logica proposizionale, perché i connettivi restano gli stessi, e in più guarda dentro le frasi. Si dice «del primo ordine» perché i suoi quantificatori parlano soltanto di **oggetti** (capitolo 6).
 
 Lo stesso problema c'è nella casa smart: per dire chi è in casa servirebbe una proposizione per ogni persona, «Marco è in casa», «Anna è in casa», «Luca è in casa»…, e una regola diversa per ciascuna. Con la logica dei predicati basta scrivere InCasa(x) e **una sola regola vale per tutti**. Per questo **le basi di conoscenza si scrivono con la logica dei predicati**.
 

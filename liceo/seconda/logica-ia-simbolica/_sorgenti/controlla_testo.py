@@ -36,6 +36,7 @@ def frasi_file(C):
             for r in par.split('\n'):
                 r = r.strip()
                 if r: out.append(r[2:] if r.startswith('- ') else r)
+    for b in C.get('apertura', []): out += [b['x']] if b['t'] == 'p' else b['items']
     for S in C['sezioni']:
         out.append(S['num'] + ' ' + S['titolo'])
         for b in S['blocchi']:

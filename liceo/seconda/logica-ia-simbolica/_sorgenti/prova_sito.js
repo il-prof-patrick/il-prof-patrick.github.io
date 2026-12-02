@@ -3,7 +3,7 @@
 // Uso: node prova_sito.js <cartella del sito> capitolo-05 [cartella screenshot]
 // Richiede playwright (npm i playwright; nel sandbox Chromium è in /opt/pw-browsers/chromium).
 // Variabili: PW (percorso di playwright/playwright-core), CHROME (eseguibile di Chrome), REAL=1 (carica le foto vere),
-// ANIM=id1,id2 (prova solo quelle animazioni), NOSLIDE=1 (salta le slide).
+// ANIM=id1,id2 (prova solo quelle animazioni), NOSLIDE=1 (salta le slide), DARK=1 (tema scuro).
 // Le slide usano il motore condiviso assets/aula/ (dalla radice del sito): la cartella deve esistere.
 // Le foto esterne non si caricano dal sandbox: vengono sostituite da un riquadro grigio
 // solo per controllare l'impaginazione.
@@ -17,7 +17,7 @@ const PH = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAAEklEQVR4
 (async () => {
   const exe = process.env.CHROME ? { executablePath: process.env.CHROME } : (fs.existsSync('/opt/pw-browsers/chromium') ? { executablePath: '/opt/pw-browsers/chromium' } : {});
   const b = await chromium.launch(exe);
-  const p = await b.newPage({ viewport: { width: 1360, height: 860 } });
+  const p = await b.newPage({ viewport: { width: 1360, height: 860 }, colorScheme: process.env.DARK ? 'dark' : 'light' });   // DARK=1: tema scuro
   const errori = [];
   p.on('pageerror', (e) => errori.push('JS: ' + e.message));
   if (!process.env.REAL) await p.route(/^https?:\/\//, (r) => r.request().resourceType() === 'image' ? r.fulfill({ body: PH, contentType: 'image/png' }) : r.continue());

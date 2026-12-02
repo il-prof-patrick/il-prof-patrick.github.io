@@ -15,7 +15,7 @@ Per fermare: Ctrl+C nel terminale.
 
 ## Come si scrive
 
-- `## N. Titolo` del capitolo, sotto una riga in *corsivo*: è la descrizione del capitolo nell'indice del modulo. Prima del primo `### N.1` non va nient'altro (al massimo `> **Nota …**`, che non compare).
+- `## N. Titolo` del capitolo, sotto una riga in *corsivo*: è la descrizione del capitolo nell'indice del modulo. Sotto il sottotitolo, prima del primo `### N.1`, possono andare paragrafi ed elenchi di apertura del capitolo (niente riquadri né figure; `> **Nota …**` non compare).
 - `### N.k` i paragrafi, `####` i sotto-titoli.
 - **grassetto** = idee chiave · *corsivo* = termini inglesi.
 - Riquadri: una riga che comincia con `>` e l'etichetta in grassetto:

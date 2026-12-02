@@ -66,6 +66,10 @@ S = [
    ['∀x', 'Quantificatore', 'dice di quali oggetti si parla'],
    ['Giustificato(x)', 'Campo d’azione', 'la formula a cui si applica'],
    ['x', 'Variabile vincolata', 'sta nel campo d’azione di ∀x', 1]]),
+ casi('Oggetti, non proprietà', [
+   caso('si', 'Primo ordine: sì', icona='user', titolo='«per ogni persona»', testo='la variabile x sta al posto di **oggetti**: Anna, Bea, uno studente del dominio'),
+   caso('no', 'Primo ordine: no', icona='layers', titolo='∃P (P(anna) ∧ P(bea))', testo='«Anna e Bea hanno qualcosa in comune»: il quantificatore sta davanti a una **proprietà**. Serve una logica **del secondo ordine**')],
+   aClic=True),
 
  # ------------------------------------------------ 6.2 · tradurre
  sez('6.2', 'Tutti, nessuno, qualcuno: in quanti modi si possono collegare due classi?', 'aristotele', 'Aristotle_Altemps_Inv8575.jpg', 'Busto di Aristotele'),

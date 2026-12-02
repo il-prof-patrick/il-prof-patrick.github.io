@@ -111,6 +111,28 @@ window.AULA = {
    "occhiello": "6.1 · ∀ ed ∃"
   },
   {
+   "tipo": "casi",
+   "titolo": "Oggetti, non proprietà",
+   "casi": [
+    {
+     "titolo": "«per ogni persona»",
+     "testo": "la variabile x sta al posto di **oggetti**: Anna, Bea, uno studente del dominio",
+     "icona": "user",
+     "tono": "si",
+     "etichetta": "Primo ordine: sì"
+    },
+    {
+     "titolo": "∃P (P(anna) ∧ P(bea))",
+     "testo": "«Anna e Bea hanno qualcosa in comune»: il quantificatore sta davanti a una **proprietà**. Serve una logica **del secondo ordine**",
+     "icona": "layers",
+     "tono": "no",
+     "etichetta": "Primo ordine: no"
+    }
+   ],
+   "aClic": true,
+   "occhiello": "6.1 · ∀ ed ∃"
+  },
+  {
    "tipo": "sezione",
    "num": "6.2",
    "titolo": "Tradurre con i quantificatori",

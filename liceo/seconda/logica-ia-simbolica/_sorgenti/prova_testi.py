@@ -132,7 +132,8 @@ def prova_lavora():
 def prova_righe_perse():
     """Nessuna riga scritta da Patrick può sparire in silenzio: o va sulla pagina o la costruzione si ferma."""
     casi = [
-        ('## 9. Prova\n\n*Sotto.*\n\nTesto perso.\n\n### 9.1 Primo\n\nTesto.\n', 'riga 5'),
+        ('## 9. Prova\n\nTesto senza sottotitolo.\n\n### 9.1 Primo\n\nTesto.\n', 'riga 3'),
+        ('## 9. Prova\n\n*Sotto.*\n\n> **[ESEMPIO]** *Uno*\n> testo\n\n### 9.1 Primo\n\nTesto.\n', 'riga 5'),
         (CAP + '> **[DOMANDA ALLA CLASSE]** · scopo: x\n> «Perché?»\n> Seconda riga.\n> **Risposta:** così.\n', 'riga 9'),
         (CAP + '> **[ERRORE TIPICO]**\n> ✗ no\n> ✓ sì\n> Perché: così.\n', 'riga 9'),
         (CAP + '> **[RICORDA]**\n> 1. punto\n', 'riga 9'),
@@ -144,6 +145,8 @@ def prova_righe_perse():
     for testo, riga in casi: _errore(lambda: leggi_testo(testo), riga)
     ok = leggi_testo('## 9. Prova\n\n*Sotto.*\n\n> **Nota per la fase 2:** indicazione.\n\n### 9.1 Primo\n\nTesto.\n')[0]
     assert ok['intro'] == 'Sotto.' and ok['sezioni'][0]['blocchi'] == [{'t': 'p', 'x': 'Testo.'}]
+    ap = leggi_testo('## 9. Prova\n\n*Sotto.*\n\nApre.\n\nDue tipi:\n- uno;\n- due.\n\n### 9.1 Primo\n\nTesto.\n')[0]['apertura']
+    assert ap == [{'t': 'p', 'x': 'Apre.'}, {'t': 'p', 'x': 'Due tipi:'}, {'t': 'list', 'items': ['uno;', 'due.']}], ap
 
 
 def prova_figura_md_sconosciuta():

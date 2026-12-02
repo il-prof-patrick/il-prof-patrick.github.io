@@ -38,6 +38,15 @@ In un dominio finito, **∀ è come un grande AND** e **∃ è come un grande OR
 >
 > In altre parole: in ∀x Giustificato(x) la x è vincolata, perché il quantificatore dice di quali oggetti si parla; in Giustificato(x) da sola è libera, e la formula è una formula aperta (capitolo 5). Una formula chiusa, come ∀x Giustificato(x) o Giustificato(anna), è una **proposizione**: in un'interpretazione è vera o falsa.
 
+#### Oggetti, non proprietà
+
+I quantificatori parlano solo di **oggetti**: la variabile x sta al posto di Anna, di Bea, di uno studente del dominio, **mai al posto di una proprietà**. Per questo la logica dei predicati si dice **del primo ordine**: si può dire «per ogni persona», non «per ogni proprietà».
+
+> **[ESEMPIO]** *«Hanno qualcosa in comune»*
+> «Anna e Bea hanno qualcosa in comune» vuol dire «esiste una proprietà P che vale sia per Anna sia per Bea»: **∃P (P(anna) ∧ P(bea))**. Qui il quantificatore sta davanti a un predicato, e nella logica dei predicati non si può.
+
+Una logica che permette di quantificare anche sulle proprietà si dice **del secondo ordine**.
+
 ### 6.2 Tradurre con i quantificatori
 
 Quasi tutte le frasi con «tutti», «nessuno», «qualcuno» seguono uno di quattro schemi, che risalgono ad Aristotele.
@@ -169,6 +178,7 @@ Esistono anche altre due regole: l'**introduzione di ∀** (generalizzazione uni
 > **[RICORDA]**
 > - **∀x P(x)** è vera se P vale per ogni oggetto del dominio (basta un controesempio per falsificarla); **∃x P(x)** se vale per almeno uno (basta un esempio). ∀ è come un grande AND, ∃ un grande OR.
 > - Una variabile è **vincolata** se sta nel campo d'azione di un quantificatore, **libera** altrimenti; una formula **chiusa**, senza variabili libere, è una proposizione.
+> - I quantificatori parlano solo di **oggetti**: per questo la logica dei predicati è **del primo ordine**. «Per ogni proprietà» si può dire solo in una logica **del secondo ordine**.
 > - Le frasi con «tutti», «nessuno», «qualcuno» seguono le quattro **forme categoriche** (universali o particolari, affermative o negative): **∀ va con →, ∃ va con ∧**; «solo» rovescia la freccia.
 > - **¬∀x P(x) ≡ ∃x ¬P(x)** e **¬∃x P(x) ≡ ∀x ¬P(x)**: la negazione di «tutti» è «almeno uno no», non «nessuno».
 > - Con più quantificatori **l'ordine conta**: ∀x ∃y («a ciascuno piace una ragazza») è diverso da ∃y ∀x («c'è una ragazza che piace a tutti»).

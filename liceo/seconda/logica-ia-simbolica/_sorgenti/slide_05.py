@@ -62,7 +62,7 @@ S = [
  definizione('La logica dei predicati',
    'La **logica dei predicati** (o **logica del primo ordine**) è la parte della logica classica che **analizza la struttura interna delle proposizioni**.\n\n'
    'Vi distingue gli **oggetti** di cui si parla, le loro **proprietà** e le **relazioni** tra loro, e con i **quantificatori** («per ogni», «esiste», capitolo 6) parla di molti oggetti in una volta.',
-   [['layers', '«Del primo ordine»: i quantificatori parlano soltanto di **oggetti**, non di proprietà (quello è il **secondo ordine**)']]),
+   [['layers', '«Del primo ordine»: i quantificatori parlano soltanto di **oggetti** (capitolo 6)']]),
  casi('Una sola regola per tutti', [
    caso('no', 'Logica proposizionale', icona='list', testo='una proposizione per ogni persona, «Marco è in casa», «Anna è in casa», «Luca è in casa»…, e **una regola diversa per ciascuna**'),
    caso('si', 'Logica dei predicati', titolo='InCasa(x)', testo='**una sola regola vale per tutti**: per questo le basi di conoscenza si scrivono con la logica dei predicati')],
