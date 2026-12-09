@@ -63,7 +63,7 @@ S = [
  c.SEZ('9.3', 'E le regole? Come si dice a DLV «se… allora…»?', 'git-merge'),
  anatomia('Anatomia di una regola DLV', 'mammifero(X) :- ha_pelo(X).', [
    ['mammifero(X)', 'Testa', 'la conclusione'],
-   [':-', 'Si legge «se»', 'testa se corpo, come le clausole di Horn'],
+   [':-', 'Si legge «se»', 'testa se corpo, come nel capitolo 8'],
    ['ha_pelo(X)', 'Corpo', 'le condizioni'],
    ['X', 'Variabile', 'maiuscola, vale per tutti (capitolo 6)']],
    msg='«X è un mammifero **se** X ha il pelo»: DLV la applica a ogni animale che ha il pelo'),

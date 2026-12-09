@@ -89,3 +89,5 @@ W.registra('switch', function (el) {
 ```
 Altri aiuti: `W.cursore(etichetta, min, max, val, step, fn, formato)`, `W.dato(chiave, valore)`, `W.h(tag, attr, figli)`, `W.s(tag, attr)` (SVG), `W.tween(el, ms, frame, fine)`, `W.dopo(el, ms, fn)`.
 I widget si inseriscono nella pagina con `sitolib.widget(nome)` e nelle slide con il tipo `widget`.
+
+**Il widget mostra il meccanismo, non solo il risultato** (Patrick, 9/12/2026, sul meccanico dello scooter di Logica 8.2: «l'idea è carina ma non si capisce niente»). Una domanda alla volta con sì/no e una diagnosi in fondo non bastano: tutto ciò che il programma usa (le regole, i fatti) sta **sempre in vista**, e ogni risposta cambia qualcosa nel disegno (condizione chiesta in ambra, vera in verde, falsa in rosso, regola scartata spenta, regola che scatta in verde); la spiegazione («perché te lo chiedo», «come ci sono arrivato») si mostra da sola, non dietro un pulsante.

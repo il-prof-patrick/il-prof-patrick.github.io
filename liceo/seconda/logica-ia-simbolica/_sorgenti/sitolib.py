@@ -75,9 +75,10 @@ def riga(testo, f, tit, alt):
     return f'  <div class="riga-foto">\n    <p>{testo}</p>\n    <figure class="rf-foto">{_img(f, alt, lazy=False)}<figcaption class="foto-tit">{tit}</figcaption></figure>\n  </div>\n'
 
 
-def coppia(*foto):
-    """Due o tre foto da confrontare affiancate (es. RJ45 e RJ11), ognuna con la sua didascalia: coppia((f, didascalia, alt), (f, didascalia, alt)[, …])."""
-    cl = 'foto-coppia' + {3: ' tre', 4: ' quattro'}.get(len(foto), '')
+def coppia(*foto, classe=''):
+    """Due o tre foto da confrontare affiancate (es. RJ45 e RJ11), ognuna con la sua didascalia: coppia((f, didascalia, alt), (f, didascalia, alt)[, …]).
+    classe='schermate': schermate da leggere, intere e alla larghezza del testo (non ritagliate a 220 px)."""
+    cl = 'foto-coppia' + {3: ' tre', 4: ' quattro'}.get(len(foto), '') + (' ' + classe if classe else '')
     return f'  <div class="{cl}">\n' + ''.join(f'    <figure>{_img(f, alt, lazy=False)}<figcaption>{d}</figcaption></figure>\n' for f, d, alt in foto) + '  </div>\n'
 
 

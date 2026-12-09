@@ -139,7 +139,7 @@ S = [
    nd('¬(s ∧ b) ∨ l', 's ∧ b al posto di p, l al posto di q', 'arrow-right'),
    nd('¬s ∨ ¬b ∨ l', '«non è sera, o fuori non è buio, o serve la luce»', 'circle-check', tono='fine')],
    frecce=['implicazione', 'De Morgan'], occhiello='Esempio',
-   sotto=['solo ¬ e ∨, e lo stesso unico caso escluso', 'è la forma che usa la **risoluzione** (capitolo 8)']),
+   sotto=['solo ¬ e ∨, e lo stesso unico caso escluso', 'è la forma che usa la **risoluzione**']),
 ]
 
 # occhiello: il paragrafo (numero · titolo) sulle slide che non ne hanno uno proprio

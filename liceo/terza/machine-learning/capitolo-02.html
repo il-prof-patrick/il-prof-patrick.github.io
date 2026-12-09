@@ -112,9 +112,7 @@
   </section>
   <section class="sez">
   <h2 id="p4"><span class="num">2.4</span>Statistica descrittiva essenziale</h2>
-  <p>Prima di addestrare un modello, un dataset si esplora. Questa fase si chiama <b>analisi esplorativa dei dati</b> (<i>exploratory data analysis</i>, EDA) e serve a conoscere i dati prima di usarli: quanti esempi e quali caratteristiche ci sono, di che tipo sono, quali valori mancano o sembrano sbagliati, come sono distribuiti i valori di ogni colonna, quali colonne sono legate tra loro.</p>
-  <p>Saltarla è un errore, perché <b>un difetto non visto nei dati diventa un difetto del modello</b> (2.6), e ciò che si scopre qui guida la preparazione dei dati (2.7) e la scelta dell’algoritmo.</p>
-  <p>Esplorare, però, non significa leggere 344 valori per colonna: una colonna così non si legge a occhio. È qui che aiuta la <b>statistica descrittiva</b>: riassume la colonna in pochi numeri, che rispondono a tre domande: dove sta il centro, quanto sono sparsi i valori, se due colonne sono legate.</p>
+  <p>Una colonna di 344 valori non si legge a occhio. È qui che aiuta la <b>statistica descrittiva</b>: riassume la colonna in pochi numeri, che rispondono a tre domande: dove sta il centro, quanto sono sparsi i valori, se due colonne sono legate.</p>
   <div class="box cofano"><h3><i data-ic="wrench" class="ic-20"></i> Sotto il cofano · Il simbolo Σ</h3>
     <p>La lettera greca Σ (sigma maiuscola) significa «somma di tutti». Σxᵢ si legge «somma degli x con i»: x₁ + x₂ + … + xₙ. La media di n valori si scrive μ = (1/n)·Σxᵢ.</p></div>
   <p><b>Il centro.</b></p>
@@ -147,18 +145,317 @@
   <!-- ===================== 2.5 ===================== -->
   </section>
   <section class="sez">
-  <h2 id="p5"><span class="num">2.5</span>Guardare i dati</h2>
-  <p>Media, deviazione standard e correlazione riassumono, e riassumendo nascondono. <b>Prima di calcolare, i dati si guardano.</b></p>
-  <div class="box storia"><h3><i data-ic="history" class="ic-20"></i> Nella storia · Il quartetto di Anscombe</h3>
-    <p>Nel 1973 lo statistico inglese Francis Anscombe costruì quattro piccoli dataset di undici punti ciascuno. Tutti e quattro hanno <b>la stessa media, la stessa varianza e la stessa correlazione</b> (r = 0,82). Disegnati, sono quattro figure che non si somigliano. Li pubblicò per convincere i colleghi che un grafico va fatto sempre, prima di qualsiasi calcolo.</p></div>
+  <h2 id="p5"><span class="num">2.5</span>Qualità dei dati: che cosa può andare storto</h2>
+  <p>Un modello non sa distinguere un dato giusto da uno sbagliato: <b>impara tutto ciò che trova nei dati, difetti compresi</b>. Gli informatici lo dicono con una formula diventata un principio.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Garbage in, garbage out</h3>
+    <p><b><i>Garbage in, garbage out</b></i> (spazzatura dentro, spazzatura fuori: in sigla <b>GIGO</b>) è <b>il principio per cui i risultati di un programma non possono essere migliori dei dati che riceve</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Se entra spazzatura, esce spazzatura, e nessun algoritmo, per quanto bravo, la trasforma in qualcosa di buono.</p></div></div>
+  <p>Per il machine learning il principio pesa ancora di più. Un programma normale che riceve un dato sbagliato sbaglia quella risposta; un modello che <b>impara da dati sbagliati diventa sbagliato lui</b>, e sbaglia anche sui casi nuovi, che di difetti non ne hanno.</p>
+  <figure>
+    <div class="tela schema" id="d-garbage"><p class="passi-titolo">Garbage in, garbage out</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 600" role="img" aria-label="Garbage in, garbage out: lo stesso algoritmo riceve in alto dati puliti e produce previsioni affidabili; in basso riceve spazzatura, cioè dati con una cella vuota, un'età di 310 anni, la città scritta MI e una riga ripetuta, e produce spazzatura, previsioni quasi tutte sbagliate" style="font-family:Inter,'Segoe UI',system-ui,sans-serif">
+<rect width="1240" height="600" rx="20" fill="#ffffff"/>
+<defs>
+<linearGradient id="g-blu" x1="0" x2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+<linearGradient id="g-blu-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+<linearGradient id="g-ingr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#475569"/><stop offset="1" stop-color="#1e293b"/></linearGradient>
+<marker id="m-punta" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1e2a4a"/></marker>
+<symbol id="s-ok" viewBox="-10 -10 20 20"><circle r="9" fill="#22c55e"/><path d="M-4.5 0.5 l3 3 l6 -6.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="s-no" viewBox="-10 -10 20 20"><circle r="9" fill="#ef4444"/><path d="M-4 -4 l8 8 M4 -4 l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+</defs>
+<rect x="360.0" y="22" width="520" height="62" rx="16" fill="#1e2a4a"/><text x="620.0" y="63" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">Garbage in, garbage out</text>
+<rect x="30" y="150" width="330" height="190" rx="18" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+<text x="195" y="182" font-size="19" font-weight="700" fill="#16a34a" text-anchor="middle">Dati puliti</text>
+<rect x="60" y="198" width="270" height="124" rx="6" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><rect x="61" y="199" width="268" height="22" rx="5" fill="#e2e8f0"/>
+<text x="110" y="214" font-size="12" font-weight="700" fill="#111827" text-anchor="middle">età</text>
+<text x="200" y="214" font-size="12" font-weight="700" fill="#111827" text-anchor="middle">città</text>
+<text x="290" y="214" font-size="12" font-weight="700" fill="#111827" text-anchor="middle">spesa (€)</text>
+<text x="110" y="239.5" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">23</text><text x="200" y="239.5" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Torino</text><text x="290" y="239.5" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">120</text>
+<text x="110" y="264.5" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">31</text><text x="200" y="264.5" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Milano</text><text x="290" y="264.5" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">240</text>
+<text x="110" y="289.5" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">27</text><text x="200" y="289.5" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Bari</text><text x="290" y="289.5" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">150</text>
+<text x="110" y="314.5" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">35</text><text x="200" y="314.5" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Milano</text><text x="290" y="314.5" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">310</text>
+<path d="M370 245 H496" stroke="#1e2a4a" stroke-width="5"/><path d="M492 234 l18 11 l-18 11 z" fill="#1e2a4a"/>
+<path d="M732 245 H858" stroke="#1e2a4a" stroke-width="5"/><path d="M854 234 l18 11 l-18 11 z" fill="#1e2a4a"/>
+<rect x="880" y="150" width="330" height="190" rx="18" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+<text x="1045" y="182" font-size="19" font-weight="700" fill="#16a34a" text-anchor="middle">Previsioni affidabili</text>
+<use href="#s-ok" x="912" y="203" width="20" height="20"/><rect x="944" y="208" width="150" height="10" rx="5" fill="#bbf7d0"/>
+<use href="#s-ok" x="912" y="233" width="20" height="20"/><rect x="944" y="238" width="120" height="10" rx="5" fill="#bbf7d0"/>
+<use href="#s-ok" x="912" y="263" width="20" height="20"/><rect x="944" y="268" width="170" height="10" rx="5" fill="#bbf7d0"/>
+<use href="#s-ok" x="912" y="293" width="20" height="20"/><rect x="944" y="298" width="110" height="10" rx="5" fill="#bbf7d0"/>
+<rect x="30" y="380" width="330" height="190" rx="18" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+<text x="195" y="412" font-size="19" font-weight="700" fill="#dc2626" text-anchor="middle">Spazzatura dentro</text>
+<rect x="59.2" y="387.4" width="25.6" height="4.0" rx="1.6" fill="#374151"/><rect x="68.0" y="384.2" width="8.0" height="4.0" rx="1.6" fill="#374151"/><path d="M61.6 393.0 h20.8 l-2.4000000000000004 24.0 h-16.0 z" fill="#9ca3af"/><path d="M67.2 397.0 v16.0" stroke="#e5e7eb" stroke-width="1.92" stroke-linecap="round"/><path d="M72.0 397.0 v16.0" stroke="#e5e7eb" stroke-width="1.92" stroke-linecap="round"/><path d="M76.8 397.0 v16.0" stroke="#e5e7eb" stroke-width="1.92" stroke-linecap="round"/>
+<rect x="60" y="428" width="270" height="124" rx="6" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><rect x="61" y="429" width="268" height="22" rx="5" fill="#e2e8f0"/>
+<text x="110" y="444" font-size="12" font-weight="700" fill="#111827" text-anchor="middle">età</text>
+<text x="200" y="444" font-size="12" font-weight="700" fill="#111827" text-anchor="middle">città</text>
+<text x="290" y="444" font-size="12" font-weight="700" fill="#111827" text-anchor="middle">spesa (€)</text>
+<text x="110" y="467.0" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">23</text><text x="200" y="467.0" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Torino</text><text x="290" y="467.0" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">120</text>
+<rect x="90" y="475.0" width="40" height="14.0" rx="3" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3 2"/>
+<text x="110" y="487.0" font-size="13" font-weight="400" fill="#374151" text-anchor="middle"></text><text x="200" y="487.0" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Roma</text><text x="290" y="487.0" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">85</text>
+<text x="110" y="507.0" font-size="13" font-weight="700" fill="#dc2626" text-anchor="middle">310</text><text x="200" y="507.0" font-size="13" font-weight="700" fill="#dc2626" text-anchor="middle">MI</text><text x="290" y="507.0" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">240</text>
+<rect x="63" y="513.0" width="264" height="18.0" rx="3" fill="#fde68a"/>
+<text x="110" y="527.0" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">27</text><text x="200" y="527.0" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Bari</text><text x="290" y="527.0" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">150</text>
+<rect x="63" y="533.0" width="264" height="18.0" rx="3" fill="#fde68a"/>
+<text x="110" y="547.0" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">27</text><text x="200" y="547.0" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Bari</text><text x="290" y="547.0" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">150</text>
+<path d="M370 475 H496" stroke="#1e2a4a" stroke-width="5"/><path d="M492 464 l18 11 l-18 11 z" fill="#1e2a4a"/>
+<path d="M732 475 H858" stroke="#1e2a4a" stroke-width="5"/><path d="M854 464 l18 11 l-18 11 z" fill="#1e2a4a"/>
+<rect x="880" y="380" width="330" height="190" rx="18" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+<text x="1045" y="412" font-size="19" font-weight="700" fill="#dc2626" text-anchor="middle">Spazzatura fuori</text>
+<rect x="905.2" y="387.4" width="25.6" height="4.0" rx="1.6" fill="#374151"/><rect x="914.0" y="384.2" width="8.0" height="4.0" rx="1.6" fill="#374151"/><path d="M907.6 393.0 h20.8 l-2.4000000000000004 24.0 h-16.0 z" fill="#9ca3af"/><path d="M913.2 397.0 v16.0" stroke="#e5e7eb" stroke-width="1.92" stroke-linecap="round"/><path d="M918.0 397.0 v16.0" stroke="#e5e7eb" stroke-width="1.92" stroke-linecap="round"/><path d="M922.8 397.0 v16.0" stroke="#e5e7eb" stroke-width="1.92" stroke-linecap="round"/>
+<use href="#s-no" x="912" y="433" width="20" height="20"/><rect x="944" y="438" width="150" height="10" rx="5" fill="#fecaca"/>
+<use href="#s-ok" x="912" y="463" width="20" height="20"/><rect x="944" y="468" width="120" height="10" rx="5" fill="#bbf7d0"/>
+<use href="#s-no" x="912" y="493" width="20" height="20"/><rect x="944" y="498" width="170" height="10" rx="5" fill="#fecaca"/>
+<use href="#s-no" x="912" y="523" width="20" height="20"/><rect x="944" y="528" width="110" height="10" rx="5" fill="#fecaca"/>
+<rect x="520" y="150" width="200" height="420" rx="22" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="620" y="186" font-size="18" font-weight="700" fill="#111827" text-anchor="middle">Lo stesso</text><text x="620" y="208" font-size="18" font-weight="700" fill="#111827" text-anchor="middle">algoritmo</text>
+<path fill-rule="evenodd" fill="url(#g-ingr)" d="M630.3,342.0 L639.5,348.9 L637.8,355.6 L626.6,357.6 L623.8,362.2 L627.1,373.1 L621.9,377.6 L611.6,372.6 L606.6,374.6 L602.9,385.5 L596.0,386.0 L590.6,375.9 L585.4,374.6 L576.0,381.2 L570.1,377.6 L571.7,366.3 L568.2,362.2 L556.8,362.0 L554.2,355.6 L562.1,347.4 L561.7,342.0 L552.5,335.1 L554.2,328.4 L565.4,326.4 L568.2,321.8 L564.9,310.9 L570.1,306.4 L580.4,311.4 L585.4,309.4 L589.1,298.5 L596.0,298.0 L601.4,308.1 L606.6,309.4 L616.0,302.8 L621.9,306.4 L620.3,317.7 L623.8,321.8 L635.2,322.0 L637.8,328.4 L629.9,336.6 Z M611,342 a15,15 0 1 0 -30,0 a15,15 0 1 0 30,0 Z"/><path fill-rule="evenodd" fill="url(#g-ingr)" d="M677.4,292.0 L683.4,297.9 L681.7,303.5 L673.5,305.0 L670.5,308.5 L670.7,316.9 L665.5,319.7 L658.6,315.0 L654.0,315.4 L648.1,321.4 L642.5,319.7 L641.0,311.5 L637.5,308.5 L629.1,308.7 L626.3,303.5 L631.0,296.6 L630.6,292.0 L624.6,286.1 L626.3,280.5 L634.5,279.0 L637.5,275.5 L637.3,267.1 L642.5,264.3 L649.4,269.0 L654.0,268.6 L659.9,262.6 L665.5,264.3 L667.0,272.5 L670.5,275.5 L678.9,275.3 L681.7,280.5 L677.0,287.4 Z M664,292 a10,10 0 1 0 -20,0 a10,10 0 1 0 20,0 Z"/><path fill-rule="evenodd" fill="url(#g-ingr)" d="M670.7,398.0 L675.4,403.3 L673.6,408.4 L666.6,409.7 L663.7,412.6 L662.4,419.6 L657.3,421.4 L652.0,416.7 L647.8,416.3 L641.6,419.6 L637.0,416.8 L637.4,409.7 L635.1,406.1 L628.6,403.3 L628.0,398.0 L633.7,393.8 L635.1,389.9 L633.2,383.0 L637.0,379.2 L643.9,381.1 L647.8,379.7 L652.0,374.0 L657.3,374.6 L660.1,381.1 L663.7,383.4 L670.8,383.0 L673.6,387.6 L670.3,393.8 Z M660,398 a8,8 0 1 0 -16,0 a8,8 0 1 0 16,0 Z"/>
+<text x="620" y="520" font-size="14" font-weight="500" fill="#374151" text-anchor="middle">impara da ciò</text><text x="620" y="540" font-size="14" font-weight="500" fill="#374151" text-anchor="middle">che riceve</text>
+</svg>
+    </div>
+    <figcaption>Lo stesso algoritmo, con dati puliti, dà previsioni affidabili; con una cella vuota, un’età impossibile, la stessa città scritta in un altro modo e una riga ripetuta dà previsioni quasi tutte sbagliate.</figcaption>
+  </figure>
+  <p>Per questo <b>i dati sono di buona qualità quando sono adatti allo scopo</b> per cui si usano, non quando sono perfetti. Gli stessi dati possono andare bene per un problema e male per un altro: i pinguini di Palmer bastano per riconoscere le tre specie su quelle isole, non per studiare i pinguini di tutta l’Antartide.</p>
+  <p>I problemi da cercare sono sette.</p>
+  <h3>1. Valori mancanti</h3>
+  <p>Sono <b>celle vuote</b>. Nell’archivio di un negozio online, per esempio, manca l’età di molti clienti, perché inserirla era facoltativo.</p>
+  <p><b>Conseguenze.</b> Se i vuoti si concentrano in un gruppo di righe, <b>i valori statistici calcolati sui dati che restano sono alterati</b>, e il modello <b>rischia di sbagliare proprio sui casi da cui non ha imparato</b>.</p>
+  <p><b>Come accorgersene.</b> Si contano le celle vuote di ogni colonna e si guarda <b>se si concentrano in un gruppo di righe</b>: tutte nello stesso mese, tutte nello stesso tipo di cliente.</p>
+  <figure>
+    <div class="tela schema" id="s-mancanti"><p class="passi-titolo">L'età che manca</p>
+      <svg viewBox="0 0 720 320" role="img" aria-label="Tabella di otto clienti con cliente, età, città e spesa. Tre celle dell’età sono vuote e tratteggiate, con dentro in grigio l’età vera che nessuno ha scritto: 68, 74, 66. A destra le celle vuote per colonna: solo l’età, 3 su 8. Sotto, età media delle righe complete 29 anni contro età media di tutti i clienti 44 anni."></svg>
+    </div>
+  </figure>
+  <h3>2. <i>Outlier</i></h3>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Outlier</h3>
+    <p>Un <b><i>outlier</b></i> (valore anomalo) è <b>un valore che si discosta dagli altri della stessa colonna molto più di quanto si discostino tra loro</b>. Può essere un <b>errore</b>, di misura o di trascrizione, oppure un <b>caso raro ma reale</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>È il punto isolato lontano dalla nuvola. Una persona alta 17 metri è un errore di battitura; un pagamento da 20.000 € in mezzo a migliaia da 30 € può essere vero.</p></div></div>
+  <p><b>Conseguenze.</b> Basta un solo <i>outlier</i> per <b>spostare la media e la deviazione standard</b>, cambiare la scala dei grafici e tirare verso di sé la retta del modello.</p>
+  <p><b>Come accorgersene.</b> Si guardano <b>il minimo e il massimo</b> di ogni colonna e, nel box plot, <b>i punti isolati oltre i baffi</b>; poi ci si chiede se quel valore è possibile. Un’età di 250 anni in un archivio di pazienti non lo è: è un errore. Un pagamento da 20.000 € in mezzo a migliaia da 30 € sì: è un <i>outlier</i> sensato, un caso raro ma reale.</p>
+  <figure>
+    <div class="tela passi-anim" id="f-outlier" data-titolo="Un outlier sbagliato e due veri" data-inizio="Altezza e peso di dodici persone: la retta del modello segue i punti.">
+      <svg viewBox="0 0 720 340" role="img" aria-label="Diagramma a dispersione con altezza in metri e peso in chili di dodici persone, con la retta del modello che segue i punti e l’altezza media 1,73 m. Una persona alta 1,70 m viene scritta 17: l’asse orizzontale passa da 1,5–2 m a 0–18 m, gli altri punti si schiacciano a sinistra e la media diventa 3,01 m; poi la retta si ricalcola e diventa quasi piatta. Infine il 17 torna 1,70 e compaiono due outlier sensati, un cestista di 2,05 m e una persona di 1,62 m che pesa 95 kg: la retta si sposta di poco e la media diventa 1,75 m."></svg>
+      <ol class="passi-testo">
+        <li>Qualcuno scrive 17 invece di 1,7: il grafico cambia scala per farci stare quel punto e la media sale di più di un metro.</li>
+        <li>La retta si piega verso l’outlier e non segue più le altre undici persone: un solo valore sbagliato cambia il modello per tutti.</li>
+        <li>Questi invece sono outlier sensati: un cestista di 2,05 m e una persona di 1,62 m che pesa 95 kg. Sono lontani dagli altri ma possibili: sono casi veri, e la media cambia appena.</li>
+      </ol>
+    </div>
+  </figure>
+  <h3>3. Duplicati</h3>
+  <p>Sono <b>lo stesso esempio registrato più volte</b>: un ordine salvato due volte perché il cliente ha premuto due volte «Paga», un paziente registrato da due ospedali.</p>
+  <p><b>Conseguenze.</b> Un esempio ripetuto <b>pesa più degli altri senza motivo</b>. E se una copia finisce tra i dati di addestramento e l’altra tra quelli di prova, <b>il modello sembra più bravo di quanto è</b>, perché viene interrogato su un esempio che ha già visto (capitolo 5).</p>
+  <p><b>Come accorgersene.</b> Si contano <b>le righe identiche</b> e quelle con <b>lo stesso codice identificativo</b>.</p>
+  <figure>
+    <div class="tela schema" id="s-duplicati"><p class="passi-titolo">Un ordine salvato due volte</p>
+      <svg viewBox="0 0 720 320" role="img" aria-label="Tabella degli ordini con l’ordine 1043 di Verdi, 40 euro, ripetuto due volte. Le righe si dividono tra dati di addestramento e dati di prova: una copia dell’ordine 1043 finisce in ciascuno, e nella prova il modello risponde giusto perché l’aveva già visto."></svg>
+    </div>
+  </figure>
+  <h3>4. Incoerenze</h3>
+  <p>Sono di due tipi.</p>
+  <ul>
+    <li><b>Lo stesso dato scritto in formati diversi</b>: «Milano», «milano» e «MI» nella stessa colonna, che sono la stessa città; un peso in chili in mezzo a pesi in grammi, che è la stessa misura con un’altra unità.</li>
+    <li><b>Valori che si contraddicono</b>: ognuno da solo è possibile, ma insieme non possono essere veri. Una data di nascita del 2009 e una data di iscrizione del 2004 sono due date normali, ma nella stessa riga dicono che quella persona si è iscritta prima di nascere.</li>
+  </ul>
+  <p><b>Conseguenze.</b> Con i formati diversi il computer <b>vede tre città dove ce n’è una</b> e <b>confronta numeri che non sono confrontabili</b>; ogni categoria divisa in pezzi ha meno esempi da cui imparare. Con i valori che si contraddicono <b>almeno uno dei due è sbagliato</b>, e dalla riga non si capisce quale.</p>
+  <p><b>Come accorgersene.</b> Per i formati si leggono <b>i valori distinti di ogni colonna categorica</b> e si controllano le unità di misura; per le contraddizioni si fa il <b>controllo di coerenza</b>, con le regole che i dati devono rispettare, come «la nascita viene prima dell’iscrizione».</p>
+  <figure>
+    <div class="tela schema" id="s-incoerenze"><p class="passi-titolo">Formati diversi e valori che si contraddicono</p>
+      <svg viewBox="0 0 720 340" role="img" aria-label="Due riquadri. Formati diversi: diagramma a barre dei valori distinti della colonna città, Milano 52, milano 9, MI 6, Roma 47, Torino 30, con le tre barre di Milano unite da una graffa, la stessa città con 67 clienti; sotto, un peso di 3,1 in mezzo a pesi in grammi, chili e non grammi. Valori che si contraddicono: nascita 12/05/2009 e iscrizione 03/09/2004, iscritto prima di nascere, anche se ogni data da sola è normale."></svg>
+    </div>
+  </figure>
+  <h3>5. Dati sbilanciati</h3>
+  <p>Una categoria dell’etichetta ha <b>molti meno esempi delle altre</b>: tra un milione di pagamenti con la carta, le frodi possono essere poche centinaia.</p>
+  <p><b>Conseguenze.</b> <b>Al modello conviene trascurare la categoria rara</b>, perché sbagliarla costa poco sul totale degli errori. Ma spesso la categoria rara è proprio quella che interessa: le frodi, le malattie rare, i guasti. Perché un modello così possa sembrare comunque bravo si vede nel capitolo 5.</p>
+  <p><b>Come accorgersene.</b> Si contano gli esempi di ogni categoria dell’etichetta, con un <b>diagramma a barre</b>.</p>
+  <figure>
+    <div class="tela schema" id="s-sbilanciati"><p class="passi-titolo">Un milione di pagamenti, trecento frodi</p>
+      <svg viewBox="0 0 720 300" role="img" aria-label="Diagramma a barre delle due categorie: regolare 999 700, frode 300, una barra così bassa che non si vede. A destra molti pagamenti regolari in verde e tre frodi in rosso; tutta l’area è assegnata a regolare e le tre frodi, cerchiate, sono sbagliate perché costano poco."></svg>
+    </div>
+  </figure>
+  <h3>6. Rumore</h3>
+  <p>Sono <b>piccoli errori casuali nelle misure o nelle etichette</b>: un termometro che sbaglia di mezzo grado, una persona stanca che etichetta come «gatto» la foto di un cane.</p>
+  <p><b>Conseguenze.</b> Il rumore <b>confonde il confine tra le categorie</b>: il modello impara anche gli errori, e le sue previsioni non possono essere più precise delle misure da cui ha imparato.</p>
+  <p><b>Come accorgersene.</b> Si cercano <b>esempi quasi uguali con etichette diverse</b> e, nel diagramma a dispersione, punti molto sparsi attorno all’andamento. Misurando due volte la stessa cosa si ottengono due valori diversi.</p>
+  <figure>
+    <div class="tela schema" id="s-rumore"><p class="passi-titolo">Gatti e cani, con e senza rumore</p>
+      <svg viewBox="0 0 720 320" role="img" aria-label="Due diagrammi a dispersione di gatti e cani, peso e altezza. A sinistra, con misure ed etichette giuste, due nuvole separate da una retta. A destra, con il rumore, i punti spostati di poco a caso e due etichette sbagliate cerchiate in rosso: le nuvole si mescolano in una fascia dove il confine non è più chiaro."></svg>
+    </div>
+  </figure>
+  <h3>7. Bias di campionamento</h3>
+  <p>Gli esempi raccolti <b>non rappresentano i casi su cui il modello sarà usato</b>: un modello che riconosce le malattie della pelle addestrato quasi solo con foto di pelle chiara; un sondaggio fatto solo tra chi ha il telefono fisso.</p>
+  <p><b>Conseguenze.</b> Il modello <b>funziona sui casi che ha visto e sbaglia sugli altri</b>, e le prove non se ne accorgono, perché anche i dati di prova vengono dalla stessa raccolta.</p>
+  <p><b>Come accorgersene.</b> È il problema più difficile da vedere, perché <b>riguarda i dati che mancano, non quelli che ci sono</b>: guardando la tabella non si nota niente. Bisogna chiedersi <b>come sono stati raccolti gli esempi</b>, contarli per luogo, periodo e gruppo e confrontare i conteggi con ciò che si sa dei casi veri.</p>
+  <figure>
+    <div class="tela schema" id="s-bias"><p class="passi-titolo">Chi c'è nelle foto</p>
+      <svg viewBox="0 0 720 280" role="img" aria-label="Tre righe per pelle chiara, media e scura. Nei casi veri tre barre quasi uguali; nelle foto raccolte una barra lunghissima per la pelle chiara, corta per la media, cortissima per la scura. Il modello riconosce la pelle chiara e sbaglia spesso sulle altre due."></svg>
+    </div>
+  </figure>
+  <p class="domanda">Un sondaggio ha milioni di risposte, un altro poche decine di migliaia. Quale dei due è più affidabile?</p>
+  <div class="box storia"><figure class="foto-lato testa dx multi" data-n="2"><div class="fl-uno"><a class="fonte" href="https://www.publiusthegeek.com/2018/06/a-history-of-polling-1936-landon.html" target="_blank" rel="noopener"><img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh4FIujitOTlEj_DYBobb1LXZysRAoCgOiwWIhFCVqAGZiSS8_8rhL3loKXIPXQKRnbufpqMs0FlhEOWyJ7BxgPf0Wx0icd3P2tQgnmLPNIhd5pL_KCgIU0KUeUb6RjPHaJDkmXn4sjtkTv/s1600/literary_digest.jpg" alt="Il Literary Digest dopo le elezioni" referrerpolicy="no-referrer"></a><span class="foto-tit">Il Literary Digest dopo le elezioni</span></div><div class="fl-uno"><a class="fonte" href="https://commons.wikimedia.org/wiki/File:George_Gallup_1961_%2801%29.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/e/ec/George_Gallup_1961_%2801%29.jpg" alt="George Gallup" referrerpolicy="no-referrer"></a><span class="foto-tit">George Gallup</span></div></figure><h3><i data-ic="history" class="ic-20"></i> Nella storia · Il sondaggio del Literary Digest</h3>
+    <p>Nel 1936, negli Stati Uniti, il presidente Franklin D. Roosevelt si ricandidava contro il repubblicano Alf Landon. La rivista <i>Literary Digest</i>, che dal 1916 aveva sempre indovinato il vincitore, spedì dieci milioni di schede e ne ricevette indietro circa 2,4 milioni: <b>prevedeva la vittoria di Landon, con il 57% dei voti</b>. Gli indirizzi venivano dagli elenchi degli abbonati alla rivista, dagli elenchi del telefono e dai registri delle automobili: in piena Grande Depressione, persone più ricche della media, che votavano più spesso per Landon.</p>
+    <p>Lo statistico George Gallup (1901–1984) intervistò circa 50 000 persone, scelte in modo che il campione somigliasse agli elettori, e previde la vittoria di Roosevelt. Roosevelt vinse con circa il 61% dei voti, in 46 stati su 48. <b>Milioni di risposte da un campione sbagliato valevano meno di cinquantamila da un campione scelto bene.</b> Due anni dopo il <i>Literary Digest</i> chiuse.</p></div>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Bias di campionamento</h3>
+    <p>Il <b>bias di campionamento</b> è <b>l’errore sistematico che nasce quando gli esempi raccolti non rappresentano l’insieme dei casi</b> a cui il modello sarà applicato, perché alcuni tipi di casi avevano meno probabilità di entrare nella raccolta.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Il modello impara bene il mondo che ha visto, ma quel mondo è solo una parte di quello vero.</p></div></div>
+  <p>Con più esempi <b>l’effetto del rumore si riduce</b>, perché il rumore è casuale e in media si compensa; <b>quello del bias di campionamento no</b>: resta identico con mille esempi o con un milione, e i 2,4 milioni di risposte del <i>Literary Digest</i> lo dimostrano.</p>
+
+  <!-- ===================== 2.6 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p6"><span class="num">2.6</span>Esplorare il dataset</h2>
+  <p>I problemi del 2.5 non si annunciano da soli: in una tabella di migliaia di righe bisogna andarli a cercare. Per questo, <b>prima di costruire un modello, il dataset si esplora</b>.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Analisi esplorativa dei dati</h3>
+    <p>L’<b>analisi esplorativa dei dati</b> (<i>exploratory data analysis</i>, <b>EDA</b>) è <b>la fase di un progetto in cui si esaminano i dati con riassunti numerici e grafici, prima di costruire un modello</b>, per stabilire <b>se sono adatti allo scopo</b> e <b>che cosa suggeriscono</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Prima di chiedere qualcosa ai dati, si guarda com’è fatta la tabella, che cosa non va e che cosa sembra dire.</p></div></div>
+  <p>Saltarla è un errore, perché <b>un problema non visto nei dati diventa un problema del modello</b>. L’esplorazione segue sei fasi: si parte dalla domanda a cui i dati devono rispondere e si arriva a una sintesi scritta, da cui parte la costruzione del modello.</p>
+  <figure>
+    <div class="tela schema" id="d-esplorare"><p class="passi-titolo">Le sei fasi dell’esplorazione</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 540" role="img" aria-label="Le sei fasi dell'esplorazione: contesto, domanda e struttura (il target, tipi di colonna), controllo della qualità dei dati (celle vuote, incoerenze), analisi univariata (distribuzioni, outlier), analisi bivariata e multivariata (legami, gruppi), prime decisioni sulla preparazione (rimedi scelti, niente data leakage), sintesi (ipotesi, scelte motivate)" style="font-family:Inter,'Segoe UI',system-ui,sans-serif">
+<rect width="1320" height="540" rx="20" fill="#ffffff"/>
+<defs>
+<linearGradient id="g-blu" x1="0" x2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+<linearGradient id="g-blu-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+<linearGradient id="g-ingr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#475569"/><stop offset="1" stop-color="#1e293b"/></linearGradient>
+<marker id="m-punta" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1e2a4a"/></marker>
+<symbol id="s-ok" viewBox="-10 -10 20 20"><circle r="9" fill="#22c55e"/><path d="M-4.5 0.5 l3 3 l6 -6.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="s-no" viewBox="-10 -10 20 20"><circle r="9" fill="#ef4444"/><path d="M-4 -4 l8 8 M4 -4 l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+</defs>
+<rect x="350.0" y="22" width="620" height="62" rx="16" fill="#1e2a4a"/><text x="660.0" y="63" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">Le sei fasi dell’esplorazione</text>
+<rect x="17" y="112" width="201" height="408" rx="18" fill="#dbeafe" stroke="#93c5fd" stroke-width="2"/>
+<circle cx="117.5" cy="148" r="18" fill="#1e2a4a"/><text x="117.5" y="155" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="117.5" y="192" font-size="16" font-weight="700" fill="#111827" text-anchor="middle">Contesto, domanda</text><text x="117.5" y="212" font-size="16" font-weight="700" fill="#111827" text-anchor="middle">e struttura</text>
+<text x="117.5" y="240" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Da dove vengono i dati,</text><text x="117.5" y="258" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">che cosa prevedere, i tipi</text>
+<use href="#s-ok" x="30" y="446" width="18" height="18"/><text x="55" y="460" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Il target</text>
+<use href="#s-ok" x="30" y="474" width="18" height="18"/><text x="55" y="488" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Tipi di colonna</text>
+<path d="M221 332 l10 8 l-10 8 z" fill="#1e2a4a"/>
+<rect x="234" y="112" width="201" height="408" rx="18" fill="#ede9fe" stroke="#c4b5fd" stroke-width="2"/>
+<circle cx="334.5" cy="148" r="18" fill="#1e2a4a"/><text x="334.5" y="155" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="334.5" y="192" font-size="16" font-weight="700" fill="#111827" text-anchor="middle">Controllo della</text><text x="334.5" y="212" font-size="16" font-weight="700" fill="#111827" text-anchor="middle">qualità dei dati</text>
+<text x="334.5" y="240" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Mancanti, duplicati,</text><text x="334.5" y="258" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">valori impossibili</text>
+<use href="#s-ok" x="247" y="446" width="18" height="18"/><text x="272" y="460" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Celle vuote</text>
+<use href="#s-ok" x="247" y="474" width="18" height="18"/><text x="272" y="488" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Incoerenze</text>
+<path d="M438 332 l10 8 l-10 8 z" fill="#1e2a4a"/>
+<rect x="451" y="112" width="201" height="408" rx="18" fill="#ffedd5" stroke="#fdba74" stroke-width="2"/>
+<circle cx="551.5" cy="148" r="18" fill="#1e2a4a"/><text x="551.5" y="155" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="551.5" y="192" font-size="16" font-weight="700" fill="#111827" text-anchor="middle">Analisi</text><text x="551.5" y="212" font-size="16" font-weight="700" fill="#111827" text-anchor="middle">univariata</text>
+<text x="551.5" y="240" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Una variabile</text><text x="551.5" y="258" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">alla volta</text>
+<use href="#s-ok" x="464" y="446" width="18" height="18"/><text x="489" y="460" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Distribuzioni</text>
+<use href="#s-ok" x="464" y="474" width="18" height="18"/><text x="489" y="488" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Outlier</text>
+<path d="M655 332 l10 8 l-10 8 z" fill="#1e2a4a"/>
+<rect x="668" y="112" width="201" height="408" rx="18" fill="#ecfccb" stroke="#bef264" stroke-width="2"/>
+<circle cx="768.5" cy="148" r="18" fill="#1e2a4a"/><text x="768.5" y="155" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="768.5" y="192" font-size="16" font-weight="700" fill="#111827" text-anchor="middle">Analisi bivariata</text><text x="768.5" y="212" font-size="16" font-weight="700" fill="#111827" text-anchor="middle">e multivariata</text>
+<text x="768.5" y="240" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Le relazioni tra</text><text x="768.5" y="258" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">variabili e target</text>
+<use href="#s-ok" x="681" y="446" width="18" height="18"/><text x="706" y="460" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Legami</text>
+<use href="#s-ok" x="681" y="474" width="18" height="18"/><text x="706" y="488" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Gruppi</text>
+<path d="M872 332 l10 8 l-10 8 z" fill="#1e2a4a"/>
+<rect x="885" y="112" width="201" height="408" rx="18" fill="#fce7f3" stroke="#f9a8d4" stroke-width="2"/>
+<circle cx="985.5" cy="148" r="18" fill="#1e2a4a"/><text x="985.5" y="155" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<text x="985.5" y="192" font-size="16" font-weight="700" fill="#111827" text-anchor="middle">Prime decisioni</text><text x="985.5" y="212" font-size="16" font-weight="700" fill="#111827" text-anchor="middle">sulla preparazione</text>
+<text x="985.5" y="240" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Che cosa sistemare,</text><text x="985.5" y="258" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">tenere e creare</text>
+<use href="#s-ok" x="898" y="446" width="18" height="18"/><text x="923" y="460" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Rimedi scelti</text>
+<use href="#s-ok" x="898" y="474" width="18" height="18"/><text x="923" y="488" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Niente leakage</text>
+<path d="M1089 332 l10 8 l-10 8 z" fill="#1e2a4a"/>
+<rect x="1102" y="112" width="201" height="408" rx="18" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="2"/>
+<circle cx="1202.5" cy="148" r="18" fill="#1e2a4a"/><text x="1202.5" y="155" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+<text x="1202.5" y="192" font-size="16" font-weight="700" fill="#111827" text-anchor="middle">Sintesi</text>
+<text x="1202.5" y="240" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Osservazioni e scelte</text><text x="1202.5" y="258" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">per iscritto</text>
+<use href="#s-ok" x="1115" y="446" width="18" height="18"/><text x="1140" y="460" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Ipotesi</text>
+<use href="#s-ok" x="1115" y="474" width="18" height="18"/><text x="1140" y="488" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Scelte motivate</text>
+<rect x="49.5" y="286" width="136" height="122" rx="6" fill="#fff" stroke="#2563eb" stroke-width="2"/><rect x="50.5" y="287" width="134" height="36" rx="5" fill="#bfdbfe"/><rect x="52.5" y="289" width="42" height="116" rx="4" fill="#fee2e2"/><path d="M49.5 323 h136" stroke="#2563eb" stroke-width="2"/>
+<text x="73.5" y="302" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">specie</text><text x="73.5" y="317" font-size="10" font-weight="600" fill="#2563eb" text-anchor="middle">cat.</text>
+<text x="117.5" y="302" font-size="11" font-weight="700" fill="#111827" text-anchor="middle">pinna</text><text x="117.5" y="317" font-size="10" font-weight="600" fill="#2563eb" text-anchor="middle">num.</text>
+<text x="161.5" y="302" font-size="11" font-weight="700" fill="#111827" text-anchor="middle">massa</text><text x="161.5" y="317" font-size="10" font-weight="600" fill="#2563eb" text-anchor="middle">num.</text>
+<text x="73.5" y="342" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">Adelia</text>
+<text x="117.5" y="342" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">181</text>
+<text x="161.5" y="342" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">3750</text>
+<text x="73.5" y="362" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">papua</text>
+<text x="117.5" y="362" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">217</text>
+<text x="161.5" y="362" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">4900</text>
+<text x="73.5" y="382" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">Adelia</text>
+<text x="117.5" y="382" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">186</text>
+<text x="161.5" y="382" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">3800</text>
+<text x="73.5" y="402" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">antart.</text>
+<text x="117.5" y="402" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">197</text>
+<text x="161.5" y="402" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">3750</text>
+<text x="117.5" y="434" font-size="14" font-weight="700" fill="#dc2626" text-anchor="middle" font-family="Consolas,monospace">target = specie</text>
+<rect x="262.5" y="290" width="144" height="122" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+<use href="#s-ok" x="272.5" y="311" width="18" height="18"/><text x="296.5" y="325" font-size="12" font-weight="600" fill="#111827" text-anchor="start">massa > 0</text>
+<use href="#s-no" x="272.5" y="345" width="18" height="18"/><text x="296.5" y="359" font-size="12" font-weight="600" fill="#111827" text-anchor="start">nessun vuoto</text>
+<use href="#s-ok" x="272.5" y="379" width="18" height="18"/><text x="296.5" y="393" font-size="12" font-weight="600" fill="#111827" text-anchor="start">isola in elenco</text>
+<rect x="485.5" y="351.0" width="11" height="15.0" rx="2" fill="#ea580c"/>
+<rect x="498.1" y="330.0" width="11" height="36.0" rx="2" fill="#ea580c"/>
+<rect x="510.7" y="303.0" width="11" height="63.0" rx="2" fill="#ea580c"/>
+<rect x="523.3" y="321.0" width="11" height="45.0" rx="2" fill="#ea580c"/>
+<rect x="535.9" y="345.0" width="11" height="21.0" rx="2" fill="#ea580c"/>
+<rect x="548.5" y="348.0" width="11" height="18.0" rx="2" fill="#ea580c"/>
+<rect x="561.1" y="321.0" width="11" height="45.0" rx="2" fill="#ea580c"/>
+<rect x="573.7" y="306.0" width="11" height="60.0" rx="2" fill="#ea580c"/>
+<rect x="586.3" y="333.0" width="11" height="33.0" rx="2" fill="#ea580c"/>
+<rect x="598.9" y="354.0" width="11" height="12.0" rx="2" fill="#ea580c"/>
+<path d="M481.5 366 h134" stroke="#374151" stroke-width="1.5"/>
+<path d="M485.5 392 h24 M569.5 392 h26 M485.5 385 v14 M595.5 385 v14" stroke="#111827" stroke-width="2"/><rect x="509.5" y="382" width="60" height="20" rx="2" fill="#ffedd5" stroke="#111827" stroke-width="2"/><path d="M537.5 382 v20" stroke="#111827" stroke-width="2.5"/><circle cx="613.5" cy="392" r="4.5" fill="none" stroke="#dc2626" stroke-width="2"/>
+<path d="M702.5 288 V396 H838.5" stroke="#374151" stroke-width="1.8" fill="none"/>
+<circle cx="716.5" cy="374" r="5" fill="#f59e0b"/>
+<circle cx="724.5" cy="366" r="5" fill="#f59e0b"/>
+<circle cx="730.5" cy="376" r="5" fill="#f59e0b"/>
+<circle cx="736.5" cy="360" r="5" fill="#f59e0b"/>
+<circle cx="722.5" cy="356" r="5" fill="#f59e0b"/>
+<circle cx="742.5" cy="368" r="5" fill="#f59e0b"/>
+<circle cx="732.5" cy="350" r="5" fill="#f59e0b"/>
+<circle cx="746.5" cy="354" r="5" fill="#f59e0b"/>
+<circle cx="782.5" cy="326" r="5" fill="#16a34a"/>
+<circle cx="792.5" cy="334" r="5" fill="#16a34a"/>
+<circle cx="798.5" cy="316" r="5" fill="#16a34a"/>
+<circle cx="806.5" cy="322" r="5" fill="#16a34a"/>
+<circle cx="816.5" cy="306" r="5" fill="#16a34a"/>
+<circle cx="790.5" cy="310" r="5" fill="#16a34a"/>
+<circle cx="810.5" cy="300" r="5" fill="#16a34a"/>
+<circle cx="822.5" cy="314" r="5" fill="#16a34a"/>
+<rect x="923.5" y="296" width="124" height="30" rx="15" fill="#fff" stroke="#65a30d" stroke-width="2"/><text x="985.5" y="316" font-size="13" font-weight="600" fill="#111827" text-anchor="middle">riempi i vuoti</text>
+<rect x="923.5" y="336" width="124" height="30" rx="15" fill="#fff" stroke="#65a30d" stroke-width="2"/><text x="985.5" y="356" font-size="13" font-weight="600" fill="#111827" text-anchor="middle">riscala</text>
+<rect x="923.5" y="376" width="124" height="30" rx="15" fill="#fff" stroke="#65a30d" stroke-width="2"/><text x="985.5" y="396" font-size="13" font-weight="600" fill="#111827" text-anchor="middle">codifica</text>
+<rect x="1150.5" y="286" width="104" height="128" rx="6" fill="#fff" stroke="#db2777" stroke-width="2"/>
+<path d="M1164.5 310 h76" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
+<path d="M1164.5 330 h64" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
+<path d="M1164.5 350 h80" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
+<path d="M1164.5 370 h52" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
+<path d="M1164.5 390 h70" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(1242.5,382) rotate(40)"><rect x="-5" y="-40" width="10" height="40" fill="#f59e0b"/><path d="M-5 0 L0 10 L5 0 Z" fill="#111827"/></g>
+</svg>
+    </div>
+    <figcaption>Le sei fasi, nell’ordine in cui si fanno. La prima guarda la tabella da fuori, le tre centrali la guardano da vicino, le ultime due trasformano ciò che si è visto in decisioni.</figcaption>
+  </figure>
+  <h3>1. Contesto, domanda e struttura</h3>
+  <p>Prima di aprire la tabella si chiarisce <b>da dove vengono i dati</b> (chi li ha raccolti, come e quando: 2.3), <b>che cosa rappresentano una riga e una colonna</b> e <b>qual è l’obiettivo</b>. In questa fase le colonne si chiamano spesso <b>variabili</b>, e la colonna che il modello dovrà prevedere, l’etichetta, si chiama <b>variabile <i>target</b></i>. Senza la domanda non si sa che cosa cercare: lo stesso dataset dei pinguini serve a riconoscere la specie se il <i>target</i> è la specie, a stimare la massa se il <i>target</i> è la massa.</p>
+  <p>Aperta la tabella, si guardano <b>le dimensioni</b> della tabella (quanti esempi, quante colonne), <b>le prime righe</b>, <b>i nomi e i tipi delle colonne</b>, distinguendo le variabili <b>numeriche</b>, <b>categoriche</b>, le <b>date</b> e il <b>testo</b> (2.2). Qui si scoprono i primi intoppi: un numero letto come testo, una data letta come parola, una categoria scritta con numeri. A colpo d’occhio possono saltare fuori anche una riga ripetuta o una cella vuota.</p>
+  <h3>2. Controllo della qualità dei dati</h3>
+  <p>Si cercano i problemi del 2.5: <b>valori mancanti</b>, <b>righe duplicate</b>, <b>valori impossibili o incoerenti</b> e <b>formati sbagliati</b>. Si contano le celle vuote di ogni colonna e le righe identiche; si leggono il minimo e il massimo di ogni colonna numerica, dove <b>un valore impossibile si vede in una riga</b>, e i valori distinti di ogni colonna categorica, dove compare la stessa categoria scritta in due modi.</p>
+  <p>Poi si fa il <b>controllo di coerenza</b>: si scrivono le regole che i dati devono rispettare e si contano le righe che non le rispettano. Una massa deve essere positiva, una data non può stare nel futuro, ogni categoria deve appartenere all’elenco previsto, una misura deve avere sempre la stessa unità.</p>
+  <h3>3. Analisi univariata</h3>
+  <p>Si studia <b>ogni variabile da sola</b>. Per una variabile numerica si calcolano le <b>statistiche descrittive</b> del 2.4 e si disegna la sua <b>distribuzione</b>, con l’istogramma e il box plot; per una variabile categorica si contano le <b>frequenze</b>, cioè quante volte compare ogni categoria, con un <b>diagramma a barre</b>, una barra per categoria alta quanto il numero di esempi: lì si vedono le categorie con pochi esempi.</p>
+  <p><b>Istogramma: come si distribuisce una colonna.</b> Si divide l’intervallo dei valori in fasce uguali e si disegna, per ogni fascia, una barra alta quanto il numero di esempi che vi cadono. La lunghezza media della pinna dei pinguini è 201 mm, ma l’istogramma mostra <b>due gobbe</b>, una attorno a 190 mm e una attorno a 215 mm, e pochi pinguini proprio a 201: <b>nella colonna ci sono due gruppi diversi, e la media cade nel vuoto tra i due</b>.</p>
+  <p><b>Box plot: centro, dispersione e valori estremi in un colpo d’occhio.</b></p>
+  <div class="box cofano"><h3><i data-ic="wrench" class="ic-20"></i> Sotto il cofano · Quartili e scarto interquartile</h3>
+    <p>Messi i valori in ordine, i <b>quartili</b> li dividono in quattro parti con lo stesso numero di valori: sotto il primo quartile Q₁ sta un quarto dei valori, sotto il secondo (la mediana) la metà, sotto il terzo Q₃ i tre quarti. Lo <b>scarto interquartile</b> è Q₃ − Q₁: l’ampiezza della fascia che contiene la metà centrale dei valori.</p>
+    <p>Massa dei pinguini: Q₁ = 3550 g, mediana 4050 g, Q₃ = 4750 g, scarto interquartile 1200 g.</p></div>
+  <figure>
+    <div class="tela schema" id="s-boxplot"><p class="passi-titolo">Come si legge un box plot</p>
+      <svg viewBox="0 0 720 345" role="img" aria-label="Sopra l’istogramma della massa dei pinguini, sotto il box plot sulla stessa scala. La scatola va da Q1 3550 g a Q3 4750 g con la mediana a 4050 g e contiene la metà dei pinguini; i baffi arrivano al minimo 2700 g e al massimo 6300 g. Un valore oltre i baffi si disegna come punto isolato."></svg>
+    </div>
+  </figure>
+  <p><b>Un punto isolato oltre i baffi è un candidato <i>outlier</b></i>: il box plot è il modo più rapido per trovarli.</p>
+  <div class="box storia"><figure class="foto-lato testa dx"><a class="fonte" href="https://www.amphilsoc.org/item-detail/john-tukey" target="_blank" rel="noopener"><img src="https://www.amphilsoc.org/sites/default/files/2019-07/03.04.98.00.Photograph%20of%20John%20Tukey%2C%20Elizabeth%20Menzies%2C%20c.%201960_0.jpg" alt="John Tukey" referrerpolicy="no-referrer"></a><figcaption class="foto-tit">John Tukey</figcaption></figure><h3><i data-ic="history" class="ic-20"></i> Nella storia · John Tukey e l’analisi esplorativa</h3>
+    <p>Il box plot è un’idea del matematico statunitense John Tukey (1915–2000), che lavorava all’università di Princeton e ai Bell Labs, il centro di ricerca della compagnia telefonica americana. Nel 1977 pubblicò il libro <i>Exploratory Data Analysis</i>, che diede il nome a questa fase: secondo Tukey <b>i dati vanno prima esplorati, per scoprire che cosa suggeriscono, e solo dopo usati per confermare un’ipotesi</b>. Con quel libro il box plot, che aveva ideato pochi anni prima, diventò uno strumento di tutti. A Tukey si deve anche la parola <i>bit</i> (1947), la cifra binaria.</p></div>
+  <h3>4. Analisi bivariata e multivariata</h3>
+  <p>Si guardano <b>le relazioni tra le variabili</b>, a due a due (analisi <b>bivariata</b>) o più insieme (<b>multivariata</b>), e soprattutto <b>ogni variabile insieme al <i>target</b></i>: così si capisce quali potranno servire al modello. Gli strumenti sono la <b>correlazione</b> del 2.4, il <b>diagramma a dispersione</b> (<i>scatter plot</i>) e il <b>confronto tra gruppi</b>, per esempio i box plot della massa affiancati, uno per specie.</p>
+  <p>Un numero, però, non basta: <b>media, deviazione standard e correlazione riassumono, e riassumendo nascondono</b>. Nel 1973 lo statistico inglese Francis Anscombe costruì quattro piccoli dataset di undici punti ciascuno. Tutti e quattro hanno <b>la stessa media, la stessa varianza e la stessa correlazione</b> (r = 0,82). Disegnati, sono quattro figure che non si somigliano. Li pubblicò per convincere i colleghi che un grafico va fatto sempre, prima di qualsiasi calcolo.</p>
   <figure>
     <div class="tela schema" id="s-anscombe"><p class="passi-titolo">Stessi numeri, quattro storie</p>
       <svg viewBox="0 0 720 320" role="img" aria-label="Quattro piani cartesiani con i dati del quartetto di Anscombe e la stessa retta y uguale a 3 più 0,5 x: una nuvola allungata, un arco di parabola, dieci punti allineati con uno più in alto, dieci punti nella stessa colonna con uno solo lontano a destra. Sotto ciascuno: media di x 9, media di y 7,5, r uguale a 0,82."></svg>
     </div>
   </figure>
-  <p>Tre grafici bastano per la maggior parte dei casi.</p>
-  <p><b>Istogramma: come si distribuisce una colonna.</b> Si divide l’intervallo dei valori in fasce uguali e si disegna, per ogni fascia, una barra alta quanto il numero di esempi che vi cadono. La lunghezza media della pinna dei pinguini è 201 mm, ma l’istogramma mostra <b>due gobbe</b>, una attorno a 190 mm e una attorno a 215 mm, e pochi pinguini proprio a 201: <b>nella colonna ci sono due gruppi diversi, e la media cade nel vuoto tra i due</b>.</p>
-  <p><b>Diagramma a dispersione: il legame tra due colonne.</b> È la nuvola di punti del sottocapitolo precedente (<i>scatter plot</i>). Colorare i punti secondo una categoria può rovesciare ciò che si vede.</p>
+  <p>Aggiungere una terza variabile al grafico, colorando i punti secondo una categoria, può rovesciare ciò che si vede.</p>
   <figure>
     <div class="tela passi-anim" id="f-becco" data-titolo="Il becco dei pinguini: un colore cambia tutto" data-inizio="Ogni punto è un pinguino. Becco più lungo vuol dire becco più alto o più basso?">
       <svg viewBox="0 0 720 360" role="img" aria-label="Diagramma a dispersione dei 342 pinguini con la lunghezza del becco in orizzontale e l’altezza del becco in verticale. Su tutti i pinguini la retta scende, con r uguale a meno 0,24. Colorando i punti per specie compaiono tre nuvole, e dentro ciascuna la retta sale: r vale 0,39, 0,65 e 0,64."></svg>
@@ -170,71 +467,98 @@
       </ol>
     </div>
   </figure>
-  <p><b>Box plot: centro, dispersione e valori estremi in un colpo d’occhio.</b></p>
-  <div class="box cofano"><h3><i data-ic="wrench" class="ic-20"></i> Sotto il cofano · Quartili e scarto interquartile</h3>
-    <p>Messi i valori in ordine, i <b>quartili</b> li dividono in quattro parti con lo stesso numero di valori: sotto il primo quartile Q₁ sta un quarto dei valori, sotto il secondo (la mediana) la metà, sotto il terzo Q₃ i tre quarti. Lo <b>scarto interquartile</b> è Q₃ − Q₁: l’ampiezza della fascia che contiene la metà centrale dei valori.</p>
-    <p>Massa dei pinguini: Q₁ = 3550 g, mediana 4050 g, Q₃ = 4750 g, scarto interquartile 1200 g.</p></div>
-  <figure>
-    <div class="tela schema" id="s-boxplot"><p class="passi-titolo">Come si legge un box plot</p>
-      <svg viewBox="0 0 720 345" role="img" aria-label="Sopra l’istogramma della massa dei pinguini, sotto il box plot sulla stessa scala. La scatola va da Q1 3550 g a Q3 4750 g con la mediana a 4050 g e contiene la metà dei pinguini; i baffi arrivano al minimo 2700 g e al massimo 6300 g. Un valore oltre i baffi si disegna come punto isolato."></svg>
-    </div>
-  </figure>
-
-  <!-- ===================== 2.6 ===================== -->
-  </section>
-  <section class="sez">
-  <h2 id="p6"><span class="num">2.6</span>Qualità dei dati</h2>
-  <p>Un modello non sa distinguere un dato giusto da uno sbagliato: <b>impara tutto ciò che trova nei dati, difetti compresi</b>. Gli informatici lo dicono con la formula <i>garbage in, garbage out</i>: se entra spazzatura, esce spazzatura. I difetti da cercare sono sei.</p>
-  <div class="tab"><table>
-    <thead><tr><th>Difetto</th><th>Che cos’è</th><th>Nei pinguini</th></tr></thead>
-    <tbody>
-      <tr><td>valori mancanti</td><td>celle vuote</td><td>di 2 pinguini mancano tutte le misure, di altri 9 solo il sesso</td></tr>
-      <tr><td>rumore</td><td>piccoli errori casuali nelle misure o nelle etichette</td><td>il calibro letto con mezzo millimetro di errore</td></tr>
-      <tr><td><i>outlier</i></td><td>valori molto lontani da tutti gli altri</td><td>una massa digitata 37 500 g invece di 3750 g</td></tr>
-      <tr><td>duplicati</td><td>lo stesso esempio registrato più volte</td><td>un pinguino inserito due volte</td></tr>
-      <tr><td>dati sbilanciati</td><td>una categoria dell’etichetta ha molti meno esempi delle altre</td><td>68 antartici contro 152 di Adelia</td></tr>
-      <tr><td>bias di campionamento</td><td>gli esempi raccolti non rappresentano i casi su cui il modello sarà usato</td><td>solo tre isole, solo adulti, solo tre anni</td></tr>
-    </tbody></table></div>
-  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Outlier</h3>
-    <p>Un <b><i>outlier</b></i> (valore anomalo) è <b>un valore che si discosta dagli altri della stessa colonna molto più di quanto si discostino tra loro</b>. Può essere un <b>errore</b>, di misura o di trascrizione, oppure un <b>caso raro ma reale</b>.</p>
-    <div class="parafrasi"><span>In altre parole</span><p>È il punto isolato lontano dalla nuvola. Un pinguino da 37 chili è un errore di battitura e va corretto; un pagamento da 20 000 € tra migliaia da 30 € è vero, e forse è proprio la frode che si cerca.</p></div></div>
-  <figure>
-    <div class="tela passi-anim" id="f-difetti" data-titolo="Sei difetti, sei danni" data-inizio="Dati puliti: la retta separa le due specie.">
-      <svg viewBox="0 0 720 360" role="img" aria-label="A sinistra una tabella con sei pinguini, a destra un diagramma pinna e massa con due specie separate da una retta. Uno alla volta si mostrano i sei difetti dei dati: celle vuote, rumore, un valore sbagliato, righe duplicate, una specie con pochi esempi, esempi presi da una sola isola. Ogni difetto sposta o rovina la retta."></svg>
-      <ol class="passi-testo">
-        <li>Una cella vuota non si può disegnare né calcolare: quell’esempio è perso, oppure va riempito.</li>
-        <li>Piccoli errori di misura confondono il confine tra le specie.</li>
-        <li>Un solo valore sbagliato cambia la scala di tutto il resto.</li>
-        <li>Un esempio ripetuto conta più degli altri senza motivo.</li>
-        <li>Con pochi esempi di una specie, al modello conviene ignorarla.</li>
-        <li>Il modello ha visto una sola isola: sulle altre la sua retta non vale.</li>
-      </ol>
-    </div>
-  </figure>
-  <p>Il bias di campionamento è il difetto più difficile da vedere, perché <b>riguarda i dati che mancano, non quelli che ci sono</b>.</p>
-  <p class="domanda">1943. Gli aerei che rientrano dalle missioni hanno i fori dei proiettili soprattutto su ali e coda, quasi mai sui motori. Avete poca corazza: dove la mettete?</p>
-  <div class="box storia"><figure class="foto-lato testa dx multi" data-n="2"><div class="fl-uno"><a class="fonte" href="https://commons.wikimedia.org/wiki/File:Abraham_Wald.jpg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/8/85/Abraham_Wald.jpg" alt="Abraham Wald" referrerpolicy="no-referrer"></a><span class="foto-tit">Abraham Wald</span></div><div class="fl-uno"><a class="fonte" href="https://commons.wikimedia.org/wiki/File:Survivorship-bias.svg" target="_blank" rel="noopener"><img src="https://upload.wikimedia.org/wikipedia/commons/b/b2/Survivorship-bias.svg" alt="I fori sugli aerei rientrati" referrerpolicy="no-referrer"></a><span class="foto-tit">I fori sugli aerei rientrati</span></div></figure><h3><i data-ic="history" class="ic-20"></i> Nella storia · Abraham Wald e gli aerei che non tornano</h3>
-    <p>La risposta è del matematico Abraham Wald (1902–1950), che nel 1943 lavorava per lo <i>Statistical Research Group</i> della Columbia University, a New York. I militari volevano rinforzare le zone più colpite; Wald fece notare che <b>il campione conteneva solo i sopravvissuti</b>. Questo caso di bias di campionamento si chiama <i>bias del sopravvissuto</i>.</p></div>
-  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Bias di campionamento</h3>
-    <p>Il <b>bias di campionamento</b> è <b>l’errore sistematico che nasce quando gli esempi raccolti non rappresentano l’insieme dei casi</b> a cui il modello sarà applicato, perché alcuni tipi di casi avevano meno probabilità di entrare nella raccolta.</p>
-    <div class="parafrasi"><span>In altre parole</span><p>Il modello impara bene il mondo che ha visto, ma quel mondo è solo una parte di quello vero.</p></div></div>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
-    <p class="err-no">«Più dati ho, meglio è: anche se sono sporchi, il numero compensa.»</p>
-    <p class="err-si">Il numero compensa solo il rumore, che è casuale e in media si annulla. <b>Un bias di campionamento resta identico con cento esempi o con un milione</b>: esaminare diecimila aerei rientrati invece di cento non fa comparire quelli abbattuti.</p></div>
+    <p class="err-no">«Tra queste due colonne r vale 0: non c’è nessun legame.»</p>
+    <p class="err-si"><b>r misura solo quanto i punti stanno lungo una retta.</b> Il consumo di un’auto è alto a passo d’uomo, minimo attorno ai 70–90 km/h e di nuovo alto in autostrada: i punti formano una U, r è quasi zero, eppure il consumo dipende moltissimo dalla velocità. Per questo, accanto a r, si guarda sempre il grafico.</p></div>
+  <h3>5. Prime decisioni sulla preparazione</h3>
+  <p>Da ciò che si è visto si decide come preparare i dati: <b>come gestire i valori mancanti e gli <i>outlier</b></i>, <b>quali variabili tenere</b> e quali <b>codificare</b> (trasformare le categorie in numeri), <b>scalare</b> (portare sulla stessa scala) o <b>creare</b> a partire da altre, come l’età di una casa dall’anno in cui è stata costruita. I rimedi sono nel 2.7.</p>
+  <p>In questa fase bisogna stare attenti a un errore che non si vede nella tabella.</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Data leakage</h3>
+    <p>Il <b><i>data leakage</b></i> (fuga di dati) è <b>l’ingresso, nei dati da cui il modello impara, di un’informazione che non sarà disponibile quando il modello verrà usato davvero</b>.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Il modello impara a copiare da un indizio che nella realtà non avrà, e durante le prove sembra più bravo di quanto è.</p></div></div>
+  <p>Succede con <b>una colonna che contiene già la risposta</b>: per prevedere se un paziente ha una malattia, la colonna «farmaco prescritto» la tradisce, perché quel farmaco si prescrive solo dopo la diagnosi. E succede <b>preparando i dati</b>: se la mediana con cui riempire le celle vuote si calcola su tutto il dataset, anche sugli esempi che serviranno a mettere alla prova il modello, il modello ha già visto qualcosa di quegli esempi (capitolo 5). In tutti e due i casi <b>il modello va benissimo nelle prove e delude quando viene usato</b>.</p>
+  <h3>6. Sintesi</h3>
+  <p>Si mettono <b>per iscritto le osservazioni, le ipotesi e le scelte fatte</b>, ognuna con il suo perché: sono il punto di partenza della costruzione del modello e permettono a chiunque di rifare lo stesso percorso. Per i pinguini, per esempio: due pinguini non hanno nessuna misura e vanno tolti; il sesso manca in undici righe; la pinna separa bene i papua dalle altre due specie; massa e pinna vanno portate sulla stessa scala, perché una è in grammi e l’altra in millimetri.</p>
+  <p>Alla fine dell’esplorazione si deve saper rispondere a otto domande, una per ciascun problema del 2.5 più quella sul tipo delle colonne.</p>
+  <ol>
+    <li><b>Le colonne sono del tipo giusto?</b> Nelle prime righe si cercano numeri scritti come testo e categorie scritte come numeri.</li>
+    <li><b>Mancano valori?</b> Si contano le celle vuote di ogni colonna: preoccupano le colonne con molti vuoti e i vuoti concentrati in un gruppo di esempi.</li>
+    <li><b>Ci sono valori anomali?</b> Si guardano il minimo, il massimo e il box plot: si cercano valori impossibili e punti oltre i baffi.</li>
+    <li><b>Ci sono righe ripetute?</b> Si contano le righe identiche.</li>
+    <li><b>Ogni dato è scritto sempre allo stesso modo?</b> Si leggono i valori distinti delle colonne categoriche e si fa il controllo di coerenza.</li>
+    <li><b>Le categorie dell’etichetta sono equilibrate?</b> Il diagramma a barre dell’etichetta mostra se una categoria ha molti meno esempi delle altre.</li>
+    <li><b>Le misure sono precise?</b> Nel diagramma a dispersione tra caratteristica ed etichetta si cercano esempi quasi uguali con etichette diverse e punti molto sparsi attorno all’andamento.</li>
+    <li><b>Gli esempi somigliano ai casi su cui userò il modello?</b> Si contano gli esempi per luogo, periodo e gruppo e si confrontano con ciò che si sa: si cercano gruppi che mancano o che sono troppo pochi.</li>
+  </ol>
+  <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
+    <p class="err-no">«Nella tabella non c’è nessuna cella vuota: i dati sono a posto.»</p>
+    <p class="err-si"><b>I valori mancanti sono solo una delle otto domande.</b> Una tabella completa può avere righe ripetute, un pinguino da 37 chili, la stessa isola scritta in due modi o esempi presi da una sola isola: nessuno di questi problemi lascia una cella vuota.</p></div>
+  <figure>
+    <div class="tela" data-widget="trovaproblemi" data-titolo="Trova i problemi"></div>
+  </figure>
+  <p>L’esplorazione non trova solo problemi: suggerisce anche <b>che cosa potrà servire al modello</b>. Dall’istogramma della pinna si intuisce che la pinna aiuta a distinguere le specie, dal diagramma pinna–massa che aiuta a stimare la massa. Ma <b>ciò che si scopre esplorando è un’ipotesi da verificare, non una prova</b>: il paradosso di Simpson ha mostrato quanto un legame visto su tutti i dati possa ingannare. L’ipotesi si verifica dopo, con un modello e con dati che il modello non ha mai visto (capitolo 5).</p>
 
   <!-- ===================== 2.7 ===================== -->
   </section>
   <section class="sez">
-  <h2 id="p7"><span class="num">2.7</span>Preparazione</h2>
-  <p>La <span class="termine">preparazione</span> (<i>preprocessing</i>) trasforma la tabella raccolta in una tabella che l’algoritmo può usare. Ha tre passi: pulire, portare i numeri sulla stessa scala, trasformare le categorie in numeri.</p>
-  <p><b>Pulizia.</b> Si eliminano i duplicati e si correggono gli <i>outlier</i> che sono errori. Per i valori mancanti le strade sono due:</p>
-  <ul>
-    <li><b>eliminare</b> le righe incomplete: è semplice, ma si perdono esempi (i pinguini completi sono 333 su 344);</li>
-    <li><span class="termine">imputare</span>, cioè <b>riempire la cella vuota con un valore plausibile</b>: la mediana della colonna per un dato numerico, la categoria più frequente per un dato categorico.</li>
-  </ul>
-  <p><b>Scaling.</b> La massa dei pinguini va da 2700 a 6300 g, la pinna da 172 a 231 mm. Molti algoritmi confrontano gli esempi calcolando una distanza, e in una distanza <b>la colonna con i numeri più grandi pesa di più solo perché i suoi numeri sono più grandi</b>.</p>
+  <h2 id="p7"><span class="num">2.7</span>Sistemare i problemi dei dati</h2>
+  <p>Trovati i problemi, si sistemano. Questa fase si chiama <b>preparazione dei dati</b> (<i>preprocessing</i>): trasforma la tabella raccolta in una tabella che l’algoritmo può usare.</p>
+  <p>Ogni problema ha un rimedio, ma <b>il rimedio giusto dipende dalla causa del problema, non solo da come si presenta</b>. Una cella vuota perché lo strumento si è guastato per un giorno e una cella vuota perché delle case più vecchie nessuno conosce l’anno di costruzione sembrano uguali, ma chiedono rimedi diversi. Prima di intervenire, quindi, ci si chiede perché il problema c’è.</p>
+  <p>Due problemi del 2.5 non si sistemano lavorando sulla tabella: il <b>rumore</b> si riduce solo con misure più accurate, il <b>bias di campionamento</b> solo raccogliendo esempi dei casi che mancano. Per gli altri i rimedi sono questi.</p>
+  <h3>1. Valori mancanti</h3>
+  <p class="domanda">Nella tabella delle case il 40% delle età è vuoto. Eliminiamo le righe incomplete?</p>
+  <p>Le strade sono tre: <b>eliminare le righe</b> incomplete, <b>eliminare la colonna</b>, oppure <b>imputare</b>, cioè <b>riempire la cella vuota con un valore plausibile</b>: la mediana della colonna per un dato numerico, la categoria più frequente per un dato categorico. Nei pinguini eliminare le righe va bene, perché sono poche: i pinguini completi sono 333 su 344. Ogni strada ha un prezzo: <b>eliminando si perdono esempi, imputando si inventano valori</b>. Quale scegliere dipende da quanti valori mancano e da perché mancano.</p>
   <figure>
-    <div class="tela passi-anim" id="f-scala" data-titolo="Chi è il vicino più simile?" data-inizio="Quale pinguino somiglia di più ad A: B o C?">
+    <div class="tela schema" id="d-mancanti"><p class="passi-titolo">Valori mancanti: che cosa fare?</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 470" role="img" aria-label="Valori mancanti, che cosa fare: se mancano in poche righe e per caso, si eliminano le righe; altrimenti, se nella colonna manca quasi tutto, si elimina la colonna; altrimenti, se il fatto che manchi dice qualcosa, si imputa e si aggiunge una colonna che segna dove mancava; se no, si imputa con la mediana o con la categoria più frequente" style="font-family:Inter,'Segoe UI',system-ui,sans-serif">
+<rect width="1240" height="470" rx="20" fill="#ffffff"/>
+<defs>
+<linearGradient id="g-blu" x1="0" x2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+<linearGradient id="g-blu-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+<linearGradient id="g-ingr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#475569"/><stop offset="1" stop-color="#1e293b"/></linearGradient>
+<marker id="m-punta" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1e2a4a"/></marker>
+<symbol id="s-ok" viewBox="-10 -10 20 20"><circle r="9" fill="#22c55e"/><path d="M-4.5 0.5 l3 3 l6 -6.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="s-no" viewBox="-10 -10 20 20"><circle r="9" fill="#ef4444"/><path d="M-4 -4 l8 8 M4 -4 l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+</defs>
+<rect x="340.0" y="22" width="560" height="62" rx="16" fill="#1e2a4a"/><text x="620.0" y="63" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">Valori mancanti: che cosa fare?</text>
+<rect x="20" y="138" width="180" height="84" rx="16" fill="#1e2a4a"/><text x="110" y="172" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">Una colonna ha</text><text x="110" y="194" font-size="16" font-weight="700" fill="#fff" text-anchor="middle">celle vuote</text>
+<path d="M202 180 H212" stroke="#1e2a4a" stroke-width="4"/><path d="M222 180 l-16 -9 v18 z" fill="#1e2a4a"/>
+<path d="M330 118 L436 180 L330 242 L224 180 Z" fill="#ffedd5" stroke="#fdba74" stroke-width="2"/><text x="330" y="176" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">Mancano in poche righe,</text><text x="330" y="196" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">e per caso?</text>
+<path d="M438 180 H470" stroke="#1e2a4a" stroke-width="4"/><path d="M480 180 l-16 -9 v18 z" fill="#1e2a4a"/><text x="460.0" y="168" font-size="15" font-weight="700" fill="#dc2626" text-anchor="middle">no</text>
+<path d="M330 244 V304" stroke="#1e2a4a" stroke-width="4"/><path d="M330 316 l-9 -16 h18 z" fill="#1e2a4a"/><text x="342" y="284" font-size="15" font-weight="700" fill="#16a34a" text-anchor="start">sì</text>
+<path d="M590 118 L696 180 L590 242 L484 180 Z" fill="#ffedd5" stroke="#fdba74" stroke-width="2"/><text x="590" y="176" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">Nella colonna manca</text><text x="590" y="196" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">quasi tutto?</text>
+<path d="M698 180 H730" stroke="#1e2a4a" stroke-width="4"/><path d="M740 180 l-16 -9 v18 z" fill="#1e2a4a"/><text x="720.0" y="168" font-size="15" font-weight="700" fill="#dc2626" text-anchor="middle">no</text>
+<path d="M590 244 V304" stroke="#1e2a4a" stroke-width="4"/><path d="M590 316 l-9 -16 h18 z" fill="#1e2a4a"/><text x="602" y="284" font-size="15" font-weight="700" fill="#16a34a" text-anchor="start">sì</text>
+<path d="M850 118 L956 180 L850 242 L744 180 Z" fill="#ffedd5" stroke="#fdba74" stroke-width="2"/><text x="850" y="176" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">Il fatto che manchi</text><text x="850" y="196" font-size="14" font-weight="700" fill="#111827" text-anchor="middle">dice qualcosa?</text>
+<path d="M850 244 V304" stroke="#1e2a4a" stroke-width="4"/><path d="M850 316 l-9 -16 h18 z" fill="#1e2a4a"/><text x="862" y="284" font-size="15" font-weight="700" fill="#16a34a" text-anchor="start">sì</text>
+<path d="M958 180 H1110 V304" stroke="#1e2a4a" stroke-width="4" fill="none"/><path d="M1110 316 l-9 -16 h18 z" fill="#1e2a4a"/><text x="1010" y="168" font-size="15" font-weight="700" fill="#dc2626" text-anchor="middle">no</text>
+<rect x="214" y="320" width="232" height="118" rx="16" fill="#dcfce7" stroke="#86efac" stroke-width="2"/><text x="330" y="352" font-size="18" font-weight="700" fill="#111827" text-anchor="middle">Elimina le righe</text><text x="330" y="380" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Si perde poco</text><text x="330" y="398" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">e non si sbilancia niente</text>
+<text x="330" y="424" font-size="12" font-weight="600" fill="#15803d" text-anchor="middle" font-style="italic">Pinguini: 11 righe su 344</text>
+<rect x="474" y="320" width="232" height="118" rx="16" fill="#dcfce7" stroke="#86efac" stroke-width="2"/><text x="590" y="352" font-size="18" font-weight="700" fill="#111827" text-anchor="middle">Elimina la colonna</text><text x="590" y="380" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Non resta abbastanza</text><text x="590" y="398" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">da cui imparare</text>
+<text x="590" y="424" font-size="12" font-weight="600" fill="#15803d" text-anchor="middle" font-style="italic">Un dato chiesto a pochi</text>
+<rect x="734" y="320" width="232" height="118" rx="16" fill="#dcfce7" stroke="#86efac" stroke-width="2"/><text x="850" y="352" font-size="18" font-weight="700" fill="#111827" text-anchor="middle">Imputa e segna</text><text x="850" y="380" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Mediana nella cella, e una</text><text x="850" y="398" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">colonna «mancava»: 0 o 1</text>
+<text x="850" y="424" font-size="12" font-weight="600" fill="#15803d" text-anchor="middle" font-style="italic">Case: età vuote nelle più vecchie</text>
+<rect x="994" y="320" width="232" height="118" rx="16" fill="#dcfce7" stroke="#86efac" stroke-width="2"/><text x="1110" y="352" font-size="18" font-weight="700" fill="#111827" text-anchor="middle">Imputa</text><text x="1110" y="380" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Mediana per i numeri, categoria</text><text x="1110" y="398" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">più frequente per le categorie</text>
+<text x="1110" y="424" font-size="12" font-weight="600" fill="#15803d" text-anchor="middle" font-style="italic">Strumento guasto per un giorno</text>
+</svg>
+    </div>
+    <figcaption>Tre domande, dalla più semplice. Il rimedio dipende da quanti valori mancano e da perché mancano.</figcaption>
+  </figure>
+  <h3>2. Duplicati</h3>
+  <p>Le copie si eliminano, ma solo <b>quando due righe sono identiche in tutto, compreso il codice che identifica l’esempio</b>. Due pinguini diversi possono avere per caso le stesse misure: togliere uno dei due vorrebbe dire perdere un esempio vero.</p>
+  <h3>3. <i>Outlier</i></h3>
+  <p>Un <i>outlier</i> si può <b>correggere</b>, se è un errore e si conosce il valore giusto (la massa di 37 500 g era 3750 g); <b>eliminare</b>, se è un errore che non si può correggere; <b>tenere</b>, se è un caso vero. Il rischio è <b>togliere proprio i casi rari che il modello deve imparare</b>.</p>
+  <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
+    <p class="err-no">«Gli <i>outlier</i> vanno sempre tolti: rovinano il modello.»</p>
+    <p class="err-si"><b>Un <i>outlier</i> si toglie o si corregge solo se è un errore.</b> Se è un caso vero va tenuto: tra i pagamenti di una banca le frodi sono proprio i valori anomali, e un modello addestrato senza di loro non imparerebbe mai a riconoscerle.</p></div>
+  <h3>4. Incoerenze</h3>
+  <p>Si <b>uniforma</b>: un solo modo di scrivere ogni categoria, una sola unità di misura. «Adelia», «adelia» e «ADELIA» diventano una sola specie, le masse in chili si riportano in grammi. Si fa sempre, dopo aver letto i valori distinti di ogni colonna, ma prima di unire due categorie bisogna essere sicuri che siano davvero la stessa: <b>unire categorie diverse è un errore nuovo</b>.</p>
+  <h3>5. Dati sbilanciati</h3>
+  <p>Quando la categoria rara è proprio quella che interessa, come le frodi tra i pagamenti, si riequilibrano le categorie in due modi: si <b>ripetono esempi della categoria rara</b> (sovracampionamento, <i>oversampling</i>) oppure si <b>tolgono esempi della categoria frequente</b> (sottocampionamento, <i>undersampling</i>). Tutti e due hanno un prezzo: <b>ripetendo, il modello rischia di imparare a memoria quei pochi esempi; togliendo, si perde informazione</b>.</p>
+  <h3>6. Scale diverse</h3>
+  <p>La massa dei pinguini va da 2700 a 6300 g, la pinna da 172 a 231 mm. Molti algoritmi confrontano gli esempi calcolando una distanza, e in una distanza <b>la colonna con i numeri più grandi pesa di più solo perché i suoi numeri sono più grandi</b>.</p>
+  <figure>
+    <div class="tela passi-anim" id="f-scala" data-titolo="Perché serve riscalare" data-inizio="Quale pinguino somiglia di più ad A: B o C?">
       <svg viewBox="0 0 720 360" role="img" aria-label="Tre pinguini A, B e C con pinna e massa. Nel piano con la stessa scala sui due assi C è tre volte più vicino ad A di B. Dividendo ogni colonna per la sua deviazione standard le distanze si ricalcolano: A–B vale 0,36 e A–C vale 1,14, quindi il più vicino diventa B."></svg>
       <ol class="passi-testo">
         <li>Con i numeri così come sono, C è tre volte più vicino di B: 50 grammi contano più di 16 millimetri.</li>
@@ -251,27 +575,32 @@
     <p><b>Standardizzazione</b>: dice a quante deviazioni standard dalla media sta il valore. La colonna trasformata ha media 0 e deviazione standard 1.</p>
     <p>z = (x − μ) / σ</p>
     <p>Massa di 3750 g: (3750 − 4202) / 800 ≈ −0,56, cioè poco più di mezza deviazione standard sotto la media.</p></div>
-  <p><b>La normalizzazione dipende dal minimo e dal massimo, quindi un solo <i>outlier</i> schiaccia tutti gli altri valori vicino a 0</b>; la standardizzazione ne risente meno ed è la scelta più comune.</p>
-  <p><b>Codifica delle categorie.</b> L’isola è un nome, ma l’algoritmo calcola solo su numeri.</p>
-  <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
-    <p class="err-no">«Codifico le isole con un numero: Biscoe = 1, Dream = 2, Torgersen = 3.»</p>
-    <p class="err-si">Così si <b>inventa un ordine e una distanza che non esistono</b>: per l’algoritmo Torgersen diventa «il triplo» di Biscoe, e Dream sta «a metà» tra le altre due.</p></div>
+  <p><b>La normalizzazione dipende dal minimo e dal massimo, quindi un solo <i>outlier</i> schiaccia tutti gli altri valori vicino a 0</b>: per questo gli <i>outlier</i> si sistemano prima dello scaling. La standardizzazione ne risente meno ed è la scelta più comune.</p>
+  <h3>7. Categorie</h3>
+  <p>L’isola è un nome, ma l’algoritmo calcola solo su numeri.</p>
+  <p class="domanda">Nella tabella delle case la città si codifica così: Milano = 1, Roma = 2, Napoli = 3. Va bene?</p>
   <p>Per una categoria nominale si usa la codifica <b><i>one-hot</b></i>: <b>una colonna nuova per ogni categoria, con 1 nella colonna della categoria giusta e 0 nelle altre</b>.</p>
   <figure>
     <div class="tela schema" id="s-onehot"><p class="passi-titolo">La codifica one-hot</p>
       <svg viewBox="0 0 720 285" role="img" aria-label="Una colonna isola con le righe Torgersen, Biscoe, Dream, Biscoe diventa tre colonne isola_Biscoe, isola_Dream, isola_Torgersen. In ogni riga c’è un solo 1, nella colonna della categoria giusta, e gli altri valori sono 0."></svg>
     </div>
   </figure>
-  <p>Per una categoria ordinale (basso, medio, alto) i numeri 1, 2, 3 vanno bene, perché l’ordine esiste davvero.</p>
+  <p>Per una categoria ordinale (basso, medio, alto) i numeri 1, 2, 3 vanno bene, perché l’ordine esiste davvero. La codifica <i>one-hot</i> ha un costo: <b>con molte categorie nascono molte colonne nuove</b>, e una colonna con cento categorie diventa cento colonne.</p>
+  <h3>8. Caratteristiche inutili</h3>
+  <p>Alcune colonne non aiutano il modello e si tolgono subito: gli <b>identificativi</b>, come il numero della riga o il codice di un cliente, che sono diversi per ogni esempio e non dicono niente sui casi nuovi; le colonne con <b>lo stesso valore in tutte le righe</b>, che non distinguono nessun esempio; le <b>copie di un’altra colonna</b>, come la massa in grammi e la stessa massa in chili. Il rischio è <b>togliere una colonna che sembrava inutile e invece serviva</b>: come si scelgono le caratteristiche davvero utili si vede nel capitolo 9.</p>
+  <h3>Esplorare di nuovo</h3>
+  <p>Ogni rimedio cambia la tabella e può creare problemi nuovi: imputare la mediana a molte celle crea un picco nell’istogramma, togliere righe può sbilanciare le categorie. Per questo, dopo aver sistemato, <b>si esplora di nuovo</b>.</p>
+  <div class="forma"><span>Esplorare<small>si trovano i problemi</small></span><span class="fr"><i>⟶</i>scegliere il rimedio</span><span>Sistemare<small>si applica il rimedio</small></span><span class="fr"><i>⟶</i>ricontrollare</span><span class="out">Esplorare di nuovo<small>ha funzionato? ci sono problemi nuovi?</small></span></div>
   <div class="box nota"><h3><i data-ic="lightbulb" class="ic-20"></i> Ricorda</h3>
     <ul>
       <li>Un <b>dataset</b> è una tabella: ogni riga un <b>esempio</b>, ogni colonna una <b>caratteristica</b>; l’<b>etichetta</b> è la colonna da predire e la sceglie il problema.</li>
       <li>I dati sono <b>numerici</b> o <b>categorici</b>; testi, immagini e suoni vanno prima trasformati in numeri.</li>
       <li>Raccogliere dati costa poco, <b>etichettarli</b> costa molto, perché l’etichetta di solito la mette una persona.</li>
       <li>Media o mediana per il centro, <b>deviazione standard</b> per la dispersione, <b>correlazione</b> per il legame tra due colonne, che non è un rapporto di causa.</li>
-      <li>I numeri riassuntivi nascondono la forma dei dati: prima di calcolare si disegna un <b>grafico</b>.</li>
-      <li>Un modello impara anche i <b>difetti</b> dei dati; il più insidioso è il <b>bias di campionamento</b>, perché riguarda i dati che mancano.</li>
-      <li>Preparare i dati significa <b>pulirli</b>, portare le colonne sulla stessa scala (<b><i>scaling</b></i>) e trasformare le categorie in numeri (<b><i>one-hot</b></i>).</li>
+      <li>I dati sono di buona qualità quando sono <b>adatti allo scopo</b>. Un modello impara anche i loro problemi: valori mancanti, rumore, <i>outlier</i>, duplicati, incoerenze, dati sbilanciati e <b>bias di campionamento</b>, il più insidioso perché riguarda i dati che mancano.</li>
+      <li>Prima di costruire un modello si fa l’<b>analisi esplorativa</b> in sei fasi: contesto, domanda e struttura, qualità dei dati, analisi univariata, analisi bivariata e multivariata, prime decisioni sulla preparazione (attenti al <b><i>data leakage</b></i>), sintesi. I numeri riassuntivi nascondono la forma dei dati: si disegna sempre un <b>grafico</b>.</li>
+      <li>Ciò che si scopre esplorando è un’<b>ipotesi da verificare</b>, non una prova.</li>
+      <li>Ogni problema ha un <b>rimedio che dipende dalla sua causa</b>; poi si portano le colonne sulla stessa scala (<b><i>scaling</b></i>), si trasformano le categorie in numeri (<b><i>one-hot</b></i>) e <b>si esplora di nuovo</b>.</li>
     </ul></div>
   </section>
 

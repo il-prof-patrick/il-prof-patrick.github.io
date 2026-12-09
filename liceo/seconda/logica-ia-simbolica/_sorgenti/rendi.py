@@ -20,6 +20,8 @@ _CAP = {}
 AVVISI = []      # cose da sistemare che non fermano la costruzione (figure da realizzare)
 
 
+def maiusc(t): return t[:1].upper() + t[1:]
+
 def cap_json(n):
     """Il capitolo n, letto da testi/cap-NN.md (una volta per esecuzione)."""
     if n not in _CAP: _CAP[n] = leggi_capitolo(n)
@@ -135,11 +137,11 @@ def capitolo(n, conf, out):
                         d = f.get('did') or b.get('did') or b['x']
                         el.append(('fig', grande(ch, html(d[0].upper() + d[1:]), alt.replace('"', '’')), None, fid))
                     elif modo == 'coppia':
-                        gruppo = [(ch, html(f.get('did') or b['x']), alt.replace('"', '’'))]
+                        gruppo = [(ch, html(maiusc(f.get('did') or b.get('did') or b['x'])), alt.replace('"', '’'))]
                         for j in range(1, f.get('n', 2)):
                             b2 = B[k + j]; f2 = FOTO.get(b2.get('id'), {})
-                            gruppo.append((f2.get('chiave') or b2['foto']['chiave'], html(f2.get('did') or b2['x']), re.sub(r'\*', '', b2['x']).replace('"', '’')))
-                        el.append(('fig', coppia(*gruppo), None, fid)); k += f.get('n', 2) - 1
+                            gruppo.append((f2.get('chiave') or b2['foto']['chiave'], html(maiusc(f2.get('did') or b2.get('did') or b2['x'])), re.sub(r'\*', '', b2['x']).replace('"', '’')))
+                        el.append(('fig', coppia(*gruppo, classe=f.get('classe', '')), None, fid)); k += f.get('n', 2) - 1
                     elif modo == 'box':
                         el.append(('fotobox', (ch, f.get('tit') or tit_breve(b['x']), alt.replace('"', '’')), f.get('dove', 'prima'), fid))
                     k += 1; continue

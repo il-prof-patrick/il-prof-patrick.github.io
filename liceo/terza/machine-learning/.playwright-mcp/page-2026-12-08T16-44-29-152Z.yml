@@ -1,0 +1,846 @@
+- generic [ref=f2e1]:
+  - link [ref=f2e2] [cursor=pointer]: Vai ai contenuti principali
+  - link [ref=f2e3] [cursor=pointer]:
+    - /url: "#"
+    - text: Disattiva lo scorrimento continuo
+  - link [ref=f2e4] [cursor=pointer]:
+    - /url: https://support.google.com/websearch/answer/181196?hl=it
+    - text: Guida per l'accessibilità
+  - dialog "Prima di continuare sul Motore di Ricerca Google Search" [active]:
+    - generic [ref=f2e11]:
+      - generic [ref=f2e13]:
+        - img "Google" [ref=f2e14]
+        - generic [ref=f2e15]:
+          - 'button "Lingua: ‪Italiano‬" [ref=f2e17] [cursor=pointer]':
+            - generic [ref=f2e18]: it
+          - link "Accedi" [ref=f2e20] [cursor=pointer]
+      - generic [ref=f2e21]:
+        - heading "Prima di continuare su Google" [level=1] [ref=f2e22]
+        - generic [ref=f2e23]:
+          - text: Ricordiamo che i nostri servizi sono finanziati principalmente tramite la pubblicazione di annunci. Scopri di più su come utilizziamo i
+          - link "dati per la pubblicità" [ref=f2e24] [cursor=pointer]:
+            - /url: /goto?url=CAEScwHEIkXXZJB07ZEhqWvZqFk-1El0FKDZKm_ISfIQkCZjFyOatu07wkFIU9myZHsWZBxl_TJkm7XcVxYLH3tPw8n6woR-uIz0NyjoOlgg348_thrOlnAClM_SsawcBm7E_KVKTF54hi_ySuLld7sOvOusC5g&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+          - text: .
+        - generic [ref=f2e25]:
+          - generic [ref=f2e26]:
+            - text: Usiamo
+            - link "cookie" [ref=f2e27] [cursor=pointer]:
+              - /url: https://policies.google.com/technologies/cookies?utm_source=ucbs&hl=it
+            - text: "e dati, inclusi gli indirizzi IP, per:"
+            - list [ref=f2e28]:
+              - listitem [ref=f2e29]: Fornire e gestire i servizi Google
+              - listitem [ref=f2e30]: Monitorare le interruzioni dei servizi e proteggere da spam, attività fraudolente e abusi
+              - listitem [ref=f2e31]: Misurare il coinvolgimento del pubblico e le statistiche dei siti per capire come vengono usati i nostri servizi e per migliorarne la qualità
+          - generic [ref=f2e32]:
+            - text: "Se scegli \"Accetta tutto\", useremo cookie e dati, inclusi gli indirizzi IP, anche per:"
+            - list [ref=f2e33]:
+              - listitem [ref=f2e34]: Sviluppare nuovi servizi e migliorarli
+              - listitem [ref=f2e35]: Pubblicare annunci e valutarne l'efficacia
+              - listitem [ref=f2e36]: Mostrare contenuti personalizzati, in base alle tue impostazioni
+              - listitem [ref=f2e37]: Mostrare annunci personalizzati, in base alle tue impostazioni
+            - generic [ref=f2e38]: Se scegli "Rifiuta tutto", non useremo cookie o indirizzi IP per queste finalità aggiuntive.
+          - generic [ref=f2e39]: I contenuti non personalizzati sono basati, ad esempio, sui contenuti che stai guardando, sull'attività nella sessione di ricerca attiva e sulla tua posizione. Gli annunci non personalizzati sono basati sui contenuti che stai guardando e sulla tua posizione generica. I contenuti e gli annunci personalizzati possono includere anche risultati, consigli e annunci mirati più pertinenti basati sull'attività svolta in passato sul browser in uso, ad esempio ricerche precedenti eseguite su Google. Usiamo cookie e dati anche per adattare l'esperienza in base all'età, se pertinente.
+          - generic [ref=f2e40]: Seleziona "Altre opzioni" per avere ulteriori informazioni, inclusi dettagli sulla gestione delle impostazioni della privacy. Puoi anche visitare g.co/privacytools in qualsiasi momento.
+      - generic [ref=f2e41]:
+        - generic [ref=f2e42]:
+          - button "Rifiuta tutto" [ref=f2e43] [cursor=pointer]
+          - button "Accetta tutto" [ref=f2e44] [cursor=pointer]
+        - link "Altre opzioni per le impostazioni di personalizzazione e i cookie" [ref=f2e46] [cursor=pointer]:
+          - generic "Altre opzioni per le impostazioni di personalizzazione e i cookie" [ref=f2e47]: Altre opzioni
+      - generic [ref=f2e48]:
+        - link "Privacy" [ref=f2e49] [cursor=pointer]:
+          - /url: https://policies.google.com/privacy?hl=it&fg=1&utm_source=ucbs
+        - generic [aria-hidden] [ref=f2e50]: ·
+        - link "Termini" [ref=f2e51] [cursor=pointer]:
+          - /url: https://policies.google.com/terms?hl=it&fg=1&utm_source=ucbs
+  - generic [ref=f2e56]:
+    - search [ref=f2e57]:
+      - generic [ref=f2e59]:
+        - link [ref=f2e61] [cursor=pointer]:
+          - /url: https://www.google.com/webhp?hl=it&ictx=2&sa=X&ved=2ahUKEwj6mJnyoMSYAxWNxgIHHTOJIF8QPXoECAcQZQ
+        - generic [ref=f2e63]:
+          - generic [ref=f2e64]:
+            - combobox [ref=f2e67]: Literary Digest 1936 poll Landon Roosevelt cover Literary Digest 1936 poll Landon Roosevelt cover
+            - generic [ref=f2e68]:
+              - button [ref=f2e70] [cursor=pointer]
+              - generic [ref=f2e75]:
+                - button [ref=f2e76] [cursor=pointer]
+                - button [ref=f2e79] [cursor=pointer]
+          - button [ref=f2e82] [cursor=pointer]
+    - generic [ref=f2e87]:
+      - button [ref=f2e89] [cursor=pointer]
+      - generic [ref=f2e90]:
+        - button [ref=f2e92] [cursor=pointer]
+        - link [ref=f2e97] [cursor=pointer]:
+          - /url: https://accounts.google.com/ServiceLogin?hl=it&passive=true&continue=https://www.google.com/search%3Fq%3DLiterary%2BDigest%2B1936%2Bpoll%2BLandon%2BRoosevelt%2Bcover%26udm%3D2%26sei%3D6zMYa_vgOPzd7_UP6fKBkQY&ec=futura_srp_og_si_72236_p
+          - generic: Accedi
+  - generic [ref=f2e99]:
+    - navigation [ref=f2e105]:
+      - list [ref=f2e108]:
+        - listitem [ref=f2e109]:
+          - link [ref=f2e112] [cursor=pointer]:
+            - /url: /search?q=Literary+Digest+1936+poll+Landon+Roosevelt+cover&sca_esv=d33e5097c2f1a3f2&sxsrf=AKL5yDiIiLoVrOapr4bLy31cggutL28Nyg:1796748268170&udm=50&fbs=ACAhTvwlKFz-d4WzftsBr95zqm4kuWXFY7YTKsdAoukdrH92cYm0v4l2VXzKfXxK1eXdORgbUueZlFmLvpqx8fsaaExZrtri5Zbv3uUvgAiJn2IBR6vaiZIEpAKaIYAv39HAdFbF7mdC3YOBz88k8f4qV96bz3ULFtBmlctugOyCfa_PALn7bvQxXt0oqHokyLFRqiOw_UOO&aep=1&ntc=1&cs=0&sa=X&ved=2ahUKEwj6mJnyoMSYAxWNxgIHHTOJIF8Q2J8OegQIDRAD
+            - generic [ref=f2e113]: AI Mode
+        - listitem [ref=f2e116]:
+          - link [ref=f2e117] [cursor=pointer]:
+            - /url: /search?sca_esv=d33e5097c2f1a3f2&sxsrf=AKL5yDiIiLoVrOapr4bLy31cggutL28Nyg:1796748268170&q=Literary+Digest+1936+poll+Landon+Roosevelt+cover&source=lnms&fbs=ACAhTvwlKFz-d4WzftsBr95zqm4kuWXFY7YTKsdAoukdrH92cYm0v4l2VXzKfXxK1eXdORgbUueZlFmLvpqx8fsaaExZrtri5Zbv3uUvgAiJn2IBR6vaiZIEpAKaIYAv39HAdFbF7mdC3YOBz88k8f4qV96bz3ULFtBmlctugOyCfa_PALn7bvQxXt0oqHokyLFRqiOw_UOO&sa=X&ved=2ahUKEwj6mJnyoMSYAxWNxgIHHTOJIF8Q0pQJegQIEhAB
+            - generic [ref=f2e118]: Tutti
+        - listitem [ref=f2e120]:
+          - link [disabled] [ref=f2e121]:
+            - generic [ref=f2e122]: Immagini
+        - listitem [ref=f2e124]:
+          - link [ref=f2e125] [cursor=pointer]:
+            - /url: /search?sca_esv=d33e5097c2f1a3f2&sxsrf=AKL5yDiIiLoVrOapr4bLy31cggutL28Nyg:1796748268170&q=Literary+Digest+1936+poll+Landon+Roosevelt+cover&tbm=nws&source=lnms&fbs=ACAhTvwlKFz-d4WzftsBr95zqm4kuWXFY7YTKsdAoukdrH92cYm0v4l2VXzKfXxK1eXdORgbUueZlFmLvpqx8fsaaExZrtri5Zbv3uUvgAiJn2IBR6vaiZIEpAKaIYAv39HAdFbF7mdC3YOBz88k8f4qV96bz3ULFtBmlctugOyCfa_PALn7bvQxXt0oqHokyLFRqiOw_UOO&sa=X&ved=2ahUKEwj6mJnyoMSYAxWNxgIHHTOJIF8Q0pQJegQIExAB
+            - generic [ref=f2e126]: Notizie
+        - listitem [ref=f2e128]:
+          - link [ref=f2e129] [cursor=pointer]:
+            - /url: /search?sca_esv=d33e5097c2f1a3f2&sxsrf=AKL5yDiIiLoVrOapr4bLy31cggutL28Nyg:1796748268170&udm=short_vids&fbs=ACAhTvwlKFz-d4WzftsBr95zqm4kuWXFY7YTKsdAoukdrH92cYm0v4l2VXzKfXxK1eXdORgbUueZlFmLvpqx8fsaaExZrtri5Zbv3uUvgAiJn2IBR6vaiZIEpAKaIYAv39HAdFbF7mdC3YOBz88k8f4qV96bz3ULFtBmlctugOyCfa_PALn7bvQxXt0oqHokyLFRqiOw_UOO&q=Literary+Digest+1936+poll+Landon+Roosevelt+cover&sa=X&ved=2ahUKEwj6mJnyoMSYAxWNxgIHHTOJIF8Qs6gLegQIERAB
+            - generic [ref=f2e130]: Video brevi
+        - listitem [ref=f2e132]:
+          - link [ref=f2e133] [cursor=pointer]:
+            - /url: /search?sca_esv=d33e5097c2f1a3f2&sxsrf=AKL5yDiIiLoVrOapr4bLy31cggutL28Nyg:1796748268170&udm=web&fbs=ACAhTvwlKFz-d4WzftsBr95zqm4kuWXFY7YTKsdAoukdrH92cYm0v4l2VXzKfXxK1eXdORgbUueZlFmLvpqx8fsaaExZrtri5Zbv3uUvgAiJn2IBR6vaiZIEpAKaIYAv39HAdFbF7mdC3YOBz88k8f4qV96bz3ULFtBmlctugOyCfa_PALn7bvQxXt0oqHokyLFRqiOw_UOO&q=Literary+Digest+1936+poll+Landon+Roosevelt+cover&sa=X&ved=2ahUKEwj6mJnyoMSYAxWNxgIHHTOJIF8Qs6gLegQIEBAB
+            - generic [ref=f2e134]: Web
+        - listitem [ref=f2e136]:
+          - link [ref=f2e137] [cursor=pointer]:
+            - /url: /finance?sca_esv=d33e5097c2f1a3f2&output=search&q=Literary+Digest+1936+poll+Landon+Roosevelt+cover&source=lnms&fbs=ACAhTvwlKFz-d4WzftsBr95zqm4kuWXFY7YTKsdAoukdrH92cYm0v4l2VXzKfXxK1eXdORgbUueZlFmLvpqx8fsaaExZrtri5Zbv3uUvgAiJn2IBR6vaiZIEpAKaIYAv39HAdFbF7mdC3YOBz88k8f4qV96bz3ULFtBmlctugOyCfa_PALn7bvQxXt0oqHokyLFRqiOw_UOO&sa=X&ved=2ahUKEwj6mJnyoMSYAxWNxgIHHTOJIF8Q0pQJegQIDxAB
+            - generic [ref=f2e138]: Finanza
+        - listitem [ref=f2e140]:
+          - button [ref=f2e141] [cursor=pointer]:
+            - generic [ref=f2e142]: Altro
+    - navigation [ref=f2e149]:
+      - navigation [ref=f2e152]:
+        - list [ref=f2e161]:
+          - listitem [ref=f2e162]:
+            - link [ref=f2e163] [cursor=pointer]:
+              - /url: /search?sca_esv=d33e5097c2f1a3f2&sxsrf=AKL5yDiIiLoVrOapr4bLy31cggutL28Nyg:1796748268170&q=1936+election+polls+Literary+Digest+1936+poll+Landon+Roosevelt+cover&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflXcGNT4F5vky6ksM5ZvGqMiu46qnW7LnQglRIPmKmOh6OXJCByQJqLex_UtBzR8sUiW28-CXKtKAwX3qYgnZUmu-3-PNOhUFsAV_w13Z2cCS1nofjQtqhXFkbXLPkTM4n5WIPM8Y40e1oMbpJr8vDMD_E4EqEzNzjlMZpfkRJgrT6VILEkPsUOoYlqRYtdNwdcU5OvOA&udm=2&sa=X&ved=2ahUKEwj6mJnyoMSYAxWNxgIHHTOJIF8QxKsJKAB6BAgVEAE&ictx=0
+              - generic [ref=f2e164]: 1936 election polls
+          - listitem [ref=f2e170]:
+            - link [ref=f2e171] [cursor=pointer]:
+              - /url: /search?sca_esv=d33e5097c2f1a3f2&sxsrf=AKL5yDiIiLoVrOapr4bLy31cggutL28Nyg:1796748268170&q=alf+landon+Literary+Digest+1936+poll+Landon+Roosevelt+cover&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflXuOvjLNi70uF574slXYRfNfeMqZQ2TK3zpET8d5Q4P9zpgP_eQu1SqyPEShp0Kdn-ROQzA15Y3mcdL9FULBEI6VtxtYJy98D58B4lyk2qAmNtHmWlHReRVA7a0sJdijMv5LcbLpgqNqmFF230FXz8-f_C1ZrlpnX7gsrTo_JI2eac6MVx-PEsRfkZ61mQmmc8gJowvQ&udm=2&sa=X&ved=2ahUKEwj6mJnyoMSYAxWNxgIHHTOJIF8QxKsJKAF6BAgXEAE&ictx=0
+              - generic [ref=f2e172]: Alf landon
+          - listitem [ref=f2e178]:
+            - link [ref=f2e179] [cursor=pointer]:
+              - /url: /search?sca_esv=d33e5097c2f1a3f2&sxsrf=AKL5yDiIiLoVrOapr4bLy31cggutL28Nyg:1796748268170&q=ballot+Literary+Digest+1936+poll+Landon+Roosevelt+cover&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflXFcwYTkxPwyzl9kElbCpPUcBfw2fJfSXWLE1EvZz5U-1D1Yzcf_T0BSeYvBq3YTbF7pZ7Gf2jVSuYFXgZ0JDaUrRLybcog5OFhBheeSdnOh36SJa8aozGVde9cSFqu7DJW_stSf5j7y3WKNdp85U4l3lW7mf5zu8iAxEXH0kV2ZFEiDKUrqIHyj84tKUVD200NDcpsQ&udm=2&sa=X&ved=2ahUKEwj6mJnyoMSYAxWNxgIHHTOJIF8QxKsJKAJ6BAgWEAE&ictx=0
+              - generic [ref=f2e180]: Ballot
+          - listitem [ref=f2e186]:
+            - link [ref=f2e187] [cursor=pointer]:
+              - /url: /search?sca_esv=d33e5097c2f1a3f2&sxsrf=AKL5yDiIiLoVrOapr4bLy31cggutL28Nyg:1796748268170&q=digest+magazine+Literary+Digest+1936+poll+Landon+Roosevelt+cover&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflXrN1udyYkidbH0L6AM_24i-1jIvyQjaB1DwotV5lz2OckKwFxl-imMfpNqijoswMkees0ItKUcv9vK_p7urAiQ-Cv5mlq7rCOR6AKHtlhMsFRc1yM4czrojpla384G4QiLuZYxS_Br_9OQtaeHo7ZzmP4QUVnUOObVsOF93TLIkQgOcUR5tz4FyoxyW2PW_16HYdmgQ&udm=2&sa=X&ved=2ahUKEwj6mJnyoMSYAxWNxgIHHTOJIF8QxKsJKAN6BAgUEAE&ictx=0
+              - generic [ref=f2e188]: Digest magazine
+    - heading [level=1] [ref=f2e194]: Risultati di ricerca
+    - main [ref=f2e196]:
+      - generic [ref=f2e197]:
+        - generic [ref=f2e206]:
+          - generic [ref=f2e210] [cursor=pointer]:
+            - button [ref=f2e215]
+            - link [ref=f2e219]:
+              - /url: /goto?url=CAESbAHEIkXXz63L0ZQ2iHJKmF-T9g3G8chVJS2Mn4LuWixgHOBDPaAOjNE79Kw8YvaRcmP0yEErZI2mh3BMqXea3Lq6y3969ZL7Rm8OOFTb4B1fJPG4NFLfxGophpp03De4B88xQ-LkZdAZUMbBdQ&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e220]:
+                - generic [ref=f2e221]: The Literary Digest - Wikipedia
+                - generic [ref=f2e223]: Wikipedia
+          - generic [ref=f2e230] [cursor=pointer]:
+            - button [ref=f2e235]
+            - link [ref=f2e239]:
+              - /url: /goto?url=CAEScQHEIkXXiXNzZKxJOpGl0xM_7vDmRzSJyRrBPrGv--QHYe_WBk-JiTmsGUXzNDW6HuWS6CSiOsU9_uJfOxVafaQMy1-Lgt8cbwvGYXrELzSgkosd8yfsJhx1-YenO_vWhBZY372nfYy7Z3X3BevZFBln&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e240]:
+                - generic [ref=f2e241]: History of Information
+                - generic [ref=f2e243]: History of Information
+          - generic [ref=f2e250] [cursor=pointer]:
+            - button [ref=f2e255]
+            - link [ref=f2e259]:
+              - /url: /goto?url=CAESdwHEIkXXjGCHoWFp7Z1xmRB6lTbh-fpA_Ja0lnrlZgNPo29v2CnAd_GMuQhv7gcyFHjYACCg1aaPGnB-Z9j_Gh_qrla3un9a0FnniqQpQDs-E6jsbTeOB6rSwZt1cIM8kVA9tda_HMiDe-5NjwZotrqQs9p3gIKp&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e260]:
+                - generic [ref=f2e261]: History of Information
+                - generic [ref=f2e263]: History of Information
+          - generic [ref=f2e270] [cursor=pointer]:
+            - button [ref=f2e275]
+            - link [ref=f2e279]:
+              - /url: /goto?url=CAESnwEBxCJF136S6YNTQe7jAlJT2DS1fchYSyFEelX3cVVh3Ne4gX8j7soL5cTHx5OP9JCYZbxyx3fqB4WKHPd5-pioyjK_MRYALbUCvhCzIucUTc5bKYbvmqnebD8DtuS7U_eCeSaaOpHEred6dK1WNGav3LPn2FK2xb3y_RieVUsIc5YGSluw5r_Zavt6gL4Q1ZD4ztLpv-8d93PVfF1UXkc&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e280]:
+                - generic [ref=f2e281]: "Epic Fail! The Literary Digest's Poll of the 1936 Election – Mad Politics: The Bizarre, Fascinating, and Unknown of American Political History"
+                - generic [ref=f2e283]: Mad Politics
+          - generic [ref=f2e290] [cursor=pointer]:
+            - button [ref=f2e295]
+            - link [ref=f2e299]:
+              - /url: /goto?url=CAESfQHEIkXX6hrq8sgDMGskNuJ-RDBtZQ5XKZB82tvo6BX5NPMpTgSQcDWD1vdHPa0qW27Rb359Crsh9vvNuCK8b-l95Nd7RJougzIzOpy-oXaLWPqfJiu6Ztd5lk5OPlgDLa-b9Jp41tsT1Jkfn1rcrQVoiDm0jaIdyJuDhD2y&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e300]:
+                - generic [ref=f2e301]: "Full article: Taking the Next Step in Exploring the Literary Digest 1936 Poll"
+                - generic [ref=f2e303]: Taylor & Francis
+          - generic [ref=f2e310] [cursor=pointer]:
+            - button [ref=f2e315]
+            - link [ref=f2e319]:
+              - /url: /goto?url=CAEShwEBxCJF12D0ZPmHsWlSFjnG4icNZGoQgKso5jor-J4YxgXOpZ9yM38djnqVVHv251B-FIzSKnIsBIMpSlpqsx2YywObj2EhbBkmmynShwa0nVGZt20pdwMBBUQGK2ezmt9IZiAM2woinX6JtI7QVwjVr3ne6sF2doloZ7nRRgA-ng3aQsjwPAk&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e320]:
+                - generic [ref=f2e321]: A History of Polling - 1936 - Landon Defeats Roosevelt?
+                - generic [ref=f2e323]: Publius the Geek
+          - generic [ref=f2e330] [cursor=pointer]:
+            - button [ref=f2e335]
+            - link [ref=f2e339]:
+              - /url: /goto?url=CAESfQHEIkXXQbAvzsmaRhinT3yezRhEC-Pyb480aUAM1UmEZtlAfDkwKgkKggpOYAUWTwXGvd7pxyYW8ocdNIPCP1fwcXOOljl1LXuYvluMa-oAKJ8wEgWJ-KCE-_aoxHk3Xy4m0CcqQdghwz6haOgQ-UOWxubVnqiLE0uQBfVC&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e340]:
+                - generic [ref=f2e341]: "The Xbox before its time: Using the famous 1936 Literary Digest survey as a positive example of statistical adjustment rather than a negative example of non-probability sampling | Statistical Modeling, Causal Inference,"
+                - generic [ref=f2e343]: Statistical Modeling, Causal Inference, and Social Science
+          - generic [ref=f2e350] [cursor=pointer]:
+            - button [ref=f2e355]
+            - link [ref=f2e359]:
+              - /url: /goto?url=CAESngEBxCJF135mb0KLXAec8rDXsO6_kz6Zwh4gFlrQF53VgTWWf2PPADg0t2105o1-qHe8Y1n776edEIPyea2qiVDxAv2gSD24LUkls57jT7O_Gz8SBQ4AOaZvx4Gg_-ccqL66cBEF97d0c7qurcSMg3vbyoLBiT76lhfgCDvukgTIjl7PRvxtGcLpNDiUt6T7U5j03zRl0SNvrsCjuXimhA&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e360]:
+                - generic [ref=f2e361]: "In 1936, Literary Digest conducted a poll with over a million respondents, showing a landslide for Alf Landon at 57%; FDR won that year in a 60% landslide. : r/Presidents"
+                - generic [ref=f2e363]: Reddit
+          - generic [ref=f2e370] [cursor=pointer]:
+            - button [ref=f2e375]
+            - link [ref=f2e379]:
+              - /url: /goto?url=CAESfQHEIkXX6hrq8sgDMGskNuJ-RDBtZQ5XKZB82tvo6BX5NPMpTgSQcDWD1vdHPa0qW27Rb359Crsh9vvNuCK8b-l95Nd7RJougzIzOpy-oXaLWPqfJiu6Ztd5lk5OPlgDLa-b9Jp41tsT1Jkfn1rcrQVoiDm0jaIdyJuDhD2y&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e380]:
+                - generic [ref=f2e381]: "Full article: Taking the Next Step in Exploring the Literary Digest 1936 Poll"
+                - generic [ref=f2e383]: Taylor & Francis
+          - generic [ref=f2e390] [cursor=pointer]:
+            - button [ref=f2e395]
+            - link [ref=f2e399]:
+              - /url: /goto?url=CAESnQEBxCJF142iMi3TUx-ClX5zVbqk8m1ZP3KszI3YUA3oFF8mcZoKKrgeHv76stbdh2NVUjRBSawDDT398XAq_LeheEci1RG4GQ4bsSSVar5iCd3ll_qg8qmNvhgRkf46OUEfDmCBYGbNuw_9Pa35CheP2OkhVo-HkZ93L8VvgHY_UheATcRmo6XwUE-dIiOPpkRKyRJGl2FzVdaBvkgf&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e400]:
+                - generic [ref=f2e401]: When will telephone polls have their “Literary Digest” moment? – Matt Dickenson
+                - generic [ref=f2e403]: Matt Dickenson - WordPress.com
+          - generic [ref=f2e410] [cursor=pointer]:
+            - button [ref=f2e415]
+            - link [ref=f2e419]:
+              - /url: /goto?url=CAESiQEBxCJF170DxX2ziG-aaeZA0uPl90PC-GG6mv_GVZUcVPpPlbWt1Cdcm-5umdtYNzgAI-uTzUDrF2beo6gp5-WAHS9UYyHxmXJ1sxl2ju9Zafl3eO7OLomZAQjRWb4PWRhlsFD8iV2jFI7fry5EN-62MDlf6bW4Hjm0Xfk2eB2Qy7KhmfM1MjKW7g&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e420]:
+                - generic [ref=f2e421]: "The 1936 Roosevelt-Landon Poll: A Research Lesson | Syno"
+                - generic [ref=f2e423]: Syno International
+          - generic [ref=f2e430] [cursor=pointer]:
+            - button [ref=f2e435]
+            - link [ref=f2e439]:
+              - /url: /goto?url=CAESwQEBxCJF1waaoucoz_B7X6HMxcjSXixwacfJK5zdgiURTBcoFVi5C_TjD6sEYpgaV7NM47_MmeFGFc8W0SUEdgNU-7vTDeTQaYWOFRZvw-ZCjY_p9rVXxTV7wza62Mhgj1L1MirOv1Ynbc6MOBfOlofQb8P2l2rEaEFyxlOj9OJMHQBgzLaWoXOQ05GYwwpPlXhm7rjVt94gJp1qQhY8EZ2gyCmbZm_wrvomSIfNxth6qf0NpnXqHxdDmz3RbKLNKpvM&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e440]:
+                - generic [ref=f2e441]: Medium
+                - generic [ref=f2e443]: Medium
+          - generic [ref=f2e450] [cursor=pointer]:
+            - button [ref=f2e455]
+            - link [ref=f2e459]:
+              - /url: /goto?url=CAESwgEBxCJF12iVpwn69ZCgzc1Ss0wPu8pbEwNL7m_epmJS-rSSmFNS_9DsGCvQQcTeooH5KgXFebdmmz8-CjvXrH4-eoUxazOaBLibCHLV5siHizjZRwuGTeCfS4iHiULjjTHDooFIK-c4x8UeWf61GGDriawkHbpzvqVhOf-A6ds9wJIsKJ_aPg33AbgF__GL2VnC4o5Ku1EEaD-DhAWa04d6o0uYvv1X0MREHuc1OzEF4VCe4HsBhnuJMDCU0ifzjg_MSQ&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e460]:
+                - generic [ref=f2e461]: Solved) - In 1936, Democrat Franklin Roosevelt and Republican Alf Landon were running for president. Before... (1 Answer) | Transtutors
+                - generic [ref=f2e463]: Transtutors
+          - generic [ref=f2e470] [cursor=pointer]:
+            - button [ref=f2e475]
+            - link [ref=f2e479]:
+              - /url: /goto?url=CAESwgEBxCJF15R06gwsJMMhp8nZA-FMfDXLkTxoYheJtkp7uX1diITRUU8kgakcOockcjCdZaa29pNR77lA8Ne3-TZBoVMdKMC2zPGXcqBl_Ks1ygp-t-1uHFZ5K47wo6tDIEuXkKD736Daj0KDBVl6uT8x1Mv_qo60Az7Um5AQqeyC_P4rQtWXUaI26BFtACXCRcWjOEt0g9b7xm9ZC-KKXIezrDMZENU5jiRdsrgWNI69AXNTmQEp3q--fF39cCydnyRa5Q&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e480]:
+                - generic [ref=f2e481]: "Nonresponse Bias: How the Silent Majority Decided an Election, and Sunk a Beloved Publisher | by Sachin Date | TDS Archive | Medium"
+                - generic [ref=f2e483]: Medium
+          - generic [ref=f2e490] [cursor=pointer]:
+            - button [ref=f2e495]:
+              - generic: Video
+            - link [ref=f2e499]:
+              - /url: /goto?url=CAESaQHEIkXXQUDR_N-dpxOGcOQHXcVBjv0rIKpJu_uqKhNqAglz-_uuIfP9f4lpHv-FOhuXqUuPaXeVhVNuHHqohgbI7IcMvvNeaweAGmBtIJWW1Xm9GMybZbyo_TrJXCGGB1ITMQtStDrGLw&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e500]:
+                - generic [ref=f2e501]: Can a poll with 2.4 million answers still pick the wrong president?, In summer 1936, the Literary Digest mailed ten million ballots. Its poll had called every winner since 1920. About 2.4 million came ...
+                - generic [ref=f2e503]: Instagram
+          - generic [ref=f2e510] [cursor=pointer]:
+            - button [ref=f2e515]
+            - link [ref=f2e519]:
+              - /url: /goto?url=CAESggEBxCJF1wcLN-8btY-PfgvzL-By9D_YZRLA7KldT0TtyuyX_8XGaHXmxXg0inK4ycQW5CwMHQTNbPGDUzCZ2yiNEChu2HUpEpBjmnYnAslmnHrEieykw9kApu_hLmR8t6WKrJZ8SHW_YhTSD1VpOqSjmpJevbbXn38JGcsKg1uApxcP&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e520]:
+                - generic [ref=f2e521]: For those who place trust in political polls and surveys, I submit the legendary Literary Digest Presidential Poll of 1936, which predicted FDR's defeat by Republican candidate Alf Landon. Its respond
+                - generic [ref=f2e523]: Facebook
+          - generic [ref=f2e530] [cursor=pointer]:
+            - button [ref=f2e535]
+            - link [ref=f2e539]:
+              - /url: /goto?url=CAESbAHEIkXXTyfAx8Fk78jKI5HAPEMekyn2A23ZlPV3RFsyCLGCIgjuHNP-YuKIRztznM7f9OBuVZWMYAiy0k6rPZasddqprJiuLl3QBi-kd0Bw_IOjt1w_xZtFbCSv1dVqfHgQUwEJ62RaKaHq_g&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e540]:
+                - generic [ref=f2e541]: The Literary Digest – Vintage Magazine Shoppe
+                - generic [ref=f2e543]: Vintage Magazine Shoppe
+          - generic [ref=f2e550] [cursor=pointer]:
+            - button [ref=f2e555]
+            - link [ref=f2e559]:
+              - /url: /goto?url=CAESkgEBxCJF10XKZjkCOmdOI8CydhLjnQE7KZaQ7D9VKM6WQgnCzGI_UvUXMHnhty6O07-I4GIw_gjX4xPibqcCIwP5yMTmtqZZZXbaJKxpu47xvptHlFS_9A-j5xg2ri2Cz1nZgssgoGWgfliGCHrzlWaZTHohj45GBCbObuGDiwQemJk1TPEos2z5xSpmhP68UBSs0g&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e560]:
+                - generic [ref=f2e561]: Roosevelt's Smashing of Landon in the 1936 Presidential Election
+                - generic [ref=f2e563]: Brewminate
+          - generic [ref=f2e570] [cursor=pointer]:
+            - button [ref=f2e575]
+            - link [ref=f2e579]:
+              - /url: /goto?url=CAESZQHEIkXX_FVUFVmX4Isu1_AnapwfQqYqgYPGqlt2z0OrQ2mgLIkEvarWBL9F6ydBcA3wpGJXdfBl1UDOGoKR95Qjacf88SJyLiYiGTtn95s6czjwv_CLGJIHETrYiiXnLdTUe7Vb&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e580]:
+                - generic [ref=f2e581]: The Worst U.S. Presidential Election Prediction in History - YouTube
+                - generic [ref=f2e583]: YouTube
+          - generic [ref=f2e590] [cursor=pointer]:
+            - button [ref=f2e595]
+            - link [ref=f2e599]:
+              - /url: /goto?url=CAESwgEBxCJF15R06gwsJMMhp8nZA-FMfDXLkTxoYheJtkp7uX1diITRUU8kgakcOockcjCdZaa29pNR77lA8Ne3-TZBoVMdKMC2zPGXcqBl_Ks1ygp-t-1uHFZ5K47wo6tDIEuXkKD736Daj0KDBVl6uT8x1Mv_qo60Az7Um5AQqeyC_P4rQtWXUaI26BFtACXCRcWjOEt0g9b7xm9ZC-KKXIezrDMZENU5jiRdsrgWNI69AXNTmQEp3q--fF39cCydnyRa5Q&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e600]:
+                - generic [ref=f2e601]: "Nonresponse Bias: How the Silent Majority Decided an Election, and Sunk a Beloved Publisher | by Sachin Date | TDS Archive | Medium"
+                - generic [ref=f2e603]: Medium
+          - generic [ref=f2e610] [cursor=pointer]:
+            - button [ref=f2e615]
+            - link [ref=f2e619]:
+              - /url: /goto?url=CAESkQEBxCJF1zHVX-oFgh7xZSIHaz5ZZka3oDxreAYxZGqX93GzJnxyBdP2hkzOa3CgrnYgpoLVoT3fKtYVLgn9QYKZDhTc6-wz_j0TfaKVZGqpxfHuKUs2i2myLdWZK5xe8cnG4CAKSl_KuUy5683i84tjI-NGytCuXoJyBi1PEgyqBOXH149k4oN1_VgRaJK1HcmA&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e620]:
+                - generic [ref=f2e621]: 1936 Literary Digest Poll Failure Explained | PDF | Opinion Poll | Voting
+                - generic [ref=f2e623]: Scribd
+          - generic [ref=f2e630] [cursor=pointer]:
+            - button [ref=f2e635]
+            - link [ref=f2e639]:
+              - /url: /goto?url=CAESnwEBxCJF1_3fL_pFkyxuEkurQ1DJGFUjZ51gq0WP-AGdxn6G9Z8dgBw2El8lyMwHb9rSsfl1L3WlCVFDZP6jzOKQS4EuRwg0YWrnZjjf4kgt1b--eHV_LnSQbRqy2bS5RZsKMO0xhYc97sWuOMS_eZyn8IU32f3LJYgb3VqVGh2VrrxivR7moJeW8CPeG179-_347tPfOaAc4ltyQ139a4g&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e640]:
+                - generic [ref=f2e641]: "Then Again: Vermont Republicans predicted a Landon landslide in 1936 — oops! - VTDigger"
+                - generic [ref=f2e643]: VTDigger
+          - generic [ref=f2e650] [cursor=pointer]:
+            - button [ref=f2e655]
+            - link [ref=f2e659]:
+              - /url: /goto?url=CAESnwEBxCJF1_3fL_pFkyxuEkurQ1DJGFUjZ51gq0WP-AGdxn6G9Z8dgBw2El8lyMwHb9rSsfl1L3WlCVFDZP6jzOKQS4EuRwg0YWrnZjjf4kgt1b--eHV_LnSQbRqy2bS5RZsKMO0xhYc97sWuOMS_eZyn8IU32f3LJYgb3VqVGh2VrrxivR7moJeW8CPeG179-_347tPfOaAc4ltyQ139a4g&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e660]:
+                - generic [ref=f2e661]: "Then Again: Vermont Republicans predicted a Landon landslide in 1936 — oops! - VTDigger"
+                - generic [ref=f2e663]: VTDigger
+          - generic [ref=f2e670] [cursor=pointer]:
+            - button [ref=f2e675]
+            - link [ref=f2e679]:
+              - /url: /goto?url=CAESzwEBxCJF1xa-fwOhkwd0gtcBPGY7ZlOQ7qfmWakYKK-SlQ1ptZNTUVZ7GdLFnoW61R6wwE4JdLfruDhOaBsEY-x0U5icrW_MlXWgtWSQEATSMhRYss98rdCcOXf70qDJay3926xOb8flnHIljl1rppyck6N3eBjeKQVSJQFqHO4paNEDiE3QA9kAifuPops4otWfrPi8eBPknT3Xb06mInDoiWwCwweiL6fRjC5JwxMJjF5-Av1hB2l16MROg4NeUOzkk_10UzuIIIBmWQMF6ik&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e680]:
+                - generic [ref=f2e681]: "PDF) \"President\" Landon and the 1936 Literary Digest Poll: Were Automobile and Telephone Owners to Blame?"
+                - generic [ref=f2e683]: ResearchGate
+          - generic [ref=f2e690] [cursor=pointer]:
+            - button [ref=f2e695]
+            - link [ref=f2e699]:
+              - /url: /goto?url=CAESnwEBxCJF17ZErhS-Aw7ODE2KDy4msgZ4L2dSTHGmKpgbivC2MaKzit1LyySsaFjI_coDQsqdBsoAAnz_0YboSinZrc1pUdlB66e9VSU3_uV8mH4BKv5C9fSwuxuoGM2Ekgn3UkpniK4yANi3gCeYKoNyVGXeWzCdLxBKiPv4nXFhYOtSOsPQPA_e_qtzkM2WZNR-17QPNlovOa0GwFiF-Lg&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e700]:
+                - generic [ref=f2e701]: "THROWBACK] Literary Digest poll of 1936 US presidential election: Alf Landon 57%, Franklin Roosevelt 43% (n = 2,266,566). Actual results: Franklin Roosevelt 61%, Alf Landon 37%. A major miss for Literary Digest,"
+                - generic [ref=f2e703]: Reddit
+          - generic [ref=f2e710] [cursor=pointer]:
+            - button [ref=f2e715]
+            - link [ref=f2e719]:
+              - /url: /goto?url=CAEShQEBxCJF1_3fxi1zEsJPwP9exgOUmf04HgA5BfwHkom-xmE4cuJ_JXQUcUcRin_zwK7Z5_dudbkJL3zgOzpngjbDDOlKu2zecFc-QMNGvjzSdR1UTMPzxgw_s0iErFBT7fWWYyNd8E1E-tLiVldZeJpIPKzWohNMpiHGDSW5sKdKrvTJ8Hj9&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e720]:
+                - generic [ref=f2e721]: The Literary Digest October 8 1932 Magazine Franklin D Roosevelt - Etsy
+                - generic [ref=f2e723]: Etsy
+          - generic [ref=f2e730] [cursor=pointer]:
+            - button [ref=f2e735]
+            - link [ref=f2e739]:
+              - /url: /goto?url=CAESvAEBxCJF1xN6YNPGfkCtm1IunBL1OXOHdEVwz68LK9A8vwb7hCC-8HH8T5YdqLW7p5Ppc6IBt3hmIQvg1TvqdbkgRKQlpF_HWWtJXCWqwizKaQyT_UcFIb_GV-vIkqs7nAgqrm1EdWJMWCcicNqwVWlZmKglCIr_r4d30Tw__qkBWR0qFqQIhrSme5fHPNGWtb5HAITZU-WV88rR0Dbu1pHeWYDDYOFW0ZmcZQ_XXYvVUGI_hjJqaBqKg7iaAw&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e740]:
+                - generic [ref=f2e741]: Candidate preference of Digest poll respondents and nonrespondents (in... | Download Scientific Diagram
+                - generic [ref=f2e743]: ResearchGate
+          - generic [ref=f2e750] [cursor=pointer]:
+            - button [ref=f2e755]:
+              - generic: Video
+            - link [ref=f2e759]:
+              - /url: /goto?url=CAESZgHEIkXX-vltHNEC00AMC-hhoiYgcT1091_UNSKyoVfXXD_uS-PGotc0G4_yqGQXYAhBXQjduFYXNGUm5z4koLJ20i7HxRuqT7HFUhGhEMvpLd_FMK6X7NSGoVAq00TZxbimPcLZiA&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e760]:
+                - generic [ref=f2e761]: "Data Gone Wrong, Part 3: the 1936 Literary Digest poll, nearly 2.4 million answers that picked the wrong president., - The Literary Digest mailed about 10 million ballots in 1936, mostly to names from ..."
+                - generic [ref=f2e763]: Instagram
+          - generic [ref=f2e770] [cursor=pointer]:
+            - button [ref=f2e775]
+            - link [ref=f2e779]:
+              - /url: /goto?url=CAESnwEBxCJF19_rLydN8I1h4wBPdn9N264Bng7YlymkUFpB8bAqjCOiNyeMl0CZLXmWxLqXU-Vdlyi6QyTIOj5eA20NKeiUr2zcatU9GPeF-VrlvPOuX1tc2R5uib4FNYqRzXYGCyiElwi4SDQS7t_OBn4jeViq-lryeHf1LVrplZXRTBsThyOAFw5A-Kg_t1s1k5DAvYkra9Yc1wcjETfGTYI&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e780]:
+                - generic [ref=f2e781]: "The 1936 election if the Literary Digest's poll came true : r/Presidents"
+                - generic [ref=f2e783]: Reddit
+          - generic [ref=f2e790] [cursor=pointer]:
+            - button [ref=f2e795]
+            - link [ref=f2e799]:
+              - /url: /goto?url=CAESlwEBxCJF17h9k5-u5nnPcASsJm1UuRl-OQjTlBETxkeba4jw-8GI8TwFGFpkp519NHxTx8cGsWbZrXIHcDB1B_uUnM_Jj082YMdlmIML8Ksl0f6dwGr_TrIROEDX-5o4rj6Aq-kCcJbqgMP_fsX9WbZhrrXkC13VCbT76jo6fY3aOWM_xukYunLvhicaeWBLx31Uv8Or4ql_&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e800]:
+                - generic [ref=f2e801]: Roosevelt Sweeps Nation | Book by David Pietrusza | Official Publisher Page | Simon & Schuster
+                - generic [ref=f2e803]: Simon & Schuster
+          - generic [ref=f2e810] [cursor=pointer]:
+            - button [ref=f2e815]
+            - link [ref=f2e819]:
+              - /url: /goto?url=CAESgQEBxCJF1-78tuwQA6Fa_Y8frZZB-in_kBrnLumVHxkM_6976gWLNaaGsq-te8Iks0jaeWSdwLoqvG1nX_lMWBiJ2JrEe4_Ha1k3sI4lO7wGKM2_Grgc1cG8XG-vLMLo78W3GGyCEpbpKl4MMwGlzoAF6U3__Qgc7U3V0XsOv9A9Vv8&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e820]:
+                - generic [ref=f2e821]: 1936 United States presidential election - Wikipedia
+                - generic [ref=f2e823]: Wikipedia
+          - generic [ref=f2e830] [cursor=pointer]:
+            - button [ref=f2e835]
+            - link [ref=f2e839]:
+              - /url: /goto?url=CAESwwEBxCJF12EXgUQzXRJtwS6OAZ2JhYX2pSgwacg2sZemGmgyF_RP6r3gtVRAuCon20fkMXJFucD54gsqQOFIY0SqfdLoLSd7T-vXxuUeOlkaDwsfIye4aeXJNfHaw5aJJG0Nj4krSQbjymja6SxBhVWpOvSEvjmS0DKr5tx83IxNNZuptOODBnFBJc6SGzqT-Q8-_kTtPNYH9Mm_ID5DTT7VihG9HEUbFEO4k7sQIzVfehck5pVSH_kMB6ytcHofEJrMd54&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e840]:
+                - generic [ref=f2e841]: "Roosevelt Predicted to Win: Revisiting the 1936 Literary ..."
+                - generic [ref=f2e843]: De Gruyter Brill
+          - generic [ref=f2e850] [cursor=pointer]:
+            - button [ref=f2e855]
+            - link [ref=f2e859]:
+              - /url: /goto?url=CAEShwEBxCJF12D0ZPmHsWlSFjnG4icNZGoQgKso5jor-J4YxgXOpZ9yM38djnqVVHv251B-FIzSKnIsBIMpSlpqsx2YywObj2EhbBkmmynShwa0nVGZt20pdwMBBUQGK2ezmt9IZiAM2woinX6JtI7QVwjVr3ne6sF2doloZ7nRRgA-ng3aQsjwPAk&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e860]:
+                - generic [ref=f2e861]: A History of Polling - 1936 - Landon Defeats Roosevelt?
+                - generic [ref=f2e863]: Publius the Geek
+          - generic [ref=f2e870] [cursor=pointer]:
+            - button [ref=f2e875]
+            - link [ref=f2e879]:
+              - /url: /goto?url=CAESfQHEIkXX6hrq8sgDMGskNuJ-RDBtZQ5XKZB82tvo6BX5NPMpTgSQcDWD1vdHPa0qW27Rb359Crsh9vvNuCK8b-l95Nd7RJougzIzOpy-oXaLWPqfJiu6Ztd5lk5OPlgDLa-b9Jp41tsT1Jkfn1rcrQVoiDm0jaIdyJuDhD2y&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e880]:
+                - generic [ref=f2e881]: "Full article: Taking the Next Step in Exploring the Literary Digest 1936 Poll"
+                - generic [ref=f2e883]: Taylor & Francis
+          - generic [ref=f2e890] [cursor=pointer]:
+            - button [ref=f2e895]
+            - link [ref=f2e899]:
+              - /url: /goto?url=CAESdAHEIkXXT_k-5bjzuXiJz12qoDZ0BObDZYUVtJ2UxEcxGRe90RiwPo5n4PdDlbmqKISmEKMfl0LmRE2GLPJjMd4Jb128d6f1pNTrKouQZbFcdrMscw5FLqtCC_29Ysz5ekvGf1O7akLs_fM526PmVRcsDxYH&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e900]:
+                - generic [ref=f2e901]: TAIL The literarw Digest
+                - generic [ref=f2e903]: RossmanChance
+          - generic [ref=f2e910] [cursor=pointer]:
+            - button [ref=f2e915]
+            - link [ref=f2e919]:
+              - /url: /goto?url=CAESqgEBxCJF162mWoRa72GFN7ZrFRtr62mnO7Aq_sxQzo5P2AnsbWQr_fe1fc-XQsCOYHm5gm3t5IV41csa5Ve2hyIxCRaOyI2cPUSdIdkx1VHsARjlfjFAv1VSXkOLNrg5wCcmLXBTxnubEFx0w_JBBrV38MFo4XUf5XqgGhne5QDrOH8b4y1Lj22rq4jy9a8T3Ahkeq_nUi526o4-6nmX5l5chehdsPKWtnH0JQ&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e920]:
+                - generic [ref=f2e921]: This time polls were dead wrong | | rutlandherald.com
+                - generic [ref=f2e923]: Rutland Herald
+          - generic [ref=f2e930] [cursor=pointer]:
+            - button [ref=f2e935]
+            - link [ref=f2e939]:
+              - /url: /goto?url=CAESfQHEIkXX0ocgIjkMMOr31C263a9dtyNbxT0DMfgr_DX_zBxkuxG2GO2Ak222tnWpkctadg47FAkoBSIrRnwXwFpT5dzTrpDC67v6qDwlOO--RGOm1wIvLUiefb8nk8EikGx1QVUfrDJWSVgxoGO20FwFWsg1IWJ7MQhQ224p&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e940]:
+                - generic [ref=f2e941]: The 1936 Literary Digest poll was off by 38 percentage points
+                - generic [ref=f2e943]: G. Elliott Morris
+          - generic [ref=f2e950] [cursor=pointer]:
+            - button [ref=f2e955]
+            - link [ref=f2e959]:
+              - /url: /goto?url=CAESfQHEIkXX6hrq8sgDMGskNuJ-RDBtZQ5XKZB82tvo6BX5NPMpTgSQcDWD1vdHPa0qW27Rb359Crsh9vvNuCK8b-l95Nd7RJougzIzOpy-oXaLWPqfJiu6Ztd5lk5OPlgDLa-b9Jp41tsT1Jkfn1rcrQVoiDm0jaIdyJuDhD2y&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e960]:
+                - generic [ref=f2e961]: "Full article: Taking the Next Step in Exploring the Literary Digest 1936 Poll"
+                - generic [ref=f2e963]: Taylor & Francis
+          - generic [ref=f2e970] [cursor=pointer]:
+            - button [ref=f2e975]:
+              - generic: Video
+            - link [ref=f2e979]:
+              - /url: /goto?url=CAESZgHEIkXX3TcurL47PfD2aNM6vyH28MpgspJDYjP-6p_ZsJyzkUV2gQvTwcW7_qDsNSb_k-slkVke46muMsy8AQ_nz5-87GrD1-3R1occz4uQI53mw0GHFUGFxzy-Z4rdi1lM9BQIqQ&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e980]:
+                - generic [ref=f2e981]: The largest presidential poll ever got the results dead wrong
+                - generic [ref=f2e983]: YouTube
+          - generic [ref=f2e990] [cursor=pointer]:
+            - button [ref=f2e995]
+            - link [ref=f2e999]:
+              - /url: /goto?url=CAES2gEBxCJF1wRpA8iPcJmj9XA1j6C1zm2DgASw3H9J2Bl-WjaBHan4IJh3WttXWugvgLBwZ_lTZtVvNWY9z6Hh2zdIeIaBou_OGZStdOzXsLPg9Wd7X7QS6XVH0h4C5gTVGwMWxFCN-20m8vq2iDjrYG2VmhHEsHE3fEt1ntwEAob5JkBqELALRX5eRWgGBvA3fw0Rj123L8C9xuX_gdUZnxg88PdOEHO2FiBEoDta6Yf-_l-3zLtcqSlgxW_lFyaTdlrtgzedywqrirpDnUNGk_FmaKUx-cKxxp03RQ&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1000]:
+                - generic [ref=f2e1001]: "Solved Extending the Concepts 21. Literary Digest poll: In | Chegg.com"
+                - generic [ref=f2e1003]: Chegg
+          - generic [ref=f2e1010] [cursor=pointer]:
+            - button [ref=f2e1015]
+            - link [ref=f2e1019]:
+              - /url: /goto?url=CAESfQHEIkXX1l3XXbzGQvnx0QjiliwJK1rFt1fS_J_mzm-iQUCkiZra1HpWsP7qpplshXO_bu1stD7e2yTmM9Gd5uZmFCY4LiUJ4kpQ_pRoRoa-Eg2MDjBZR9t0qfTvbTCnxVa0ubCuVgLA4IUNf1MGbwp-O-56EEeIFcQUUsDy&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1020]:
+                - generic [ref=f2e1021]: The Literary Digest Poll 1936 – UNREMEMBERED
+                - generic [ref=f2e1023]: UNREMEMBERED
+          - generic [ref=f2e1030] [cursor=pointer]:
+            - button [ref=f2e1035]:
+              - generic: Video
+            - link [ref=f2e1039]:
+              - /url: /goto?url=CAESZgHEIkXXOEe_hXc1a79qFqHnEogiCBPTm0IUP_LD1wiXMSFCqESgbRCNxxdTqvsyY871K17u6Aio87EwkMho3g3pqGhqNpOA5S8XSxsRpkd4iUSnEssBJHQupAEx06giYmUbSUAoEA&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1040]:
+                - generic [ref=f2e1041]: "2.4 million people answered. The poll was still wrong. #apstats #statistics"
+                - generic [ref=f2e1043]: Instagram
+          - generic [ref=f2e1050] [cursor=pointer]:
+            - button [ref=f2e1055]
+            - link [ref=f2e1059]:
+              - /url: /goto?url=CAESowEBxCJF1-ZH6MzpioIZLRv2zvuXpscD2gSEqNV9OGocmxsCeuPChszlwfKpwBYlL55-Ei2baiTbhoxUm5sK3OKv2VwgDjxW7ZSDsGxZN__Lm54sImRkjND2YZ3RAh2dFc5n0y-OadpbLqvoW7ruU2fFdUMLgRGKkBG6w1dD8JjzF-GL3nDL2ug6uqwRIKmATUbbjINcwy1DBMxtZGK2qjrz2Ms7&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1060]:
+                - generic [ref=f2e1061]: "Presidential history: The evolution of presidential election polls – Daily Press"
+                - generic [ref=f2e1063]: Daily Press
+          - generic [ref=f2e1070] [cursor=pointer]:
+            - button [ref=f2e1075]
+            - link [ref=f2e1079]:
+              - /url: /goto?url=CAESfQHEIkXX6hrq8sgDMGskNuJ-RDBtZQ5XKZB82tvo6BX5NPMpTgSQcDWD1vdHPa0qW27Rb359Crsh9vvNuCK8b-l95Nd7RJougzIzOpy-oXaLWPqfJiu6Ztd5lk5OPlgDLa-b9Jp41tsT1Jkfn1rcrQVoiDm0jaIdyJuDhD2y&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1080]:
+                - generic [ref=f2e1081]: "Full article: Taking the Next Step in Exploring the Literary Digest 1936 Poll"
+                - generic [ref=f2e1083]: Taylor & Francis
+          - generic [ref=f2e1090] [cursor=pointer]:
+            - button [ref=f2e1095]
+            - link [ref=f2e1099]:
+              - /url: /goto?url=CAESdAHEIkXXT_k-5bjzuXiJz12qoDZ0BObDZYUVtJ2UxEcxGRe90RiwPo5n4PdDlbmqKISmEKMfl0LmRE2GLPJjMd4Jb128d6f1pNTrKouQZbFcdrMscw5FLqtCC_29Ysz5ekvGf1O7akLs_fM526PmVRcsDxYH&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1100]:
+                - generic [ref=f2e1101]: TAIL The literarw Digest
+                - generic [ref=f2e1103]: RossmanChance
+          - generic [ref=f2e1110] [cursor=pointer]:
+            - button [ref=f2e1115]
+            - link [ref=f2e1119]:
+              - /url: /goto?url=CAESzAEBxCJF19yOrXkZog0lzm4wIh4CbGFz394vA7yD31gUz68kMm2h7a_coIS3cadGqK8ciU1fS4I9A7yRkL2aassIFsEPFh-ozCi0xas8qkbOj3fEoAYHxEwmlLEaCGGxiruVTwNCTjlfu7B3x3DzBn17bshQMu_SweilEi5nHdipo0fKNQd8ujTdYp34oHnsoATshJnGqXOOyMiWWlYVmxiV_CeBYkErD-P4N-G8VEESypI8UNXL73Jv38rNIxtMYIXdbaDneFjls_ofPe8&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1120]:
+                - generic [ref=f2e1121]: The 1936 U.S. presidential election was one of the biggest landslides in American history. Incumbent Democrat Franklin D. Roosevelt defeated Republican Alf Landon, winning 523 of 531 electoral votes
+                - generic [ref=f2e1123]: Facebook
+          - generic [ref=f2e1130] [cursor=pointer]:
+            - button [ref=f2e1135]
+            - link [ref=f2e1139]:
+              - /url: /goto?url=CAESfQHEIkXX6hrq8sgDMGskNuJ-RDBtZQ5XKZB82tvo6BX5NPMpTgSQcDWD1vdHPa0qW27Rb359Crsh9vvNuCK8b-l95Nd7RJougzIzOpy-oXaLWPqfJiu6Ztd5lk5OPlgDLa-b9Jp41tsT1Jkfn1rcrQVoiDm0jaIdyJuDhD2y&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1140]:
+                - generic [ref=f2e1141]: "Full article: Taking the Next Step in Exploring the Literary Digest 1936 Poll"
+                - generic [ref=f2e1143]: Taylor & Francis
+          - generic [ref=f2e1150] [cursor=pointer]:
+            - button [ref=f2e1155]
+            - link [ref=f2e1159]:
+              - /url: /goto?url=CAESYAHEIkXXscMABXWRcV3X_dWP3T1eN3boZ4W6dhXlohUt6jt2BxX-SbRY8fibpgwsNUQscJHkiA14dm3NpDQ_kEJAJ8iaMY1bSP8S-cQ3Ek_fjUh6xRKbcmENvW7uslkWOQ&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1160]:
+                - generic [ref=f2e1161]: March 25, 1933 The Literary Digest The Mill Pond by Fred Whitaker | eBay
+                - generic [ref=f2e1163]: eBay
+          - generic [ref=f2e1170] [cursor=pointer]:
+            - button [ref=f2e1175]:
+              - generic: Video
+            - link [ref=f2e1179]:
+              - /url: /goto?url=CAESZQHEIkXX_FVUFVmX4Isu1_AnapwfQqYqgYPGqlt2z0OrQ2mgLIkEvarWBL9F6ydBcA3wpGJXdfBl1UDOGoKR95Qjacf88SJyLiYiGTtn95s6czjwv_CLGJIHETrYiiXnLdTUe7Vb&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1180]:
+                - generic [ref=f2e1181]: The Worst U.S. Presidential Election Prediction in History
+                - generic [ref=f2e1183]: YouTube
+          - generic [ref=f2e1190] [cursor=pointer]:
+            - button [ref=f2e1195]
+            - link [ref=f2e1199]:
+              - /url: /goto?url=CAESgQEBxCJF1-78tuwQA6Fa_Y8frZZB-in_kBrnLumVHxkM_6976gWLNaaGsq-te8Iks0jaeWSdwLoqvG1nX_lMWBiJ2JrEe4_Ha1k3sI4lO7wGKM2_Grgc1cG8XG-vLMLo78W3GGyCEpbpKl4MMwGlzoAF6U3__Qgc7U3V0XsOv9A9Vv8&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1200]:
+                - generic [ref=f2e1201]: 1936 United States presidential election - Wikipedia
+                - generic [ref=f2e1203]: Wikipedia
+          - generic [ref=f2e1210] [cursor=pointer]:
+            - button [ref=f2e1215]
+            - link [ref=f2e1219]:
+              - /url: /goto?url=CAESwwEBxCJF16VQeX7Mqt-TZYStPa8zWfsE5S3EzZqQ9nMtP0ne_wLOlqJ_eKitO8GEEpW5ARDRNJS8yDNuyB3u1I6aWsHwofjiKalQke2GC_sblVaWjnSkJRCqSjfOwmLu4DeGi1sIfh4aeOJ49nx_GnZ0VR3ZG1ZDQ4ifrP1M8n0g07Bae3_uBotJbiKtMq38xRk8n6LkYURAFShu87MptEF_jFgZas7S6UZdRnErZBL-q1ldv6rsfSIAqpK8UnwsN46YWz4&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1220]:
+                - generic [ref=f2e1221]: "Roosevelt Predicted to Win: Revisiting the 1936 Literary ..."
+                - generic [ref=f2e1223]: De Gruyter Brill
+          - generic [ref=f2e1230] [cursor=pointer]:
+            - button [ref=f2e1235]
+            - link [ref=f2e1239]:
+              - /url: /goto?url=CAESagHEIkXXUIsftel9KVi7VUJStOrN5XrhKSbQAJine1Ezxvrp6toQLDd8wpXVWdq4hMe4S1Vho26HKvYsi9koySHfvEUyWLgQEWGku31jhvSTSlzZRogdEmN2R948A38yyp61F1gPC7Sg1XQ&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1240]:
+                - generic [ref=f2e1241]: The Election of 1936
+                - generic [ref=f2e1243]: Presidential History Geeks - LiveJournal
+          - generic [ref=f2e1250] [cursor=pointer]:
+            - button [ref=f2e1255]
+            - link [ref=f2e1259]:
+              - /url: /goto?url=CAESfQHEIkXX6hrq8sgDMGskNuJ-RDBtZQ5XKZB82tvo6BX5NPMpTgSQcDWD1vdHPa0qW27Rb359Crsh9vvNuCK8b-l95Nd7RJougzIzOpy-oXaLWPqfJiu6Ztd5lk5OPlgDLa-b9Jp41tsT1Jkfn1rcrQVoiDm0jaIdyJuDhD2y&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1260]:
+                - generic [ref=f2e1261]: "Full article: Taking the Next Step in Exploring the Literary Digest 1936 Poll"
+                - generic [ref=f2e1263]: Taylor & Francis
+          - generic [ref=f2e1270] [cursor=pointer]:
+            - button [ref=f2e1275]
+            - link [ref=f2e1279]:
+              - /url: /goto?url=CAESwgEBxCJF15otX0VFbM3Q4cLWrOfmRo0PuCunSBrSawIofWhVRfmCqNwMPCA_p3CAk5zJ9AjKDY90GfN_gEwgzwXg0fUkZ1AKzBbV_YkJOkQkYssz88qSedmo8NBcILYCbGrz3dY1Ukd5yh9t4JnYmlWZ4JQJRFIzPDns3IuNyqEUZhKlBU2W2Ve6xPVEl6ZLNVR_hQ2FtyLxyWCtKJ7c5MW_OHNVMCbl2r55X_CJjQv7lKZkRGEPrQzuIFtL_4uqroxEcg&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1280]:
+                - generic [ref=f2e1281]: "Cellphones Skew Political Polls: Did Landlines Do the Same Thing in 1936? - The Atlantic"
+                - generic [ref=f2e1283]: The Atlantic
+          - generic [ref=f2e1290] [cursor=pointer]:
+            - button [ref=f2e1295]
+            - link [ref=f2e1299]:
+              - /url: /goto?url=CAESfQHEIkXX0ocgIjkMMOr31C263a9dtyNbxT0DMfgr_DX_zBxkuxG2GO2Ak222tnWpkctadg47FAkoBSIrRnwXwFpT5dzTrpDC67v6qDwlOO--RGOm1wIvLUiefb8nk8EikGx1QVUfrDJWSVgxoGO20FwFWsg1IWJ7MQhQ224p&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1300]:
+                - generic [ref=f2e1301]: The 1936 Literary Digest poll was off by 38 percentage points
+                - generic [ref=f2e1303]: G. Elliott Morris
+          - generic [ref=f2e1310] [cursor=pointer]:
+            - button [ref=f2e1315]
+            - link [ref=f2e1319]:
+              - /url: /goto?url=CAES1gEBxCJF186jxLz0ZZoMroYYKKLIQRyyJ5lBRhR4gw7UpHAxJlr7M-CX_sxpS4EUncQWFdkp9mkmUJ-37YeIVwcHggPVr5gm1Zma9eW7VD--QHmcftrsvE19o1XVaE3AdvPnXqzMrHyXlhG-9mGVwwxRqjTu6lN9D1W9WKhFPB92x2cw86HbSfbm4Bns5koCoC7JwSvCOTqGjxxXt6ttJBmCtZ6HOdQVFDE4FEkHXfXNnp8V71kl48rMPlHOwBvitRqX3AYvy97P49WT_obkqD515UtfBsZI&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1320]:
+                - generic [ref=f2e1321]: President” Landon and the 1936 Literary Digest Poll | Social Science History | Cambridge Core
+                - generic [ref=f2e1323]: Cambridge University Press & Assessment
+          - generic [ref=f2e1330] [cursor=pointer]:
+            - button [ref=f2e1335]
+            - link [ref=f2e1339]:
+              - /url: /goto?url=CAESuQEBxCJF13qaefUXbgkNchA1Ai50aRKDNPGkgNyObBH6gmI-IvhN0LWI0m3McSQm1HAS18ANY76NRAg4c-u_0AgYdrKCdqTT-kRn6M_FfQ9v8K-2pEuWBdc8364ELTJPnyaXZbMenxVIJCZYkoEy6R4H253HuNJmKjgF7Za-CDRBpt_eGQw1HQqOznJqzApZxI9okPn-Doz4udxSFRAKIAH6T5Yw4lJHNkQcLsmy6Zy8PFGCA89sSjoXHg&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1340]:
+                - generic [ref=f2e1341]: "PDF) Straw Poll Journalism and Quantitative Data: The case of The Literary Digest"
+                - generic [ref=f2e1343]: ResearchGate
+          - generic [ref=f2e1350] [cursor=pointer]:
+            - button [ref=f2e1355]
+            - link [ref=f2e1359]:
+              - /url: /goto?url=CAESYgHEIkXXWbwZdax86OHpzrSNVB8VZbBKBGHMjJ-lIwU7XmabVqgq-x6KVVdxBm4lRbSWuq214Mdo0cTM1eLLeVuDxovuAw_MIpZqevzZddbeKGYwp7AGzErsd18I105Th31v&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1360]:
+                - generic [ref=f2e1361]: Introduction - Example 1
+                - generic [ref=f2e1363]: Stats Professor
+          - generic [ref=f2e1370] [cursor=pointer]:
+            - button [ref=f2e1375]
+            - link [ref=f2e1379]:
+              - /url: /goto?url=CAESYAHEIkXXCCZIhaFeSGUnFFr7F-jMKNSzFFWwaO0_PnyeaTAY7z4rqQo5yEbjkucn5OkzpVEub2ErBvhjmW7wRY1Ihvd-YL_MBRl0n-aEcu_NoYmpiD4QJrOzEb41c4E9IA&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1380]:
+                - generic [ref=f2e1381]: June 24, 1933 The Literary Digest The Water Jump by Howard E. Smith | eBay
+                - generic [ref=f2e1383]: eBay
+          - generic [ref=f2e1390] [cursor=pointer]:
+            - button [ref=f2e1395]
+            - link [ref=f2e1399]:
+              - /url: /goto?url=CAESfQHEIkXX1l3XXbzGQvnx0QjiliwJK1rFt1fS_J_mzm-iQUCkiZra1HpWsP7qpplshXO_bu1stD7e2yTmM9Gd5uZmFCY4LiUJ4kpQ_pRoRoa-Eg2MDjBZR9t0qfTvbTCnxVa0ubCuVgLA4IUNf1MGbwp-O-56EEeIFcQUUsDy&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1400]:
+                - generic [ref=f2e1401]: The Literary Digest Poll 1936 – UNREMEMBERED
+                - generic [ref=f2e1403]: UNREMEMBERED
+          - generic [ref=f2e1410] [cursor=pointer]:
+            - button [ref=f2e1415]
+            - link [ref=f2e1419]:
+              - /url: /goto?url=CAES2gEBxCJF1-B_C-NX89jBGIjNCMtP6O7vhmN8b8h16OXb7X5gLhM1AwoRPzuTu2MEkgSJD_NVQ3AFTUkZbjGeWOb2fbJNgsAkIV3TgdYjiyo_nZ98UriXwMd-2Qhp4lbDHglcEnKg80mqaWQ70soc-nD6yfCaFnKPhB6gB7Kx3RFomvrkd_SIGbgnldCc7Yc8gDxHOeq7r6L00FJ6XusohGXYkIPuOk3_dTLALp3WCi_AZDbE9WrQgYmo698fi8BRzB-17d5PAPS_5NCUFGik4Zy1wSrTGC3MexYHjA&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1420]:
+                - generic [ref=f2e1421]: Solved LESSON 3.5 - SAMPLING AND SURVEYS WHO DID YOU SAY IS | Chegg.com
+                - generic [ref=f2e1423]: Chegg
+          - generic [ref=f2e1430] [cursor=pointer]:
+            - button [ref=f2e1435]
+            - link [ref=f2e1439]:
+              - /url: /goto?url=CAESgQEBxCJF1-78tuwQA6Fa_Y8frZZB-in_kBrnLumVHxkM_6976gWLNaaGsq-te8Iks0jaeWSdwLoqvG1nX_lMWBiJ2JrEe4_Ha1k3sI4lO7wGKM2_Grgc1cG8XG-vLMLo78W3GGyCEpbpKl4MMwGlzoAF6U3__Qgc7U3V0XsOv9A9Vv8&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1440]:
+                - generic [ref=f2e1441]: 1936 United States presidential election - Wikipedia
+                - generic [ref=f2e1443]: Wikipedia
+          - generic [ref=f2e1450] [cursor=pointer]:
+            - button [ref=f2e1455]
+            - link [ref=f2e1459]:
+              - /url: /goto?url=CAESnwEBxCJF1zH5GOEql5RNRU7PuyTQ3fykFe8nIJx4qVR7520ewZeDgv_qFnLzRb5imsXc50zTNGlUZbE2KPLCehlzzxILV5qjIY0po4jUmkbQmqfbI3VcHKurIHtvoS4yTFbRmi71PRs8O4B5ih7eKUCXL-q4_nowzv60-yLhv7bswUgH39TM_Wcl5_TeuwrKf98CkTJw2bbRP3LmYLRa__o&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1460]:
+                - generic [ref=f2e1461]: Inside the Alluring Power of Public Opinion Polls From Elections Past
+                - generic [ref=f2e1463]: Smithsonian Magazine
+          - generic [ref=f2e1470] [cursor=pointer]:
+            - button [ref=f2e1475]
+            - link [ref=f2e1479]:
+              - /url: /goto?url=CAESawHEIkXXCDrio5W-O9uGKN_mrUd1wXM2ip7y9HvyZ7IOZGFUiwLXEw832VWoc7WpaPbw--5aB9SZDbv2b8J_svFIA7flI2fYRAJEwd5dEeRtYc5lFRUptH4eKp1Ag5PdXe1-gtmAMPeG7VEy&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1480]:
+                - generic [ref=f2e1481]: "1936 Literary Digest Poll Results: Landon vs ( Roosevelt Insights) - CliffsNotes"
+                - generic [ref=f2e1483]: CliffsNotes
+          - generic [ref=f2e1490] [cursor=pointer]:
+            - button [ref=f2e1495]
+            - link [ref=f2e1499]:
+              - /url: /goto?url=CAESigEBxCJF18DJHqV63m8P14Fqd53FW0o5K59IGTvAuZhO4LNzYFgs-X1nHxI9phro9TvP8SibOFbFX6S4kjfyQv142UQJVgBxjFR4kPZm8Qqqb0klEgrTtbXqQht2EcKernOlhIzazFLwea3JKUw1EQ8NMPCYeYpflw72ezymAZSnKNlQSENO3vlFWfk&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1500]:
+                - generic [ref=f2e1501]: Polls Are Not Fake News. How to Read Them - Business Insider
+                - generic [ref=f2e1503]: Business Insider
+          - generic [ref=f2e1510] [cursor=pointer]:
+            - button [ref=f2e1515]
+            - link [ref=f2e1519]:
+              - /url: /goto?url=CAES2gEBxCJF1xl05hQZXlYczOmAOSYc7OFYSoj1epLvtrcQI1Zu_s-uu7jRIeAhPU85q7k0FrGXQBwS-neaMcowrtrTfYiuzMnQREeoJfmTx20Cer8SCtW45Cjb-ZpNYh1enAAwWu7trBz44EBGyQ_oOn9j0SYYkxgE9UYsQmMmqBAQvnVHlKwTunniJ7Bg9olHMfFltJTEJc6Qq4oJRJJVmpfrhikOV5ty9jfsuhGRjLH3GkovqJ4PBr6rXYZOdlOM8NWsIlcE3bQLjdTQyN16Ganhxh6k-Zhnh7Yswg&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1520]:
+                - generic [ref=f2e1521]: Solved Question In 1936. The Literary Digest conducted a | Chegg.com
+                - generic [ref=f2e1523]: Chegg
+          - generic [ref=f2e1530] [cursor=pointer]:
+            - button [ref=f2e1535]
+            - link [ref=f2e1539]:
+              - /url: /goto?url=CAESawHEIkXXCDrio5W-O9uGKN_mrUd1wXM2ip7y9HvyZ7IOZGFUiwLXEw832VWoc7WpaPbw--5aB9SZDbv2b8J_svFIA7flI2fYRAJEwd5dEeRtYc5lFRUptH4eKp1Ag5PdXe1-gtmAMPeG7VEy&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1540]:
+                - generic [ref=f2e1541]: "1936 Literary Digest Poll Results: Landon vs ( Roosevelt Insights) - CliffsNotes"
+                - generic [ref=f2e1543]: CliffsNotes
+          - generic [ref=f2e1550] [cursor=pointer]:
+            - button [ref=f2e1555]
+            - link [ref=f2e1559]:
+              - /url: /goto?url=CAESXgHEIkXXQfUicgOUlZkr2QUdUuwDWDSjl3XZc3lBhlIr4XoBml13pNedVLAKJ986GwwrYhc9aXcDgP0almwRmVw2VvtXBkyl3E-902e5mb3UavZbc70npZbJhKWXmfs&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1560]:
+                - generic [ref=f2e1561]: "Response Bias: A Comprehensive Guide For Better Surveys"
+                - generic [ref=f2e1563]: Olvy
+          - generic [ref=f2e1570] [cursor=pointer]:
+            - button [ref=f2e1575]
+            - link [ref=f2e1579]:
+              - /url: /goto?url=CAESwgEBxCJF15R06gwsJMMhp8nZA-FMfDXLkTxoYheJtkp7uX1diITRUU8kgakcOockcjCdZaa29pNR77lA8Ne3-TZBoVMdKMC2zPGXcqBl_Ks1ygp-t-1uHFZ5K47wo6tDIEuXkKD736Daj0KDBVl6uT8x1Mv_qo60Az7Um5AQqeyC_P4rQtWXUaI26BFtACXCRcWjOEt0g9b7xm9ZC-KKXIezrDMZENU5jiRdsrgWNI69AXNTmQEp3q--fF39cCydnyRa5Q&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1580]:
+                - generic [ref=f2e1581]: "Nonresponse Bias: How the Silent Majority Decided an Election, and Sunk a Beloved Publisher | by Sachin Date | TDS Archive | Medium"
+                - generic [ref=f2e1583]: Medium
+          - generic [ref=f2e1590] [cursor=pointer]:
+            - button [ref=f2e1595]
+            - link [ref=f2e1599]:
+              - /url: /goto?url=CAESfwHEIkXXFvvYrHiLBKX7hn3W51_UPhi_GsJz41UTc26Ci2RFRnv2KZmEvLk9oV1fMlcpXcAUU7ulmsAJ2VOA49mEtfxfUFUQWUunx8MpHLZPS3NqMZFev0wPDxtYXS8gwNuPH6Zx9cViXb9LpYUU5x_lNzIenTd3dDUSlRHqkzE&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1600]:
+                - generic [ref=f2e1601]: Oops! When Pollsters Got The 1936 US Presidential Election Completely Wrong
+                - generic [ref=f2e1603]: Dave Manuel
+          - generic [ref=f2e1610] [cursor=pointer]:
+            - button [ref=f2e1615]
+            - link [ref=f2e1619]:
+              - /url: /goto?url=CAESpwIBxCJF13zdNFX7ImwfCgLhdvEUPfIjHHTFaAhdHFzB02f0tBuc-sfGXopC62BX-cunDuFu61FL7gJs91OBMqVz8gutg72YYgwiT2Qrq7Te2hz0io1inxbYcd-Ui7TYS0YIm1276k0K5abqtZXgLPaQR-69wNX2xhTWcXTzFdUFS7bxdP-5jVrzgwPUbBErw8Yz5i7nDKle-mOv51Cw662J6CwmziseM5pVhMFOpvq2GtbJ1b6QXw3VHOj12VoRWt2c06b63JIyOWLhV4YX17nMZk7yhORjSwYGcisTqrypZhMSqLGvw1Ol9gbqmGeYSErTdi0B_5sxuw3szq0iTov2y98xOUMmftsLZsQhliWWK-4cLu-BYjsgDetNvLUQou23D8sEqAXr&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1620]:
+                - generic [ref=f2e1621]: In 1936, the popular weekly magazine Literary Digest...
+                - generic [ref=f2e1623]: Numerade
+          - generic [ref=f2e1630] [cursor=pointer]:
+            - button [ref=f2e1635]
+            - link [ref=f2e1639]:
+              - /url: /goto?url=CAESzQEBxCJF1yECHM6-L1Dz7fVLxC9IV8ZuxMG6Nl2A_Iz9eeMhJmarIQu5xw6Qv2IjhQ3biaYtJBs17DHP2xFt1yg7vXUl54jOQ3e1DihK9-6054Uv4tXjJibd4rkSNSuZSsffCtRAVhyUZ_fq4s0S7tYgIAPVdvFZc1hJTgnfF5d_LU92OTgHqUODOK2eLm2-1aE_54rxdZUM_z43WeewbAnbp3Z8oUHblPKUhTG7YAJYyiuzk0Y8abGeGMDOF1ynSPyiQpnJ3t4vcvgmBRnp&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1640]:
+                - generic [ref=f2e1641]: The map shows the scale of Franklin D. Roosevelt's landslide reelection in 1936. Running against Republican Alf Landon during the Great Depression, Roosevelt won about 60.8% of the popular vote and
+                - generic [ref=f2e1643]: Facebook
+          - generic [ref=f2e1650] [cursor=pointer]:
+            - button [ref=f2e1655]
+            - link [ref=f2e1659]:
+              - /url: /goto?url=CAESuAEBxCJF1-kFzKxdFWvJTHP0RwQWEjk8YxDIcAvoxceA3sAFktSrVyU0z3u6xxOnWM0Vx6kr_pfxSChdQeop_wItkllKopuLpv1B3j-aCHkrduz4v15Neb1By_czoXucbFiowBIxZxsxd6aAQyq3ow_La4gunAr93UoTd7gtA9Ibrq5R6H2beln02W1w_EsVBrlw1hO0rNIhmSSToP22SKcu4Ua2Qm3y6-HAiodJGAEsgiH283eFYTr1&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1660]:
+                - generic [ref=f2e1661]: "Quality vs. Quantity: The Literary Digest Lesson That Big Data Should Not Forget | by E. Alberto Casas | Medium"
+                - generic [ref=f2e1663]: Medium
+          - generic [ref=f2e1670] [cursor=pointer]:
+            - button [ref=f2e1675]
+            - link [ref=f2e1679]:
+              - /url: /goto?url=CAEScAHEIkXXWIvAhbhSlgeaOvcL-GcGD5C0OlGpPpgNQN-pe94N3uPjAuPj972BnnYvD9NHF9pusWuDU7uAjyVq38Td_9ijyzA5LhmnSwiUd2AhrS2pdL-Kdhzx6QXWwIyKuSLrM-29AdJCrLv7XRKwrg4&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1680]:
+                - generic [ref=f2e1681]: "Non Sampling Errors Examples: 7 Types to Detect and Avoid"
+                - generic [ref=f2e1683]: Figr Design
+          - generic [ref=f2e1690] [cursor=pointer]:
+            - button [ref=f2e1695]
+            - link [ref=f2e1699]:
+              - /url: /goto?url=CAESagHEIkXXBWx6oZhNmrb88pOhn_loW1CXJWJ56Ts7z25pIE51vV55QHjnUEtpXHSQm0W8U5qs8yqEp8xOdnNJ9b0sIY3tkAA8KUOKI3wBs98hJsxYDC8mUUGs6XcstLrxbzfz7zo-L14E0mc&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1700]:
+                - generic [ref=f2e1701]: The Literary Digest - Etsy
+                - generic [ref=f2e1703]: Etsy
+          - generic [ref=f2e1710] [cursor=pointer]:
+            - button [ref=f2e1715]
+            - link [ref=f2e1719]:
+              - /url: /goto?url=CAES0gEBxCJF12zIj7KTJcbQj9-H-qQmSQxCxW3PTGLJJRFTLUXJPnG9luhN8srSysUCNQJ1osGQu5FOPMZywflrLuwYkYp6fK73vy_RunyBAnxamMJf2i87t4IQTSqtFy2YqFJ3rtEQnSVeyR9E3ywUDdtbIstqnoPK92WAQHxTMqKVZ4CCVDlOX7niHx25MselUne9kuS6yqLusuARsGS7lt6gdWO-kazSVoqdRucOuLnOFvIic94N9TnFgmP2_FAJTChIdCz2rsvL6AJsGYFlQ0qUuIQ&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1720]:
+                - generic [ref=f2e1721]: "How good are the Online Surveys? ====================== Written: October 20, 2020 In 1936 presidential election in the United States, Alfred Landon and Franklin D. Roosevelt were the two presidenti"
+                - generic [ref=f2e1723]: Facebook
+          - generic [ref=f2e1730] [cursor=pointer]:
+            - button [ref=f2e1735]
+            - link [ref=f2e1739]:
+              - /url: /goto?url=CAESvQEBxCJF16oji9z1lzjtht3L_aj58M-GIvyi5MgSSdt4aI19L3mTxmSNZLrW9bzhB0sOHd3LzfZ_Z4BavoiY-4VNcTGbj_tBwQvjl0BqZcs0Mlsbo5RQwOrRpjcpd9mANOE2VVpITRcegYizV1d5nV6R9IsKP8mFyOzy3taNN7AcXKAM5O-qGKp3n6F9qlQYMHFZoKNYm7AFk43Yheen4JldFot3o9of4x7oWQNo2-nok4VQjBtyhnv3O8hQ-AA&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1740]:
+                - generic [ref=f2e1741]: "Statistical Case Study: The 1936 Literary Digest's Poll Failure - Studocu"
+                - generic [ref=f2e1743]: www.studocu.vn
+          - generic [ref=f2e1750] [cursor=pointer]:
+            - button [ref=f2e1755]
+            - link [ref=f2e1759]:
+              - /url: /goto?url=CAESYAHEIkXX_QtssZlarsL7TvCI3vW-brHOlFrgDFpFfOYI3xWEdEvnN19v1YycyqiWpk3v8uZRqISU2_EJZOnLD5kl-fZiFzKA7OWPZAT-a8UimdDz-Qf8QRzRFqnwm-ubXA&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1760]:
+                - generic [ref=f2e1761]: December 20, 1930 Literary Digest "The Christmas Coach, 1795" J.L.G. Ferris Art | eBay
+                - generic [ref=f2e1763]: eBay
+          - generic [ref=f2e1770] [cursor=pointer]:
+            - button [ref=f2e1775]
+            - link [ref=f2e1779]:
+              - /url: /goto?url=CAESuQEBxCJF13qaefUXbgkNchA1Ai50aRKDNPGkgNyObBH6gmI-IvhN0LWI0m3McSQm1HAS18ANY76NRAg4c-u_0AgYdrKCdqTT-kRn6M_FfQ9v8K-2pEuWBdc8364ELTJPnyaXZbMenxVIJCZYkoEy6R4H253HuNJmKjgF7Za-CDRBpt_eGQw1HQqOznJqzApZxI9okPn-Doz4udxSFRAKIAH6T5Yw4lJHNkQcLsmy6Zy8PFGCA89sSjoXHg&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1780]:
+                - generic [ref=f2e1781]: "PDF) Straw Poll Journalism and Quantitative Data: The case of The Literary Digest"
+                - generic [ref=f2e1783]: ResearchGate
+          - generic [ref=f2e1790] [cursor=pointer]:
+            - button [ref=f2e1795]
+            - link [ref=f2e1799]:
+              - /url: /goto?url=CAES2wEBxCJF13UmcqAe9az8sSOpzF9mPazwrV3A2q0gXqO3WLi9V6rB1fPnJoLbE7GKeyJ9hsuuNswSVchUSPBC588PtTZCp1s84xiMVJJ_9b-Zi0ASr_aK5aMcjTjU36aU5N2XG7Rv9Q7C7WtakkYI1nQ_UIbe2JU4tohrHMpooVomOmfZ2M11en0tPtDJZicY7p4IFYHpx2igOYbUNm9G6KhE63DVVxuLp1slQJnYWHk9MfjWRK0XfwhL_9Hx2-5-vSEy7ynll_A6QK_5laUDMvbKjP3LpvTCCKDOxyE&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1800]:
+                - generic [ref=f2e1801]: Solved One of the most famous flops in survey history | Chegg.com
+                - generic [ref=f2e1803]: Chegg
+          - generic [ref=f2e1810] [cursor=pointer]:
+            - button [ref=f2e1815]
+            - link [ref=f2e1819]:
+              - /url: /goto?url=CAESkgEBxCJF10XKZjkCOmdOI8CydhLjnQE7KZaQ7D9VKM6WQgnCzGI_UvUXMHnhty6O07-I4GIw_gjX4xPibqcCIwP5yMTmtqZZZXbaJKxpu47xvptHlFS_9A-j5xg2ri2Cz1nZgssgoGWgfliGCHrzlWaZTHohj45GBCbObuGDiwQemJk1TPEos2z5xSpmhP68UBSs0g&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1820]:
+                - generic [ref=f2e1821]: Roosevelt's Smashing of Landon in the 1936 Presidential Election
+                - generic [ref=f2e1823]: Brewminate
+          - generic [ref=f2e1830] [cursor=pointer]:
+            - button [ref=f2e1835]
+            - link [ref=f2e1839]:
+              - /url: /goto?url=CAESggEBxCJF1wcLN-8btY-PfgvzL-By9D_YZRLA7KldT0TtyuyX_8XGaHXmxXg0inK4ycQW5CwMHQTNbPGDUzCZ2yiNEChu2HUpEpBjmnYnAslmnHrEieykw9kApu_hLmR8t6WKrJZ8SHW_YhTSD1VpOqSjmpJevbbXn38JGcsKg1uApxcP&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1840]:
+                - generic [ref=f2e1841]: For those who place trust in political polls and surveys, I submit the legendary Literary Digest Presidential Poll of 1936, which predicted FDR's defeat by Republican candidate Alf Landon. Its respond
+                - generic [ref=f2e1843]: Facebook
+          - generic [ref=f2e1850] [cursor=pointer]:
+            - button [ref=f2e1855]
+            - link [ref=f2e1859]:
+              - /url: /goto?url=CAESswEBxCJF13bed7J03gxsuVhD_AnBvXYkftXR-2mmBSKL_u1pMpjWbAOSs9DpiLEc9AGFqSCKHJvL5aWqNPyUeEgC7JczBnJ74y1mMNBwxdhbLYpe7TlpnVzCgilKqjoE2JoqRmNTrJ7JjNqG5bgYIF_JyTdEMkzRX01ud9BwdnacIGZ7EdXWi3uapH6d_hW-fzl5kzfTX74cop-UfX8qUlFeJNmRyfkep7LoxgYe9kziSKFukQ&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1860]:
+                - generic [ref=f2e1861]: The 1936 US Presidential Election is a great example of why Data Scientists need to understand the difference between Sample ESTIMATES and Population PARAMETERS. The Literary Digest, a respected… | Karan Berry
+                - generic [ref=f2e1863]: LinkedIn
+          - generic [ref=f2e1870] [cursor=pointer]:
+            - button [ref=f2e1875]:
+              - generic: Video
+            - link [ref=f2e1879]:
+              - /url: /goto?url=CAESZgHEIkXXheTyMeQ6Y7ijg6z49jQgp64vphL-ub6w8-Cc7nrPmmXJKcl5fgpRMSC5Y__LpANz_zXJeP-7UG79hmDgsdTNRV6oo1g2xkrGDr0qghmAoNbYXCzIrnzPlXxkYPTAS4jErA&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1880]:
+                - generic [ref=f2e1881]: The 1936 Literary Digest Poll - Part 2
+                - generic [ref=f2e1883]: YouTube
+          - generic [ref=f2e1890] [cursor=pointer]:
+            - button [ref=f2e1895]:
+              - generic: Video
+            - link [ref=f2e1899]:
+              - /url: /goto?url=CAESZgHEIkXXQ5GW_hSwr0seyDLyVcCqNGAJHJEE_wdWPLSBzHv1D7kWrvV3cpoXhI_IEc8wNEK1ofJWO5aXw9yBRFsIHLNjhV8hFp0frzvfnlg6_TXPKnwSwodna7el3_pxEiMT0HhD0Q&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1900]:
+                - generic [ref=f2e1901]: 2.4 million answers. The wrong president., In 1936 the Literary Digest, which had picked the winner three elections running, mailed about ten million postcard ballots. 2,376,523 came back, and the ...
+                - generic [ref=f2e1903]: Instagram
+          - generic [ref=f2e1910] [cursor=pointer]:
+            - button [ref=f2e1915]
+            - link [ref=f2e1919]:
+              - /url: /goto?url=CAESYAHEIkXXbLEKdcb28PwyZH7sZhP4GEqnj32SgiRwTvzg1z7A2vd4SXUO1s76T3hvqjvrEKKklDwK9ofxjbxPw1wYALgJt_HhY9OEVyxQLOXcYSFmRUvN80UaeBmEovkkaQ&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1920]:
+                - generic [ref=f2e1921]: Jan 7, 1928 The Literary Digest Girl and Rabbit by Sir William Beechy | eBay
+                - generic [ref=f2e1923]: eBay
+          - generic [ref=f2e1930] [cursor=pointer]:
+            - button [ref=f2e1935]
+            - link [ref=f2e1939]:
+              - /url: /goto?url=CAESfQHEIkXXVV5kR4dg_42MW5S9tKMfD1jUJNPncnf-JNqzhJRBGMWx7J5rrwvD_F_SRxkKhfVdQT6UerbAAOpjOSXq1RovgrmpNbjReAEjrLP_3WkvFGciMmbpJSfR8NU-3Hr3NK_EifzPRf6ASlp-cI_FyTS0m32yGRGSku2g&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1940]:
+                - generic [ref=f2e1941]: A Letter from Alf Landon - The Brooklyn Rail
+                - generic [ref=f2e1943]: The Brooklyn Rail
+          - generic [ref=f2e1950] [cursor=pointer]:
+            - button [ref=f2e1955]
+            - link [ref=f2e1959]:
+              - /url: /goto?url=CAESgQEBxCJF1-78tuwQA6Fa_Y8frZZB-in_kBrnLumVHxkM_6976gWLNaaGsq-te8Iks0jaeWSdwLoqvG1nX_lMWBiJ2JrEe4_Ha1k3sI4lO7wGKM2_Grgc1cG8XG-vLMLo78W3GGyCEpbpKl4MMwGlzoAF6U3__Qgc7U3V0XsOv9A9Vv8&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1960]:
+                - generic [ref=f2e1961]: 1936 United States presidential election - Wikipedia
+                - generic [ref=f2e1963]: Wikipedia
+          - generic [ref=f2e1970] [cursor=pointer]:
+            - button [ref=f2e1975]
+            - link [ref=f2e1979]:
+              - /url: /goto?url=CAESpwIBxCJF12OZdAX26b66l-Uf9Oh4blwW5_qUfyh8hzMghsGocsT2mx15JeXESBIVRQP1ejciu6jSzEK-uJFBC6hykewdeRcf7J7UxOOVb-TARPZV8yWVUeaBP8S_goZ2jlevs61iiTlXcwXiomdQhisKIaKLeYtaeENnyXswMgFxGmLbbiVvtKwrh4QhK7ukmKQQboDBGRDi-Hlmq2sQBN5DpC35Ud1tYZGcVWPdaUlCc6u8Fmpv_0HQzwWxFT6pdegQ_66_yYrMBjCAVVQXX_xxKNcJS82l9xkJb_oVP8eTJO5A-rZ51SY-RpeQatBBatB1PsIygZfIw3ikNqcRff8QNEpmxCWWOvVw-tCabBRfqrxoZUwL_eBgmX2YkgS4tYPlZhhWC9BO&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e1980]:
+                - generic [ref=f2e1981]: Extending the concepts 21 literary digest poll in the 936...
+                - generic [ref=f2e1983]: Numerade
+          - generic [ref=f2e1990] [cursor=pointer]:
+            - button [ref=f2e1995]
+            - link [ref=f2e1999]:
+              - /url: /goto?url=CAEStAEBxCJF1zcNwuD7hq-74PqN-fzX7czpHtyh0-C6i7lbKb2awHkPxUNxPThqEc4d-8SID598qAX6n9VR0otCiaPeOmGPeDX_dPLxEuApUIRPX6_80qUpY7ako9-HzEsq2eir9TqjPjJLRLZQ_zAX8a8cXkMC8MbyGlaTW9DOcl4dxeF0QLER1xLwSGqBMhEdIKnpN9DmjFOKplUdi-GU829kdusIs4KbFzvIkRoma3HMGGs0zB8&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e2000]:
+                - generic [ref=f2e2001]: "Polling Fiasco of 1936: Lessons from Literary Digest's Failure - Studocu"
+                - generic [ref=f2e2003]: Studocu
+          - generic [ref=f2e2010] [cursor=pointer]:
+            - button [ref=f2e2015]
+            - link [ref=f2e2019]:
+              - /url: /goto?url=CAESowEBxCJF12-wAWyI5ZJCHz-QooQIYV2sRkFeQd2rSUn-cdqSL6VX3GI2i0THUaf1wYAUXng3qfqMF0dKWpQs6HXf3F1jyb4t9nKWznWQuMwOQANNBDQ0srYDgFBnwq7kwBZ_VrXV-sutRGnaiDUPsFFq2NaB-VCGxnBgrT-AqG33eoG9jPPwWAXy8XSFZWK098XVg6I_v_oagsu-xiF2RGYDAd_B&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e2020]:
+                - generic [ref=f2e2021]: "Response rates to The Literary Digest polls: 1924-1936 | Download Scientific Diagram"
+                - generic [ref=f2e2023]: ResearchGate
+          - generic [ref=f2e2030] [cursor=pointer]:
+            - button [ref=f2e2035]
+            - link [ref=f2e2039]:
+              - /url: /goto?url=CAESggEBxCJF1wcLN-8btY-PfgvzL-By9D_YZRLA7KldT0TtyuyX_8XGaHXmxXg0inK4ycQW5CwMHQTNbPGDUzCZ2yiNEChu2HUpEpBjmnYnAslmnHrEieykw9kApu_hLmR8t6WKrJZ8SHW_YhTSD1VpOqSjmpJevbbXn38JGcsKg1uApxcP&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e2040]:
+                - generic [ref=f2e2041]: For those who place trust in political polls and surveys, I submit the legendary Literary Digest Presidential Poll of 1936, which predicted FDR's defeat by Republican candidate Alf Landon. Its respond
+                - generic [ref=f2e2043]: Facebook
+          - generic [ref=f2e2050] [cursor=pointer]:
+            - button [ref=f2e2055]
+            - link [ref=f2e2059]:
+              - /url: /goto?url=CAESgQEBxCJF146pqdRCg1CDHsT54M8dc0Xp9wSkcGgo7f9X-wydKgE078potcCrZklQWkcx8m7nfIoYxIDwYiY_PBnYQLXVtjBXEz_ljYNZp7Uttjk0noF0OFGCCI09N899a_1VqzScgXzeGpJ79-nw_1PjulT9ua1K7Z4BOZ_kX6FBc_M&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e2060]:
+                - generic [ref=f2e2061]: Is Polling Broken? - by Benjamin Noble
+                - generic [ref=f2e2063]: Understanding American Politics - Substack
+          - generic [ref=f2e2070] [cursor=pointer]:
+            - button [ref=f2e2075]
+            - link [ref=f2e2079]:
+              - /url: /goto?url=CAESdgHEIkXXOi6HGHQeD6maq8w4264AXzGSt9tkD8Aut8GExr5ZDPi4cK9bvkh4K6UBqkdW8j1wPIrHVXM5wGF2eGe_DWc3G8RGZdNZwu4cAVT1e27SoYW36a-1y4vCr0beqlYANVoinaX35eDZcdUFM8gCsMhRe8s&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e2080]:
+                - generic [ref=f2e2081]: Of All Things | The New Yorker
+                - generic [ref=f2e2083]: The New Yorker
+          - generic [ref=f2e2090] [cursor=pointer]:
+            - button [ref=f2e2095]
+            - link [ref=f2e2099]:
+              - /url: /goto?url=CAESpwIBxCJF12OZdAX26b66l-Uf9Oh4blwW5_qUfyh8hzMghsGocsT2mx15JeXESBIVRQP1ejciu6jSzEK-uJFBC6hykewdeRcf7J7UxOOVb-TARPZV8yWVUeaBP8S_goZ2jlevs61iiTlXcwXiomdQhisKIaKLeYtaeENnyXswMgFxGmLbbiVvtKwrh4QhK7ukmKQQboDBGRDi-Hlmq2sQBN5DpC35Ud1tYZGcVWPdaUlCc6u8Fmpv_0HQzwWxFT6pdegQ_66_yYrMBjCAVVQXX_xxKNcJS82l9xkJb_oVP8eTJO5A-rZ51SY-RpeQatBBatB1PsIygZfIw3ikNqcRff8QNEpmxCWWOvVw-tCabBRfqrxoZUwL_eBgmX2YkgS4tYPlZhhWC9BO&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e2100]:
+                - generic [ref=f2e2101]: Extending the concepts 21 literary digest poll in the 936...
+                - generic [ref=f2e2103]: Numerade
+          - generic [ref=f2e2110] [cursor=pointer]:
+            - button [ref=f2e2115]
+            - link [ref=f2e2119]:
+              - /url: /goto?url=CAESggEBxCJF1wcLN-8btY-PfgvzL-By9D_YZRLA7KldT0TtyuyX_8XGaHXmxXg0inK4ycQW5CwMHQTNbPGDUzCZ2yiNEChu2HUpEpBjmnYnAslmnHrEieykw9kApu_hLmR8t6WKrJZ8SHW_YhTSD1VpOqSjmpJevbbXn38JGcsKg1uApxcP&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e2120]:
+                - generic [ref=f2e2121]: For those who place trust in political polls and surveys, I submit the legendary Literary Digest Presidential Poll of 1936, which predicted FDR's defeat by Republican candidate Alf Landon. Its respond
+                - generic [ref=f2e2123]: Facebook
+          - generic [ref=f2e2130] [cursor=pointer]:
+            - button [ref=f2e2135]
+            - link [ref=f2e2139]:
+              - /url: /goto?url=CAESmQEBxCJF16wGnTPNtflDZy1XlHgO-2mBqYgo-AJqte3qK-64TWci06j7N_D5O95VcAsRfWADcU-q5KC4ZLo16kGhd5CZiOG9qv87pZHLAmJ0qKQduDDWGY7YqiilSmMkbkVUKPcsVHpgm4mykcKtAQtz80QvW1SFPLjlZJtnaeL0xlyqhgIiE-jRlTXcOq_2VLHcPkoop_o9Mxk&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e2140]:
+                - generic [ref=f2e2141]: What Caused The Classic Polling Disaster?
+                - generic [ref=f2e2143]: Marketing Thought
+          - generic [ref=f2e2150] [cursor=pointer]:
+            - button [ref=f2e2155]
+            - link [ref=f2e2159]:
+              - /url: /goto?url=CAESZAHEIkXXwXpLcTvR-AUeGHqoeJE_LnB525yu0f3No6JtZcOpUdMbiPaSr5NdRa-AAjfKAKgkBospM01GF3Z5diUh6YBR2tJ8afPcrOUAB9e_ZFZgG4U5mzaeCXbkvcyILygKL8w&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e2160]:
+                - generic [ref=f2e2161]: Survey Says
+                - generic [ref=f2e2163]: The Baffler
+          - generic [ref=f2e2170] [cursor=pointer]:
+            - button [ref=f2e2175]
+            - link [ref=f2e2179]:
+              - /url: /goto?url=CAESfQHEIkXX1l3XXbzGQvnx0QjiliwJK1rFt1fS_J_mzm-iQUCkiZra1HpWsP7qpplshXO_bu1stD7e2yTmM9Gd5uZmFCY4LiUJ4kpQ_pRoRoa-Eg2MDjBZR9t0qfTvbTCnxVa0ubCuVgLA4IUNf1MGbwp-O-56EEeIFcQUUsDy&gsessionid=sQ_YLdkRq84i54KPZGC1GEejM4_L-bmrnMsUx3pwjW8u_zH1AT3SDw
+              - generic [ref=f2e2180]:
+                - generic [ref=f2e2181]: The Literary Digest Poll 1936 – UNREMEMBERED
+                - generic [ref=f2e2183]: UNREMEMBERED
+        - generic [ref=f2e2188]:
+          - generic [ref=f2e2189]:
+            - heading [level=2] [ref=f2e2190]: Avvisi relativi ai risultati filtrati
+            - generic [ref=f2e2193]:
+              - text: Alcuni risultati possono essere stati rimossi nell'ambito della normativa europea sulla protezione dei dati.
+              - link [ref=f2e2194] [cursor=pointer]:
+                - /url: https://www.google.com/policies/faq
+                - text: Ulteriori informazioni
+          - generic [ref=f2e2196]:
+            - heading [level=1] [ref=f2e2197]: Navigazione nelle pagine
+            - button [ref=f2e2198] [cursor=pointer]:
+              - generic [ref=f2e2199]:
+                - separator [aria-hidden] [ref=f2e2200]
+                - generic [ref=f2e2201]: Altri risultati

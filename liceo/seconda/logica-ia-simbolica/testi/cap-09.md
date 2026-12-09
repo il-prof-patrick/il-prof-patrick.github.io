@@ -72,7 +72,7 @@ Senza regole, DLV risponde con un *answer set* che contiene soltanto i fatti scr
 
 ### 9.3 Le regole
 
-Una **regola** si scrive **testa `:-` corpo, punto**: a sinistra la conclusione, a destra le condizioni. Il simbolo `:-` si legge «**se**». È la forma «testa se corpo» delle clausole di Horn (capitolo 8).
+Una **regola** si scrive **testa `:-` corpo, punto**: a sinistra la conclusione, a destra le condizioni. Il simbolo `:-` si legge «**se**». È la forma «testa se corpo» del capitolo 8.
 
 ```
 mammifero(X) :- ha_pelo(X).

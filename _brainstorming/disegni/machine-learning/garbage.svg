@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 600" role="img" aria-label="Garbage in, garbage out: lo stesso algoritmo riceve in alto dati puliti e produce previsioni affidabili; in basso riceve spazzatura, cioè dati con una cella vuota, un'età di 310 anni, la città scritta MI e una riga ripetuta, e produce spazzatura, previsioni quasi tutte sbagliate" style="font-family:Inter,'Segoe UI',system-ui,sans-serif">
+<rect width="1240" height="600" rx="20" fill="#ffffff"/>
+<defs>
+<linearGradient id="g-blu" x1="0" x2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+<linearGradient id="g-blu-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+<linearGradient id="g-ingr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#475569"/><stop offset="1" stop-color="#1e293b"/></linearGradient>
+<marker id="m-punta" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1e2a4a"/></marker>
+<symbol id="s-ok" viewBox="-10 -10 20 20"><circle r="9" fill="#22c55e"/><path d="M-4.5 0.5 l3 3 l6 -6.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="s-no" viewBox="-10 -10 20 20"><circle r="9" fill="#ef4444"/><path d="M-4 -4 l8 8 M4 -4 l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+</defs>
+<rect x="360.0" y="22" width="520" height="62" rx="16" fill="#1e2a4a"/><text x="620.0" y="63" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">Garbage in, garbage out</text>
+<rect x="30" y="150" width="330" height="190" rx="18" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+<text x="195" y="182" font-size="19" font-weight="700" fill="#16a34a" text-anchor="middle">Dati puliti</text>
+<rect x="60" y="198" width="270" height="124" rx="6" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><rect x="61" y="199" width="268" height="22" rx="5" fill="#e2e8f0"/>
+<text x="110" y="214" font-size="12" font-weight="700" fill="#111827" text-anchor="middle">età</text>
+<text x="200" y="214" font-size="12" font-weight="700" fill="#111827" text-anchor="middle">città</text>
+<text x="290" y="214" font-size="12" font-weight="700" fill="#111827" text-anchor="middle">spesa (€)</text>
+<text x="110" y="239.5" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">23</text><text x="200" y="239.5" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Torino</text><text x="290" y="239.5" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">120</text>
+<text x="110" y="264.5" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">31</text><text x="200" y="264.5" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Milano</text><text x="290" y="264.5" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">240</text>
+<text x="110" y="289.5" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">27</text><text x="200" y="289.5" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Bari</text><text x="290" y="289.5" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">150</text>
+<text x="110" y="314.5" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">35</text><text x="200" y="314.5" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Milano</text><text x="290" y="314.5" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">310</text>
+<path d="M370 245 H496" stroke="#1e2a4a" stroke-width="5"/><path d="M492 234 l18 11 l-18 11 z" fill="#1e2a4a"/>
+<path d="M732 245 H858" stroke="#1e2a4a" stroke-width="5"/><path d="M854 234 l18 11 l-18 11 z" fill="#1e2a4a"/>
+<rect x="880" y="150" width="330" height="190" rx="18" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+<text x="1045" y="182" font-size="19" font-weight="700" fill="#16a34a" text-anchor="middle">Previsioni affidabili</text>
+<use href="#s-ok" x="912" y="203" width="20" height="20"/><rect x="944" y="208" width="150" height="10" rx="5" fill="#bbf7d0"/>
+<use href="#s-ok" x="912" y="233" width="20" height="20"/><rect x="944" y="238" width="120" height="10" rx="5" fill="#bbf7d0"/>
+<use href="#s-ok" x="912" y="263" width="20" height="20"/><rect x="944" y="268" width="170" height="10" rx="5" fill="#bbf7d0"/>
+<use href="#s-ok" x="912" y="293" width="20" height="20"/><rect x="944" y="298" width="110" height="10" rx="5" fill="#bbf7d0"/>
+<rect x="30" y="380" width="330" height="190" rx="18" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+<text x="195" y="412" font-size="19" font-weight="700" fill="#dc2626" text-anchor="middle">Spazzatura dentro</text>
+<rect x="59.2" y="387.4" width="25.6" height="4.0" rx="1.6" fill="#374151"/><rect x="68.0" y="384.2" width="8.0" height="4.0" rx="1.6" fill="#374151"/><path d="M61.6 393.0 h20.8 l-2.4000000000000004 24.0 h-16.0 z" fill="#9ca3af"/><path d="M67.2 397.0 v16.0" stroke="#e5e7eb" stroke-width="1.92" stroke-linecap="round"/><path d="M72.0 397.0 v16.0" stroke="#e5e7eb" stroke-width="1.92" stroke-linecap="round"/><path d="M76.8 397.0 v16.0" stroke="#e5e7eb" stroke-width="1.92" stroke-linecap="round"/>
+<rect x="60" y="428" width="270" height="124" rx="6" fill="#fff" stroke="#cbd5e1" stroke-width="1.5"/><rect x="61" y="429" width="268" height="22" rx="5" fill="#e2e8f0"/>
+<text x="110" y="444" font-size="12" font-weight="700" fill="#111827" text-anchor="middle">età</text>
+<text x="200" y="444" font-size="12" font-weight="700" fill="#111827" text-anchor="middle">città</text>
+<text x="290" y="444" font-size="12" font-weight="700" fill="#111827" text-anchor="middle">spesa (€)</text>
+<text x="110" y="467.0" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">23</text><text x="200" y="467.0" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Torino</text><text x="290" y="467.0" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">120</text>
+<rect x="90" y="475.0" width="40" height="14.0" rx="3" fill="none" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="3 2"/>
+<text x="110" y="487.0" font-size="13" font-weight="400" fill="#374151" text-anchor="middle"></text><text x="200" y="487.0" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Roma</text><text x="290" y="487.0" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">85</text>
+<text x="110" y="507.0" font-size="13" font-weight="700" fill="#dc2626" text-anchor="middle">310</text><text x="200" y="507.0" font-size="13" font-weight="700" fill="#dc2626" text-anchor="middle">MI</text><text x="290" y="507.0" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">240</text>
+<rect x="63" y="513.0" width="264" height="18.0" rx="3" fill="#fde68a"/>
+<text x="110" y="527.0" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">27</text><text x="200" y="527.0" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Bari</text><text x="290" y="527.0" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">150</text>
+<rect x="63" y="533.0" width="264" height="18.0" rx="3" fill="#fde68a"/>
+<text x="110" y="547.0" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">27</text><text x="200" y="547.0" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Bari</text><text x="290" y="547.0" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">150</text>
+<path d="M370 475 H496" stroke="#1e2a4a" stroke-width="5"/><path d="M492 464 l18 11 l-18 11 z" fill="#1e2a4a"/>
+<path d="M732 475 H858" stroke="#1e2a4a" stroke-width="5"/><path d="M854 464 l18 11 l-18 11 z" fill="#1e2a4a"/>
+<rect x="880" y="380" width="330" height="190" rx="18" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+<text x="1045" y="412" font-size="19" font-weight="700" fill="#dc2626" text-anchor="middle">Spazzatura fuori</text>
+<rect x="905.2" y="387.4" width="25.6" height="4.0" rx="1.6" fill="#374151"/><rect x="914.0" y="384.2" width="8.0" height="4.0" rx="1.6" fill="#374151"/><path d="M907.6 393.0 h20.8 l-2.4000000000000004 24.0 h-16.0 z" fill="#9ca3af"/><path d="M913.2 397.0 v16.0" stroke="#e5e7eb" stroke-width="1.92" stroke-linecap="round"/><path d="M918.0 397.0 v16.0" stroke="#e5e7eb" stroke-width="1.92" stroke-linecap="round"/><path d="M922.8 397.0 v16.0" stroke="#e5e7eb" stroke-width="1.92" stroke-linecap="round"/>
+<use href="#s-no" x="912" y="433" width="20" height="20"/><rect x="944" y="438" width="150" height="10" rx="5" fill="#fecaca"/>
+<use href="#s-ok" x="912" y="463" width="20" height="20"/><rect x="944" y="468" width="120" height="10" rx="5" fill="#bbf7d0"/>
+<use href="#s-no" x="912" y="493" width="20" height="20"/><rect x="944" y="498" width="170" height="10" rx="5" fill="#fecaca"/>
+<use href="#s-no" x="912" y="523" width="20" height="20"/><rect x="944" y="528" width="110" height="10" rx="5" fill="#fecaca"/>
+<rect x="520" y="150" width="200" height="420" rx="22" fill="#f1f5f9" stroke="#94a3b8" stroke-width="2"/>
+<text x="620" y="186" font-size="18" font-weight="700" fill="#111827" text-anchor="middle">Lo stesso</text><text x="620" y="208" font-size="18" font-weight="700" fill="#111827" text-anchor="middle">algoritmo</text>
+<path fill-rule="evenodd" fill="url(#g-ingr)" d="M630.3,342.0 L639.5,348.9 L637.8,355.6 L626.6,357.6 L623.8,362.2 L627.1,373.1 L621.9,377.6 L611.6,372.6 L606.6,374.6 L602.9,385.5 L596.0,386.0 L590.6,375.9 L585.4,374.6 L576.0,381.2 L570.1,377.6 L571.7,366.3 L568.2,362.2 L556.8,362.0 L554.2,355.6 L562.1,347.4 L561.7,342.0 L552.5,335.1 L554.2,328.4 L565.4,326.4 L568.2,321.8 L564.9,310.9 L570.1,306.4 L580.4,311.4 L585.4,309.4 L589.1,298.5 L596.0,298.0 L601.4,308.1 L606.6,309.4 L616.0,302.8 L621.9,306.4 L620.3,317.7 L623.8,321.8 L635.2,322.0 L637.8,328.4 L629.9,336.6 Z M611,342 a15,15 0 1 0 -30,0 a15,15 0 1 0 30,0 Z"/><path fill-rule="evenodd" fill="url(#g-ingr)" d="M677.4,292.0 L683.4,297.9 L681.7,303.5 L673.5,305.0 L670.5,308.5 L670.7,316.9 L665.5,319.7 L658.6,315.0 L654.0,315.4 L648.1,321.4 L642.5,319.7 L641.0,311.5 L637.5,308.5 L629.1,308.7 L626.3,303.5 L631.0,296.6 L630.6,292.0 L624.6,286.1 L626.3,280.5 L634.5,279.0 L637.5,275.5 L637.3,267.1 L642.5,264.3 L649.4,269.0 L654.0,268.6 L659.9,262.6 L665.5,264.3 L667.0,272.5 L670.5,275.5 L678.9,275.3 L681.7,280.5 L677.0,287.4 Z M664,292 a10,10 0 1 0 -20,0 a10,10 0 1 0 20,0 Z"/><path fill-rule="evenodd" fill="url(#g-ingr)" d="M670.7,398.0 L675.4,403.3 L673.6,408.4 L666.6,409.7 L663.7,412.6 L662.4,419.6 L657.3,421.4 L652.0,416.7 L647.8,416.3 L641.6,419.6 L637.0,416.8 L637.4,409.7 L635.1,406.1 L628.6,403.3 L628.0,398.0 L633.7,393.8 L635.1,389.9 L633.2,383.0 L637.0,379.2 L643.9,381.1 L647.8,379.7 L652.0,374.0 L657.3,374.6 L660.1,381.1 L663.7,383.4 L670.8,383.0 L673.6,387.6 L670.3,393.8 Z M660,398 a8,8 0 1 0 -16,0 a8,8 0 1 0 16,0 Z"/>
+<text x="620" y="520" font-size="14" font-weight="500" fill="#374151" text-anchor="middle">impara da ciò</text><text x="620" y="540" font-size="14" font-weight="500" fill="#374151" text-anchor="middle">che riceve</text>
+</svg>

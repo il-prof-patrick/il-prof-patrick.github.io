@@ -1,0 +1,657 @@
+- generic [ref=f3e1]:
+  - link [ref=f3e2] [cursor=pointer]: Vai ai contenuti principali
+  - link [ref=f3e3] [cursor=pointer]:
+    - /url: "#"
+    - text: Disattiva lo scorrimento continuo
+  - link [ref=f3e4] [cursor=pointer]:
+    - /url: https://support.google.com/websearch/answer/181196?hl=it
+    - text: Guida per l'accessibilità
+  - dialog "Prima di continuare sul Motore di Ricerca Google Search" [active]:
+    - generic [ref=f3e11]:
+      - generic [ref=f3e13]:
+        - img "Google" [ref=f3e14]
+        - generic [ref=f3e15]:
+          - 'button "Lingua: ‪Italiano‬" [ref=f3e17] [cursor=pointer]':
+            - generic [ref=f3e18]: it
+          - link "Accedi" [ref=f3e20] [cursor=pointer]
+      - generic [ref=f3e21]:
+        - heading "Prima di continuare su Google" [level=1] [ref=f3e22]
+        - generic [ref=f3e23]:
+          - text: Ricordiamo che i nostri servizi sono finanziati principalmente tramite la pubblicazione di annunci. Scopri di più su come utilizziamo i
+          - link "dati per la pubblicità" [ref=f3e24] [cursor=pointer]:
+            - /url: /goto?url=CAEScwHEIkXXs4-WHqj4O9sIkXNaILD5d3qsrB2z7iFIrx9wmWMUGs9BKEZEPeNjH_es8As9m65O05YLIDYgUiGPfXeM1uOmn8Qsu5rUHrdjZJV8TkCxWXTUsx5B3JbNfcg2DJkmhQ6dvKmPo_IOdac_1H95JcA&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+          - text: .
+        - generic [ref=f3e25]:
+          - generic [ref=f3e26]:
+            - text: Usiamo
+            - link "cookie" [ref=f3e27] [cursor=pointer]:
+              - /url: https://policies.google.com/technologies/cookies?utm_source=ucbs&hl=it
+            - text: "e dati, inclusi gli indirizzi IP, per:"
+            - list [ref=f3e28]:
+              - listitem [ref=f3e29]: Fornire e gestire i servizi Google
+              - listitem [ref=f3e30]: Monitorare le interruzioni dei servizi e proteggere da spam, attività fraudolente e abusi
+              - listitem [ref=f3e31]: Misurare il coinvolgimento del pubblico e le statistiche dei siti per capire come vengono usati i nostri servizi e per migliorarne la qualità
+          - generic [ref=f3e32]:
+            - text: "Se scegli \"Accetta tutto\", useremo cookie e dati, inclusi gli indirizzi IP, anche per:"
+            - list [ref=f3e33]:
+              - listitem [ref=f3e34]: Sviluppare nuovi servizi e migliorarli
+              - listitem [ref=f3e35]: Pubblicare annunci e valutarne l'efficacia
+              - listitem [ref=f3e36]: Mostrare contenuti personalizzati, in base alle tue impostazioni
+              - listitem [ref=f3e37]: Mostrare annunci personalizzati, in base alle tue impostazioni
+            - generic [ref=f3e38]: Se scegli "Rifiuta tutto", non useremo cookie o indirizzi IP per queste finalità aggiuntive.
+          - generic [ref=f3e39]: I contenuti non personalizzati sono basati, ad esempio, sui contenuti che stai guardando, sull'attività nella sessione di ricerca attiva e sulla tua posizione. Gli annunci non personalizzati sono basati sui contenuti che stai guardando e sulla tua posizione generica. I contenuti e gli annunci personalizzati possono includere anche risultati, consigli e annunci mirati più pertinenti basati sull'attività svolta in passato sul browser in uso, ad esempio ricerche precedenti eseguite su Google. Usiamo cookie e dati anche per adattare l'esperienza in base all'età, se pertinente.
+          - generic [ref=f3e40]: Seleziona "Altre opzioni" per avere ulteriori informazioni, inclusi dettagli sulla gestione delle impostazioni della privacy. Puoi anche visitare g.co/privacytools in qualsiasi momento.
+      - generic [ref=f3e41]:
+        - generic [ref=f3e42]:
+          - button "Rifiuta tutto" [ref=f3e43] [cursor=pointer]
+          - button "Accetta tutto" [ref=f3e44] [cursor=pointer]
+        - link "Altre opzioni per le impostazioni di personalizzazione e i cookie" [ref=f3e46] [cursor=pointer]:
+          - generic "Altre opzioni per le impostazioni di personalizzazione e i cookie" [ref=f3e47]: Altre opzioni
+      - generic [ref=f3e48]:
+        - link "Privacy" [ref=f3e49] [cursor=pointer]:
+          - /url: https://policies.google.com/privacy?hl=it&fg=1&utm_source=ucbs
+        - generic [aria-hidden] [ref=f3e50]: ·
+        - link "Termini" [ref=f3e51] [cursor=pointer]:
+          - /url: https://policies.google.com/terms?hl=it&fg=1&utm_source=ucbs
+  - generic [ref=f3e56]:
+    - search [ref=f3e57]:
+      - generic [ref=f3e59]:
+        - link [ref=f3e61] [cursor=pointer]:
+          - /url: https://www.google.com/webhp?hl=it&ictx=2&sa=X&ved=2ahUKEwiGq8P9oMSYAxVLRf4FHSsHF50QPXoECAcQZQ
+        - generic [ref=f3e63]:
+          - generic [ref=f3e64]:
+            - combobox [ref=f3e67]: John Tukey statistician portrait John Tukey statistician portrait
+            - generic [ref=f3e68]:
+              - button [ref=f3e70] [cursor=pointer]
+              - generic [ref=f3e75]:
+                - button [ref=f3e76] [cursor=pointer]
+                - button [ref=f3e79] [cursor=pointer]
+          - button [ref=f3e82] [cursor=pointer]
+    - generic [ref=f3e87]:
+      - button [ref=f3e89] [cursor=pointer]
+      - generic [ref=f3e90]:
+        - button [ref=f3e92] [cursor=pointer]
+        - link [ref=f3e97] [cursor=pointer]:
+          - /url: https://accounts.google.com/ServiceLogin?hl=it&passive=true&continue=https://www.google.com/search%3Fq%3DJohn%2BTukey%2Bstatistician%2Bportrait%26udm%3D2&ec=futura_srp_og_si_72236_p
+          - generic: Accedi
+  - generic [ref=f3e99]:
+    - navigation [ref=f3e105]:
+      - list [ref=f3e108]:
+        - listitem [ref=f3e109]:
+          - link [ref=f3e112] [cursor=pointer]:
+            - /url: /search?q=John+Tukey+statistician+portrait&sca_esv=d33e5097c2f1a3f2&sxsrf=AKL5yDjKltkb13TGkyTRJDcwzQRQxNRimQ:1796748291929&udm=50&fbs=ACAhTvwlKFz-d4WzftsBr95zqm4kuWXFY7YTKsdAoukdrH92cYm0v4l2VXzKfXxK1eXdORhmCZkQle7GaUujIV2NGNsSgNmsrKlewkpMBNtEYHEtYxednRzPgK-i8BJeKElSnjX9o26AWaKQbK2WV8TS_k1RdEPQ5FKn_OecXfB7iPltmTaTTH3jLz2QVKDsD4LlrV90yG9B&aep=1&ntc=1&cs=1&sa=X&ved=2ahUKEwiGq8P9oMSYAxVLRf4FHSsHF50Q2J8OegQIDRAD
+            - generic [ref=f3e113]: AI Mode
+        - listitem [ref=f3e116]:
+          - link [ref=f3e117] [cursor=pointer]:
+            - /url: /search?sca_esv=d33e5097c2f1a3f2&sxsrf=AKL5yDjKltkb13TGkyTRJDcwzQRQxNRimQ:1796748291929&q=John+Tukey+statistician+portrait&source=lnms&fbs=ACAhTvwlKFz-d4WzftsBr95zqm4kuWXFY7YTKsdAoukdrH92cYm0v4l2VXzKfXxK1eXdORhmCZkQle7GaUujIV2NGNsSgNmsrKlewkpMBNtEYHEtYxednRzPgK-i8BJeKElSnjX9o26AWaKQbK2WV8TS_k1RdEPQ5FKn_OecXfB7iPltmTaTTH3jLz2QVKDsD4LlrV90yG9B&sa=X&ved=2ahUKEwiGq8P9oMSYAxVLRf4FHSsHF50Q0pQJegQIDhAB
+            - generic [ref=f3e118]: Tutti
+        - listitem [ref=f3e120]:
+          - link [disabled] [ref=f3e121]:
+            - generic [ref=f3e122]: Immagini
+        - listitem [ref=f3e124]:
+          - link [ref=f3e125] [cursor=pointer]:
+            - /url: /search?sca_esv=d33e5097c2f1a3f2&sxsrf=AKL5yDjKltkb13TGkyTRJDcwzQRQxNRimQ:1796748291929&q=John+Tukey+statistician+portrait&tbm=nws&source=lnms&fbs=ACAhTvwlKFz-d4WzftsBr95zqm4kuWXFY7YTKsdAoukdrH92cYm0v4l2VXzKfXxK1eXdORhmCZkQle7GaUujIV2NGNsSgNmsrKlewkpMBNtEYHEtYxednRzPgK-i8BJeKElSnjX9o26AWaKQbK2WV8TS_k1RdEPQ5FKn_OecXfB7iPltmTaTTH3jLz2QVKDsD4LlrV90yG9B&sa=X&ved=2ahUKEwiGq8P9oMSYAxVLRf4FHSsHF50Q0pQJegQIDxAB
+            - generic [ref=f3e126]: Notizie
+        - listitem [ref=f3e128]:
+          - link [ref=f3e129] [cursor=pointer]:
+            - /url: /search?sca_esv=d33e5097c2f1a3f2&sxsrf=AKL5yDjKltkb13TGkyTRJDcwzQRQxNRimQ:1796748291929&q=John+Tukey+statistician+portrait&udm=books&source=lnms&fbs=ACAhTvwlKFz-d4WzftsBr95zqm4kuWXFY7YTKsdAoukdrH92cYm0v4l2VXzKfXxK1eXdORhmCZkQle7GaUujIV2NGNsSgNmsrKlewkpMBNtEYHEtYxednRzPgK-i8BJeKElSnjX9o26AWaKQbK2WV8TS_k1RdEPQ5FKn_OecXfB7iPltmTaTTH3jLz2QVKDsD4LlrV90yG9B&sa=X&ved=2ahUKEwiGq8P9oMSYAxVLRf4FHSsHF50Q0pQJegQIERAB
+            - generic [ref=f3e130]: Libri
+        - listitem [ref=f3e132]:
+          - link [ref=f3e133] [cursor=pointer]:
+            - /url: /search?sca_esv=d33e5097c2f1a3f2&sxsrf=AKL5yDjKltkb13TGkyTRJDcwzQRQxNRimQ:1796748291929&udm=short_vids&fbs=ACAhTvwlKFz-d4WzftsBr95zqm4kuWXFY7YTKsdAoukdrH92cYm0v4l2VXzKfXxK1eXdORhmCZkQle7GaUujIV2NGNsSgNmsrKlewkpMBNtEYHEtYxednRzPgK-i8BJeKElSnjX9o26AWaKQbK2WV8TS_k1RdEPQ5FKn_OecXfB7iPltmTaTTH3jLz2QVKDsD4LlrV90yG9B&q=John+Tukey+statistician+portrait&sa=X&ved=2ahUKEwiGq8P9oMSYAxVLRf4FHSsHF50Qs6gLegQIEhAB
+            - generic [ref=f3e134]: Video brevi
+        - listitem [ref=f3e136]:
+          - link [ref=f3e137] [cursor=pointer]:
+            - /url: /search?sca_esv=d33e5097c2f1a3f2&sxsrf=AKL5yDjKltkb13TGkyTRJDcwzQRQxNRimQ:1796748291929&udm=web&fbs=ACAhTvwlKFz-d4WzftsBr95zqm4kuWXFY7YTKsdAoukdrH92cYm0v4l2VXzKfXxK1eXdORhmCZkQle7GaUujIV2NGNsSgNmsrKlewkpMBNtEYHEtYxednRzPgK-i8BJeKElSnjX9o26AWaKQbK2WV8TS_k1RdEPQ5FKn_OecXfB7iPltmTaTTH3jLz2QVKDsD4LlrV90yG9B&q=John+Tukey+statistician+portrait&sa=X&ved=2ahUKEwiGq8P9oMSYAxVLRf4FHSsHF50Qs6gLegQIEBAB
+            - generic [ref=f3e138]: Web
+        - listitem [ref=f3e140]:
+          - button [ref=f3e141] [cursor=pointer]:
+            - generic [ref=f3e142]: Altro
+    - navigation [ref=f3e149]:
+      - navigation [ref=f3e152]:
+        - list [ref=f3e161]:
+          - listitem [ref=f3e162]:
+            - link [ref=f3e163] [cursor=pointer]:
+              - /url: /search?sca_esv=d33e5097c2f1a3f2&sxsrf=AKL5yDjKltkb13TGkyTRJDcwzQRQxNRimQ:1796748291929&q=data+visualization+John+Tukey+statistician+portrait&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflXnbO9uHBZQjXvn24dXOqIl6lEsOLgFIBmGJOrlCszELyyGOQWm9t13a3hlDjqkedRlpirOOHZSz-L0Et-f6FbOf_H93RVtkb4hBT0UZRBsa_MV1hSSULlfl88kFHmPgCrm8Xwqcu1KnOR1LYRaDyrVKqhcWqpWOUaYoMS42-R4l91pe8s&udm=2&sa=X&ved=2ahUKEwiGq8P9oMSYAxVLRf4FHSsHF50QxKsJKAB6BAgUEAE&ictx=0
+              - generic [ref=f3e164]: Data visualization
+          - listitem [ref=f3e169]:
+            - link [ref=f3e170] [cursor=pointer]:
+              - /url: /search?sca_esv=d33e5097c2f1a3f2&sxsrf=AKL5yDjKltkb13TGkyTRJDcwzQRQxNRimQ:1796748291929&q=tukey%27s+test+John+Tukey+statistician+portrait&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflXgq8EAbmTJJVnFCLokrcRO4Xtka2EJgQxHrmRjrj3oHXPzjsuS362nCF5YssIKXCFUgm7D3ug2TZ0F92bTF0Ei-EhT7AX6AY8Py5fl6bDy-Ldecy2N4ZFmHlPom_ZRPBLWVkM5xoGVfarQbojOVwtSo1uXxiVcHQtPrgdDVTCzsKF9wZg&udm=2&sa=X&ved=2ahUKEwiGq8P9oMSYAxVLRf4FHSsHF50QxKsJKAF6BAgZEAE&ictx=0
+              - generic [ref=f3e171]: Tukey's test
+          - listitem [ref=f3e176]:
+            - link [ref=f3e177] [cursor=pointer]:
+              - /url: /search?sca_esv=d33e5097c2f1a3f2&sxsrf=AKL5yDjKltkb13TGkyTRJDcwzQRQxNRimQ:1796748291929&q=mathematics+John+Tukey+statistician+portrait&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflXhP9IIXhJ2lzThnwoEOrqa1_MHa65GX9_65Ns4IGc0YreGd4kh8NquERwygfS6Dgyeh676c35G4JA8DIJYTLDCX_1fje61TL8DDqlpFdIe5dNgO68gMo1u_nVXQE0TI2L9-tXT9lUulHwge6jdGHkmUH693lYXWZN8BTdBXvWB2SgsJq8&udm=2&sa=X&ved=2ahUKEwiGq8P9oMSYAxVLRf4FHSsHF50QxKsJKAJ6BAgXEAE&ictx=0
+              - generic [ref=f3e178]: Mathematics
+          - listitem [ref=f3e183]:
+            - link [ref=f3e184] [cursor=pointer]:
+              - /url: /search?sca_esv=d33e5097c2f1a3f2&sxsrf=AKL5yDjKltkb13TGkyTRJDcwzQRQxNRimQ:1796748291929&q=exploratory+data+analysis+John+Tukey+statistician+portrait&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflXMsD0LEHR9iWqN7i-pLe9izItOLDrA7uwJyJUePPAxsswkZco-6u_M3bhM_jXD4Z4d191SbjpRjYqoZi7xCYtxPXEWr_a7nh94Onw4eK-9-FNrct_1htxSUxw5KG6HFfqFkZr2TkxE6x-UD57mi-XYcKvXF7icY5rzgGButiHRWhF7ZHFSPmibZosBCCHKvGCEHLp0g&udm=2&sa=X&ved=2ahUKEwiGq8P9oMSYAxVLRf4FHSsHF50QxKsJKAN6BAgVEAE&ictx=0
+              - generic [ref=f3e185]: Exploratory data analysis
+          - listitem [ref=f3e190]:
+            - link [ref=f3e191] [cursor=pointer]:
+              - /url: /search?sca_esv=d33e5097c2f1a3f2&sxsrf=AKL5yDjKltkb13TGkyTRJDcwzQRQxNRimQ:1796748291929&q=data+science+John+Tukey+statistician+portrait&uds=AE2AFgbf06ZzDvczg9XBG5Z3qflXgq8EAbmTJJVnFCLokrcRO4Xtka2EJgQxHrmRjrj3oHXPzjsuS362nCF5YssIKXCFezM9cci-_fWV_egigEzB13k2QiYeJ8ZjzGmKzBc66AwmX7xRGrkSv1g-FLVtwx5cA-EycUc7Ret9dg0Vgz621V7_I49kvlfAmYXJBKMx9Q9vBLtl&udm=2&sa=X&ved=2ahUKEwiGq8P9oMSYAxVLRf4FHSsHF50QxKsJKAR6BAgWEAE&ictx=0
+              - generic [ref=f3e192]: Data science
+    - heading [level=1] [ref=f3e197]: Risultati di ricerca
+    - main [ref=f3e199]:
+      - generic [ref=f3e200]:
+        - generic [ref=f3e209]:
+          - generic [ref=f3e213] [cursor=pointer]:
+            - button [ref=f3e218]
+            - link [ref=f3e222]:
+              - /url: /goto?url=CAESYwHEIkXXaAVQJzhD9kSuqMLGyVs_uXtbCCwqZ5d18tq6ZqU8RLTFAKOnICnlh33E_g4emiGplywHdmYyCd3JWENtJ3NjW536T_tKW7DVyaiDSvhFQIFJGRkx7LA7O8S55-zNVQ&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e223]:
+                - generic [ref=f3e224]: John Tukey - Wikipedia
+                - generic [ref=f3e226]: Wikipedia
+          - generic [ref=f3e233] [cursor=pointer]:
+            - button [ref=f3e238]
+            - link [ref=f3e242]:
+              - /url: /goto?url=CAESawHEIkXX2XJzrSRZFsyAAix9aKhbvNaEZjxII0QBwQluQ4SRk0IsMMT45gMvPfOYLRyalfP7DLTezO9ANLuWa35D6jdqafO0AHFZLbb1c-DMcRRK_DiLOwhdtr4EaNuwc1QrQORhNZp1U9HR&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e243]:
+                - generic [ref=f3e244]: John Tukey
+                - generic [ref=f3e246]: American Philosophical Society
+          - generic [ref=f3e253] [cursor=pointer]:
+            - button [ref=f3e258]
+            - link [ref=f3e262]:
+              - /url: /goto?url=CAESwQEBxCJF16YmI9nJg71LrBTxQNdlZZSkgbtt42HMaCQWL3pDaQsmvHpJXtMj5w-g1KT-lG5gGZOqymcdDArI7WKetRRdJMJ4fUTwqdlU_nsWa3RpqKXLHZ7g3Wxm50HRon4sEfjC4i2Vd5Aieu0XmGQK7BH-yXrg_vq-55ZQhbxtzubb94wetfJpiDVphBTEk2EqN_XLwGXQB0_urPqt3yM9HAzT2DrWVVb5ANsLeyTj1HBcqZQ8dEGVfFXs-N-IaM0v&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e263]:
+                - generic [ref=f3e264]: "Communicating data effectively with data visualizations: Part 32 (John W. Tukey short biography) — Mark Bounthavong"
+                - generic [ref=f3e266]: Mark Bounthavong
+          - generic [ref=f3e273] [cursor=pointer]:
+            - button [ref=f3e278]
+            - link [ref=f3e282]:
+              - /url: /goto?url=CAESegHEIkXXM06cnBZE-0bCe6cneYfIcvsDiGPp3WfGpASEC824koQ7Tligb2trRJeP51-fqgNY3wTufWHLYvUNRBcU8tapVYhtqlUHDF3D2Kz5s1QHhAROBZEp_MwCQvJx3Paldo_yziYfC8TV0ha_2_POvl14MCL0tzVZ&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e283]:
+                - generic [ref=f3e284]: John Tukey, Unsung Man of Science - Texas Lean Six Sigma
+                - generic [ref=f3e286]: Texas Lean Six Sigma
+          - generic [ref=f3e293] [cursor=pointer]:
+            - button [ref=f3e298]
+            - link [ref=f3e302]:
+              - /url: /goto?url=CAEScQHEIkXXa2ZPNyjz1xlTIyMc8emxuAAjjFu43YAEptZpiy_3TK20vrbCY3LH45iL6xR4Wla807g-u4K2ViJphz3Q4Ci4Tk0ANSeNDSDVYWeGEUdBffGBVwcIE3oaDRN4R7CgPcKE9BM4YIeULEmjyght&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e303]:
+                - generic [ref=f3e304]: History of Information
+                - generic [ref=f3e306]: History of Information
+          - generic [ref=f3e313] [cursor=pointer]:
+            - button [ref=f3e318]
+            - link [ref=f3e322]:
+              - /url: /goto?url=CAEStAEBxCJF1zFzLOWNhW-birJj9AZs6cKS9GLj4P08NWiEUGG5UPud1zCE5AXZlsxuS-fcUbHnH6D0l4yeff6qnR1rkJoVd5LkklDYZLjwGENY1eT20smyb2Cp6goVX2t97Y5yOjoZt-BIsu-GTsW7Qn8KXuknTrrmyqKLji3kIS_-9V262pzoqxuBgKtL65-fLL2qVcBrOX3T82LTifSKpTfFxOaQTb2VVhoBqdORX_WrSJBYInM&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e323]:
+                - generic [ref=f3e324]: John W. Tukey | Graduate School
+                - generic [ref=f3e326]: Princeton Graduate School - Princeton University
+          - generic [ref=f3e333] [cursor=pointer]:
+            - button [ref=f3e338]
+            - link [ref=f3e342]:
+              - /url: /goto?url=CAESfwHEIkXXGF6Y9USLjhM1g-fHFUuFljXXBLguHoKWVKlFRuVAW7RRt6m4F7j0VOdgYg5eAPbdaZH6mL5JR-K5_wmsKGDBi2ZOqGm7PQc5_hcyfCpQZ7SzjKrcRIkkRC54IBho2_ApX5VkMQcifVEAkMQKvLXQqnGk1iB9N5OYkPI&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e343]:
+                - generic [ref=f3e344]: Pictures of John Tukey - MacTutor History of Mathematics
+                - generic [ref=f3e346]: University of St Andrews
+          - generic [ref=f3e353] [cursor=pointer]:
+            - button [ref=f3e358]
+            - link [ref=f3e362]:
+              - /url: /goto?url=CAESfwHEIkXXGF6Y9USLjhM1g-fHFUuFljXXBLguHoKWVKlFRuVAW7RRt6m4F7j0VOdgYg5eAPbdaZH6mL5JR-K5_wmsKGDBi2ZOqGm7PQc5_hcyfCpQZ7SzjKrcRIkkRC54IBho2_ApX5VkMQcifVEAkMQKvLXQqnGk1iB9N5OYkPI&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e363]:
+                - generic [ref=f3e364]: Pictures of John Tukey - MacTutor History of Mathematics
+                - generic [ref=f3e366]: University of St Andrews
+          - generic [ref=f3e373] [cursor=pointer]:
+            - button [ref=f3e378]
+            - link [ref=f3e382]:
+              - /url: /goto?url=CAEScgHEIkXXdvT7lovT_QkZzkFttNEchUIvndU5XMHkFklG6QjlEvo8-SNC9ojdrNPmVyZkvkECNYwcl10ghS8rFRuLor2XILLJJV-jaP1a1gY2Ll0fAyWWdzowOfoNYfUGJh5rjD_XZX0ORqtsdbT4Qxdl3Q&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e383]:
+                - generic [ref=f3e384]: History of Information
+                - generic [ref=f3e386]: History of Information
+          - generic [ref=f3e393] [cursor=pointer]:
+            - button [ref=f3e398]
+            - link [ref=f3e402]:
+              - /url: /goto?url=CAESeAHEIkXXBrRItvhswF10ASFbYOznVELFwvI_VaL7HCU7IPvQGiqFpqju1JX6M4NTftBFhohbwTOMXyN_b6NopjaeuPjm8aEkjE0j8D54S-zQqe4UkJrt_4h-yq0FNdMDIEWdr4fRlECDhsqzYKov3Ih7ZuLEXL_c5g&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e403]:
+                - generic [ref=f3e404]: "John W. Tukey: His Life and Professional Contributions"
+                - generic [ref=f3e406]: Gwern.net
+          - generic [ref=f3e413] [cursor=pointer]:
+            - button [ref=f3e418]
+            - link [ref=f3e422]:
+              - /url: /goto?url=CAESiwEBxCJF14msWpn_SwSOTKySD4Ir0TZbwHW3dc07EX83N4eMImTlTymTCYPADx1d4DKbeNLh81p1H5GZv1slV4Q3Bd08v3V2RTH3DuSYLHDb-F_UrnTjfix7xaHvreYBP4qh1e7fk-MrhjdKCzp5nRqBXWpp-PZ06K45golkkk0CBIZB5g7dEXZv6QYC&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e423]:
+                - generic [ref=f3e424]: "Adventures of a Statistician: The Biography of John W. Tukey : Lorenzo, Mark Jones: Amazon.it: Libri"
+                - generic [ref=f3e426]: Amazon.it
+          - generic [ref=f3e433] [cursor=pointer]:
+            - button [ref=f3e438]
+            - link [ref=f3e442]:
+              - /url: /goto?url=CAEShAEBxCJF1zAEWKzj7Ur4wUa3iEJdlgVouNPTaahrwjSh-cUi5lyl6JbfgHEeqHWeOo5c8RDdf3bNLrAE5__Jfl4-EB9ai5uWKKZ2pbegdMdEwCoE7ZFXXOxoa2w_QfH98MteUic97fxZyRyycXtYf2IC5nz9Oxrtc3MVOi79MnosQemXrZg&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e443]:
+                - generic [ref=f3e444]: "Tukey's Lament: Are Statisticians Living a Lie? - JASP - Free and User-Friendly Statistical Software"
+                - generic [ref=f3e446]: JASP
+          - generic [ref=f3e453] [cursor=pointer]:
+            - button [ref=f3e458]
+            - link [ref=f3e462]:
+              - /url: /goto?url=CAESuAEBxCJF12etPLlbIj9ktRdkXwVUzgucszew4QJEYq6I-txfyOcwjHb_7PSCzy52IchK5wN9fECWWmgBguTVpR3YY426KRdwiS33eGA0LJrFbStn3GXe3RkS-XNQyyaL1NALzCY9euyOTNJjR9k6sYKrkhY6Sa4gjjFThykPrF035k9kxsAeL6jHnrKmbp8Mf5DW5uHfkzU2uWVh0-6mzDc0-aH554XSj2GUfMrhwY1MOAVUxo8PiyUA&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e463]:
+                - generic [ref=f3e464]: I'm a big John Tukey fan, but that photo is not John Tukey. Did AI let someone down? Also that division slash in addition to the fraction is nice. | Richard Hahn |
+                - generic [ref=f3e466]: LinkedIn
+          - generic [ref=f3e473] [cursor=pointer]:
+            - button [ref=f3e478]:
+              - generic: Video
+            - link [ref=f3e482]:
+              - /url: /goto?url=CAESZgHEIkXXTxleycvAkK9Ia-2gFVCx7PnRo4c19Y3d2SQmNz_wB-Lv47ZCpl0S0uDF_aVtRWU00gGRcmmmLUSZAYorb5_vjBDsBjITmWCJOJDHEwXSU-LC_a9hfvLMZskAA6w6cMClIQ&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e483]:
+                - generic [ref=f3e484]: 📊“Let the data speak.”📈, Before big data was a buzzword, John Tukey was already transforming how we think about it. A brilliant statistician, Tukey championed exploratory data analysis (EDA), ...
+                - generic [ref=f3e486]: Instagram
+          - generic [ref=f3e493] [cursor=pointer]:
+            - button [ref=f3e498]
+            - link [ref=f3e502]:
+              - /url: /goto?url=CAESfwHEIkXXC4WVAqilisXL3d0j-kBqww3CDwSRsxlUlxaDDK2kzzap38W8Xf_MJ0fIby5C0shL6Plr2WKuxZz7khE4bMHQ1X-RdaYjJaj9FtD3TBcBpMlzIZ2YdqjNCHMkMzWZjkigNlI0Bmt2nJmS-e0RShrbaHQ_U1qBq3U8qEU&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e503]:
+                - generic [ref=f3e504]: Happy birthday to John Tukey, who coined "software" and "bit"
+                - generic [ref=f3e506]: Facebook
+          - generic [ref=f3e513] [cursor=pointer]:
+            - button [ref=f3e518]
+            - link [ref=f3e522]:
+              - /url: /goto?url=CAESeAHEIkXXc5pQvQgBu7uc30M1mXeL3FRY2QPUo-6L8NAK8mX-y8PlXaYnKCjO_HoJHK7CBoK7OHB_1ZyphL4_wmWBl59BEyyXSbikGcwO3YYoQ7P2HJSVdEKaNq6RKM6YG9RDYP4yJmYQ9A4rW3qa-gEwIZq2RQA9vg&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e523]:
+                - generic [ref=f3e524]: Tukey, John Wilder | Springer Nature Link
+                - generic [ref=f3e526]: Springer Nature
+          - generic [ref=f3e533] [cursor=pointer]:
+            - button [ref=f3e538]
+            - link [ref=f3e542]:
+              - /url: /goto?url=CAESrAEBxCJF1-ylp9I3rnC-anAZQW0ie_zmpFWMOYdcypgmeoYzzQNGTPXT6EL_F27DPcYaFsK7U7B85dNfFNuhMQQbglMIkSlWR2f_22U0-T3xYhGd_afgIHm1vxj2y44KFTn85j59mg1xU7Kz91AODh0lW_uXhDp_cLReM37F4xlXOz2YMcxJS6y8oYaAigx92AwBzKKEo5amO5Wd7u_cp10wOtgtLxXkshaM_y7q&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e543]:
+                - generic [ref=f3e544]: "John Tukey: The Father of Exploratory Data Analysis and a Founding Voice of Data Science *** Before “data science” became a buzzword, machine learning transformed industries, and even before… | Bruce Ratner, PhD"
+                - generic [ref=f3e546]: LinkedIn
+          - generic [ref=f3e553] [cursor=pointer]:
+            - button [ref=f3e558]
+            - link [ref=f3e562]:
+              - /url: /goto?url=CAESlgEBxCJF1wxGNa6LGKqvdwRglC_253bfVWIMmHNwn2HZSjrp0nXjq02qjIID6zCQEfuI8XECQhDUbseoCU36wbLG4Knqk3Kl8_9RQGz-A7Nh-DNwr4kOR2QcF-mGh7PDPTvKKGJ4Sx7pRf9ogp64kQ6GvmIf8ewnYN6dvQGFT2MvvKi0CpiZnzbA1KSqjyzHlHKSo_Sxh2Y&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e563]:
+                - generic [ref=f3e564]: JOHN W. TUKEY - American Philosophical Society
+                - generic [ref=f3e566]: YUMPU
+          - generic [ref=f3e573] [cursor=pointer]:
+            - button [ref=f3e578]:
+              - generic: Su licenza
+            - link [ref=f3e582]:
+              - /url: /goto?url=CAES6AEBxCJF1y3g2708RCa-DnTeAC_6Cvs6L2ROBMSzlK1N5b289fT0_MZJITF9QrwiH51nJSLb8Io0D0qCkRZ3_9J1wDNouXq_5RCXjaetvuXouEpeKU44kWYQo7AamyU_8GehHc6_JTnLXqwTVQd1c8ZGvccSrykna3i_E10gxWZFmUiXUfRgcbJV50gbeds5t2Km6KC5rx_l7S2vagR4HupsPIBvVGa94K2zcioQ_WoBDk0G9ZZvgDki48QZMhsyb4YkM-YwYNbDZiYXrJ7mFGUqlYuTD4CqTh86DrgQ4pSWbcwTfpnFRRXw&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e583]:
+                - generic [ref=f3e584]: John Tukey Sitting at Desk Print | Fine Art Storehouse
+                - generic [ref=f3e586]: Fine Art Storehouse
+          - generic [ref=f3e593] [cursor=pointer]:
+            - button [ref=f3e598]
+            - link [ref=f3e602]:
+              - /url: /goto?url=CAESlwEBxCJF17VVG69t6aTGMP098QfYvbUVGMYMwXYUAf94HyWzABPiZTmIt7tzT8VHmstkQ7SPLmlSMmEKEJIiO7zcioyQwNNfupNFkLjyYXAOpezwRtR94nVpNuTg7gekjI8yZlZEJz7mv6f4maugHoDTHOYF9NSaa40I8aCrMo23cGNVfkJF-pgesD6gXwgj55RvQzL1JcA_&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e603]:
+                - generic [ref=f3e604]: "John Tukey website: statistician of the 2026-2027 academic year | Bibliotècnica"
+                - generic [ref=f3e606]: Bibliotècnica - Universitat Politècnica de Catalunya
+          - generic [ref=f3e613] [cursor=pointer]:
+            - button [ref=f3e618]
+            - link [ref=f3e622]:
+              - /url: /goto?url=CAESfwHEIkXXC4WVAqilisXL3d0j-kBqww3CDwSRsxlUlxaDDK2kzzap38W8Xf_MJ0fIby5C0shL6Plr2WKuxZz7khE4bMHQ1X-RdaYjJaj9FtD3TBcBpMlzIZ2YdqjNCHMkMzWZjkigNlI0Bmt2nJmS-e0RShrbaHQ_U1qBq3U8qEU&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e623]:
+                - generic [ref=f3e624]: Happy birthday to John Tukey, who coined "software" and "bit"
+                - generic [ref=f3e626]: Facebook
+          - generic [ref=f3e633] [cursor=pointer]:
+            - button [ref=f3e638]
+            - link [ref=f3e642]:
+              - /url: /goto?url=CAESpQEBxCJF13130dAEeEehzJSTMI3dTHxn-DETk9yzwi9C0nqy0HmkFE_QVOuwCPOGBw00tq9d5DKbkXnOjK9lrMhD-D5G4MKvHr1bisdlacUp-H1_k-jp9XplI2GSgVuN9XVBLrxIXw0_S_l1KTwFmxpcet9V7RWMT8l6NhWWt6JzIm0XQ2snvjGK9BMoo0_st_5adhkHK3M7KmWlpyCEAJCxkelnh8Q&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e643]:
+                - generic [ref=f3e644]: WHERE DID EXPLORATORY DATA ANALYSIS COME FROM AND WHO IS JOHN TUKEY?
+                - generic [ref=f3e646]: LinkedIn
+          - generic [ref=f3e653] [cursor=pointer]:
+            - button [ref=f3e658]
+            - link [ref=f3e662]:
+              - /url: /goto?url=CAESagHEIkXXJ-ym0RDeTaKVS17Ghdl_vVnjyaQoqcGaliN1cWmJbm-MpchrN2qJbytUykQhZvDDV_c0yPKASqZkUpdWQJr_99-Fn04cYSnvL0rAA7f0wLBBo7_FVwb0W8qRZQS2woPv-Ycu6zY&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e663]:
+                - generic [ref=f3e664]: 📊 The Golden Library of Statistical Science
+                - generic [ref=f3e666]: sites.radford.edu
+          - generic [ref=f3e673] [cursor=pointer]:
+            - button [ref=f3e678]
+            - link [ref=f3e682]:
+              - /url: /goto?url=CAESsgEBxCJF1_XASttkDG4Eu6B5DcSTkMzwNPmY2pr3qaTAyryF1oo_z6Wae43n4Q8X7E9RxKFLlE_dHQgRyHsdXqzd22tbXnJ4NFmhil50rtzH0WhBMC9h4il9_B1JJ7UwI4E4YVKNb1INcbSRoFyf0PHBJT2hQXA9ciF48mErsdBrfcTipR8DjUhezuEXS-AV7f9QAWMZvroiOw9t7kNssE6wfpBLBTFuBMaKT_oyZHiwdj1P&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e683]:
+                - generic [ref=f3e684]: "Adventures of a Statistician: The Biography of John W. Tukey - Walmart.com"
+                - generic [ref=f3e686]: Walmart
+          - generic [ref=f3e693] [cursor=pointer]:
+            - button [ref=f3e698]
+            - link [ref=f3e702]:
+              - /url: /goto?url=CAESYwHEIkXXUjIbwgv8eLQI1_Kn8lefG_8Str7FRRprEORVQikP99KpcveBN6QrkNpixaZUqahPsww2qOEiw5d8nN8rZwxOe5pfpdHAzQEp3YrWxvCFts7LzwtpYbSWOBXiwgw9Ew&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e703]:
+                - generic [ref=f3e704]: "It's better to solve the right problem approximately than the wrong problem exactly. John Tukey highlights the importance of addressing the correct issue, even if imperfectly. 💡 #ProblemSolving #Stati"
+                - generic [ref=f3e706]: Instagram
+          - generic [ref=f3e713] [cursor=pointer]:
+            - button [ref=f3e718]
+            - link [ref=f3e722]:
+              - /url: /goto?url=CAESagHEIkXXc-DNAfxUmXK80f1a2atHcdy0SbuONQyA9iwQ_Zivn9T9FBOAv_EdrfDx6VLuFtmJpnlMm6YcA0ow7h-Z5u_497lN0dfyp1E0ne6YwbUQJZqXHDSfC1eaBMR5f7pfiFtboDebgEM&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e723]:
+                - generic [ref=f3e724]: John Tukey | C-SPAN.org
+                - generic [ref=f3e726]: C-SPAN
+          - generic [ref=f3e733] [cursor=pointer]:
+            - button [ref=f3e738]
+            - link [ref=f3e742]:
+              - /url: /goto?url=CAESiwEBxCJF1xfq0mp8qw4G6kLd5KrADiBdx73IcV8VbM62pzn4Cd02rOX3Gexf0wXnCCRRb1L8bimJ4zLHKtbnCwl0SSFSRjhNNvAM5O9KwAT8uh6Abbom9XW1224BBdJ3VfAAuWBx0KTxyTVvyxwqLh7CqLRq8glNGkKTA7JpwoiSfyGODg9rA-K_iFKk&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e743]:
+                - generic [ref=f3e744]: "Buy Adventures of a Statistician: The Biography of John W. Tukey Book Online at Low Prices in India | Adventures of a Statistician: The Biography of John W. Tukey Reviews & Ratings -"
+                - generic [ref=f3e746]: Amazon.in · Disponibile
+          - generic [ref=f3e753] [cursor=pointer]:
+            - button [ref=f3e758]
+            - link [ref=f3e762]:
+              - /url: /goto?url=CAESfwHEIkXXC4WVAqilisXL3d0j-kBqww3CDwSRsxlUlxaDDK2kzzap38W8Xf_MJ0fIby5C0shL6Plr2WKuxZz7khE4bMHQ1X-RdaYjJaj9FtD3TBcBpMlzIZ2YdqjNCHMkMzWZjkigNlI0Bmt2nJmS-e0RShrbaHQ_U1qBq3U8qEU&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e763]:
+                - generic [ref=f3e764]: Happy birthday to John Tukey, who coined "software" and "bit"
+                - generic [ref=f3e766]: Facebook
+          - generic [ref=f3e773] [cursor=pointer]:
+            - button [ref=f3e778]
+            - link [ref=f3e782]:
+              - /url: /goto?url=CAESYwHEIkXXZbb2xvo87jIi6neU8EsRgJ9jxuYOXRns1Li0DDr1VEO-Hc_5FFPvg1Af-9NFCex08XzcD977BDHAU1Q_xPLMw75EZKT7YaYGlYxCGE4lwGtb0rG0mAElgJqmzQ3J1g&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e783]:
+                - generic [ref=f3e784]: John Wilder Tukey fue un matemático y estadístico estadounidense, mejor conocido por el desarrollo del algoritmo de la Transformada rápida de Fourier (FFT) y los box plot. La prueba de rango de
+                - generic [ref=f3e786]: Instagram
+          - generic [ref=f3e793] [cursor=pointer]:
+            - button [ref=f3e798]:
+              - generic: Video
+            - link [ref=f3e802]:
+              - /url: /goto?url=CAESZgHEIkXXL01YLEIQVKtRGYXRRwJ2agnKNvsujR9saNRRpDRQWN1IFFbGmyvC3TxHxDwLr-x7BEhrYnAp8uz-tWA1pl9j8y3m3c5olDz58NgN08r3VdoO-4bh9pQfvdeoIWFzKAr1zQ&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e803]:
+                - generic [ref=f3e804]: "John Tukey and the Prim9: Remastered (02.07)"
+                - generic [ref=f3e806]: YouTube
+          - generic [ref=f3e813] [cursor=pointer]:
+            - button [ref=f3e818]
+            - link [ref=f3e822]:
+              - /url: /goto?url=CAESfgHEIkXXExCtBGJoDq4C2ACazuEhw7KDxnAs8tKF76fDz3RISc6bE1q7GFdNFka8_o4RGAT7Hh0Jy1wTw9Q35W4iULuxzOVMbdmUyvMvlCr4Xd3MmOmgKhTOTqhkCbaRytHio83qyxBZKzgUVRg1m1WBhx7QpW0u8f7Ba4lHkQ&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e823]:
+                - generic [ref=f3e824]: "Happy birthday to the late John Tukey, who coined the terms “software” and “bit” (short for “binary digit”). v/@MIT_CSAIL He would have turned 1101000 today: https://nyti.ms/2X7cxr5 John Wilder Tuke"
+                - generic [ref=f3e826]: Facebook
+          - generic [ref=f3e833] [cursor=pointer]:
+            - button [ref=f3e838]
+            - link [ref=f3e842]:
+              - /url: /goto?url=CAESYwHEIkXXhySYGzutq6wrCzzYM7rcJx4om5ElyGfEddUJ42am1U-tSfxkcp3WoRsKxeZnmE82ySBHPlG0mYz-YIlzMm1OGBbCNgoJFVAEotcI23xQ1xuJTQ1GFS8hRzQCuwokVw&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e843]:
+                - generic [ref=f3e844]: John Tukey the Fast Fourier Transform (FFT) inventor, who coined both "bit" and "software" died exactly 26 years ago today. The Fast Fourier Transform (FFT), one of the most important algorithms in
+                - generic [ref=f3e846]: Instagram
+          - generic [ref=f3e853] [cursor=pointer]:
+            - button [ref=f3e858]
+            - link [ref=f3e862]:
+              - /url: /goto?url=CAESqAEBxCJF11siM8X0xjMsBVrvnryLmW7irNUxKKaNp4J7f-2Ue1rsoj0hbMeP8s-UFFeU6yqa_fWfkQG9zqNcfnJtom-cRszAnrQFV0EKte7kyBNiq2JVjaTKWJQD24vT9AIp3luR4VgeCBggCF3DWjqei65ElGeIVC4lHZeqin5KgMF_g-Wg2LKmcCUK1lhsADL-bV7MJyfTgctufs6pM_nwLawTCQNumIU&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e863]:
+                - generic [ref=f3e864]: Scholarship Winner John Tukey Sitting at Desk Framed Print
+                - generic [ref=f3e866]: Media Storehouse
+          - generic [ref=f3e873] [cursor=pointer]:
+            - button [ref=f3e878]
+            - link [ref=f3e882]:
+              - /url: /goto?url=CAESfgHEIkXXExCtBGJoDq4C2ACazuEhw7KDxnAs8tKF76fDz3RISc6bE1q7GFdNFka8_o4RGAT7Hh0Jy1wTw9Q35W4iULuxzOVMbdmUyvMvlCr4Xd3MmOmgKhTOTqhkCbaRytHio83qyxBZKzgUVRg1m1WBhx7QpW0u8f7Ba4lHkQ&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e883]:
+                - generic [ref=f3e884]: "Happy birthday to the late John Tukey, who coined the terms “software” and “bit” (short for “binary digit”). v/@MIT_CSAIL He would have turned 1101000 today: https://nyti.ms/2X7cxr5 John Wilder Tuke"
+                - generic [ref=f3e886]: Facebook
+          - generic [ref=f3e893] [cursor=pointer]:
+            - button [ref=f3e898]:
+              - generic: Video
+            - link [ref=f3e902]:
+              - /url: /goto?url=CAESZgHEIkXXL01YLEIQVKtRGYXRRwJ2agnKNvsujR9saNRRpDRQWN1IFFbGmyvC3TxHxDwLr-x7BEhrYnAp8uz-tWA1pl9j8y3m3c5olDz58NgN08r3VdoO-4bh9pQfvdeoIWFzKAr1zQ&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e903]:
+                - generic [ref=f3e904]: "John Tukey and the Prim9: Remastered (02.07)"
+                - generic [ref=f3e906]: YouTube
+          - generic [ref=f3e913] [cursor=pointer]:
+            - button [ref=f3e918]
+            - link [ref=f3e922]:
+              - /url: /goto?url=CAEScwHEIkXXbA3SS6WhIoG_8kb0ssqxmfFowLf1Zk-kZTio18ce13bUyAgKVfAcAI5O-Qu73PAP9ZIRBBEA9HwzU9BGF1e9TWr0vQ_dFA8fS2JQPmeEUZL4lA8WR07uX-Up4CbkeXj972BmTlDevsD8fhCR0k8&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e923]:
+                - generic [ref=f3e924]: "This Month in Statistics History: June"
+                - generic [ref=f3e926]: Amstat News - American Statistical Association
+          - generic [ref=f3e933] [cursor=pointer]:
+            - button [ref=f3e938]
+            - link [ref=f3e942]:
+              - /url: /goto?url=CAESgwEBxCJF17zRnzeO2qgCmiVT_AsIkQ7M9zVByOfjs53H_t7-kxs3TUsZj9Ls5igt8H2bQ66dTW0-JxAL-yKPRzEGBDfE1OorH0m6mGwM6lXSw636EmzeiTtyB6_nyP5eTuIXiCcUoAWXlQVkeUFJrvLMZivVkb2LTpwcH7qtO9c6S3xT8g&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e943]:
+                - generic [ref=f3e944]: The origin story of data science
+                - generic [ref=f3e946]: Welcome to the Jungle
+          - generic [ref=f3e953] [cursor=pointer]:
+            - button [ref=f3e958]:
+              - generic: Video
+            - link [ref=f3e962]:
+              - /url: /goto?url=CAESZgHEIkXXycbdTd1K5Pq5M6vEhSRE47WxxlRyxvc3pNQfVp44Ne7gtQ7-9ilh4fMYoL5SDAKVoDY0jin2EzAuk4N3EKwRELRezdbAJuhhrYiBVG3H4j1lQThewgeloby4yUKqH3Df_Q&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e963]:
+                - generic [ref=f3e964]: Data Hero || John W. Tukey || A mathematician and statistician
+                - generic [ref=f3e966]: YouTube
+          - generic [ref=f3e973] [cursor=pointer]:
+            - button [ref=f3e978]
+            - link [ref=f3e982]:
+              - /url: /goto?url=CAESawHEIkXXxivbLs6Czf_t796GgkBjgIQxPWFM8zzM9ETj3QUjAlh2XKeRaAWNzJowuocKmnqeY8fSdEwVAKRFkpaIJuc2ehqNXcM1Tc2ZVuKnszOC4qfuybtsXnc9MAsznCM50IY8QufoV9ew&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e983]:
+                - generic [ref=f3e984]: TOP 18 QUOTES BY JOHN TUKEY | A-Z Quotes
+                - generic [ref=f3e986]: A-Z Quotes
+          - generic [ref=f3e993] [cursor=pointer]:
+            - button [ref=f3e998]
+            - link [ref=f3e1002]:
+              - /url: /goto?url=CAESdAHEIkXX6K3cuNHwhE9yHwUuwgGBa0zy_Fe-N3GXf65WhagEr9MyvN5nWh_vxNoyaAm3LregMXgWzba0pCNQRTxhJeooC1Rn5sAdKOjzfNCUNKYFR319HughFcw4MYk7GzUs0MN3cxU1NCxQVjuTJLcmBrpc&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1003]:
+                - generic [ref=f3e1004]: John Wilder Tukey - Physics Today
+                - generic [ref=f3e1006]: Physics Today
+          - generic [ref=f3e1013] [cursor=pointer]:
+            - button [ref=f3e1018]
+            - link [ref=f3e1022]:
+              - /url: /goto?url=CAESfwHEIkXXC4WVAqilisXL3d0j-kBqww3CDwSRsxlUlxaDDK2kzzap38W8Xf_MJ0fIby5C0shL6Plr2WKuxZz7khE4bMHQ1X-RdaYjJaj9FtD3TBcBpMlzIZ2YdqjNCHMkMzWZjkigNlI0Bmt2nJmS-e0RShrbaHQ_U1qBq3U8qEU&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1023]:
+                - generic [ref=f3e1024]: Happy birthday to John Tukey, who coined "software" and "bit"
+                - generic [ref=f3e1026]: Facebook
+          - generic [ref=f3e1033] [cursor=pointer]:
+            - button [ref=f3e1038]
+            - link [ref=f3e1042]:
+              - /url: /goto?url=CAESYwHEIkXX8DohoK6v0hHaGO3nv-VZEVVloKMJOmvoNq4Nq9H7I8rvvhrsCWi2Av0W-5ENGLXOH6a0oKS7Z5yZN2QcH0fw1Za2QW_jYmv-WwVmG5w7QTOFGk_FFW5Pb-LRLt3FtA&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1043]:
+                - generic [ref=f3e1044]: The greatest value of a picture is when it forces us to notice what we never expected to see. John Tukey emphasizes the power of visualization to reveal hidden insights. 👁️
+                - generic [ref=f3e1046]: Instagram
+          - generic [ref=f3e1053] [cursor=pointer]:
+            - button [ref=f3e1058]
+            - link [ref=f3e1062]:
+              - /url: /goto?url=CAEScQHEIkXX7mtISW6FU9YkVi_V0EOO8iCGWyPkMIPnQXDvNvRsroJnA_2harwTZsp2qArCJt_cNrRMBFsnSHvOP8TV57tgADRZi8bQs35phUK76L3OL0Jyd6VNg88mYrHX0Lo6WS-bkwRYswkkCrNAazc_&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1063]:
+                - generic [ref=f3e1064]: John Wilder Tukey - National Science and Technology Medals Foundation
+                - generic [ref=f3e1066]: National Science and Technology Medals Foundation
+          - generic [ref=f3e1073] [cursor=pointer]:
+            - button [ref=f3e1078]
+            - link [ref=f3e1082]:
+              - /url: /goto?url=CAESWwHEIkXXFk4CujlwLk9UWjBAD4lwhJIM8vSyWMbFBG3mn61HXbZ0G4R-lCHiZxolGGwStj60uUX-aOuCoH8hZHfty5p0m8tXdEQnsUyuxinKruZsX0gXDVEMj1M&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1083]:
+                - generic [ref=f3e1084]: John Tukey - Alchetron, The Free Social Encyclopedia
+                - generic [ref=f3e1086]: Alchetron.com
+          - generic [ref=f3e1093] [cursor=pointer]:
+            - button [ref=f3e1098]
+            - link [ref=f3e1102]:
+              - /url: /goto?url=CAESZwHEIkXXJuicdq9drbZSgw0AJBopyq1HQltdescqvkDHYrupV9EmN1qDVa3M7sl5c6ZzggPQa-Po6LWdOvg3u66eLhnntfI8oo_OXQRXvnls_TuUHQGhblk0gy2TUTsh07VVIQfNtQ4&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1103]:
+                - generic [ref=f3e1104]: John W. Tukey | Prezi
+                - generic [ref=f3e1106]: Prezi
+          - generic [ref=f3e1113] [cursor=pointer]:
+            - button [ref=f3e1118]
+            - link [ref=f3e1122]:
+              - /url: /goto?url=CAESmwEBxCJF1_iIpqBIy0dt1lOlAAJRYXbLwjPBX-1q8CLscsqZz87KxBhyIK9RRfFA44_CKcThIIdWB5OtaD0UfPLmxZjJrcOyVMiQNkcKbNQfV8dxnqYlEp07rWe_XWpLvk6mbNO84-gNMUn_q_lFw7ctBIBUhlZp7rPJIPQcdBmzozkLe829gnkKlEz3HZXe4WPiOmEH5jaI2gi4qQ&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1123]:
+                - generic [ref=f3e1124]: At University of Waterloo, 1999, with John Tukey. | Download Scientific Diagram
+                - generic [ref=f3e1126]: ResearchGate
+          - generic [ref=f3e1133] [cursor=pointer]:
+            - button [ref=f3e1138]
+            - link [ref=f3e1142]:
+              - /url: /goto?url=CAESfwHEIkXX50-eu1wPNFLhLVArYgkDMl5omI5R34w3--iLUh5lXoLFDx4mONQmzWRcKpk70CO9H_-he-6IQFoM0RQloZ0HBm-eMvSfQvJjlecUfCK6UkfKab-v3177F-qBOPeY0k-6MIGx2YL6gNqFA0iAi11VpNQ-2dyPTxlrS4E&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1143]:
+                - generic [ref=f3e1144]: Rebellious statisticians
+                - generic [ref=f3e1146]: LinkedIn
+          - generic [ref=f3e1153] [cursor=pointer]:
+            - button [ref=f3e1158]
+            - link [ref=f3e1162]:
+              - /url: /goto?url=CAESWwHEIkXXFk4CujlwLk9UWjBAD4lwhJIM8vSyWMbFBG3mn61HXbZ0G4R-lCHiZxolGGwStj60uUX-aOuCoH8hZHfty5p0m8tXdEQnsUyuxinKruZsX0gXDVEMj1M&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1163]:
+                - generic [ref=f3e1164]: John Tukey - Alchetron, The Free Social Encyclopedia
+                - generic [ref=f3e1166]: Alchetron.com
+          - generic [ref=f3e1173] [cursor=pointer]:
+            - button [ref=f3e1178]:
+              - generic: Video
+            - link [ref=f3e1182]:
+              - /url: /goto?url=CAESfwHEIkXXC4WVAqilisXL3d0j-kBqww3CDwSRsxlUlxaDDK2kzzap38W8Xf_MJ0fIby5C0shL6Plr2WKuxZz7khE4bMHQ1X-RdaYjJaj9FtD3TBcBpMlzIZ2YdqjNCHMkMzWZjkigNlI0Bmt2nJmS-e0RShrbaHQ_U1qBq3U8qEU&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1183]:
+                - generic [ref=f3e1184]: Happy Birthday to Konrad Zuse, who was born today in 1910. , Working in isolation in 1930s Germany, Konrad Zuse built the Z3, the world's first fully operational, programmable digital computer. Zuse ...
+                - generic [ref=f3e1186]: Facebook
+          - generic [ref=f3e1193] [cursor=pointer]:
+            - button [ref=f3e1198]:
+              - generic: Su licenza
+            - link [ref=f3e1202]:
+              - /url: /goto?url=CAESqAEBxCJF11siM8X0xjMsBVrvnryLmW7irNUxKKaNp4J7f-2Ue1rsoj0hbMeP8s-UFFeU6yqa_fWfkQG9zqNcfnJtom-cRszAnrQFV0EKte7kyBNiq2JVjaTKWJQD24vT9AIp3luR4VgeCBggCF3DWjqei65ElGeIVC4lHZeqin5KgMF_g-Wg2LKmcCUK1lhsADL-bV7MJyfTgctufs6pM_nwLawTCQNumIU&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1203]:
+                - generic [ref=f3e1204]: Scholarship Winner John Tukey Sitting at Desk Framed Print
+                - generic [ref=f3e1206]: Media Storehouse
+          - generic [ref=f3e1213] [cursor=pointer]:
+            - button [ref=f3e1218]
+            - link [ref=f3e1222]:
+              - /url: /goto?url=CAESigEBxCJF1485Z9-IdVM8yLSVonPt1JooN30Wf40Foxcg52QzBK00HYFC6dhw1VIQcbTuboDX0xtfU3Hse3Gs7qWOt8GBpks0UTC3o3nAhm5Pld-i3uhCt86kJQ1pbUyJLeWS-USyKo6c-MO9FwyfDSoNpsDUfpffOL5n77YM0Qv-MDeGFYs9L59QlAQ&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1223]:
+                - generic [ref=f3e1224]: PDF) Tukey's Paper After 40 Years
+                - generic [ref=f3e1226]: ResearchGate
+          - generic [ref=f3e1233] [cursor=pointer]:
+            - button [ref=f3e1238]
+            - link [ref=f3e1242]:
+              - /url: /goto?url=CAEScQHEIkXX7mtISW6FU9YkVi_V0EOO8iCGWyPkMIPnQXDvNvRsroJnA_2harwTZsp2qArCJt_cNrRMBFsnSHvOP8TV57tgADRZi8bQs35phUK76L3OL0Jyd6VNg88mYrHX0Lo6WS-bkwRYswkkCrNAazc_&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1243]:
+                - generic [ref=f3e1244]: John Wilder Tukey - National Science and Technology Medals Foundation
+                - generic [ref=f3e1246]: National Science and Technology Medals Foundation
+          - generic [ref=f3e1253] [cursor=pointer]:
+            - button [ref=f3e1258]:
+              - generic: Video
+            - link [ref=f3e1262]:
+              - /url: /goto?url=CAESZQHEIkXXUTkfGJ2roE0S0xgw68PQxp4Ag-8Rw0W1E7vrKUeyiGJ9LK5ldIyGBPFv1773JHnBlWN9QtOmrGZiOzNx1Vg20DcOwBNINzDT9f-KPwWKrtwkxhCFnXv5gMhtWSwp4-lh&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1263]:
+                - generic [ref=f3e1264]: John Tukey The Man Who Invented ‘Bit,’ ‘Software,’ and Data Exploration
+                - generic [ref=f3e1266]: YouTube
+          - generic [ref=f3e1273] [cursor=pointer]:
+            - button [ref=f3e1278]
+            - link [ref=f3e1282]:
+              - /url: /goto?url=CAESpwEBxCJF11WmP6ebHIQPsaDuBlJqvBHOsO6rD1e-Svhw9s-CyWHjSbwirOKOpjct7H5o2Zm01m09W-2syxfxritufSWEw0SMK_xTBBcM-SuP0gEUh2lFnKUFkXKS1IHY8704Hcci8KF8rZZfydLuc15Mg50Vn5ys7jWsV0vqkemDb8Onzk9ck7PIGablJxcYCI2fBM9R0ZA2lzoAvy0dBjmoyTqlwimY-Q&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1283]:
+                - generic [ref=f3e1284]: Best Statisticians of the World
+                - generic [ref=f3e1286]: Analytics Insight
+          - generic [ref=f3e1293] [cursor=pointer]:
+            - button [ref=f3e1298]
+            - link [ref=f3e1302]:
+              - /url: /goto?url=CAESfwHEIkXXGwqi4zEPh8RARWYV1kReC1OKuklnC9nQEgKGZ1tG6z9DF9RyBJ8thqKfT6yhv3J6Ix0wojIeKOFQhxZ4UAdXWeQuGTyKGi0tdLP-P9uTYDXWFE98i3Jn0FsuRZXN0vALDpoBJflX6twK3rDtnn3Tl9TyjwYdfvxX-OI&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1303]:
+                - generic [ref=f3e1304]: "Famous statisticians: Sir Francis Galton - Smartodds"
+                - generic [ref=f3e1306]: Smartodds
+          - generic [ref=f3e1313] [cursor=pointer]:
+            - button [ref=f3e1318]
+            - link [ref=f3e1322]:
+              - /url: /goto?url=CAESgQEBxCJF19aD5UZ_U2GJ9zWThPWvdSTUPGFpII4GC_TRbMEV34ZyPZMSxdfsAe8KJDwNThgDB3zbGgawAg3lg5YAtYZwRmMfBET-rJhPLGs5vG3sBFkYWZVCGAapMjOyaxxvcD1RLeVLNCulLrHVLNvVwanD6Jnw85M8yivb1YkExcI&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1323]:
+                - generic [ref=f3e1324]: Exploratory Data Analysis – FlowingData
+                - generic [ref=f3e1326]: FlowingData
+          - generic [ref=f3e1333] [cursor=pointer]:
+            - button [ref=f3e1338]
+            - link [ref=f3e1342]:
+              - /url: /goto?url=CAEScQHEIkXX7mtISW6FU9YkVi_V0EOO8iCGWyPkMIPnQXDvNvRsroJnA_2harwTZsp2qArCJt_cNrRMBFsnSHvOP8TV57tgADRZi8bQs35phUK76L3OL0Jyd6VNg88mYrHX0Lo6WS-bkwRYswkkCrNAazc_&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1343]:
+                - generic [ref=f3e1344]: John Wilder Tukey - National Science and Technology Medals Foundation
+                - generic [ref=f3e1346]: National Science and Technology Medals Foundation
+          - generic [ref=f3e1353] [cursor=pointer]:
+            - button [ref=f3e1358]
+            - link [ref=f3e1362]:
+              - /url: /goto?url=CAES6AEBxCJF1_aTAyY45b5_X4Rw_vhV3fz6Xx90gE9u26ekTMUDC5wiTcV-RiUPgpZPodAjsB50HG4CNauj6J15psVWws5DycExCWqVcsI690WDInsWIGnPc5tMl-MZHfrlxDQZsWNa3S4hUjrQ3vxfB2Qygat9HcrhcK5k9IUu7d50mgiAkz-hKQoqC7jiSY0oqBXM4H7HKMv50fpvO36PVBmwYeO2ebVBwEZdAPOUETCEUvFp8btwBPypbyPB5v3j6y7dFBCfRbmIBzH_ydjtbJ6R_RQiovoz-gYGDuKf3u7KFut1XnvMDS6_&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1363]:
+                - generic [ref=f3e1364]: John Tukey Sitting at Desk Print | Fine Art Storehouse
+                - generic [ref=f3e1366]: Fine Art Storehouse
+          - generic [ref=f3e1373] [cursor=pointer]:
+            - button [ref=f3e1378]
+            - link [ref=f3e1382]:
+              - /url: /goto?url=CAESfgHEIkXXExCtBGJoDq4C2ACazuEhw7KDxnAs8tKF76fDz3RISc6bE1q7GFdNFka8_o4RGAT7Hh0Jy1wTw9Q35W4iULuxzOVMbdmUyvMvlCr4Xd3MmOmgKhTOTqhkCbaRytHio83qyxBZKzgUVRg1m1WBhx7QpW0u8f7Ba4lHkQ&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1383]:
+                - generic [ref=f3e1384]: "Happy birthday to the late John Tukey, who coined the terms “software” and “bit” (short for “binary digit”). v/@MIT_CSAIL He would have turned 1101000 today: https://nyti.ms/2X7cxr5 John Wilder Tuke"
+                - generic [ref=f3e1386]: Facebook
+          - generic [ref=f3e1393] [cursor=pointer]:
+            - button [ref=f3e1398]
+            - link [ref=f3e1402]:
+              - /url: /goto?url=CAESYAHEIkXXjQRGBaxjGaYpfLNYlRm1Xtxlt-aG_VetjVjFB-_IfeKa1H_HuBeLd79ENo3wTH-z5k2Q1whVAUzoUnHJ0t10ecT3LF5a1KCUSBgMFIwY-BqsBqMUpUSjSYa31w&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1403]:
+                - generic [ref=f3e1404]: "John Tukey quote: The best thing about being a statistician is that you..."
+                - generic [ref=f3e1406]: A-Z Quotes
+          - generic [ref=f3e1413] [cursor=pointer]:
+            - button [ref=f3e1418]
+            - link [ref=f3e1422]:
+              - /url: /goto?url=CAEScQHEIkXXa2ZPNyjz1xlTIyMc8emxuAAjjFu43YAEptZpiy_3TK20vrbCY3LH45iL6xR4Wla807g-u4K2ViJphz3Q4Ci4Tk0ANSeNDSDVYWeGEUdBffGBVwcIE3oaDRN4R7CgPcKE9BM4YIeULEmjyght&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1423]:
+                - generic [ref=f3e1424]: History of Information
+                - generic [ref=f3e1426]: History of Information
+          - generic [ref=f3e1433] [cursor=pointer]:
+            - button [ref=f3e1438]
+            - link [ref=f3e1442]:
+              - /url: /goto?url=CAESnwEBxCJF1yS-SNgmQ9-pHJlQdman8zC0O_JnkNMWOJ4s8QXj4Xdo-OPXQ_LgDztA61-Ei8wb-0aqUcqL4WkQFZBVt3qed_k2hm9TQFWpmO4uFPCLX4Pb6o3c7UjQDNYvQYS_8g6_16LFb1NAtXasPDjHLwuI61aALBYfo88v-L50Dx5A6J4kT5Kvh19jtawK4FBuRsYOiYxJwSmBF4C1TH4&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1443]:
+                - generic [ref=f3e1444]: "The new American worker: Scan-sheet proficient"
+                - generic [ref=f3e1446]: Oakridger
+          - generic [ref=f3e1453] [cursor=pointer]:
+            - button [ref=f3e1458]:
+              - generic: Video
+            - link [ref=f3e1462]:
+              - /url: /goto?url=CAESfwHEIkXXC4WVAqilisXL3d0j-kBqww3CDwSRsxlUlxaDDK2kzzap38W8Xf_MJ0fIby5C0shL6Plr2WKuxZz7khE4bMHQ1X-RdaYjJaj9FtD3TBcBpMlzIZ2YdqjNCHMkMzWZjkigNlI0Bmt2nJmS-e0RShrbaHQ_U1qBq3U8qEU&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1463]:
+                - generic [ref=f3e1464]: Happy birthday to Don Knuth! Knuth received the 1974 ACM A. M. Turing Award for his major contributions to the analysis of algorithms and the design of programming languages, and in particular for his ...
+                - generic [ref=f3e1466]: Facebook
+          - generic [ref=f3e1473] [cursor=pointer]:
+            - button [ref=f3e1478]
+            - link [ref=f3e1482]:
+              - /url: /goto?url=CAESqAEBxCJF11siM8X0xjMsBVrvnryLmW7irNUxKKaNp4J7f-2Ue1rsoj0hbMeP8s-UFFeU6yqa_fWfkQG9zqNcfnJtom-cRszAnrQFV0EKte7kyBNiq2JVjaTKWJQD24vT9AIp3luR4VgeCBggCF3DWjqei65ElGeIVC4lHZeqin5KgMF_g-Wg2LKmcCUK1lhsADL-bV7MJyfTgctufs6pM_nwLawTCQNumIU&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1483]:
+                - generic [ref=f3e1484]: Scholarship Winner John Tukey Sitting at Desk Framed Print
+                - generic [ref=f3e1486]: Media Storehouse
+          - generic [ref=f3e1493] [cursor=pointer]:
+            - button [ref=f3e1498]
+            - link [ref=f3e1502]:
+              - /url: /goto?url=CAESYwHEIkXXhySYGzutq6wrCzzYM7rcJx4om5ElyGfEddUJ42am1U-tSfxkcp3WoRsKxeZnmE82ySBHPlG0mYz-YIlzMm1OGBbCNgoJFVAEotcI23xQ1xuJTQ1GFS8hRzQCuwokVw&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1503]:
+                - generic [ref=f3e1504]: John Tukey the Fast Fourier Transform (FFT) inventor, who coined both "bit" and "software" died exactly 26 years ago today. The Fast Fourier Transform (FFT), one of the most important algorithms in
+                - generic [ref=f3e1506]: Instagram
+          - generic [ref=f3e1513] [cursor=pointer]:
+            - button [ref=f3e1518]
+            - link [ref=f3e1522]:
+              - /url: /goto?url=CAEScQHEIkXX7mtISW6FU9YkVi_V0EOO8iCGWyPkMIPnQXDvNvRsroJnA_2harwTZsp2qArCJt_cNrRMBFsnSHvOP8TV57tgADRZi8bQs35phUK76L3OL0Jyd6VNg88mYrHX0Lo6WS-bkwRYswkkCrNAazc_&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1523]:
+                - generic [ref=f3e1524]: John Wilder Tukey - National Science and Technology Medals Foundation
+                - generic [ref=f3e1526]: National Science and Technology Medals Foundation
+          - generic [ref=f3e1533] [cursor=pointer]:
+            - button [ref=f3e1538]
+            - link [ref=f3e1542]:
+              - /url: /goto?url=CAESYwHEIkXXhySYGzutq6wrCzzYM7rcJx4om5ElyGfEddUJ42am1U-tSfxkcp3WoRsKxeZnmE82ySBHPlG0mYz-YIlzMm1OGBbCNgoJFVAEotcI23xQ1xuJTQ1GFS8hRzQCuwokVw&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1543]:
+                - generic [ref=f3e1544]: John Tukey the Fast Fourier Transform (FFT) inventor, who coined both "bit" and "software" died exactly 26 years ago today. The Fast Fourier Transform (FFT), one of the most important algorithms in
+                - generic [ref=f3e1546]: Instagram
+          - generic [ref=f3e1553] [cursor=pointer]:
+            - button [ref=f3e1558]
+            - link [ref=f3e1562]:
+              - /url: /goto?url=CAESdwHEIkXXOnVXBfF2ySksDfV_6hyy6YjZgr1lyP6DPgoT4P7pTt8DcgBvhs8FdP_Ma15L8oZg95gdLk738iKGrw-fwYNUYcxDI-5EhrlRsspUMrU0-B4hSVMwy3akGnm-fEMsdU6ynVCulZHY_H0BT9wNLKHQD5Me&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1563]:
+                - generic [ref=f3e1564]: "The Luminaries of Data Visualization: Who will stand the Test of Time?"
+                - generic [ref=f3e1566]: xViz
+          - generic [ref=f3e1573] [cursor=pointer]:
+            - button [ref=f3e1578]
+            - link [ref=f3e1582]:
+              - /url: /goto?url=CAESdAHEIkXX6K3cuNHwhE9yHwUuwgGBa0zy_Fe-N3GXf65WhagEr9MyvN5nWh_vxNoyaAm3LregMXgWzba0pCNQRTxhJeooC1Rn5sAdKOjzfNCUNKYFR319HughFcw4MYk7GzUs0MN3cxU1NCxQVjuTJLcmBrpc&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1583]:
+                - generic [ref=f3e1584]: John Wilder Tukey - Physics Today
+                - generic [ref=f3e1586]: Physics Today
+          - generic [ref=f3e1593] [cursor=pointer]:
+            - button [ref=f3e1598]
+            - link [ref=f3e1602]:
+              - /url: /goto?url=CAESigEBxCJF1485Z9-IdVM8yLSVonPt1JooN30Wf40Foxcg52QzBK00HYFC6dhw1VIQcbTuboDX0xtfU3Hse3Gs7qWOt8GBpks0UTC3o3nAhm5Pld-i3uhCt86kJQ1pbUyJLeWS-USyKo6c-MO9FwyfDSoNpsDUfpffOL5n77YM0Qv-MDeGFYs9L59QlAQ&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1603]:
+                - generic [ref=f3e1604]: PDF) Tukey's Paper After 40 Years
+                - generic [ref=f3e1606]: ResearchGate
+          - generic [ref=f3e1613] [cursor=pointer]:
+            - button [ref=f3e1618]
+            - link [ref=f3e1622]:
+              - /url: /goto?url=CAESZgHEIkXXTxleycvAkK9Ia-2gFVCx7PnRo4c19Y3d2SQmNz_wB-Lv47ZCpl0S0uDF_aVtRWU00gGRcmmmLUSZAYorb5_vjBDsBjITmWCJOJDHEwXSU-LC_a9hfvLMZskAA6w6cMClIQ&gsessionid=_eE6Kq7n0ZaCX-YUF4_yB6RO09w6RxhkvNnUWvZncNc7FClPlnCSJQ
+              - generic [ref=f3e1623]:
+                - generic [ref=f3e1624]: 📊“Let the data speak.”📈 Before big data was a buzzword, John Tukey was already transforming how we think about it. A brilliant statistician, Tukey championed exploratory data analysis (EDA), encouragi
+                - generic [ref=f3e1626]: Instagram
+        - generic [ref=f3e1631]:
+          - generic [ref=f3e1632]:
+            - heading [level=2] [ref=f3e1633]: Avvisi relativi ai risultati filtrati
+            - generic [ref=f3e1636]:
+              - text: Alcuni risultati possono essere stati rimossi nell'ambito della normativa europea sulla protezione dei dati.
+              - link [ref=f3e1637] [cursor=pointer]:
+                - /url: https://www.google.com/policies/faq
+                - text: Ulteriori informazioni
+          - generic [ref=f3e1639]:
+            - heading [level=1] [ref=f3e1640]: Navigazione nelle pagine
+            - generic [ref=f3e1641]:
+              - text: Gli altri risultati potrebbero non corrispondere a ciò che stai cercando.
+              - link [ref=f3e1642] [cursor=pointer]:
+                - /url: "#"
+                - text: Visualizza comunque ulteriori risultati

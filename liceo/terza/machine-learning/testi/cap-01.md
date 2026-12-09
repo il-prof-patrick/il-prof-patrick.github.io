@@ -255,7 +255,7 @@ Un modello non si ottiene in un colpo solo. Dai dati al modello in uso si passa 
 > File: _brainstorming/disegni/machine-learning/pipeline.svg
 
 1. **Dati.** Si raccolgono gli esempi, ciascuno con la sua etichetta: senza dati non c'è nulla da cui imparare (capitolo 2).
-2. **Preparazione (*preprocessing*).** I dati grezzi contengono errori, valori mancanti, modi diversi di scrivere la stessa cosa: si puliscono e si portano in una forma che l'algoritmo sa leggere (2.6 e 2.7).
+2. **Preparazione (*preprocessing*).** I dati grezzi contengono errori, valori mancanti, modi diversi di scrivere la stessa cosa: si puliscono e si portano in una forma che l'algoritmo sa leggere (2.5–2.7).
 3. **Divisione (*split*).** Gli esempi si dividono in due parti: una più grande con cui costruire il modello (*training set*) e una più piccola, messa da parte per controllarlo (*test set*) (5.2).
 4. **Addestramento (*training*).** Un algoritmo di apprendimento costruisce il modello a partire dagli esempi del *training set* (capitolo 4).
 5. **Valutazione (*testing*).** Si misura la prestazione del modello sugli esempi del *test set*, che non ha mai visto: è una verifica con esercizi diversi da quelli dell'eserciziario. Se il risultato non basta, si torna alle fasi precedenti (capitolo 5).

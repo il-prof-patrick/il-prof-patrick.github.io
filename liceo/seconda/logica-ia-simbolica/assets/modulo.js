@@ -9,7 +9,7 @@ window.MODULO = {
     { n: 5, titolo: 'La logica dei predicati', file: 'capitolo-05.html', descr: 'Aprire le proposizioni per vedere gli oggetti di cui parlano, le loro proprietà e le loro relazioni: il linguaggio delle basi di conoscenza.' },
     { n: 6, titolo: 'I quantificatori', file: 'capitolo-06.html', descr: '«Tutti» e «qualcuno» in formula: scrivere regole che valgono per molti oggetti, tradurle senza errori e usarle per ragionare.' },
     { n: 7, titolo: 'I limiti della logica classica', file: 'capitolo-07.html', descr: 'Le eccezioni che non finiscono mai, le parole vaghe, l’incertezza e ciò che nessun programma può fare: dove la logica classica si ferma, e che cosa si è inventato per andare oltre.' },
-    { n: 8, titolo: 'Sistemi a regole e sistemi esperti', file: 'capitolo-08.html', descr: 'Dall’idea che pensare sia manipolare simboli ai programmi che ragionano come uno specialista: come si scrivono fatti e regole, come li usa un motore inferenziale, e che cosa le regole sanno fare e che cosa no.' },
+    { n: 8, titolo: 'La logica dentro la macchina: i sistemi a regole', file: 'capitolo-08.html', descr: 'Che cosa succede quando la logica entra in un programma: si scrivono fatti e regole, un motore inferenziale li applica con le regole di inferenza, e il risultato ha pregi e limiti precisi.' },
     { n: 9, titolo: 'DLV: costruire una base di conoscenza', file: 'capitolo-09.html', descr: 'Scrivere fatti e regole in un vero linguaggio e lasciare che il computer ricavi tutto ciò che ne segue. Un unico esempio accompagna tutto il capitolo: lo zoo.' }
   ],
   // parole affini per «Cerca nel modulo»: chi cerca una parola trova anche le altre del gruppo

@@ -19,7 +19,7 @@ COPERTINE = {
     5: "One page from Frege's Begriffsschrift.png",          # pubblico dominio · la Begriffsschrift di Frege (5.2)
     6: 'Aerial view of Victorious Festival 1.jpg',           # CC BY 2.0 · una folla vista dall'alto: «tutti» e «qualcuno» (25/11/2026, il quadrato delle opposizioni è uscito dal capitolo)
     7: 'Emperor-penguins-ge351f4d60 1920.jpg',               # CC0 · il pinguino che non vola (7.2)
-    8: 'Stethoscope 1.jpg',                                  # CC BY-SA 2.0 · i sistemi esperti come MYCIN (8.5)
+    8: 'Johniac (411106583).jpg',                            # CC BY 2.0 · il JOHNNIAC, il computer su cui girava il Logic Theorist
     9: 'Schlagwortkatalog.jpg',                              # CC BY-SA 3.0 · uno schedario: fatti su schede, la base di conoscenza
 }
 

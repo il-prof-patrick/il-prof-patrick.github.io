@@ -72,6 +72,7 @@
     'chevron-left': '<path d="m15 18-6-6 6-6"/>', 'chevron-right': '<path d="m9 18 6-6-6-6"/>', 'chevron-down': '<path d="m6 9 6 6 6-6"/>',
     'rotate-ccw': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>',
     'x': '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
+    'copy': '<rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/>',
     'arrow-right': '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
     'history': '<path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/>',
     'users': '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
@@ -668,8 +669,22 @@
     setTimeout(function () { segni.forEach(function (s) { s.classList.add('via'); }); }, 7000);
   }
 
+  /* ---------- indice del modulo: «Copia i link» di tutti i capitoli, uno per riga (da incollare in un'AI) ---------- */
+  function copiaLink() {
+    var testa = document.querySelector('.testa-modulo'), M = window.MODULO; if (!testa || !M || !M.capitoli) return;
+    var b = document.createElement('button'), su = icona('copy', 'ic-16') + ' Copia i link';
+    b.type = 'button'; b.className = 'tasto'; b.style.marginLeft = 'auto'; b.innerHTML = su;
+    b.title = 'Copia gli indirizzi di tutti i capitoli, uno per riga';
+    function scrivi(t) { b.textContent = t; setTimeout(function () { b.innerHTML = su; }, 2000); }
+    b.onclick = function () {
+      var righe = M.capitoli.filter(function (c) { return c.file; }).map(function (c) { return new URL(c.file, location.href).href; });
+      navigator.clipboard.writeText(righe.join('\n')).then(function () { scrivi('Link copiati'); }, function () { scrivi('Copia non riuscita'); });
+    };
+    testa.insertBefore(b, testa.querySelector('.tasto'));
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
-    costruisciPagina(); indiceCapitolo(); ricerca(); iconeInline(document); avviaTutto(document); presentazione(); bilanciaFoto(); if (document.fonts) document.fonts.ready.then(bilanciaFoto);
+    costruisciPagina(); indiceCapitolo(); ricerca(); copiaLink(); iconeInline(document); avviaTutto(document); presentazione(); bilanciaFoto(); if (document.fonts) document.fonts.ready.then(bilanciaFoto);
     if (BASE_AULA) { var sg = document.createElement('script'); sg.src = BASE_AULA + '../segnala.js'; document.body.appendChild(sg); }
   });
 })();

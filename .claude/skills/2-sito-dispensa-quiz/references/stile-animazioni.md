@@ -42,7 +42,9 @@ Prototipi di riferimento: `examples/animazioni-riferimento/` (file HTML autonomi
   - mai interpolare attributi `d` con strutture diverse (`L` contro `Q`, `H` contro `Q`): linee impazzite;
   - `svgOrigin` è nello spazio globale dell'SVG: se il genitore è traslato il perno non lo segue;
   - i tween creati dentro `tl.add(...)` e i `delayedCall` non fanno parte della timeline: se serve che duri fino a un certo punto, aggiungi un tween vuoto di durata nota;
-  - ideogrammi cinesi: `Microsoft YaHei`, `Noto Sans SC`, `PingFang SC` in `font-family`.
+  - ideogrammi cinesi: `Microsoft YaHei`, `Noto Sans SC`, `PingFang SC` in `font-family`;
+  - **nelle reti di concetti i nodi sono il disegno della cosa** (Patrick, 10/12/2026, reti semantiche di Logica 8.4: «icone/disegni che rappresentino quell'oggetto invece che riquadro e scritta»): un tondo con il disegno (canarino, squalo, Monna Lisa, piramide del Louvre…) e il nome sotto; l'accensione colora il tondo. Riquadri con la scritta solo per ciò che non si disegna (formule, fatti, classi astratte). Esempio: `DIS8`, `tondo8`, `disegno8` in `js_cap08_scene.js` di Logica;
+  - **mai stirare il testo** per farlo entrare in una tessera (`textLength` con `lengthAdjust="spacingAndGlyphs"`): Patrick, 9/12/2026, sulla regola «nonno ← genitore»: «strecchato, non si legge benissimo». La tessera prende la larghezza vera del testo (misurata con un canvas, `largh8` in `js_cap08_scene.js` di Logica) e, se non c'è posto, si spezza il contenuto in tessere più piccole.
 
 ## 6. Verifica (obbligatoria prima di consegnare)
 Non bastano inizio e fine: si guardano **fotogrammi a intervalli regolari di ogni passo**.

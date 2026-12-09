@@ -34,6 +34,13 @@ window.MODULO = {
     ["rete neurale", "neural network"],
     ["deep learning", "apprendimento profondo"],
     ["ricompensa", "reward"],
-    ["scikit-learn", "sklearn"]
+    ["scikit-learn", "sklearn"],
+    ["analisi esplorativa", "EDA", "exploratory data analysis"],
+    ["preparazione dei dati", "preprocessing"],
+    ["outlier", "valore anomalo"],
+    ["sovracampionamento", "oversampling"],
+    ["sottocampionamento", "undersampling"],
+    ["data leakage", "fuga di dati"],
+    ["garbage in, garbage out", "GIGO"]
   ]
 };

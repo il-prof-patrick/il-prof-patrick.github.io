@@ -82,7 +82,7 @@ const PH = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAQAAAADCAIAAAA7ljmRAAAAEklEQVR4
         await p.keyboard.press('ArrowRight'); await p.waitForTimeout(resta === 'anim' ? 3000 : 450);
       }
       // testo che esce dallo spazio anche dopo il rimpicciolimento del motore
-      const fuori = await p.evaluate(() => [...document.querySelectorAll('#palco .pl-tela > section:not(.fuori) [data-fit]')]
+      const fuori = await p.evaluate(() => [...document.querySelectorAll('#palco .pl-tela > section:not(.fuori) [data-fit], #palco .pl-tela > section:not(.fuori) .pl-nd')]   // .pl-nd: parole lunghe che escono dai riquadri del flusso (10/12/2026)
         .filter((e) => e.scrollHeight > e.clientHeight + 1 || e.scrollWidth > e.clientWidth + 1).map((e) => (e.textContent || '').trim().slice(0, 40)));
       if (fuori.length) errori.push(`slide ${k}: testo che esce dallo spazio → ${fuori.join(' | ')}`);
       await p.screenshot({ path: path.join(OUT, `slide-${String(k).padStart(2, '0')}.png`) });

@@ -140,7 +140,7 @@ Le leggi si possono applicare una dopo l'altra, come i passaggi di un'espression
 > **[SCHEMA F3.4.2]** *Riscrivere la regola 1* · in una riga
 > Blocco «(s ∧ b) → l» (sottotitolo «la regola») ⟶ freccia con sotto «implicazione» ⟶ blocco «¬(s ∧ b) ∨ l» ⟶ freccia con sotto «De Morgan» ⟶ blocco «¬s ∨ ¬b ∨ l» (sottotitolo «solo ¬ e ∨»).
 
-Scritta così, solo con ¬ e ∨, la regola ha la forma che usa la **risoluzione**, il metodo con cui molti programmi ragionano in automatico: la incontreremo nel capitolo 8.
+Scritta così, solo con ¬ e ∨, la regola ha la forma che usa la **risoluzione**, il metodo con cui molti programmi ragionano in automatico.
 
 > **[RICORDA]**
 > - La **tavola di verità** di una formula ne dà il valore in tutti i casi: **2ⁿ righe** per n variabili, ordinate partendo dal falso, e una colonna per ogni **sottoformula**, dall'interno verso l'esterno.

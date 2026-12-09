@@ -978,3 +978,27 @@ mark.cerca-segno.via{background:transparent;box-shadow:none;color:inherit}
   .dove-par::before{content:none}
   h2,.sez>h3,.sez>h4{scroll-margin-top:110px}
 }
+
+/* Machine learning 2.6 · widget «Trova i problemi»: vista della scheda a sinistra, problemi trovati a destra */
+.tp-corpo{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:var(--space-4);align-items:start;margin-top:var(--space-3)}
+.tp-vista svg{width:100%;height:auto;display:block}
+.tp-tab{border-collapse:collapse;width:100%;font-size:13px;font-variant-numeric:tabular-nums}
+.tp-tab th,.tp-tab td{padding:4px 8px;border-bottom:var(--sp1) solid var(--border);text-align:right}
+.tp-tab th:first-child,.tp-tab td:first-child{text-align:left}
+.tp-tab th{color:var(--ink-muted);font-weight:600;font-size:12px}
+.tp-x{cursor:pointer}
+.tp-tab tr.tp-x:hover td,.tp-tab td.tp-x:hover{background:var(--surface-200)}
+g.tp-x:hover rect:first-child,circle.tp-x:hover{opacity:.75}
+.tp-x:focus-visible{outline:2px solid var(--focus-ring);outline-offset:1px}
+.tp-tab .tp-ok,.tp-tab tr.tp-ok td{background:var(--attenzione-bg)}
+.tp-si{color:var(--brand-600);font-weight:600}.tp-no{color:var(--errore-ink);font-weight:700}
+.tp-nota{font-size:12px;color:var(--ink-muted);margin:var(--space-2) 0 0}
+.tp-sotto{margin-bottom:var(--space-2)}
+.tp-lista{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-2);counter-reset:tp}
+.tp-lista li{counter-increment:tp;border:var(--sp1) dashed var(--border-strong);border-radius:var(--radius-sm);padding:6px 10px 6px 34px;position:relative;font-size:12px;line-height:16px;color:var(--ink-muted)}
+.tp-lista li::before{content:counter(tp);position:absolute;left:10px;top:6px;font-weight:700;color:var(--ink-soft)}
+.tp-lista li b{display:block;font-size:13px;color:var(--ink-soft)}
+.tp-lista li.si{border-style:solid;border-color:var(--brand-500);background:var(--brand-100);color:var(--ink)}
+.tp-lista li.si b{color:var(--brand-ink)}
+@media (max-width:640px){.tp-corpo{grid-template-columns:1fr}}
+.tp-tab.prime th:nth-child(2),.tp-tab.prime td:nth-child(2){text-align:left}

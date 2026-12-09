@@ -123,7 +123,7 @@ Una base di conoscenza è proprio la **descrizione di un mondo**: un elenco di f
 
 #### Il mondo dei blocchi
 
-Per allenarsi a leggere le formule in un mondo si usa spesso il **mondo dei blocchi**: un piccolo mondo di forme geometriche disposte su una scacchiera, su cui si scrivono formule come Cubo(a) o ASinistraDi(a, b). È il mondo di un programma didattico molto usato per insegnare la logica, *Tarski's World*, e lo ritroveremo nel capitolo 8 con SHRDLU, uno dei primi programmi di IA.
+Per allenarsi a leggere le formule in un mondo si usa spesso il **mondo dei blocchi**: un piccolo mondo di forme geometriche disposte su una scacchiera, su cui si scrivono formule come Cubo(a) o ASinistraDi(a, b). È il mondo di un programma didattico molto usato per insegnare la logica, *Tarski's World*.
 
 > **[FOTO F5.5.1]** *Tarski's World* · da guardare nei dettagli
 > Didascalia: a sinistra il mondo dei blocchi sulla scacchiera, a destra l'elenco delle formule; il programma dice se ciascuna è vera o falsa in quel mondo.

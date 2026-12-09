@@ -1,0 +1,580 @@
+- generic [active] [ref=f4e1]:
+  - link "Jump to content" [ref=f4e2] [cursor=pointer]:
+    - /url: "#bodyContent"
+  - banner [ref=f4e4]:
+    - generic [ref=f4e5]:
+      - navigation "Site" [ref=f4e6]:
+        - generic "Main menu" [ref=f4e7]:
+          - button "Main menu" [ref=f4e8] [cursor=pointer]
+          - generic [ref=f4e11]: Main menu
+      - link [ref=f4e12] [cursor=pointer]:
+        - /url: /wiki/Main_Page
+        - generic [ref=f4e13]:
+          - img "Wikipedia" [ref=f4e14]
+          - img "The Free Encyclopedia" [ref=f4e15]
+    - generic [ref=f4e16]:
+      - search [ref=f4e17]:
+        - link "Search" [ref=f4e18] [cursor=pointer]:
+          - /url: /wiki/Special:Search
+      - navigation "Personal tools" [ref=f4e21]:
+        - list [ref=f4e25]:
+          - listitem [ref=f4e26]:
+            - link "Donate" [ref=f4e27] [cursor=pointer]:
+              - /url: https://donate.wikimedia.org/?wmf_source=donate&wmf_medium=sidebar&wmf_campaign=en.wikipedia.org&uselang=en
+          - listitem [ref=f4e28]:
+            - link "Create account" [ref=f4e29] [cursor=pointer]:
+              - /url: /w/index.php?title=Special:CreateAccount&returnto=The+Literary+Digest
+          - listitem [ref=f4e30]:
+            - link "Log in" [ref=f4e31] [cursor=pointer]:
+              - /url: /w/index.php?title=Special:UserLogin&returnto=The+Literary+Digest
+  - generic [ref=f4e33]:
+    - main [ref=f4e35]:
+      - generic [ref=f4e36]:
+        - navigation "Contents" [ref=f4e37]:
+          - generic "Table of Contents" [ref=f4e38]:
+            - button "Toggle the table of contents" [ref=f4e39] [cursor=pointer]
+            - generic [ref=f4e42]: Toggle the table of contents
+        - heading "The Literary Digest" [level=1] [ref=f4e43]
+        - generic [ref=f4e44]:
+          - button "2 languages" [ref=f4e45] [cursor=pointer]
+          - generic [ref=f4e48]: 2 languages
+      - generic [ref=f4e50]:
+        - navigation "Namespaces" [ref=f4e52]:
+          - list [ref=f4e55]:
+            - listitem [ref=f4e56]:
+              - link "Article" [ref=f4e57] [cursor=pointer]:
+                - /url: /wiki/The_Literary_Digest
+            - listitem [ref=f4e59]:
+              - link "Talk" [ref=f4e60] [cursor=pointer]:
+                - /url: /wiki/Talk:The_Literary_Digest
+        - generic [ref=f4e62]:
+          - navigation "Views" [ref=f4e63]:
+            - list [ref=f4e66]:
+              - listitem [ref=f4e67]:
+                - link "Read" [ref=f4e68] [cursor=pointer]:
+                  - /url: /wiki/The_Literary_Digest
+              - listitem [ref=f4e70]:
+                - link "Edit" [ref=f4e71] [cursor=pointer]:
+                  - /url: /w/index.php?title=The_Literary_Digest&action=edit
+              - listitem [ref=f4e73]:
+                - link "View history" [ref=f4e74] [cursor=pointer]:
+                  - /url: /w/index.php?title=The_Literary_Digest&action=history
+              - listitem [ref=f4e76]:
+                - link "Save" [ref=f4e77] [cursor=pointer]:
+                  - /url: "#"
+          - navigation "Page tools" [ref=f4e80]:
+            - generic [ref=f4e81]:
+              - button "Tools" [ref=f4e82] [cursor=pointer]
+              - generic [ref=f4e85]: Tools
+      - generic "The Literary Digest" [ref=f4e86]:
+        - generic [ref=f4e87]: From Wikipedia, the free encyclopedia
+        - generic [ref=f4e90]:
+          - generic [ref=f4e91]:
+            - link [ref=f4e94] [cursor=pointer]:
+              - /url: https://en.wikipedia.org/wiki/File:Question_book-new.svg
+              - img "icon" [ref=f4e95]
+            - generic [ref=f4e96]:
+              - text: This article
+              - generic [ref=f4e97]:
+                - text: needs
+                - link "more citations" [ref=f4e98] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Wikipedia:Verifiability
+              - text: .
+              - generic [ref=f4e99]:
+                - text: Please help
+                - link "improve this article" [ref=f4e100] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Special:EditPage/The_Literary_Digest
+                - text: by
+                - link "adding citations to reliable sources" [ref=f4e101] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Help:Referencing_for_beginners
+                - text: . Unsourced material may be challenged and
+                - link "removed" [ref=f4e102] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Wikipedia:Verifiability#Burden_of_evidence
+                - text: .
+                - generic [ref=f4e104]:
+                  - text: "Find sources:"
+                  - link "\"The Literary Digest\"" [ref=f4e105] [cursor=pointer]:
+                    - /url: https://www.google.com/search?as_eq=wikipedia&q=%22The+Literary+Digest%22
+                  - text: –
+                  - link "news" [ref=f4e106] [cursor=pointer]:
+                    - /url: https://www.google.com/search?tbm=nws&q=%22The+Literary+Digest%22+-wikipedia&tbs=ar:1
+                  - text: ·
+                  - link "newspapers" [ref=f4e107] [cursor=pointer]:
+                    - /url: https://www.google.com/search?&q=%22The+Literary+Digest%22&tbs=bkt:s&tbm=bks
+                  - text: ·
+                  - link "books" [ref=f4e108] [cursor=pointer]:
+                    - /url: https://www.google.com/search?tbs=bks:1&q=%22The+Literary+Digest%22+-wikipedia
+                  - text: ·
+                  - link "scholar" [ref=f4e109] [cursor=pointer]:
+                    - /url: https://scholar.google.com/scholar?q=%22The+Literary+Digest%22
+                  - text: ·
+                  - link "JSTOR" [ref=f4e110] [cursor=pointer]:
+                    - /url: https://www.jstor.org/action/doBasicSearch?Query=%22The+Literary+Digest%22&acc=on&wc=on
+              - generic [ref=f4e111]: (September 2023)
+              - generic [ref=f4e114]:
+                - text: (
+                - link "Learn how and when to remove this message" [ref=f4e116] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Help:Maintenance_template_removal
+                - text: )
+            - table "The Literary Digest" [ref=f4e117]:
+              - caption [ref=f4e118]: The Literary Digest
+              - rowgroup [ref=f4e119]:
+                - row [ref=f4e120]:
+                  - cell "Cover of the February 19, 1921 edition of The Literary Digest" [ref=f4e121]:
+                    - link [ref=f4e123] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/File:LiteraryDigest-19210219.jpg
+                - row [ref=f4e126]:
+                  - rowheader "Founder" [ref=f4e127]
+                  - cell [ref=f4e128]:
+                    - link "Isaac Kaufmann Funk" [ref=f4e129] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Isaac_Kaufmann_Funk
+                - row [ref=f4e130]:
+                  - rowheader "First issue" [ref=f4e131]
+                  - cell "1890" [ref=f4e132]
+                - row [ref=f4e133]:
+                  - rowheader "Final issue" [ref=f4e134]
+                  - cell "1938" [ref=f4e135]
+                - row [ref=f4e136]:
+                  - rowheader "Company" [ref=f4e137]
+                  - cell [ref=f4e138]:
+                    - link "Funk & Wagnalls" [ref=f4e139] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Funk_&_Wagnalls
+                - row [ref=f4e140]:
+                  - rowheader "Country" [ref=f4e141]
+                  - cell "United States" [ref=f4e142]
+                - row [ref=f4e143]:
+                  - rowheader "Based in" [ref=f4e144]
+                  - cell "New York City" [ref=f4e145]
+                - row [ref=f4e146]:
+                  - rowheader "Language" [ref=f4e147]
+                  - cell "English" [ref=f4e148]
+            - paragraph [ref=f4e149]:
+              - generic [ref=f4e150]: The Literary Digest
+              - text: was an American general interest weekly magazine published by
+              - link "Funk & Wagnalls" [ref=f4e151] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Funk_&_Wagnalls
+              - text: . Founded by
+              - link "Isaac Kaufmann Funk" [ref=f4e152] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Isaac_Kaufmann_Funk
+              - text: in 1890, it eventually merged with two similar weekly magazines, Public Opinion and
+              - link "Current Opinion" [ref=f4e154] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Current_Literature
+              - text: .
+            - paragraph [ref=f4e155]:
+              - text: The magazine gained notoriety when its poll of the
+              - link "1936 United States presidential election" [ref=f4e156] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/1936_United_States_presidential_election
+              - text: substantially missed the final result, predicting a decisive victory for
+              - link "Republican" [ref=f4e157] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Republican_Party_(United_States)
+              - text: candidate
+              - link "Alf Landon" [ref=f4e158] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Alf_Landon
+              - text: over
+              - link "Democratic" [ref=f4e159] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Democratic_Party_(United_States)
+              - text: incumbent President
+              - link "Franklin D. Roosevelt" [ref=f4e160] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Franklin_D._Roosevelt
+              - text: ; in the election, Roosevelt defeated Landon in an unprecedented landslide.
+            - paragraph [ref=f4e161]: The magazine ultimately ceased publication in 1938.
+          - region "History" [ref=f4e162]:
+            - generic [ref=f4e163]:
+              - heading "History" [level=2] [ref=f4e164]
+              - link "edit" [ref=f4e166] [cursor=pointer]:
+                - /url: /w/index.php?title=The_Literary_Digest&action=edit&section=1
+            - paragraph [ref=f4e167]:
+              - text: Beginning with early issues, the emphasis was on opinion articles and an analysis of news events. Established as a weekly newsmagazine, it offered condensations of articles from American, Canadian and European publications. Type-only covers gave way to illustrated covers during the early 1900s. After Isaac Funk's death in 1912, Robert Joseph Cuddihy became the editor.
+              - superscript [ref=f4e168]:
+                - link "[1]" [ref=f4e169] [cursor=pointer]:
+                  - /url: "#cite_note-time1938-1"
+              - text: In the 1920s, the covers carried full-color reproductions of famous paintings. By 1927, The Literary Digest climbed to a circulation of over one million. Covers of the final issues displayed various photographic and photo-montage techniques. In 1938, it was acquired by the
+              - link "Review of Reviews" [ref=f4e172] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Review_of_Reviews
+              - text: ", only to fail soon after. It was bought by"
+              - link "Time" [ref=f4e174] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Time_(magazine)
+              - text: ", which converted its subscriptions to Time subscriptions."
+              - superscript [ref=f4e175]:
+                - link "[1]" [ref=f4e176] [cursor=pointer]:
+                  - /url: "#cite_note-time1938-1"
+            - paragraph [ref=f4e178]:
+              - text: A regular column in The Digest, known as "The Lexicographer's Easy Chair," was produced by
+              - link "Frank Horace Vizetelly" [ref=f4e179] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Frank_Horace_Vizetelly
+              - text: ; it duly noted that "(t)o decide questions concerning the correct use of words for this column, the Funk & Wagnalls New Standard Dictionary is consulted as arbeiter."
+              - superscript [ref=f4e180]:
+                - link "[2]" [ref=f4e181] [cursor=pointer]:
+                  - /url: "#cite_note-Sablé-2"
+              - link "Ewing Galloway" [ref=f4e183] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Ewing_Galloway
+              - text: was assistant editor at the publication.
+              - superscript [ref=f4e184]:
+                - link "[3]" [ref=f4e185] [cursor=pointer]:
+                  - /url: "#cite_note-SUL1-3"
+          - region "Presidential poll" [ref=f4e187]:
+            - generic [ref=f4e188]:
+              - heading "Presidential poll" [level=2] [ref=f4e189]
+              - link "edit" [ref=f4e191] [cursor=pointer]:
+                - /url: /w/index.php?title=The_Literary_Digest&action=edit&section=2
+            - paragraph [ref=f4e192]:
+              - text: From 1916, the magazine conducted a poll regarding the likely outcome of the quadrennial presidential election. Prior to the
+              - link "1936 election" [ref=f4e193] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/1936_United_States_presidential_election
+              - text: ", the poll had always correctly predicted the winner."
+            - paragraph [ref=f4e194]:
+              - text: In 1936, the magazine's poll concluded that
+              - link "Republican" [ref=f4e195] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Republican_Party_(United_States)
+              - text: candidate
+              - link "Governor" [ref=f4e196] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Governor_of_Kansas
+              - link "Alfred Landon" [ref=f4e197] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Alf_Landon
+              - text: of
+              - link "Kansas" [ref=f4e198] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Kansas
+              - text: was likely to be the overwhelming winner against
+              - link "Democratic" [ref=f4e199] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Democratic_Party_(United_States)
+              - text: incumbent President
+              - link "Franklin Delano Roosevelt" [ref=f4e200] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Franklin_D._Roosevelt
+              - text: ", with 57.08% of the popular vote and 370 electoral votes."
+              - superscript [ref=f4e201]:
+                - link "[4]" [ref=f4e202] [cursor=pointer]:
+                  - /url: "#cite_note-4"
+            - paragraph [ref=f4e204]:
+              - text: In November, Roosevelt won re-election in an unprecedented landslide, winning every state except Maine and Vermont, and winning the popular vote by 24.92
+              - link "points" [ref=f4e205] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Percentage_point
+              - text: .
+            - paragraph [ref=f4e206]: The magazine's error was a massive 39.08 points in the popular vote margin - with even larger errors in 20 of the 30 states that were predicted to be won by Landon but were actually won by Roosevelt - and the magazine folded within 18 months of the election.
+            - paragraph [ref=f4e207]:
+              - text: "In hindsight, the polling techniques employed by the magazine were faulty: they failed to capture a representative sample of the electorate, and disproportionately polled higher-income voters, who were far more likely to support Landon. Although it had polled ten million individuals (of whom 2.38 million responded, an astronomical total for any opinion poll),"
+              - superscript [ref=f4e208]:
+                - link "[5]" [ref=f4e209] [cursor=pointer]:
+                  - /url: "#cite_note-Statistics-5"
+              - text: it had surveyed its own readers first, then two other readily available lists, those of registered automobile owners and that of telephone users, groups that all had disposable incomes well above the national average, and were also far wealthier than average Americans at the time, shown in part by their ability to afford a magazine subscription, a car and/or a phone during the depths of the
+              - link "Great Depression" [ref=f4e211] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Great_Depression
+              - text: .
+              - superscript [ref=f4e212]:
+                - link "[6]" [ref=f4e213] [cursor=pointer]:
+                  - /url: "#cite_note-Lusinchi-6"
+            - paragraph [ref=f4e215]:
+              - text: Subsequent research concluded that as expected, this
+              - link "sampling bias" [ref=f4e216] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Sampling_bias
+              - text: was a factor, but
+              - link "non-response bias" [ref=f4e217] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/Non-response_bias
+              - text: "was the primary contributor to the magnitude of the error: people who strongly disliked Roosevelt were more likely to respond with their intention to vote for Landon."
+              - superscript [ref=f4e218]:
+                - link "[7]" [ref=f4e219] [cursor=pointer]:
+                  - /url: "#cite_note-7"
+            - paragraph [ref=f4e221]:
+              - text: This debacle led to a considerable refinement of public opinion polling techniques, and later came to be regarded as ushering in the era of modern scientific public opinion research.
+              - superscript [ref=f4e222]:
+                - link "[8]" [ref=f4e223] [cursor=pointer]:
+                  - /url: "#cite_note-8"
+            - paragraph [ref=f4e225]: "It is also notable that every other poll made at or around this time predicted Roosevelt would defeat Landon, albeit not to the extent that he ultimately did: these polls expected Roosevelt to receive a maximum of 370 electoral votes."
+            - paragraph [ref=f4e226]:
+              - link "George Gallup" [ref=f4e227] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/George_Gallup
+              - text: "'s American Institute of Public Opinion achieved national recognition by correctly predicting the result within 6.8% using a much smaller sample size of 50,000."
+              - superscript [ref=f4e228]:
+                - link "[5]" [ref=f4e229] [cursor=pointer]:
+                  - /url: "#cite_note-Statistics-5"
+              - superscript [ref=f4e231]:
+                - link "[9]" [ref=f4e232] [cursor=pointer]:
+                  - /url: "#cite_note-George_Gallup1972-1-9"
+              - text: "Gallup's final poll before the election predicted that Roosevelt would receive 55.7% of the popular vote : the official tally saw Roosevelt receive 62.5% of the popular vote."
+              - superscript [ref=f4e234]:
+                - link "[9]" [ref=f4e235] [cursor=pointer]:
+                  - /url: "#cite_note-George_Gallup1972-1-9"
+          - region "See also" [ref=f4e237]:
+            - generic [ref=f4e238]:
+              - heading "See also" [level=2] [ref=f4e239]
+              - link "edit" [ref=f4e241] [cursor=pointer]:
+                - /url: /w/index.php?title=The_Literary_Digest&action=edit&section=3
+            - list [ref=f4e242]:
+              - listitem [ref=f4e243]:
+                - link "History of opinion polls" [ref=f4e244] [cursor=pointer]:
+                  - /url: https://en.wikipedia.org/wiki/Opinion_poll#History_of_opinion_polls
+          - region "References" [ref=f4e245]:
+            - generic [ref=f4e246]:
+              - heading "References" [level=2] [ref=f4e247]
+              - link "edit" [ref=f4e249] [cursor=pointer]:
+                - /url: /w/index.php?title=The_Literary_Digest&action=edit&section=4
+            - list [ref=f4e252]:
+              - listitem [ref=f4e253]:
+                - generic [ref=f4e254]:
+                  - text: ^
+                  - link [ref=f4e255] [cursor=pointer]:
+                    - /url: "#cite_ref-time1938_1-0"
+                  - link [ref=f4e256] [cursor=pointer]:
+                    - /url: "#cite_ref-time1938_1-1"
+                - generic [ref=f4e257]:
+                  - generic [ref=f4e258]:
+                    - 'link "\"Press: Digest Digested\"" [ref=f4e259] [cursor=pointer]':
+                      - /url: https://web.archive.org/web/20100826092219/http://www.time.com/time/magazine/article/0,9171,882981,00.html
+                    - text: . Time. May 23, 1938. Archived from
+                    - link "the original" [ref=f4e260] [cursor=pointer]:
+                      - /url: http://www.time.com/time/magazine/article/0,9171,882981,00.html
+                    - text: on August 26, 2010
+                    - generic [ref=f4e261]: . Retrieved March 8, 2010
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=article&rft.jtitle=Time&rft.atitle=Press%3A+Digest+Digested&rft.date=1938-05-23&rft_id=http%3A%2F%2Fwww.time.com%2Ftime%2Fmagazine%2Farticle%2F0%2C9171%2C882981%2C00.html&rfr_id=info%3Asid%2Fen.wikipedia.org%3AThe+Literary+Digest"
+              - listitem [ref=f4e262]:
+                - link "^" [ref=f4e264] [cursor=pointer]:
+                  - /url: "#cite_ref-Sablé_2-0"
+                - generic [ref=f4e265]:
+                  - generic [ref=f4e266]:
+                    - 'link "\"A word a day Man: a biography\"" [ref=f4e267] [cursor=pointer]':
+                      - /url: https://web.archive.org/web/20100806174853/http://www.chass.utoronto.ca/french/sable/recherche/catalogues/Vizetelly/Frankbiography.htm
+                    - text: . Biographical essay. Centre d'études du 19e siècle français Joseph Sablé. Archived from
+                    - link "the original" [ref=f4e268] [cursor=pointer]:
+                      - /url: http://www.chass.utoronto.ca/french/sable/recherche/catalogues/Vizetelly/Frankbiography.htm
+                    - text: on August 6, 2010
+                    - generic [ref=f4e269]: . Retrieved October 18, 2010
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=Biographical+essay&rft.atitle=A+word+a+day+Man%3A+a+biography&rft_id=http%3A%2F%2Fwww.chass.utoronto.ca%2Ffrench%2Fsable%2Frecherche%2Fcatalogues%2FVizetelly%2FFrankbiography.htm&rfr_id=info%3Asid%2Fen.wikipedia.org%3AThe+Literary+Digest"
+              - listitem [ref=f4e270]:
+                - link "^" [ref=f4e272] [cursor=pointer]:
+                  - /url: "#cite_ref-SUL1_3-0"
+                - generic [ref=f4e273]:
+                  - generic [ref=f4e274]:
+                    - link "\"Ewing Galloway Collection of Photographs\"" [ref=f4e275] [cursor=pointer]:
+                      - /url: http://library.syr.edu/digital/guides/g/galloway_e.htm
+                    - text: . Special Collections Research Center. Syracuse University Library
+                    - generic [ref=f4e276]: . Retrieved June 4, 2013
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=unknown&rft.jtitle=Special+Collections+Research+Center&rft.atitle=Ewing+Galloway+Collection+of+Photographs&rft_id=http%3A%2F%2Flibrary.syr.edu%2Fdigital%2Fguides%2Fg%2Fgalloway_e.htm&rfr_id=info%3Asid%2Fen.wikipedia.org%3AThe+Literary+Digest"
+              - listitem [ref=f4e277]:
+                - link "^" [ref=f4e279] [cursor=pointer]:
+                  - /url: "#cite_ref-4"
+                - generic [ref=f4e280]:
+                  - link "Straw Vote Fight Arouses Interest" [ref=f4e281] [cursor=pointer]:
+                    - /url: https://news.google.com/newspapers?id=fkYbAAAAIBAJ&sjid=IU8EAAAAIBAJ&pg=2555,806060&dq=literary-digest&hl=en
+                  - text: The Pittsburgh Press; November 2, 1936
+              - listitem [ref=f4e282]:
+                - generic [ref=f4e283]:
+                  - text: ^
+                  - link [ref=f4e284] [cursor=pointer]:
+                    - /url: "#cite_ref-Statistics_5-0"
+                  - link [ref=f4e285] [cursor=pointer]:
+                    - /url: "#cite_ref-Statistics_5-1"
+                - generic [ref=f4e286]:
+                  - generic [ref=f4e287]:
+                    - link "Freedman, David" [ref=f4e288] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/David_Freedman_(statistician)
+                    - text: "; Pisani, Robert; Purves, Roger (2007). Statistics (4th ed.). New York City:"
+                    - link "Norton" [ref=f4e289] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/W._W._Norton_&_Company
+                    - text: . pp. 335–336.
+                    - link "ISBN" [ref=f4e290] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/ISBN_(identifier)
+                    - link "978-0-393-92972-0" [ref=f4e291] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Special:BookSources/978-0-393-92972-0
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=book&rft.btitle=Statistics&rft.place=New+York+City&rft.pages=335-336&rft.edition=4th&rft.pub=Norton&rft.date=2007&rft.isbn=978-0-393-92972-0&rft.aulast=Freedman&rft.aufirst=David&rft.au=Pisani%2C+Robert&rft.au=Purves%2C+Roger&rfr_id=info%3Asid%2Fen.wikipedia.org%3AThe+Literary+Digest"
+              - listitem [ref=f4e292]:
+                - link "^" [ref=f4e294] [cursor=pointer]:
+                  - /url: "#cite_ref-Lusinchi_6-0"
+                - generic [ref=f4e295]:
+                  - generic [ref=f4e296]:
+                    - text: Lusinchi, Dominic (January 2016).
+                    - 'link "\"\"President\" Landon and the 1936 Literary Digest Poll: Were Automobile and Telephone Owners to Blame?\"" [ref=f4e297] [cursor=pointer]':
+                      - /url: https://doi.org/10.1017%2FS014555320001035X
+                    - text: .
+                    - link "Social Science History" [ref=f4e300] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Social_Science_History
+                    - text: ". 36 (1): 23–54."
+                    - link "doi" [ref=f4e301] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Doi_(identifier)
+                    - text: ":"
+                    - generic "Freely accessible" [ref=f4e302]:
+                      - link "10.1017/S014555320001035X" [ref=f4e303] [cursor=pointer]:
+                        - /url: https://doi.org/10.1017%2FS014555320001035X
+                    - text: .
+                    - link "ISSN" [ref=f4e304] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/ISSN_(identifier)
+                    - link "0145-5532" [ref=f4e305] [cursor=pointer]:
+                      - /url: https://search.worldcat.org/issn/0145-5532
+                    - text: .
+                    - link "S2CID" [ref=f4e306] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/S2CID_(identifier)
+                    - link "144616913" [ref=f4e307] [cursor=pointer]:
+                      - /url: https://api.semanticscholar.org/CorpusID:144616913
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=article&rft.jtitle=Social+Science+History&rft.atitle=%22President%22+Landon+and+the+1936+Literary+Digest+Poll%3A+Were+Automobile+and+Telephone+Owners+to+Blame%3F&rft.volume=36&rft.issue=1&rft.pages=23-54&rft.date=2016-01&rft_id=https%3A%2F%2Fapi.semanticscholar.org%2FCorpusID%3A144616913%23id-name%3DS2CID&rft.issn=0145-5532&rft_id=info%3Adoi%2F10.1017%2FS014555320001035X&rft.aulast=Lusinchi&rft.aufirst=Dominic&rft_id=https%3A%2F%2Fdoi.org%2F10.1017%252FS014555320001035X&rfr_id=info%3Asid%2Fen.wikipedia.org%3AThe+Literary+Digest"
+              - listitem [ref=f4e308]:
+                - link "^" [ref=f4e310] [cursor=pointer]:
+                  - /url: "#cite_ref-7"
+                - generic [ref=f4e311]:
+                  - generic [ref=f4e312]:
+                    - link "Squire, Peverill" [ref=f4e313] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Peverill_Squire
+                    - text: (January 1988).
+                    - generic "Paid subscription required" [ref=f4e314]:
+                      - link "\"Why the 1936 Literary Digest Poll Failed\"" [ref=f4e315] [cursor=pointer]:
+                        - /url: https://academic.oup.com/poq/article-lookup/doi/10.1086/269085
+                    - text: .
+                    - link "Public Opinion Quarterly" [ref=f4e317] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Public_Opinion_Quarterly
+                    - text: ". 52 (1): 125."
+                    - link "doi" [ref=f4e318] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Doi_(identifier)
+                    - text: ":"
+                    - link "10.1086/269085" [ref=f4e319] [cursor=pointer]:
+                      - /url: https://doi.org/10.1086%2F269085
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=article&rft.jtitle=Public+Opinion+Quarterly&rft.atitle=Why+the+1936+Literary+Digest+Poll+Failed&rft.volume=52&rft.issue=1&rft.pages=125&rft.date=1988-01&rft_id=info%3Adoi%2F10.1086%2F269085&rft.aulast=Squire&rft.aufirst=Peverill&rft_id=https%3A%2F%2Facademic.oup.com%2Fpoq%2Farticle-lookup%2Fdoi%2F10.1086%2F269085&rfr_id=info%3Asid%2Fen.wikipedia.org%3AThe+Literary+Digest"
+              - listitem [ref=f4e320]:
+                - link "^" [ref=f4e322] [cursor=pointer]:
+                  - /url: "#cite_ref-8"
+                - generic [ref=f4e323]:
+                  - generic [ref=f4e324]:
+                    - link "Crossen, Cynthia" [ref=f4e325] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Cynthia_Crossen
+                    - text: (October 2, 2006).
+                    - link "\"Fiasco in 1936 Survey Brought 'Science' To Election Polling\"" [ref=f4e326] [cursor=pointer]:
+                      - /url: https://www.wsj.com/articles/SB115974322285279370
+                    - text: .
+                    - link "Wall Street Journal" [ref=f4e328] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/Wall_Street_Journal
+                    - text: .
+                    - link "ISSN" [ref=f4e329] [cursor=pointer]:
+                      - /url: https://en.wikipedia.org/wiki/ISSN_(identifier)
+                    - link "0099-9660" [ref=f4e330] [cursor=pointer]:
+                      - /url: https://search.worldcat.org/issn/0099-9660
+                    - generic [ref=f4e331]: . Retrieved January 27, 2022
+                    - text: .
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Ajournal&rft.genre=article&rft.jtitle=Wall+Street+Journal&rft.atitle=Fiasco+in+1936+Survey+Brought+%27Science%27+To+Election+Polling&rft.date=2006-10-02&rft.issn=0099-9660&rft.aulast=Crossen&rft.aufirst=Cynthia&rft_id=https%3A%2F%2Fwww.wsj.com%2Farticles%2FSB115974322285279370&rfr_id=info%3Asid%2Fen.wikipedia.org%3AThe+Literary+Digest"
+              - listitem [ref=f4e332]:
+                - generic [ref=f4e333]:
+                  - text: ^
+                  - link [ref=f4e334] [cursor=pointer]:
+                    - /url: "#cite_ref-George_Gallup1972-1_9-0"
+                  - link [ref=f4e335] [cursor=pointer]:
+                    - /url: "#cite_ref-George_Gallup1972-1_9-1"
+                - generic [ref=f4e336]:
+                  - generic [ref=f4e337]:
+                    - text: George Gallup (1972).
+                    - link "Sophisticated Poll Watcher's Guide" [ref=f4e338] [cursor=pointer]:
+                      - /url: http://archive.org/details/bwb_T2-ABW-408/page/238
+                    - text: . Internet Archive. Princeton Opinion Press. p. 238.
+                  - generic "ctx_ver=Z39.88-2004&rft_val_fmt=info%3Aofi%2Ffmt%3Akev%3Amtx%3Abook&rft.genre=book&rft.btitle=Sophisticated+Poll+Watcher%27s+Guide&rft.pages=238&rft.pub=Princeton+Opinion+Press&rft.date=1972&rft.au=George+Gallup&rft_id=http%3A%2F%2Farchive.org%2Fdetails%2Fbwb_T2-ABW-408%2Fpage%2F238&rfr_id=info%3Asid%2Fen.wikipedia.org%3AThe+Literary+Digest"
+          - region "External links" [ref=f4e339]:
+            - generic [ref=f4e340]:
+              - heading "External links" [level=2] [ref=f4e341]
+              - link "edit" [ref=f4e343] [cursor=pointer]:
+                - /url: /w/index.php?title=The_Literary_Digest&action=edit&section=5
+            - generic [ref=f4e345]:
+              - link [ref=f4e348] [cursor=pointer]:
+                - /url: https://en.wikipedia.org/wiki/File:Commons-logo.svg
+                - img "Wikimedia Commons logo" [ref=f4e349]
+              - generic [ref=f4e350]:
+                - text: Wikimedia Commons has media related to
+                - link "The Literary Digest" [ref=f4e351] [cursor=pointer]:
+                  - /url: https://commons.wikimedia.org/wiki/Category:The%20Literary%20Digest
+                - text: .
+            - list [ref=f4e352]:
+              - listitem [ref=f4e353]:
+                - 'link "Landon in a Landslide: The Poll That Changed Polling" [ref=f4e354] [cursor=pointer]':
+                  - /url: http://historymatters.gmu.edu/d/5168/
+              - listitem [ref=f4e355]:
+                - link "The Literary Digest archive at HathiTrust" [ref=f4e356] [cursor=pointer]:
+                  - /url: http://catalog.hathitrust.org/Record/000051914
+        - generic [ref=f4e358]:
+          - link "Categories" [ref=f4e359] [cursor=pointer]:
+            - /url: /wiki/Help:Category
+          - text: ":"
+          - list [ref=f4e360]:
+            - listitem [ref=f4e361]:
+              - link "1890 establishments in New York (state)" [ref=f4e362] [cursor=pointer]:
+                - /url: /wiki/Category:1890_establishments_in_New_York_(state)
+            - listitem [ref=f4e363]:
+              - link "1938 disestablishments in New York (state)" [ref=f4e364] [cursor=pointer]:
+                - /url: /wiki/Category:1938_disestablishments_in_New_York_(state)
+            - listitem [ref=f4e365]:
+              - link "Defunct literary magazines published in the United States" [ref=f4e366] [cursor=pointer]:
+                - /url: /wiki/Category:Defunct_literary_magazines_published_in_the_United_States
+            - listitem [ref=f4e367]:
+              - link "Magazines established in 1890" [ref=f4e368] [cursor=pointer]:
+                - /url: /wiki/Category:Magazines_established_in_1890
+            - listitem [ref=f4e369]:
+              - link "Magazines disestablished in 1938" [ref=f4e370] [cursor=pointer]:
+                - /url: /wiki/Category:Magazines_disestablished_in_1938
+            - listitem [ref=f4e371]:
+              - link "Defunct magazines published in New York City" [ref=f4e372] [cursor=pointer]:
+                - /url: /wiki/Category:Defunct_magazines_published_in_New_York_City
+            - listitem [ref=f4e373]:
+              - link "Weekly magazines published in the United States" [ref=f4e374] [cursor=pointer]:
+                - /url: /wiki/Category:Weekly_magazines_published_in_the_United_States
+            - listitem [ref=f4e375]:
+              - link "Alf Landon" [ref=f4e376] [cursor=pointer]:
+                - /url: /wiki/Category:Alf_Landon
+    - contentinfo [ref=f4e378]:
+      - list [ref=f4e379]:
+        - listitem [ref=f4e380]: This page was last edited on 25 November 2026, at 04:45 (UTC).
+        - listitem [ref=f4e381]:
+          - text: Page was rendered with
+          - link "Parsoid" [ref=f4e382] [cursor=pointer]:
+            - /url: https://www.mediawiki.org/wiki/Special:MyLanguage/Parsoid
+          - text: .
+        - listitem [ref=f4e383]:
+          - text: Text is available under the
+          - link "Creative Commons Attribution-ShareAlike 4.0 License" [ref=f4e384] [cursor=pointer]:
+            - /url: https://en.wikipedia.org/wiki/Wikipedia:Text_of_the_Creative_Commons_Attribution-ShareAlike_4.0_International_License
+          - text: ; additional terms may apply. By using this site, you agree to the
+          - link "Terms of Use" [ref=f4e385] [cursor=pointer]:
+            - /url: https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Terms_of_Use
+          - text: and
+          - link "Privacy Policy" [ref=f4e386] [cursor=pointer]:
+            - /url: https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Privacy_policy
+          - text: . Wikipedia® is a registered trademark of the
+          - link "Wikimedia Foundation, Inc." [ref=f4e387] [cursor=pointer]:
+            - /url: https://wikimediafoundation.org/
+          - text: ", a non-profit organization."
+      - list:
+        - listitem [ref=f4e388]:
+          - link "Privacy policy" [ref=f4e389] [cursor=pointer]:
+            - /url: https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Privacy_policy
+        - listitem [ref=f4e390]:
+          - link "About Wikipedia" [ref=f4e391] [cursor=pointer]:
+            - /url: /wiki/Wikipedia:About
+        - listitem [ref=f4e392]:
+          - link "Disclaimers" [ref=f4e393] [cursor=pointer]:
+            - /url: /wiki/Wikipedia:General_disclaimer
+        - listitem [ref=f4e394]:
+          - link "Contact Wikipedia" [ref=f4e395] [cursor=pointer]:
+            - /url: //en.wikipedia.org/wiki/Wikipedia:Contact_us
+        - listitem [ref=f4e396]:
+          - link "Legal & safety contacts" [ref=f4e397] [cursor=pointer]:
+            - /url: https://foundation.wikimedia.org/wiki/Special:MyLanguage/Legal:Wikimedia_Foundation_Legal_and_Safety_Contact_Information
+        - listitem [ref=f4e398]:
+          - link "Code of Conduct" [ref=f4e399] [cursor=pointer]:
+            - /url: https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Universal_Code_of_Conduct
+        - listitem [ref=f4e400]:
+          - link "Developers" [ref=f4e401] [cursor=pointer]:
+            - /url: https://developer.wikimedia.org
+        - listitem [ref=f4e402]:
+          - link "Statistics" [ref=f4e403] [cursor=pointer]:
+            - /url: https://stats.wikimedia.org/#/en.wikipedia.org
+        - listitem [ref=f4e404]:
+          - link "Cookie statement" [ref=f4e405] [cursor=pointer]:
+            - /url: https://foundation.wikimedia.org/wiki/Special:MyLanguage/Policy:Cookie_statement
+        - listitem [ref=f4e406]:
+          - link "Mobile view" [ref=f4e407] [cursor=pointer]:
+            - /url: //en.wikipedia.org/w/index.php?title=The_Literary_Digest&mobileaction=toggle_view_mobile
+      - list [ref=f4e408]:
+        - listitem [ref=f4e409]:
+          - link [ref=f4e410] [cursor=pointer]:
+            - /url: https://www.wikimedia.org/
+            - img "Wikimedia Foundation" [ref=f4e412]
+        - listitem [ref=f4e413]:
+          - link [ref=f4e414] [cursor=pointer]:
+            - /url: https://www.mediawiki.org/
+            - img "Powered by MediaWiki" [ref=f4e416]

@@ -670,7 +670,7 @@ window.AULA = {
     [
      "**Preparazione** (*preprocessing*)",
      "si puliscono i dati grezzi e si portano in una forma che l’algoritmo sa leggere",
-     "2.6 e 2.7"
+     "2.5–2.7"
     ],
     [
      "**Divisione** (*split*)",

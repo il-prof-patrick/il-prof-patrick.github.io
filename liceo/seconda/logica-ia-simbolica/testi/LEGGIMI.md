@@ -2,7 +2,7 @@
 
 Qui c'è **tutto il testo** delle pagine del modulo, un file per capitolo (`cap-01.md` … `cap-09.md`).
 Quello che scrivi qui compare **identico** sulla pagina; se una riga non può andarci (scritta in un modo che il programma non capisce), la costruzione si ferma e la fascia rossa dice file e riga.
-Non stanno qui, per ora: il contenuto dei widget che non sono a carte (interruttori, verifica la legge, relazioni, mondo dei blocchi, acqua calda, scooter), le scritte dentro i disegni e gli schemi in una riga. Per cambiarli, chiedi.
+Non stanno qui, per ora: il contenuto dei widget che non sono a carte (interruttori, verifica la legge, relazioni, mondo dei blocchi, acqua calda), le scritte dentro i disegni e gli schemi in una riga. Per cambiarli, chiedi.
 
 ## Come si lavora
 

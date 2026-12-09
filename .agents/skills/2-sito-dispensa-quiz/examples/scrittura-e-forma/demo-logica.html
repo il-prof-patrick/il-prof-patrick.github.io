@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Testo del sito: che cos'è la logica</title>
+<style>body{margin:0;padding:24px 16px;background:#e7ecf2;font-family:Inter,system-ui,sans-serif;color:#0e161f}h2{max-width:980px;margin:0 auto 6px}.subtitle{max-width:980px;margin:0 auto 18px;color:#46566a}.mockup-header{font-size:12px;color:#46566a;margin-bottom:6px}</style></head><body>
+<style>
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap");
+.s{--ink:#0e161f;--mut:#46566a;--brand:#075c54;--line:#dbe2ea;--soft:#f4f7fa;
+  max-width:760px;margin:0 auto;background:#fff;color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:29px;padding:32px 40px;border-radius:6px;text-align:left}
+.s h4{font-size:24px;line-height:32px;margin:0 0 16px;font-weight:700}.s h4 span{color:var(--brand);margin-right:.35em}
+.s h5{font-size:19px;line-height:26px;margin:30px 0 10px;font-weight:700;display:flex;align-items:center;gap:10px}
+.s h5 .ic{width:22px;height:22px;stroke:var(--brand);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.s p{margin:0 0 15px}
+.s .t{color:var(--brand);font-weight:700}
+.s b{font-weight:700}
+.ese{border-left:3px solid #9aa8b6;padding:2px 0 2px 14px;margin:0 0 15px;font-size:16px;line-height:26px;color:#33404f}
+.ese > b{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);display:block;line-height:18px}
+.ese ul{margin:2px 0 0;padding-left:18px}.ese li{margin-bottom:2px}
+.forma{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:10px;margin:6px 0 18px;font-size:15px;font-weight:600}
+.forma span{border:1px solid var(--line);border-radius:4px;padding:3px 12px;background:var(--soft)}
+.forma span small{display:block;font-weight:400;font-size:12px;line-height:16px;color:var(--mut);text-align:center}
+.forma .fr{border:0;background:none;padding:0;color:var(--mut);font-weight:400;font-size:13px;text-align:center;line-height:16px}
+.forma .fr i{font-style:normal;display:block;font-size:20px;line-height:20px;color:var(--ink)}
+.forma .out{border-color:var(--ink);background:#fff}
+.nota{font-size:13px;color:#46566a;margin:14px auto 0;max-width:760px}
+.nota li{margin-bottom:4px}
+@media (max-width:700px){.s{padding:20px 16px}}
+</style>
+
+<h2>Demo: «Che cos'è la logica» (capitolo 1)</h2>
+<p class="subtitle">Grassetti, riquadrino «Esempio», un'icona per sotto-titolo e due schemini riassuntivi in una riga. Segue il filo che hai indicato: IA simbolica → il linguaggio è ambiguo → serve un linguaggio formale → la logica.</p>
+
+<div class="mockup">
+<div class="mockup-header">Capitolo 1 · sezione «Che cos'è la logica»</div>
+<div class="mockup-body" style="background:#f4f7fa;padding:20px">
+<div class="s">
+<h4><span>1.2</span>Che cos'è la logica</h4>
+
+<p>Abbiamo visto che l'IA simbolica funziona con <b>fatti e regole scritti da persone</b>. Resta una domanda: in che lingua vanno scritti, perché una macchina li possa usare?</p>
+
+<h5><svg class="ic" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg>Il problema: le nostre frasi sono ambigue</h5>
+
+<p>La prima idea sarebbe scriverli in italiano. Ma il linguaggio di tutti i giorni, il <span class="t">linguaggio naturale</span>, è <b>ambiguo</b>: la stessa frase può avere più significati.</p>
+
+<div class="ese"><b>Esempio</b>«Ho visto un uomo col binocolo.» Chi ha il binocolo: io, che guardavo, o l'uomo che ho visto?</div>
+
+<p>Chi ascolta di solito sceglie il significato giusto senza nemmeno accorgersi dell'altro, perché usa <b>il contesto e il buon senso</b>: dove si era, di cosa si stava parlando. Un computer non ha né l'uno né l'altro: davanti a una frase ambigua <b>non può «capire che cosa si intendeva»</b>.</p>
+
+<p>E le ambiguità si nascondono anche nelle parole più piccole, quelle che useremo di più per scrivere le regole:</p>
+
+<div class="ese"><b>Esempio</b><ul>
+<li>«Domani c'è la verifica <b>o</b> l'interrogazione»: una delle due, o anche tutte e due?</li>
+<li>«<b>Se</b> finisci i compiti, puoi uscire»: e se non li finisci?</li>
+<li>«<b>Tutti</b> gli studenti <b>non</b> hanno fatto i compiti»: nessuno, o non tutti?</li></ul></div>
+
+<h5><svg class="ic" viewBox="0 0 24 24"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5c0 1.1.9 2 2 2h1"/><path d="M16 21h1a2 2 0 0 0 2-2v-5c0-1.1.9-2 2-2a2 2 0 0 1-2-2V5a2 2 0 0 0-2-2h-1"/></svg>La soluzione: un linguaggio formale</h5>
+
+<p>Per parlare con una macchina serve un <span class="t">linguaggio formale</span>: un linguaggio con <b>regole precise</b>, in cui ogni frase si può scrivere solo in modi stabiliti e ha <b>un solo significato</b>. Ne conoscete già uno: i linguaggi di programmazione. Python non accetta una riga «più o meno» giusta.</p>
+
+<p>Passare da una frase in italiano alla stessa frase in un linguaggio formale si dice <span class="t">formalizzare</span>.</p>
+
+<div class="forma">
+ <span>linguaggio naturale<small>ambiguo</small></span>
+ <span class="fr"><i>⟶</i>formalizzare</span>
+ <span class="out">linguaggio formale<small>un solo significato</small></span>
+</div>
+
+<h5><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>La logica</h5>
+
+<p>La <span class="t">logica</span> è il linguaggio formale con cui si scrivono fatti e regole, ed è anche lo studio di <b>quando una conclusione segue davvero</b> da ciò che si sa. In un sistema di IA simbolica serve a due cose.</p>
+
+<p>La prima è <b>rappresentare la conoscenza</b>: scrivere in modo preciso tutto ciò che il sistema sa. L'insieme di questi fatti e regole si chiama <span class="t">base di conoscenza</span>, ed è come un'immagine del mondo fatta di simboli.</p>
+
+<p>La seconda è <b>ricavare conoscenza nuova</b>: partendo dalla base di conoscenza, il sistema applica le regole e ottiene fatti che prima non c'erano. Questo passaggio si chiama <span class="t">inferenza</span>, ed è proprio quello che faceva la casa quando accendeva la luce.</p>
+
+<div class="forma">
+ <span>base di conoscenza<small>fatti + regole</small></span>
+ <span class="fr"><i>⟶</i>inferenza</span>
+ <span class="out">fatti nuovi</span>
+</div>
+
+<p>Nel resto del modulo impareremo questo linguaggio un pezzo alla volta: prima come si costruiscono le frasi, poi come si capisce se sono vere, infine come si ragiona con esse.</p>
+</div>
+</div>
+</div>
+
+<ul class="nota">
+<li><b>Icone</b> solo sui sotto-titoli, una per idea (problema, soluzione, logica), dalla stessa famiglia di icone già usata nel sito.</li>
+<li><b>Schemini</b> solo dove c'è un passaggio da A a B; il secondo riprende la casa smart della sezione prima.</li>
+<li><b>Tolti</b> i numeri dei capitoli nei rimandi e il riquadro su Wittgenstein (rimasta l'idea della «immagine del mondo», senza nome).</li>
+</ul>
+
+</body></html>

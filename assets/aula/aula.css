@@ -637,6 +637,9 @@ body.presenta #palco{
 
 /* flussi: il testo usa lo spazio dei blocchi (più grande, al centro), le formule nei titoli più grandi */
 .st-tema .pl-flusso{font-size:31px}
+/* 10/12/2026: con quattro o cinque blocchi il 31px del tema non ci stava (parole fuori dai riquadri): si torna alle misure della forma */
+.st-tema .pl-flusso.n4{font-size:22px}
+.st-tema .pl-flusso.n5{font-size:20px}
 /* una formula non va mai a capo: se non ci sta, il flusso si rimpicciolisce (data-fit) */
 .st-tema .pl-flusso .pl-nd-t b{font-size:1.15em}
 

@@ -1,74 +1,68 @@
-# Capitolo 8 · Sistemi a regole e sistemi esperti — scelte della pagina (il testo è quello del brainstorming).
-# Nato il 07/11/2026 dai vecchi capitoli 7 e 8 e dai vecchi 9.1–9.3. Filo: l'idea (pensare è manipolare simboli) →
-# rappresentare la conoscenza con la logica (fatti, regole, Horn) → con strutture (reti, frame, ontologie) → ragionare
-# (il motore: in avanti e all'indietro) → mettere tutto insieme (sistemi esperti) → cercare (alberi, scacchi) → pregi e limiti.
+# Capitolo 8 · La logica dentro la macchina: i sistemi a regole — scelte della pagina (il testo è in testi/cap-08.md).
+# 03/12/2026, rifatto con Patrick: il centro è il legame tra logica e IA simbolica. Filo: come si scrive ciò che la
+# macchina sa (fatti e regole) → come li usa (il motore inferenziale applica istanziazione universale e modus ponens,
+# in avanti o all'indietro) → che cosa sanno fare le regole e che cosa no → altri modi di rappresentare la conoscenza.
+# Tolti: Dartmouth, SHRDLU e linea del tempo (resta un «Nella storia»), Horn e risoluzione, ciclo riconoscimento-azione,
+# la sezione sui sistemi esperti (MYCIN va nel «Nella storia» del 8.3, il widget dello scooter nel 8.2), la ricerca e il tris.
+# Animazioni e schemi in GSAP / SVG con il kit di js_aiuti.js (js_cap08_scene.js), come i cap. 4–7.
+# 09/12/2026, su richiesta di Patrick: via la tabella database/base di conoscenza e il suo errore; forward chaining con la
+# casa smart (i fatti ricavati fanno scattare altre regole); backward senza backtracking, sulla stessa casa; meccanico
+# con le regole in vista; limiti come paragrafi, confronto simbolica/connessionista dopo pregi e limiti; via il collo di
+# bottiglia; paradosso di Moravec con schema; rete della Monna Lisa, frame e ontologia animati; Wikidata con la Gioconda.
+# 10/12/2026: via lo schema F8.4.4 (logica e controllo separati); via il meccanico, i frame e i conflitti tra regole (anche la domanda delle luci); backward anche con Antonio (risposta no);
+# nodi delle reti disegnati; ontologia confrontata con la rete semantica; Wikidata e Google affiancati (FOTO in coppia).
 import sys, os
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from rendi import *
 configura(modulo='Logica e IA simbolica')
 
 ANIM = {
-    'F8.3.1': anim_md(8, 'F8.3.1', 'f-rete', '0 0 720 370',
-                      'Una rete semantica: Canarino è un Uccello, Squalo è un Pesce, Uccello e Pesce sono Animali, ognuno con le sue proprietà. Per sapere se il canarino ha le ali il sistema risale da Canarino a Uccello; per sapere se respira, fino ad Animale: è l’ereditarietà.'),
-    'F8.4.1': anim_md(8, 'F8.4.1', 'f-nonni', '0 0 720 320',
-                      'Quattro fatti Genitore e la regola del nonno. La regola scatta con mario, luigi e carla, poi con mario, luigi e paolo; con anna non scatta. Al secondo giro non si aggiunge niente e il motore si ferma.'),
-    'F8.4.3': anim_md(8, 'F8.4.3', 'f-backward', '0 0 720 340',
-                      'La domanda Nonno(mario, carla) diventa due sotto-obiettivi. Con Y = anna il secondo fallisce; si torna indietro e si prova Y = luigi: Genitore(mario, luigi) e Genitore(luigi, carla) sono fatti, quindi la risposta è sì.'),
-    'F8.6.2': anim_md(8, 'F8.6.2', 'f-tris', '0 0 720 320',
-                      'Una partita a tris a metà: la X ha quattro mosse possibili, la O tre risposte per ciascuna. I punteggi delle posizioni risalgono verso la radice e il computer sceglie la mossa che vince subito. Nel tris si esplora tutto l’albero, negli scacchi no.'),
-    'F8.7.1': anim_md(8, 'F8.7.1', 'f-antispam', '0 0 720 350',
+    'F8.4.1': anim_md(8, 'F8.4.1', 'f-catena', '0 0 960 540',
+                      'Una casa smart con sette fatti e tre regole. Giro 1: fumo e caldo in cucina fanno scattare R1, Incendio(cucina); nel bagno solo fumo, R1 non scatta. Giro 2: Incendio(cucina) e Accanto(cucina, salotto) fanno scattare R2, Pericolo(salotto). Giro 3: Pericolo(salotto) e In(sara, salotto) fanno scattare R3, Avvisa(sara). Giro 4: niente di nuovo, il motore si ferma.'),
+    'F8.4.3': anim_md(8, 'F8.4.3', 'f-backward', '0 0 960 540',
+                      'La domanda Avvisa(sara) diventa, con R3, i sotto-obiettivi In(sara, Y) e Pericolo(Y). In(sara, salotto) è un fatto; Pericolo(salotto) diventa una domanda per R2: Accanto(cucina, salotto) è un fatto, Incendio(cucina) diventa una domanda per R1, e Fumo(cucina) e Caldo(cucina) sono fatti. Le risposte risalgono: sì, avvisa Sara. Poi la domanda Avvisa(antonio): Antonio è in camera, il bagno è accanto alla camera, nel bagno c’è fumo ma Caldo(bagno) non è un fatto e nessuna regola lo ricava: il no risale, Antonio non va avvisato.'),
+    'F8.7.1': anim_md(8, 'F8.7.1', 'f-antispam', '0 0 960 460',
                       'Un filtro a regole e un filtro che ha imparato da mille email. L’email «Hai vinto un iPhone» la fermano tutti e due; «H4i v1nt0 un iPh0ne» solo il modello. Alla domanda «perché?» il filtro a regole mostra la regola, il modello solo un numero: 0,97 spam.'),
+    'F8.3.1': anim_md(8, 'F8.3.1', 'f-rete', '0 0 960 540',
+                      'Una rete semantica: Canarino è un Uccello, Squalo è un Pesce, Uccello e Pesce sono Animali, ognuno con le sue proprietà. I concetti sono disegnati: una zampa, un uccello, un pesce, un canarino giallo, uno squalo. Per sapere se il canarino ha le ali il sistema risale da Canarino a Uccello; per sapere se respira, fino ad Animale: è l’ereditarietà.'),
+    'F8.3.3': anim_md(8, 'F8.3.3', 'f-rete2', '0 0 960 560',
+                      'Una rete semantica sull’arte, con i nodi disegnati: Leonardo da Vinci dipinge la Monna Lisa, la Monna Lisa si trova al Louvre, il Louvre si trova a Parigi. Per sapere chi ha dipinto la Monna Lisa il sistema percorre all’indietro l’arco «dipinge»; per sapere in che città si trova segue due archi «si trova in» di fila. Ogni arco è un fatto con due argomenti.'),
+    'F8.3.5': anim_md(8, 'F8.3.5', 'f-ontologia', '0 0 960 520',
+                      'Un’ontologia della medicina: le classi Paziente, Malattia, Sintomo; le sottoclassi Malattia infettiva e Influenza, Tosse e Febbre; le relazioni è malato di e ha come sintomo; l’istanza Mario Rossi, malato di influenza, quindi di una malattia infettiva; l’assioma che nessuno è sano e malato della stessa malattia, che segnala come contraddizione «Mario Rossi è sano di influenza».'),
 }
 SCHEMI = {
-    'F8.1.3': schema_js(8, 'F8.1.3', 's-linea', '0 0 720 180',
-                        'Linea del tempo: 1956 Dartmouth, nasce l’espressione intelligenza artificiale; 1956 Logic Theorist, dimostra teoremi di logica; 1957 General Problem Solver, risolve problemi con sotto-obiettivi; 1970 SHRDLU, capisce comandi nel mondo dei blocchi.'),
-    'F8.2.1': schema_js(8, 'F8.2.1', 's-famiglia', '0 0 720 360',
+    'F8.2.1': schema_js(8, 'F8.2.1', 's-famiglia', '0 0 960 460',
                         'Albero genealogico: Mario è genitore di Anna e Luigi, Luigi di Carla e Paolo. A destra i quattro fatti Genitore, la regola del nonno e, ricavati e non scritti, Nonno(mario, carla) e Nonno(mario, paolo).'),
-    'F8.2.2': schema_js(8, 'F8.2.2', 's-horn', '0 0 720 270',
-                        'La regola Nonno(X, Z) ← Genitore(X, Y) ∧ Genitore(Y, Z): a sinistra la testa, una sola conclusione; a destra il corpo, le condizioni in AND. Sono di Horn «Luce ← Sera ∧ Buio» e il fatto Genitore(mario, luigi); non lo è una regola con due conclusioni in OR.'),
-    'F8.2.3': schema_js(8, 'F8.2.3', 's-risoluzione', '0 0 720 270',
-                        'Da «piove o nevica» e «non nevica o fa freddo», nevica e non nevica si cancellano: resta «piove o fa freddo».'),
-    'F8.4.2': dict(html=forma('riconoscimento|quali regole possono scattare?', 'più di una?', 'scelta|priorità, la più specifica, il fatto più recente', 'scatta', 'esecuzione|la conclusione è un fatto nuovo: si ricomincia')),
-    'F8.4.4': schema_js(8, 'F8.4.4', 's-motore', '0 0 720 300',
-                        'Un motore inferenziale, disegnato come un ingranaggio, con inserita la base di conoscenza della casa smart; in attesa quelle della famiglia e dei guasti dello scooter. Si possono scambiare senza toccare il motore.'),
-    'F8.5.1': schema_js(8, 'F8.5.1', 's-esperto', '0 0 720 370',
-                        'Le cinque parti di un sistema esperto: al centro il motore inferenziale, sopra la base di conoscenza, a destra la memoria di lavoro, a sinistra l’interfaccia con l’utente, sotto il modulo di spiegazione che risponde a «perché?» e «come?».'),
-    'F8.5.3': dict(html=forma('il medico|«di solito, se la febbre è alta e il batterio ha una certa forma, sospetto uno streptococco»', 'l’ingegnere della conoscenza', 'la regola|SE febbre alta E batterio rotondo in catenelle ALLORA streptococco (certezza 0,7)')),
-    'F8.6.1': schema_js(8, 'F8.6.1', 's-chiavi', '0 0 720 310',
-                        'Due alberi uguali: casa, tre stanze, due mobili per stanza. In profondità si visitano la cucina e tutti i suoi mobili, poi la camera e così via; in ampiezza prima tutte le stanze, poi tutti i mobili.'),
-    'F8.7.2': schema_js(8, 'F8.7.2', 's-scatole', '0 0 720 300',
-                        'La domanda «concedo il prestito a Mario?» entra in due scatole. Nella scatola trasparente si vede la regola che scatta e la risposta è «no, per questa regola»; dalla scatola nera esce solo «no (91%)».'),
-    'F8.7.3': schema_js(8, 'F8.7.3', 's-imbuto', '0 0 720 330',
-                        'Un imbuto: sopra la conoscenza di un medico esperto, libri, casi, esperienza, intuizioni; nel collo stretto l’ingegnere della conoscenza; sotto escono poche gocce, 3 regole al giorno.'),
+    'F8.2.2': schema_js(8, 'F8.2.2', 's-anatomia8', '0 0 960 270',
+                        'La regola Nonno(X, Z) ← Genitore(X, Y) ∧ Genitore(Y, Z): a sinistra la testa, la conclusione, una sola; la freccia si legge «se»; a destra il corpo, le due condizioni in AND.'),
+    'F8.7.4': schema_js(8, 'F8.7.4', 's-moravec', '0 0 960 530',
+                        'Sei abilità con due barre ciascuna, difficile per noi e difficile per un computer: calcolare, giocare a scacchi e dimostrare un teorema sono difficili per noi e facili per un computer; riconoscere un volto, camminare su un sentiero e piegare una maglietta il contrario. Sotto: vedere e muoversi li sappiamo fare da centinaia di milioni di anni, ragionare con i simboli da qualche decina di migliaia.'),
 }
-WIDGET = {'F8.5.2': 'scooter'}
+WIDGET = {}
 
 IC = {
-    'Pensare è manipolare simboli': 'brain',
-    'Mondi piccoli': 'box',
     'Fatti e regole': 'list',
     'Ricavare fatti che nessuno ha scritto': 'sparkles',
-    'Le clausole di Horn': 'arrow-left',
-    'La risoluzione': 'scissors',
-    'Le reti semantiche': 'network',
-    'I frame': 'square-pen',
-    'Le ontologie': 'book-marked',
-    'I grafi della conoscenza': 'globe',
     'Il motore inferenziale': 'cog',
     'Il *forward chaining*': 'arrow-right',
     'Il *backward chaining*': 'undo-2',
-    'Quale strategia, e perché logica e controllo sono separati': 'split',
-    "Che cos'è un sistema esperto": 'stethoscope',
-    "Dall'esperto alla regola": 'user-pen',
-    'Due ordini di ricerca': 'git-fork',
-    'I giochi: lo spazio degli stati': 'gamepad-2',
+    'Quale strategia': 'split',
     'Due modi di fare IA': 'scale',
+    'Simbolica e connessionista a confronto': 'columns-2',
+    'Il paradosso di Moravec': 'footprints',
     'I pregi delle regole': 'thumbs-up',
     'I limiti delle regole': 'thumbs-down',
+    'Le reti semantiche': 'network',
+    'Le ontologie': 'book-marked',
+    'I grafi della conoscenza': 'globe',
 }
 
-FOTO = {}
+# la copertina del libro di Simon (1965): copia locale dall'Internet Archive, il link porta alla pagina del libro
+FOTO = {'box8.1': dict(chiave='local:assets/immagini/simon-1965.jpg|https://archive.org/details/shapeofautomatio00simo'),
+        # la voce della Gioconda su Wikidata: schermata ritagliata (solo cinque righe), il link porta alla voce
+        'F8.3.2': dict(modo='coppia', n=2, classe='schermate', chiave='local:assets/immagini/wikidata-gioconda.png|https://www.wikidata.org/wiki/Q12418'),
+        'F8.3.6': dict(chiave='local:assets/immagini/google-gioconda.png|https://www.google.com/search?q=gioconda')}
 
 if __name__ == '__main__':
     OUT = sys.argv[1] if len(sys.argv) > 1 else os.path.join(QUI, '..')
-    capitolo(8, dict(ANIM=ANIM, SCHEMI=SCHEMI, FOTO=FOTO, IC=IC, ESE=True, WIDGET=WIDGET), OUT)
+    capitolo(8, dict(ANIM=ANIM, SCHEMI=SCHEMI, FOTO=FOTO, IC=IC, ESE=True, WIDGET=WIDGET, GSAP=True), OUT)

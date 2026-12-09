@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1320 540" role="img" aria-label="Le sei fasi dell'esplorazione: contesto, domanda e struttura (il target, tipi di colonna), controllo della qualità dei dati (celle vuote, incoerenze), analisi univariata (distribuzioni, outlier), analisi bivariata e multivariata (legami, gruppi), prime decisioni sulla preparazione (rimedi scelti, niente data leakage), sintesi (ipotesi, scelte motivate)" style="font-family:Inter,'Segoe UI',system-ui,sans-serif">
+<rect width="1320" height="540" rx="20" fill="#ffffff"/>
+<defs>
+<linearGradient id="g-blu" x1="0" x2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+<linearGradient id="g-blu-v" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#1d4ed8"/></linearGradient>
+<linearGradient id="g-ingr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#475569"/><stop offset="1" stop-color="#1e293b"/></linearGradient>
+<marker id="m-punta" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="4.5" markerHeight="4.5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1e2a4a"/></marker>
+<symbol id="s-ok" viewBox="-10 -10 20 20"><circle r="9" fill="#22c55e"/><path d="M-4.5 0.5 l3 3 l6 -6.5" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="s-no" viewBox="-10 -10 20 20"><circle r="9" fill="#ef4444"/><path d="M-4 -4 l8 8 M4 -4 l-8 8" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/></symbol>
+</defs>
+<rect x="350.0" y="22" width="620" height="62" rx="16" fill="#1e2a4a"/><text x="660.0" y="63" font-size="28" font-weight="700" fill="#ffffff" text-anchor="middle">Le sei fasi dell’esplorazione</text>
+<rect x="17" y="112" width="201" height="408" rx="18" fill="#dbeafe" stroke="#93c5fd" stroke-width="2"/>
+<circle cx="117.5" cy="148" r="18" fill="#1e2a4a"/><text x="117.5" y="155" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
+<text x="117.5" y="192" font-size="16" font-weight="700" fill="#111827" text-anchor="middle">Contesto, domanda</text><text x="117.5" y="212" font-size="16" font-weight="700" fill="#111827" text-anchor="middle">e struttura</text>
+<text x="117.5" y="240" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Da dove vengono i dati,</text><text x="117.5" y="258" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">che cosa prevedere, i tipi</text>
+<use href="#s-ok" x="30" y="446" width="18" height="18"/><text x="55" y="460" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Il target</text>
+<use href="#s-ok" x="30" y="474" width="18" height="18"/><text x="55" y="488" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Tipi di colonna</text>
+<path d="M221 332 l10 8 l-10 8 z" fill="#1e2a4a"/>
+<rect x="234" y="112" width="201" height="408" rx="18" fill="#ede9fe" stroke="#c4b5fd" stroke-width="2"/>
+<circle cx="334.5" cy="148" r="18" fill="#1e2a4a"/><text x="334.5" y="155" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
+<text x="334.5" y="192" font-size="16" font-weight="700" fill="#111827" text-anchor="middle">Controllo della</text><text x="334.5" y="212" font-size="16" font-weight="700" fill="#111827" text-anchor="middle">qualità dei dati</text>
+<text x="334.5" y="240" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Mancanti, duplicati,</text><text x="334.5" y="258" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">valori impossibili</text>
+<use href="#s-ok" x="247" y="446" width="18" height="18"/><text x="272" y="460" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Celle vuote</text>
+<use href="#s-ok" x="247" y="474" width="18" height="18"/><text x="272" y="488" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Incoerenze</text>
+<path d="M438 332 l10 8 l-10 8 z" fill="#1e2a4a"/>
+<rect x="451" y="112" width="201" height="408" rx="18" fill="#ffedd5" stroke="#fdba74" stroke-width="2"/>
+<circle cx="551.5" cy="148" r="18" fill="#1e2a4a"/><text x="551.5" y="155" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
+<text x="551.5" y="192" font-size="16" font-weight="700" fill="#111827" text-anchor="middle">Analisi</text><text x="551.5" y="212" font-size="16" font-weight="700" fill="#111827" text-anchor="middle">univariata</text>
+<text x="551.5" y="240" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Una variabile</text><text x="551.5" y="258" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">alla volta</text>
+<use href="#s-ok" x="464" y="446" width="18" height="18"/><text x="489" y="460" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Distribuzioni</text>
+<use href="#s-ok" x="464" y="474" width="18" height="18"/><text x="489" y="488" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Outlier</text>
+<path d="M655 332 l10 8 l-10 8 z" fill="#1e2a4a"/>
+<rect x="668" y="112" width="201" height="408" rx="18" fill="#ecfccb" stroke="#bef264" stroke-width="2"/>
+<circle cx="768.5" cy="148" r="18" fill="#1e2a4a"/><text x="768.5" y="155" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
+<text x="768.5" y="192" font-size="16" font-weight="700" fill="#111827" text-anchor="middle">Analisi bivariata</text><text x="768.5" y="212" font-size="16" font-weight="700" fill="#111827" text-anchor="middle">e multivariata</text>
+<text x="768.5" y="240" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Le relazioni tra</text><text x="768.5" y="258" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">variabili e target</text>
+<use href="#s-ok" x="681" y="446" width="18" height="18"/><text x="706" y="460" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Legami</text>
+<use href="#s-ok" x="681" y="474" width="18" height="18"/><text x="706" y="488" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Gruppi</text>
+<path d="M872 332 l10 8 l-10 8 z" fill="#1e2a4a"/>
+<rect x="885" y="112" width="201" height="408" rx="18" fill="#fce7f3" stroke="#f9a8d4" stroke-width="2"/>
+<circle cx="985.5" cy="148" r="18" fill="#1e2a4a"/><text x="985.5" y="155" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
+<text x="985.5" y="192" font-size="16" font-weight="700" fill="#111827" text-anchor="middle">Prime decisioni</text><text x="985.5" y="212" font-size="16" font-weight="700" fill="#111827" text-anchor="middle">sulla preparazione</text>
+<text x="985.5" y="240" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Che cosa sistemare,</text><text x="985.5" y="258" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">tenere e creare</text>
+<use href="#s-ok" x="898" y="446" width="18" height="18"/><text x="923" y="460" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Rimedi scelti</text>
+<use href="#s-ok" x="898" y="474" width="18" height="18"/><text x="923" y="488" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Niente leakage</text>
+<path d="M1089 332 l10 8 l-10 8 z" fill="#1e2a4a"/>
+<rect x="1102" y="112" width="201" height="408" rx="18" fill="#e0f2fe" stroke="#7dd3fc" stroke-width="2"/>
+<circle cx="1202.5" cy="148" r="18" fill="#1e2a4a"/><text x="1202.5" y="155" font-size="19" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
+<text x="1202.5" y="192" font-size="16" font-weight="700" fill="#111827" text-anchor="middle">Sintesi</text>
+<text x="1202.5" y="240" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">Osservazioni e scelte</text><text x="1202.5" y="258" font-size="13" font-weight="400" fill="#374151" text-anchor="middle">per iscritto</text>
+<use href="#s-ok" x="1115" y="446" width="18" height="18"/><text x="1140" y="460" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Ipotesi</text>
+<use href="#s-ok" x="1115" y="474" width="18" height="18"/><text x="1140" y="488" font-size="14" font-weight="500" fill="#374151" text-anchor="start">Scelte motivate</text>
+<rect x="49.5" y="286" width="136" height="122" rx="6" fill="#fff" stroke="#2563eb" stroke-width="2"/><rect x="50.5" y="287" width="134" height="36" rx="5" fill="#bfdbfe"/><rect x="52.5" y="289" width="42" height="116" rx="4" fill="#fee2e2"/><path d="M49.5 323 h136" stroke="#2563eb" stroke-width="2"/>
+<text x="73.5" y="302" font-size="11" font-weight="700" fill="#dc2626" text-anchor="middle">specie</text><text x="73.5" y="317" font-size="10" font-weight="600" fill="#2563eb" text-anchor="middle">cat.</text>
+<text x="117.5" y="302" font-size="11" font-weight="700" fill="#111827" text-anchor="middle">pinna</text><text x="117.5" y="317" font-size="10" font-weight="600" fill="#2563eb" text-anchor="middle">num.</text>
+<text x="161.5" y="302" font-size="11" font-weight="700" fill="#111827" text-anchor="middle">massa</text><text x="161.5" y="317" font-size="10" font-weight="600" fill="#2563eb" text-anchor="middle">num.</text>
+<text x="73.5" y="342" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">Adelia</text>
+<text x="117.5" y="342" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">181</text>
+<text x="161.5" y="342" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">3750</text>
+<text x="73.5" y="362" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">papua</text>
+<text x="117.5" y="362" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">217</text>
+<text x="161.5" y="362" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">4900</text>
+<text x="73.5" y="382" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">Adelia</text>
+<text x="117.5" y="382" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">186</text>
+<text x="161.5" y="382" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">3800</text>
+<text x="73.5" y="402" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">antart.</text>
+<text x="117.5" y="402" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">197</text>
+<text x="161.5" y="402" font-size="11" font-weight="400" fill="#374151" text-anchor="middle">3750</text>
+<text x="117.5" y="434" font-size="14" font-weight="700" fill="#dc2626" text-anchor="middle" font-family="Consolas,monospace">target = specie</text>
+<rect x="262.5" y="290" width="144" height="122" rx="8" fill="#fff" stroke="#7c3aed" stroke-width="2"/>
+<use href="#s-ok" x="272.5" y="311" width="18" height="18"/><text x="296.5" y="325" font-size="12" font-weight="600" fill="#111827" text-anchor="start">massa > 0</text>
+<use href="#s-no" x="272.5" y="345" width="18" height="18"/><text x="296.5" y="359" font-size="12" font-weight="600" fill="#111827" text-anchor="start">nessun vuoto</text>
+<use href="#s-ok" x="272.5" y="379" width="18" height="18"/><text x="296.5" y="393" font-size="12" font-weight="600" fill="#111827" text-anchor="start">isola in elenco</text>
+<rect x="485.5" y="351.0" width="11" height="15.0" rx="2" fill="#ea580c"/>
+<rect x="498.1" y="330.0" width="11" height="36.0" rx="2" fill="#ea580c"/>
+<rect x="510.7" y="303.0" width="11" height="63.0" rx="2" fill="#ea580c"/>
+<rect x="523.3" y="321.0" width="11" height="45.0" rx="2" fill="#ea580c"/>
+<rect x="535.9" y="345.0" width="11" height="21.0" rx="2" fill="#ea580c"/>
+<rect x="548.5" y="348.0" width="11" height="18.0" rx="2" fill="#ea580c"/>
+<rect x="561.1" y="321.0" width="11" height="45.0" rx="2" fill="#ea580c"/>
+<rect x="573.7" y="306.0" width="11" height="60.0" rx="2" fill="#ea580c"/>
+<rect x="586.3" y="333.0" width="11" height="33.0" rx="2" fill="#ea580c"/>
+<rect x="598.9" y="354.0" width="11" height="12.0" rx="2" fill="#ea580c"/>
+<path d="M481.5 366 h134" stroke="#374151" stroke-width="1.5"/>
+<path d="M485.5 392 h24 M569.5 392 h26 M485.5 385 v14 M595.5 385 v14" stroke="#111827" stroke-width="2"/><rect x="509.5" y="382" width="60" height="20" rx="2" fill="#ffedd5" stroke="#111827" stroke-width="2"/><path d="M537.5 382 v20" stroke="#111827" stroke-width="2.5"/><circle cx="613.5" cy="392" r="4.5" fill="none" stroke="#dc2626" stroke-width="2"/>
+<path d="M702.5 288 V396 H838.5" stroke="#374151" stroke-width="1.8" fill="none"/>
+<circle cx="716.5" cy="374" r="5" fill="#f59e0b"/>
+<circle cx="724.5" cy="366" r="5" fill="#f59e0b"/>
+<circle cx="730.5" cy="376" r="5" fill="#f59e0b"/>
+<circle cx="736.5" cy="360" r="5" fill="#f59e0b"/>
+<circle cx="722.5" cy="356" r="5" fill="#f59e0b"/>
+<circle cx="742.5" cy="368" r="5" fill="#f59e0b"/>
+<circle cx="732.5" cy="350" r="5" fill="#f59e0b"/>
+<circle cx="746.5" cy="354" r="5" fill="#f59e0b"/>
+<circle cx="782.5" cy="326" r="5" fill="#16a34a"/>
+<circle cx="792.5" cy="334" r="5" fill="#16a34a"/>
+<circle cx="798.5" cy="316" r="5" fill="#16a34a"/>
+<circle cx="806.5" cy="322" r="5" fill="#16a34a"/>
+<circle cx="816.5" cy="306" r="5" fill="#16a34a"/>
+<circle cx="790.5" cy="310" r="5" fill="#16a34a"/>
+<circle cx="810.5" cy="300" r="5" fill="#16a34a"/>
+<circle cx="822.5" cy="314" r="5" fill="#16a34a"/>
+<rect x="923.5" y="296" width="124" height="30" rx="15" fill="#fff" stroke="#65a30d" stroke-width="2"/><text x="985.5" y="316" font-size="13" font-weight="600" fill="#111827" text-anchor="middle">riempi i vuoti</text>
+<rect x="923.5" y="336" width="124" height="30" rx="15" fill="#fff" stroke="#65a30d" stroke-width="2"/><text x="985.5" y="356" font-size="13" font-weight="600" fill="#111827" text-anchor="middle">riscala</text>
+<rect x="923.5" y="376" width="124" height="30" rx="15" fill="#fff" stroke="#65a30d" stroke-width="2"/><text x="985.5" y="396" font-size="13" font-weight="600" fill="#111827" text-anchor="middle">codifica</text>
+<rect x="1150.5" y="286" width="104" height="128" rx="6" fill="#fff" stroke="#db2777" stroke-width="2"/>
+<path d="M1164.5 310 h76" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
+<path d="M1164.5 330 h64" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
+<path d="M1164.5 350 h80" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
+<path d="M1164.5 370 h52" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
+<path d="M1164.5 390 h70" stroke="#9ca3af" stroke-width="3" stroke-linecap="round"/>
+<g transform="translate(1242.5,382) rotate(40)"><rect x="-5" y="-40" width="10" height="40" fill="#f59e0b"/><path d="M-5 0 L0 10 L5 0 Z" fill="#111827"/></g>
+</svg>

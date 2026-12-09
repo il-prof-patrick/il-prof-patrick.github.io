@@ -158,7 +158,7 @@ S = [
  {'tipo': 'tabella', 'titolo': 'Che cosa si fa in ogni fase', 'righe': [
    ['Fase', 'Che cosa si fa', 'Dove si approfondisce'],
    ['**Dati**', 'si raccolgono gli esempi, ciascuno con la sua etichetta', 'capitolo 2'],
-   ['**Preparazione** (*preprocessing*)', 'si puliscono i dati grezzi e si portano in una forma che l’algoritmo sa leggere', '2.6 e 2.7'],
+   ['**Preparazione** (*preprocessing*)', 'si puliscono i dati grezzi e si portano in una forma che l’algoritmo sa leggere', '2.5–2.7'],
    ['**Divisione** (*split*)', 'una parte grande per costruire il modello (*training set*), una piccola messa da parte per controllarlo (*test set*)', '5.2'],
    ['**Addestramento** (*training*)', 'un algoritmo di apprendimento costruisce il modello dagli esempi del *training set*', 'capitolo 4'],
    ['**Valutazione** (*testing*)', 'si misura la prestazione sugli esempi del *test set*, che il modello non ha mai visto', 'capitolo 5'],

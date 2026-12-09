@@ -1,0 +1,673 @@
+- generic [active] [ref=e1]:
+  - generic:
+    - generic:
+      - link "Vai ai contenuti principali" [ref=e1142] [cursor=pointer]
+      - link "Guida per l'accessibilità" [ref=e1143] [cursor=pointer]:
+        - /url: https://support.google.com/websearch/answer/181196?hl=it
+  - generic [ref=e55]:
+    - search [ref=e56]:
+      - generic [ref=e58]:
+        - link [ref=e1144] [cursor=pointer]:
+          - /url: https://www.google.com/webhp?hl=it&ictx=2&sa=X&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQPXoECAcQZA
+          - img "Festività 2026" [ref=e1145]
+        - generic [ref=e62]:
+          - generic [ref=e1147]:
+            - status [ref=e1148]
+            - alert [ref=e1149]
+          - generic [ref=e63]:
+            - combobox "Cerca" [ref=e1150]: gioconda gioconda
+            - generic [ref=e66]:
+              - button "Cancella" [ref=e1151] [cursor=pointer]
+              - generic [ref=e75]:
+                - button "Esegui una ricerca vocale" [ref=e1152] [cursor=pointer]
+                - button "Ricerca tramite immagine" [ref=e1153] [cursor=pointer]
+    - generic [ref=e86]:
+      - button "Impostazioni" [ref=e1154] [cursor=pointer]
+      - button "Condividi" [ref=e1159] [cursor=pointer]
+      - generic [ref=e96]:
+        - button "App Google" [ref=e1160] [cursor=pointer]
+        - link "Accedi" [ref=e1161] [cursor=pointer]:
+          - /url: https://accounts.google.com/ServiceLogin?hl=it&passive=true&continue=https://www.google.com/search%3Fq%3Dgioconda%26hl%3Dit%26gl%3Dit&ec=futura_srp_og_si_72236_p
+  - generic [ref=e105]:
+    - navigation [ref=e111]:
+      - generic [ref=e113]:
+        - list [ref=e114]:
+          - listitem [ref=e115]:
+            - link "AI Mode" [ref=e1166] [cursor=pointer]:
+              - /url: /search?q=gioconda&sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&udm=50&fbs=ACAhTvwlKFz-d4WzftsBr95zqm4kuWXFY7YTKsdAoukdrH92cc9jCBkNN1oAAb_n11ZZ63BoqlgHMvNCYsE4iaosbmGooVcBBmRKYuNQBPYdpO-iBPhbhsfRLSUopmqDdQ3e37Ujmwa_xuFs0BxySf8sYGoCR9mTYlFiXcka8E_6g9rKk91idXZbZ5KDR0tPE1IefTQFjJz8&aep=1&ntc=1&cs=0&sa=X&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQ2J8OegQIDxAD
+          - listitem [ref=e122]:
+            - link "Tutti" [disabled] [ref=e1167]
+          - listitem [ref=e126]:
+            - link "Immagini" [ref=e1168] [cursor=pointer]:
+              - /url: /search?sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&udm=2&fbs=ACAhTvwlKFz-d4WzftsBr95zqm4kuWXFY7YTKsdAoukdrH92cc9jCBkNN1oAAb_n11ZZ63BoqlgHMvNCYsE4iaosbmGooVcBBmRKYuNQBPYdpO-iBPhbhsfRLSUopmqDdQ3e37Ujmwa_xuFs0BxySf8sYGoCR9mTYlFiXcka8E_6g9rKk91idXZbZ5KDR0tPE1IefTQFjJz8&q=gioconda&sa=X&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQtKgLegQIJRAB
+          - listitem [ref=e130]:
+            - link "Video" [ref=e1169] [cursor=pointer]:
+              - /url: /search?sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&udm=vids&fbs=ACAhTvwlKFz-d4WzftsBr95zqm4kuWXFY7YTKsdAoukdrH92cc9jCBkNN1oAAb_n11ZZ63BoqlgHMvNCYsE4iaosbmGooVcBBmRKYuNQBPYdpO-iBPhbhsfRLSUopmqDdQ3e37Ujmwa_xuFs0BxySf8sYGoCR9mTYlFiXcka8E_6g9rKk91idXZbZ5KDR0tPE1IefTQFjJz8&q=gioconda&sa=X&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQtKgLegQIIBAB
+          - listitem [ref=e134]:
+            - link "Notizie" [ref=e1170] [cursor=pointer]:
+              - /url: /search?sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&q=gioconda&tbm=nws&source=lnms&fbs=ACAhTvwlKFz-d4WzftsBr95zqm4kuWXFY7YTKsdAoukdrH92cc9jCBkNN1oAAb_n11ZZ63BoqlgHMvNCYsE4iaosbmGooVcBBmRKYuNQBPYdpO-iBPhbhsfRLSUopmqDdQ3e37Ujmwa_xuFs0BxySf8sYGoCR9mTYlFiXcka8E_6g9rKk91idXZbZ5KDR0tPE1IefTQFjJz8&sa=X&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQ0pQJegQIHxAB
+          - listitem [ref=e138]:
+            - link "Video brevi" [ref=e1171] [cursor=pointer]:
+              - /url: /search?sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&udm=short_vids&fbs=ACAhTvwlKFz-d4WzftsBr95zqm4kuWXFY7YTKsdAoukdrH92cc9jCBkNN1oAAb_n11ZZ63BoqlgHMvNCYsE4iaosbmGooVcBBmRKYuNQBPYdpO-iBPhbhsfRLSUopmqDdQ3e37Ujmwa_xuFs0BxySf8sYGoCR9mTYlFiXcka8E_6g9rKk91idXZbZ5KDR0tPE1IefTQFjJz8&q=gioconda&sa=X&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQs6gLegQIHhAB
+          - listitem [ref=e142]:
+            - link "Web" [ref=e1172] [cursor=pointer]:
+              - /url: /search?sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&udm=web&fbs=ACAhTvwlKFz-d4WzftsBr95zqm4kuWXFY7YTKsdAoukdrH92cc9jCBkNN1oAAb_n11ZZ63BoqlgHMvNCYsE4iaosbmGooVcBBmRKYuNQBPYdpO-iBPhbhsfRLSUopmqDdQ3e37Ujmwa_xuFs0BxySf8sYGoCR9mTYlFiXcka8E_6g9rKk91idXZbZ5KDR0tPE1IefTQFjJz8&q=gioconda&sa=X&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQs6gLegQIGhAB
+          - listitem [ref=e146]:
+            - button [ref=e1173] [cursor=pointer]:
+              - generic "Altri filtri" [ref=e1174]: Altro
+        - button "Strumenti" [ref=e1176] [cursor=pointer]
+    - heading "Risultati di ricerca" [level=1] [ref=e1183]
+    - main [ref=e160]:
+      - generic [ref=e161]:
+        - generic [ref=e165]:
+          - generic [ref=e168]:
+            - heading "Risultati web" [level=2] [ref=e1184]
+            - generic [ref=e170]:
+              - generic [ref=e173]:
+                - link "Gioconda Wikipedia https://it.wikipedia.org › wiki › Gioconda" [ref=e1185] [cursor=pointer]:
+                  - /url: /goto?url=CAESYQHEIkXX6IbJwcqtJa4WOVUru4Unb6_aYdefZC2W5K6AfBNwBa7JMK81RtLp1gYJ5Y3BdgGgUm92pHLfPXsRhGbKBaqAWFdBu5R-0CUNq0Hye5prjOIJWfe3E_qUHPfR80g&gsessionid=wEJnVGyJs8FsitVzHigwW7pELpqZzy5B_dbU-P-P-AHjiMMQirS9UQ
+                  - heading "Gioconda" [level=3] [ref=e1186]
+                  - generic [ref=e182]:
+                    - generic [ref=e183]: Wikipedia
+                    - generic [ref=e185]: https://it.wikipedia.org › wiki › Gioconda
+                - button "Informazioni su questo risultato" [ref=e1187] [cursor=pointer]
+              - generic [ref=e198]:
+                - text: La Gioconda, nota anche come Monna Lisa,
+                - emphasis [ref=e199]: è un dipinto a olio su tavola di pioppo realizzato da Leonardo da Vinci
+                - text: (77 × 53 cm e 13 mm di spessore), databile al ...
+          - generic [ref=e208]:
+            - generic [ref=e225]:
+              - heading [level=2] [ref=e1188]:
+                - strong [ref=e231]: Overview dell'AI
+              - generic [ref=e235]:
+                - generic [ref=e236]:
+                  - text: La
+                  - strong [ref=e237]:
+                    - button "Gioconda" [ref=e1189] [cursor=pointer]
+                  - text: (nota anche come
+                  - strong [ref=e244]: Monna Lisa
+                  - text: ) è il celebre
+                  - mark [ref=e245]:
+                    - generic [ref=e246]: "[Inizio del testo evidenziato]"
+                    - text: dipinto a olio su tavola di pioppo realizzato da
+                    - strong [ref=e247]: Leonardo da Vinci
+                    - text: tra il 1503 e i primi anni del XVI secolo
+                    - generic [ref=e248]: "[Fine del testo evidenziato]"
+                  - text: (con ritocchi fino al periodo francese) e conservato al
+                  - strong [ref=e249]: Museo del Louvre
+                  - text: di Parigi.
+                  - generic [ref=e253]:
+                    - link "Wikipedia" [ref=e1190] [cursor=pointer]:
+                      - /url: /goto?url=CAESYQHEIkXXgq8ReILi3_5JAE1Zv77m-vW8nBT3_7sZiOh4ahcA0L2EgGIdRKZZgV158tUm6LbBOhTq65KRjkfW_6XAeOTKccRNd5paK0xg1eY9BQ4P8Y6JyXLeXQdeUo_PRB4
+                    - button "Wikipedia (+2) - Risultati correlati" [ref=e1191] [cursor=pointer]:
+                      - generic [ref=e257]:
+                        - generic [ref=e258]: Wikipedia
+                        - generic [ref=e259]: "+2"
+                - heading "Dettagli principali" [level=3] [ref=e1192]
+                - list [ref=e261]:
+                  - listitem [ref=e263]:
+                    - generic [ref=e264]:
+                      - strong [ref=e265]: "Soggetto:"
+                      - text: tradizionalmente identificata in
+                      - strong [ref=e266]: Lisa Gherardini
+                      - text: ", moglie del mercante fiorentino Francesco del Giocondo (da cui derivano i nomi"
+                      - emphasis [ref=e267]: Gioconda
+                      - text: e
+                      - emphasis [ref=e268]: Monna Lisa
+                      - text: ", cioè \"Signora Lisa\")."
+                    - generic [ref=e272]:
+                      - link "Arte.it" [ref=e1193] [cursor=pointer]:
+                        - /url: /goto?url=CAESdgHEIkXXUNnvfyKh1ncH6jB6TaMLB7hqRep1gq3PGCi5OEhvESWgw2fWIriUiZIhDOgIJLYbwPeS-Fa1OZupPtIZtAKB8ly7HBLcz-mJVF7Bzm5g-Qnck0IA1tKzLf9ejWBMdUMUk84Aw82Hj6yLvPnrSn6Tk1c
+                      - button "Arte.it (+2) - Risultati correlati" [ref=e1194] [cursor=pointer]:
+                        - generic [ref=e276]:
+                          - generic [ref=e277]: Arte.it
+                          - generic [ref=e278]: "+2"
+                  - listitem [ref=e280]:
+                    - generic [ref=e281]:
+                      - strong [ref=e282]: "Tecnica e stile:"
+                      - text: celebre per l'uso dello
+                      - emphasis [ref=e283]: sfumato
+                      - text: ", la posa a mezza figura con torsione e lo sguardo rivolto verso chi osserva, immersa in un paesaggio fluviale e roccioso."
+                    - generic [ref=e287]:
+                      - link [ref=e288] [cursor=pointer]:
+                        - /url: /goto?url=CAESZgHEIkXX_MzpU-aBz8A7nokdW9GJPAtSJrrAx2FUNcyMvKCrz2k9_H2WQBdBQY5b1ros6mh1aNFUmLMQn8l0GjXnZeWaA6L7qIxTeqhr2r-bB7wUXDXwI2I_b9Jfy13y3btfqVnatA
+                      - button [ref=e289] [cursor=pointer]:
+                        - generic [ref=e291]:
+                          - generic [ref=e292]: YouTube
+                          - generic [ref=e293]: ·HUB Scuola
+                          - generic [ref=e294]: "+2"
+                  - listitem [ref=e296]:
+                    - generic [ref=e297]:
+                      - strong [ref=e298]: "Storia e celebrità:"
+                      - generic [ref=e1195]:
+                        - text: passò in Francia con Leonardo e poi nelle collezioni reali; divenne ancora più famosa a livello globale dopo il furto del 1911 compiuto da Vincenzo Peruggia. Puoi approfondire su
+                        - link [ref=e1198] [cursor=pointer]:
+                          - /url: /goto?url=CAESYQHEIkXXgq8ReILi3_5JAE1Zv77m-vW8nBT3_7sZiOh4ahcA0L2EgGIdRKZZgV158tUm6LbBOhTq65KRjkfW_6XAeOTKccRNd5paK0xg1eY9BQ4P8Y6JyXLeXQdeUo_PRB4
+                          - text: Gioconda - Wikipedia
+                        - text: o su
+                        - link [ref=e1201] [cursor=pointer]:
+                          - /url: /goto?url=CAESdQHEIkXXJ2LsMdLhkFKy3V69Jk8_vgbKWukDtPXasXl7I4OQXN205MqaRAjFjB1RoiDArvR0PRPw9kVQFpN5X3a3zVDulL3l2V2I90d08cAu2hJ_6MQKH2FT5fEGMHk0bZcB9kbcB-qgQ3nOCG0MoXYPLmyDAw
+                          - text: La Gioconda - Studenti.it
+                        - text: .
+                    - generic [ref=e1206]:
+                      - link [ref=e1207] [cursor=pointer]:
+                        - /url: /goto?url=CAESYQHEIkXXgq8ReILi3_5JAE1Zv77m-vW8nBT3_7sZiOh4ahcA0L2EgGIdRKZZgV158tUm6LbBOhTq65KRjkfW_6XAeOTKccRNd5paK0xg1eY9BQ4P8Y6JyXLeXQdeUo_PRB4
+                      - button [ref=e1208] [cursor=pointer]:
+                        - generic [ref=e1210]:
+                          - generic [ref=e1211]: Wikipedia
+                          - generic [ref=e1212]: "+3"
+                - generic [ref=e1213]:
+                  - heading [level=3] [ref=e1215]: Significato e uso della parola
+                  - generic [ref=e1217]:
+                    - text: Come aggettivo e nome comune,
+                    - emphasis [ref=e1218]: giocondo
+                    - text: significa allegro, lieto, sereno (dal latino
+                    - emphasis [ref=e1219]: iucundus
+                    - text: "). Per esempio:"
+                  - list [aria-hidden] [ref=e1220]:
+                    - listitem [ref=e1222]:
+                      - emphasis [ref=e1224]: "\"Aveva un carattere giocondo e metteva tutti di buon umore.\""
+                    - listitem [ref=e1226]:
+                      - emphasis [ref=e1228]: "\"Il pomeriggio trascorse in una gioconda spensieratezza.\""
+                    - listitem [ref=e1230]:
+                      - generic [ref=e1231]:
+                        - strong [ref=e1232]: "Sinonimi:"
+                        - text: allegro, lieto, gaio, festoso, sereno, gioviale.
+                  - generic [ref=e1234]:
+                    - generic [ref=e1235]:
+                      - text: Dimmi pure
+                      - strong [ref=e1236]: cosa ti interessa approfondire
+                      - text: "per darti informazioni più mirate:"
+                    - generic [ref=e1237]:
+                      - link [ref=e1240] [cursor=pointer]:
+                        - generic [ref=e1245]:
+                          - strong [ref=e1246]: Storia dell'arte
+                          - text: (tecniche di Leonardo, ipotesi sul soggetto o sul furto del 1911)
+                      - link [ref=e1249] [cursor=pointer]:
+                        - generic [ref=e1254]:
+                          - strong [ref=e1255]: Visita al Louvre
+                          - text: (informazioni pratiche sul museo a Parigi)
+                      - link [ref=e1258] [cursor=pointer]:
+                        - generic [ref=e1263]:
+                          - strong [ref=e1264]: Uso linguistico
+                          - text: (altri esempi, sfumature o sinonimi di
+                          - emphasis [ref=e1265]: giocondo
+                          - text: )
+                  - generic [ref=e1269]:
+                    - list [ref=e1270]:
+                      - listitem [ref=e1271]:
+                        - generic [ref=e1272]:
+                          - link [ref=e1273] [cursor=pointer]:
+                            - /url: /goto?url=CAESYQHEIkXXgq8ReILi3_5JAE1Zv77m-vW8nBT3_7sZiOh4ahcA0L2EgGIdRKZZgV158tUm6LbBOhTq65KRjkfW_6XAeOTKccRNd5paK0xg1eY9BQ4P8Y6JyXLeXQdeUo_PRB4
+                          - generic [ref=e1274]:
+                            - generic [ref=e1275]:
+                              - generic [ref=e1278]: Wikipedia
+                              - button [ref=e1282] [cursor=pointer]
+                            - generic [ref=e1288]:
+                              - generic [aria-hidden] [ref=e1289]: Gioconda - Wikipedia
+                              - generic [ref=e1290]: Gioconda. dipinto a olio su tavola di pioppo di Leonardo da Vinci, Louvre. Lingua; Scarica PDF; Salva; Visualizza sorgente · Condi...
+                      - listitem [ref=e1293]:
+                        - generic [ref=e1294]:
+                          - link [ref=e1295] [cursor=pointer]:
+                            - /url: /goto?url=CAES6QEBxCJF1wkf0sXR0tv30jkaCrUDGcZmTrQegjZ5d3YuMbb5Ve2HWj7LX9ACXVUy5ZW1__7FTjkvrnv5cZjmKzK8lQOBJ8c6JLpPICOfBsYdxoFh9Pg-wB46Hau4E2VTWyR-sFYZ0VFmOHxkxE4TuLeeZJ8b-hfkUobx-LdQpU7jWHneTzlGeiNtt5I2OSRRWmLfysaTXdettpsqexXGh3Q5nUmKM9wr5BF37gguixtZ3Ps_JOYp5J1owrjzR0EAf-Qz4HhFMaUIimkuG1_KVJAAUcvOWmqDSon0kbnIpRKQUHuUYPJZtuJhRA
+                          - generic [ref=e1296]:
+                            - generic [ref=e1297]:
+                              - generic [ref=e1300]:
+                                - text: Facebook
+                                - generic [ref=e1301]: ·Aldo Cazzullo
+                              - button [ref=e1305] [cursor=pointer]
+                            - generic [ref=e1310]:
+                              - link [ref=e1314] [cursor=pointer]:
+                                - /url: /goto?url=CAES6QEBxCJF1wkf0sXR0tv30jkaCrUDGcZmTrQegjZ5d3YuMbb5Ve2HWj7LX9ACXVUy5ZW1__7FTjkvrnv5cZjmKzK8lQOBJ8c6JLpPICOfBsYdxoFh9Pg-wB46Hau4E2VTWyR-sFYZ0VFmOHxkxE4TuLeeZJ8b-hfkUobx-LdQpU7jWHneTzlGeiNtt5I2OSRRWmLfysaTXdettpsqexXGh3Q5nUmKM9wr5BF37gguixtZ3Ps_JOYp5J1owrjzR0EAf-Qz4HhFMaUIimkuG1_KVJAAUcvOWmqDSon0kbnIpRKQUHuUYPJZtuJhRA
+                                - generic [ref=e1315]: 46s
+                              - generic [aria-hidden] [ref=e1324]: Perché la Gioconda è il quadro più famoso del mondo? Forse ...
+                      - listitem [ref=e1325]:
+                        - generic [ref=e1326]:
+                          - link [ref=e1327] [cursor=pointer]:
+                            - /url: /goto?url=CAESZgHEIkXX_MzpU-aBz8A7nokdW9GJPAtSJrrAx2FUNcyMvKCrz2k9_H2WQBdBQY5b1ros6mh1aNFUmLMQn8l0GjXnZeWaA6L7qIxTeqhr2r-bB7wUXDXwI2I_b9Jfy13y3btfqVnatA
+                          - generic [ref=e1328]:
+                            - generic [ref=e1329]:
+                              - generic [ref=e1332]:
+                                - text: YouTube
+                                - generic [ref=e1333]: ·HUB Scuola
+                              - button [ref=e1337] [cursor=pointer]
+                            - generic [ref=e1342]:
+                              - button [ref=e1347] [cursor=pointer]:
+                                - generic [ref=e1348]: 2:52
+                              - generic [aria-hidden] [ref=e1355]: Leonardo's Mona Lisa
+                      - listitem [ref=e1356]:
+                        - generic [ref=e1357]:
+                          - link [ref=e1358] [cursor=pointer]:
+                            - /url: /goto?url=CAESdgHEIkXXUNnvfyKh1ncH6jB6TaMLB7hqRep1gq3PGCi5OEhvESWgw2fWIriUiZIhDOgIJLYbwPeS-Fa1OZupPtIZtAKB8ly7HBLcz-mJVF7Bzm5g-Qnck0IA1tKzLf9ejWBMdUMUk84Aw82Hj6yLvPnrSn6Tk1c
+                          - generic [ref=e1359]:
+                            - generic [ref=e1360]:
+                              - generic [ref=e1363]: Arte.it
+                              - button [ref=e1367] [cursor=pointer]
+                            - generic [ref=e1373]:
+                              - generic [aria-hidden] [ref=e1374]: Monna Lisa o Gioconda - Arte.it
+                              - generic [ref=e1375]: "Monna Lisa o Gioconda: Leonardo da Vinci, 1503-1519 ca., olio su tavola di legno di pioppo, 77 x 53 cm, Museo del Louvre, Parigi. ..."
+                      - listitem [ref=e1378]:
+                        - generic [ref=e1379]:
+                          - link [ref=e1380] [cursor=pointer]:
+                            - /url: /goto?url=CAESZgHEIkXX2D-n0YV99A9SgLOkpp77-y6I_sYkRshVvX4jdxfdNro9V54ifc343oQaG1fgjUAYloOkH3iI0w7jUfYI4Gp84y9roDSR4su1-PNWJT3IOBVag0X_YJ3amhonYRPlhxYL6Q
+                          - generic [ref=e1381]:
+                            - generic [ref=e1382]:
+                              - generic [ref=e1385]:
+                                - text: YouTube
+                                - generic [ref=e1386]: ·ArtandtheCities - Storia dell'arte e viaggi
+                              - button [ref=e1390] [cursor=pointer]
+                            - generic [ref=e1395]:
+                              - button [ref=e1400] [cursor=pointer]:
+                                - generic [ref=e1401]: 9:46
+                              - generic [aria-hidden] [ref=e1408]: 9 dettagli della Gioconda di Leonardo che (forse) non hai mai ...
+                      - listitem [ref=e1409]:
+                        - generic [ref=e1410]:
+                          - link [ref=e1411] [cursor=pointer]:
+                            - /url: /goto?url=CAESbAHEIkXXbDme_ABsapHoL_WSQT4yeeMsose07bq2p_o2H4BbpSrMhS_54T1BMD6RJbtwxWJb2Vmopcr-ZNfNytkbiPI9QOKpBVQimeEhdxh2BD0n9u4uURAv7n82TNf8QSkY4iaaCYeUD12v7A
+                          - generic [ref=e1412]:
+                            - generic [ref=e1413]:
+                              - generic [ref=e1416]:
+                                - text: YouTube
+                                - generic [ref=e1417]: ·Geopop
+                              - button [ref=e1421] [cursor=pointer]
+                            - generic [ref=e1426]:
+                              - button [ref=e1431] [cursor=pointer]:
+                                - generic [ref=e1432]: 3m
+                              - generic [aria-hidden] [ref=e1444]: La vera storia della Gioconda di Leonardo da Vinci
+                      - listitem [ref=e1445]:
+                        - generic [ref=e1446]:
+                          - link [ref=e1447] [cursor=pointer]:
+                            - /url: /goto?url=CAESdQHEIkXXJ2LsMdLhkFKy3V69Jk8_vgbKWukDtPXasXl7I4OQXN205MqaRAjFjB1RoiDArvR0PRPw9kVQFpN5X3a3zVDulL3l2V2I90d08cAu2hJ_6MQKH2FT5fEGMHk0bZcB9kbcB-qgQ3nOCG0MoXYPLmyDAw
+                          - generic [ref=e1448]:
+                            - generic [ref=e1449]:
+                              - generic [ref=e1452]: Studenti.it
+                              - button [ref=e1456] [cursor=pointer]
+                            - generic [ref=e1462]:
+                              - generic [aria-hidden] [ref=e1463]: "La Gioconda: storia, descrizione e significato del dipinto di Leonardo | Studenti.it"
+                              - generic [ref=e1464]: "La Gioconda: olio su tavola (77cm x 53 cm) di Leonardo da Vinci (1503 circa), al Musée du Louvre; ritrae Lisa Gherardini, moglie d..."
+                      - listitem [ref=e1467]:
+                        - generic [ref=e1468]:
+                          - link [ref=e1469] [cursor=pointer]:
+                            - /url: /goto?url=CAESZgHEIkXXaZGrvIRiy4by-5amGL4tNMRRqEpkxz0SZ4h7dQQJnfzLrnTeX4CUKjbPy4XGTQ4mGHDxyrEND0SI6Hs-7RBz4h31BWtL20a975Z3UdBCLuCjiOvok4mRWX8hKb4YNw3hiw
+                          - generic [ref=e1470]:
+                            - generic [ref=e1471]:
+                              - generic [ref=e1474]:
+                                - text: Instagram
+                                - generic [ref=e1475]: ·La Maison de la Petite Sara | Art Gallery
+                              - button [ref=e1479] [cursor=pointer]
+                            - generic [ref=e1484]:
+                              - link [ref=e1488] [cursor=pointer]:
+                                - /url: /goto?url=CAESZgHEIkXXaZGrvIRiy4by-5amGL4tNMRRqEpkxz0SZ4h7dQQJnfzLrnTeX4CUKjbPy4XGTQ4mGHDxyrEND0SI6Hs-7RBz4h31BWtL20a975Z3UdBCLuCjiOvok4mRWX8hKb4YNw3hiw
+                                - generic [ref=e1489]: 1:08
+                              - generic [aria-hidden] [ref=e1493]: La Gioconda, realizzata da Leonardo da Vinci tra il 1503 ed ...
+                    - button [aria-hidden] [ref=e1494] [cursor=pointer]
+              - generic [ref=e1501]:
+                - generic [ref=e1504]:
+                  - text: Le risposte dell'AI potrebbero contenere errori.
+                  - link [ref=e1505] [cursor=pointer]:
+                    - /url: https://support.google.com/websearch?p=ai_overviews
+                    - text: Scopri di più
+                - generic [ref=e1506]:
+                  - generic [ref=e1507]:
+                    - status [ref=e1508]
+                    - button [ref=e1510] [cursor=pointer]
+                  - button [ref=e1521] [cursor=pointer]
+                  - generic [ref=e1527]:
+                    - button [ref=e1529] [cursor=pointer]
+                    - button [ref=e1534] [cursor=pointer]
+                  - button [ref=e1541] [cursor=pointer]
+            - button "Mostra di più in AI Overview" [ref=e1546]:
+              - generic [ref=e304] [cursor=pointer]: Mostra altro
+          - generic [ref=e312]:
+            - generic [ref=e320]:
+              - heading "Gioconda" [level=2] [ref=e1547]
+              - generic [ref=e324]:
+                - generic [ref=e325]: Dipinto
+                - button "Altre opzioni per Gioconda" [ref=e1548] [cursor=pointer]
+            - group "Risultati in primo piano" [ref=e1549]:
+              - generic [ref=e343]:
+                - list [ref=e346]:
+                  - listitem [ref=e347]:
+                    - button [ref=e1550] [cursor=pointer]:
+                      - img "Immagine di La Gioconda copiata e rivisitata dal Cinquecento a oggi" [ref=e1551]
+                  - listitem [ref=e355]:
+                    - button [ref=e1552] [cursor=pointer]:
+                      - img "Immagine di Gioconda o Monna Lisa | Museo Leonardo Da Vinci Experience" [ref=e1553]
+                  - listitem [ref=e363]:
+                    - button [ref=e1554] [cursor=pointer]:
+                      - img "Immagine di Quanta Toscana c'è dentro la Gioconda? | Visit Tuscany" [ref=e1555]
+                  - listitem [ref=e371]:
+                    - link "Altre immagini" [ref=e1556] [cursor=pointer]:
+                      - /url: /search?sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&q=gioconda&udm=2&source=univ&sa=X&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQnN8JegQIKBAD
+                - generic [ref=e384]:
+                  - generic [ref=e385]: La Gioconda, nota anche come Monna Lisa, è un dipinto a olio su tavola di pioppo realizzato da Leonardo da Vinci, databile al 1503-1506 circa e conservato nel Museo del Louvre di Parigi col numero 779 di catalogo.
+                  - generic [ref=e386]:
+                    - text: "Fonte:"
+                    - link "Wikipedia" [ref=e1557] [cursor=pointer]:
+                      - /url: /goto?url=CAESYQHEIkXXkuu2o8TkgtvDshKncuiiPGA1bKVNxlrLW7XrS0QEu9tl0i1NbgZenf1ZGbZVMyW6sOflM_9_wLlFOeVGMJ_6_3pij1IETVo438Bi7lBEr8PK4ssuOUjbX1fpYYY&gsessionid=wEJnVGyJs8FsitVzHigwW7pELpqZzy5B_dbU-P-P-AHjiMMQirS9UQ
+                - link "Artista Ulteriori informazioni al riguardo Leonardo da Vinci" [ref=e1558] [cursor=pointer]:
+                  - /url: /search?sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&q=Leonardo+da+Vinci&si=AE1YtOokWSHJBSjaFAVuHrKvdUXDnt4IC6FbHBKzd9pU_Dnj_HuIAFy-bsWgYxsdxxG4fzJ_bzYBafSOFkWt-MSK8yqcOUuKs_U9TGWTtG02CP5ggPvPQbf2HnWEX-ZV5EGpmkQP5Di2s9yIlPRyXwpNoplI2SpV02eoQQgS7JHbJIViprqRVQTROSwcRsJXzUX3dr333CaS&sa=X&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQ18AJegQIMhAB
+                  - generic [ref=e395]:
+                    - generic [ref=e396]:
+                      - generic [ref=e397]: Artista
+                      - generic:
+                        - generic "Ulteriori informazioni al riguardo"
+                    - generic [ref=e398]: Leonardo da Vinci
+                - link "Luogo Ulteriori informazioni al riguardo Museo del Louvre (dal 1797)" [ref=e1559] [cursor=pointer]:
+                  - /url: /search?sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&q=Museo+del+Louvre&si=AE1YtOokWSHJBSjaFAVuHrKvdUXDnt4IC6FbHBKzd9pU_Dnj_CDixLuS-zSCsEojzwr-V38UwR3KwDQsWpmXbxcLDT9_XyjASTgdGkwQrwmS27HgrYG2z0qYml15QXKT25JAgmoU8984TbKRXkqSIh4ykdK9aGCevL4NQwWEfoBX4KiE83v3mrKygPuBkL9XytTWOfyy9gP_&sa=X&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQ18AJegQILBAB
+                  - generic [ref=e410]:
+                    - generic [ref=e411]:
+                      - generic [ref=e412]: Luogo
+                      - generic:
+                        - generic "Ulteriori informazioni al riguardo"
+                    - generic [ref=e413]: Museo del Louvre (dal 1797)
+            - generic [ref=e431]:
+              - generic [ref=e435]:
+                - generic [ref=e436]: Data di creazione
+                - generic [ref=e437]: "1503"
+              - generic [ref=e442]:
+                - generic [ref=e443]: Periodo
+                - link "Rinascimento" [ref=e1560] [cursor=pointer]:
+                  - /url: /search?sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&q=Rinascimento&si=AE1YtOokWSHJBSjaFAVuHrKvdUXDnt4IC6FbHBKzd9pU_Dnj_CoZMESppApqjrzeWJJzVfccWgo8kD06k-dJiPL6kiFZWKEkBdvs7OtOjndzoUtsUVfGy-pGiXEI2kaHt_tpUoSIV6EKs138x3CE8gVnt2vA06gcfUMN3jRGKHxBsyu1dUvFothzGI5E9jL4eAB1e_jzi8rP&sa=X&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQmxN6BAgdEAI
+              - generic [ref=e450]:
+                - generic [ref=e451]: Supporto
+                - link "Colore ad olio" [ref=e1561] [cursor=pointer]:
+                  - /url: /search?sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&q=&si=AE1YtOruOSDH5h0KlIqwNcNYS7e3cFcPRS41TGgpXOwnNEOgUzUQqPJOIsTq3bU5cfmD5JpoukEla_6j2GgCoZsgPdr8vV2vnnmBoRfHzS9g2xOEaWgcVL1whcdZocLRA3V2KiyrQU4hYT9cyst13qnDyegevmgQbyzOqHWrp9246O_aVi1R7eE%3D&sa=X&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQmxN6BAgbEAI
+              - generic [ref=e458]:
+                - generic [ref=e459]: Generi
+                - generic [ref=e461]:
+                  - link "Ritratto" [ref=e1562] [cursor=pointer]:
+                    - /url: /search?sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&q=&si=AE1YtOruOSDH5h0KlIqwNcNYS7e3cFcPRS41TGgpXOwnNEOgU8itFhg0Q0JgM2FkBuJapBA6PADeGfzDijYk5STHd4VjfmmE2LEO4DMsyFjFnopKxx8rV8NuKS_hORaxFpchdxazlS4Io4uAcWDLb6eYqx2DN7av1jlpybJxobhnVOp93TYX6kHU04lkrYiKbBdAXNUFsxXOXPyM0QcoUH03tkFdOB04Mky1hQ5bpVfcSnKkxVoacsxurZZ1zdz9G85PW8kSQl9E&sa=X&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQmxN6BAgcEAI
+                  - text: ","
+                  - link "Pittura ritrattistica" [ref=e1563] [cursor=pointer]:
+                    - /url: /search?sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&q=&si=AE1YtOruOSDH5h0KlIqwNcNYS7e3cFcPRS41TGgpXOwnNEOgUy3SyF1P_n9FNeM5KsndFEXAn_gwRGuU20E9Iv77vVHT4TXWS03scGce2kpkr1S_hiZXbe6iRAEQhdwhAE3LQFw5xrJkA5NLgjGSOIEIEfhFY92oajjMEvxVPjoQLEJBa4KixEZM6Jfew-o_IW1EfupGilXrFxlorz1jXTYUHWDnH_1w-euulg24AeXbAF6JbuxNjncdy4R9_KLXSBIkE23bXoYu&sa=X&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQmxN6BAgcEAM
+            - generic [ref=e466]:
+              - heading "Ricerche correlate" [level=3] [ref=e1564]
+              - generic [ref=e473]:
+                - list [ref=e474]:
+                  - listitem [ref=e476]:
+                    - generic [ref=e477]:
+                      - link "Ultima Cena Leonardo da Vinci" [ref=e1565] [cursor=pointer]:
+                        - /url: /search?sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&si=AE1YtOokWSHJBSjaFAVuHrKvdUXDnt4IC6FbHBKzd9pU_Dnj_OPEPWSfGvEKQZ1LtWHGdKC14Lrgc8IglrD8ajkIHi5DfBRv4pZGN6ZeCNOtRQ5R13ddYv5swCZ9XHJddE3i7w_8zdFbfJ6nKJFr_kPiM35z1CUF01F_psGgseWjrYayB0mA6Rq7750HboTRvyj7P-6QXX7lrwZUc1v1d47ujhWUZ2ELPjn_Bx3AnWG94ZhnfOUHaeE4Um3qBWQeQkxLK1NJ6QpyFgX9-v9AJBX4h4dJpZogvxLxvhaE5ig2vOIh8tARCVg%3D&q=Ultima+Cena+(Leonardo)&sa=X&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQs9oBKAB6BAgTEAY
+                      - generic [ref=e482]:
+                        - heading [level=3] [aria-hidden] [ref=e483]:
+                          - generic [ref=e484]: Ultima Cena
+                        - generic [ref=e486]: Leonardo da Vinci
+                  - listitem [ref=e489]:
+                    - generic [ref=e490]:
+                      - link "Ragazza col turbante Johannes Vermeer" [ref=e1566] [cursor=pointer]:
+                        - /url: /search?sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&si=AE1YtOruOSDH5h0KlIqwNcNYS7e3cFcPRS41TGgpXOwnNEOgUxnLWOsw82KmAocjSGCd25Oh0QlHRm54yEUw0EM3KCuzauMniJL4So9cS1ZSQVBUj80aJaMJs3SJguwoU_AA41347eG7IljGHSFYnr8ZcuVcUn_gAvRCrRG9DIA4981PfTcYOX0srCEdhA6-Zbzt52Lvt1BIzvUU5g0wbJkgP57efAEttHCOHraAFlDjN5lTmSAABf-nY0QtIeW8OZgoYOtlrrD5RtVAzPLBnJa2ZkG832MsB0jcmG8I87JWfjUlJDFxkxo%3D&q=Ragazza+col+turbante&sa=X&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQs9oBKAB6BAgTEAo
+                      - generic [ref=e495]:
+                        - heading [level=3] [aria-hidden] [ref=e496]:
+                          - generic [ref=e497]: Ragazza col turbante
+                        - generic [ref=e499]: Johannes Vermeer
+                  - listitem [ref=e502]:
+                    - generic [ref=e503]:
+                      - link "Dama con l'ermellino Leonardo da Vinci" [ref=e1567] [cursor=pointer]:
+                        - /url: /search?sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&si=AE1YtOruOSDH5h0KlIqwNcNYS7e3cFcPRS41TGgpXOwnNEOgU9phZSZupaUVzZyFu3zfNMYWBovPYu_4AsvEXbCu0HtegjD3EIuv7h2-tIr90KXq8Rw63FvpdUjPy8lr-LFafPFMl_edyB3zQLksQpLrvt4xMG6I7BwXUDK57LrOrX7hJv8LxXvWOYOxhuwLuVjQECXeIe707KohNQaKDkBCczZVhjnq_0RbiPJ1BVrqAlGFaDvWKZc5QZheXs1t9o6GQ7I51orPyep7t0wtDzaPIeEcuj4ARX1jnWeJx8Ikc00cYXnR9H0%3D&q=Dama+con+l%27ermellino&sa=X&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQs9oBKAB6BAgTEA4
+                      - generic [ref=e508]:
+                        - heading [level=3] [aria-hidden] [ref=e509]:
+                          - generic [ref=e510]: Dama con l'ermellino
+                        - generic [ref=e512]: Leonardo da Vinci
+                - link "Mostra altro" [ref=e1568] [cursor=pointer]:
+                  - /url: /search?sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&q=Gioconda&stick=H4sIAAAAAAAAAONgFuLQz9U3yEpKN1KCs7QEgzNTUssTK4v9UitKgktSC4p_MQoFZSanFiVnpCok5xcVpeYklqQuYuVwz8xPzs9LSdzByniLTZLBTTI3b-M1vvL6h2qbQwpqz13dd-vkz2zPcgDuhmrCaAAAAA&sa=X&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQzO0BKAR6BAgTEBQ
+            - generic [ref=e524]:
+              - heading "Le persone hanno chiesto anche" [level=2] [ref=e1569]
+              - generic [ref=e527]:
+                - button "Qual è la storia della Gioconda?" [ref=e1570] [cursor=pointer]
+                - button "Quanto vale la gioconda in euro?" [ref=e1571] [cursor=pointer]
+                - button "Qual è il vero significato della Gioconda?" [ref=e1572] [cursor=pointer]
+                - button "La Gioconda è italiana o francese?" [ref=e1573] [cursor=pointer]
+          - generic [ref=e585]:
+            - heading "Risultati web" [level=2] [ref=e1574]
+            - generic [ref=e587]:
+              - generic [ref=e590]:
+                - link "La Gioconda o Monna Lisa - Archivio di Stato di Firenze Archivio di Stato di Firenze https://archiviodistatofirenze.cultura.gov.it › asfi › mostre" [ref=e1575] [cursor=pointer]:
+                  - /url: /goto?url=CAESswEBxCJF14_9z-Sp9joE89zPfJ9yYwDX3LkCEAsVK1AKA_0sj_blzYMwbAmylpls7eF2D4kGRv3LknMDbSyJ3dxJg-dJ5jvDbdXYiLJTFMRKPQcY5O59hx4iJTNCZHOEV96Tfptk4AuhJl8XNlyz95k_5FEU_EW5vCovRz7DHSvejDm8wSg6sowWtneonrcOaO8jJOYcTc6dMVuFQKXUkPa081P1Q_I3WAY0A9iGkCGPOvYd-Q&gsessionid=wEJnVGyJs8FsitVzHigwW7pELpqZzy5B_dbU-P-P-AHjiMMQirS9UQ
+                  - heading "La Gioconda o Monna Lisa - Archivio di Stato di Firenze" [level=3] [ref=e1576]
+                  - generic [ref=e599]:
+                    - generic [ref=e600]: Archivio di Stato di Firenze
+                    - generic [ref=e602]: https://archiviodistatofirenze.cultura.gov.it › asfi › mostre
+                - button "Informazioni su questo risultato" [ref=e1577] [cursor=pointer]
+              - generic [ref=e615]:
+                - text: La
+                - emphasis [ref=e616]: Gioconda
+                - text: "è l'unico ritratto di Leonardo da Vinci di cui non sia stata messa in dubbio la paternità. L'opera è comunemente conosciuta con due denominazioni: ..."
+          - generic [ref=e620]:
+            - generic [ref=e622]:
+              - heading "Video" [level=2] [ref=e1578]
+              - button "Informazioni su questo risultato" [ref=e1579] [cursor=pointer]
+            - generic [ref=e634]:
+              - generic [ref=e638]:
+                - generic [ref=e639]:
+                  - generic [ref=e640]:
+                    - link [ref=e1580] [cursor=pointer]:
+                      - /url: /goto?url=CAESZgHEIkXXRUuQ6xKPJuBukKlhMi6YRFZj88D8chQrQI8Y4J8em9pCGtq5koEtoFjlvMVrszmbGUR6mKlWvpZFNIl9cpvI4wm0kcmaACoS4YaqTK3YaJC2G1dvFFBa59ThK4iq16VPtQ&gsessionid=wEJnVGyJs8FsitVzHigwW7pELpqZzy5B_dbU-P-P-AHjiMMQirS9UQ
+                      - heading "9 dettagli della Gioconda di Leonardo che (forse) non hai mai ... YouTube ArtandtheCities - Storia dell'arte e viaggi 26 feb 2023" [level=3] [ref=e1581]:
+                        - generic [ref=e644]: 9 dettagli della Gioconda di Leonardo che (forse) non hai mai ...
+                        - generic [ref=e648]:
+                          - generic [ref=e649]:
+                            - text: YouTube
+                            - generic [ref=e650]: · ArtandtheCities - Storia dell'arte e viaggi
+                          - generic [ref=e651]: 26 feb 2023
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic:
+                            - generic [aria-hidden]:
+                              - text: YouTube
+                              - generic: · ArtandtheCities - Storia dell'arte e viaggi
+                        - button "Informazioni su questo risultato" [ref=e1582] [cursor=pointer]
+                  - link "9 dettagli della Gioconda di Leonardo che (forse) non hai mai ... di ArtandtheCities - Storia dell'arte e viaggi su YouTube. Riproduzione su YouTube. 9:46" [ref=e1583] [cursor=pointer]:
+                    - /url: /goto?url=CAESZgHEIkXXRUuQ6xKPJuBukKlhMi6YRFZj88D8chQrQI8Y4J8em9pCGtq5koEtoFjlvMVrszmbGUR6mKlWvpZFNIl9cpvI4wm0kcmaACoS4YaqTK3YaJC2G1dvFFBa59ThK4iq16VPtQ&gsessionid=wEJnVGyJs8FsitVzHigwW7pELpqZzy5B_dbU-P-P-AHjiMMQirS9UQ
+                    - generic [ref=e667]: 9:46
+                - button "16 momenti chiave in questo video" [ref=e1584] [cursor=pointer]
+              - generic [ref=e687]:
+                - generic [ref=e688]:
+                  - link [ref=e1585] [cursor=pointer]:
+                    - /url: /goto?url=CAESZgHEIkXXBIbihNhTe9A0sqQj2tmelQe9u38QKgmmd58a6FbEKEuvsuPV87kx7tvFOdvflNKaU1dbYerkyIVQ93PIi9kQo4GqlMl2-NdEE4pvA6kfbk9Zzc1-ah-6vUrLLrkFd_QmuA&gsessionid=wEJnVGyJs8FsitVzHigwW7pELpqZzy5B_dbU-P-P-AHjiMMQirS9UQ
+                    - heading "La vera storia della Gioconda di Leonardo da Vinci YouTube Geopop 9 nov 2023" [level=3] [ref=e1586]:
+                      - generic [ref=e692]: La vera storia della Gioconda di Leonardo da Vinci
+                      - generic [ref=e696]:
+                        - generic [ref=e697]:
+                          - text: YouTube
+                          - generic [ref=e698]: · Geopop
+                        - generic [ref=e699]: 9 nov 2023
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic [aria-hidden]:
+                            - text: YouTube
+                            - generic: · Geopop
+                      - button "Informazioni su questo risultato" [ref=e1587] [cursor=pointer]
+                - link "La vera storia della Gioconda di Leonardo da Vinci di Geopop su YouTube. Riproduzione su YouTube. 9:44" [ref=e1588] [cursor=pointer]:
+                  - /url: /goto?url=CAESZgHEIkXXBIbihNhTe9A0sqQj2tmelQe9u38QKgmmd58a6FbEKEuvsuPV87kx7tvFOdvflNKaU1dbYerkyIVQ93PIi9kQo4GqlMl2-NdEE4pvA6kfbk9Zzc1-ah-6vUrLLrkFd_QmuA&gsessionid=wEJnVGyJs8FsitVzHigwW7pELpqZzy5B_dbU-P-P-AHjiMMQirS9UQ
+                  - generic [ref=e715]: 9:44
+              - generic [ref=e722]:
+                - generic [ref=e723]:
+                  - link [ref=e1589] [cursor=pointer]:
+                    - /url: /goto?url=CAESZgHEIkXXjM38boK-xyr1QbB-esCUPyQin3iGvHltcpwCOIoOAHTBSHOke9AGspn6xB-hRu4ye2IJgbVEE6_MSR_VmINTFNKo1OJG7E8D9lzigfKuNHctg4W_aJydOfW7AArp3HGMJQ&gsessionid=wEJnVGyJs8FsitVzHigwW7pELpqZzy5B_dbU-P-P-AHjiMMQirS9UQ
+                    - heading "Chi era la Gioconda? La storia del celebre dipinto di Leonardo ... YouTube La7 Attualità 27 ott 2024" [level=3] [ref=e1590]:
+                      - generic [ref=e727]: Chi era la Gioconda? La storia del celebre dipinto di Leonardo ...
+                      - generic [ref=e731]:
+                        - generic [ref=e732]:
+                          - text: YouTube
+                          - generic [ref=e733]: · La7 Attualità
+                        - generic [ref=e734]: 27 ott 2024
+                  - generic:
+                    - generic:
+                      - generic:
+                        - generic:
+                          - generic [aria-hidden]:
+                            - text: YouTube
+                            - generic: · La7 Attualità
+                      - button "Informazioni su questo risultato" [ref=e1591] [cursor=pointer]
+                - link "Chi era la Gioconda? La storia del celebre dipinto di Leonardo ... di La7 Attualità su YouTube. Riproduzione su YouTube. 3:03" [ref=e1592] [cursor=pointer]:
+                  - /url: /goto?url=CAESZgHEIkXXjM38boK-xyr1QbB-esCUPyQin3iGvHltcpwCOIoOAHTBSHOke9AGspn6xB-hRu4ye2IJgbVEE6_MSR_VmINTFNKo1OJG7E8D9lzigfKuNHctg4W_aJydOfW7AArp3HGMJQ&gsessionid=wEJnVGyJs8FsitVzHigwW7pELpqZzy5B_dbU-P-P-AHjiMMQirS9UQ
+                  - generic [ref=e752]: 3:03
+            - link "Visualizza tutti i video" [ref=e1594] [cursor=pointer]:
+              - /url: /search?sca_esv=96e68ca0525a65c6&hl=it&gl=it&udm=vids&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&q=gioconda&sa=X&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQ8ccDKAJ6BAhREAU
+              - separator [aria-hidden] [ref=e757]
+              - generic [ref=e758]: Mostra tutto
+          - generic [ref=e766]:
+            - heading "Risultati web" [level=2] [ref=e1595]
+            - generic [ref=e768]:
+              - generic [ref=e771]:
+                - 'link "La Gioconda di Leonardo: storia e significato ELLE Decor https://www.elledecor.com › lifestyle › gioconda-leonar..." [ref=e1596] [cursor=pointer]':
+                  - /url: /goto?url=CAESkQEBxCJF1yZSRyWzc2PbKxiG_n1JX5ayqfTFI7mEI8ynxANsVLa693hHg7HSDy4XgpbrAcgzcpXL8Kf8YRP0HrtDXO10hA0LAybDxWlYD2LG03m4bXPBu2awSLwttYQqDzgnTOOxJ53MBu6pnR3IhFgScxTt-ZpSPYZmKrbdGuKB3T55gmDxpvKQOBuHKXruoeVT&gsessionid=wEJnVGyJs8FsitVzHigwW7pELpqZzy5B_dbU-P-P-AHjiMMQirS9UQ
+                  - 'heading "La Gioconda di Leonardo: storia e significato" [level=3] [ref=e1597]'
+                  - generic [ref=e780]:
+                    - generic [ref=e781]: ELLE Decor
+                    - generic [ref=e783]: https://www.elledecor.com › lifestyle › gioconda-leonar...
+                - button "Informazioni su questo risultato" [ref=e1598] [cursor=pointer]
+              - generic [ref=e795]:
+                - generic [ref=e796]: 12 feb 2022 —
+                - generic [ref=e797]:
+                  - emphasis [ref=e798]: La Gioconda è sicuramente una delle opere artistiche più note a livello mondiale
+                  - text: . Dipinta da Leonardo da Vinci intorno al 1503-1504 e realizzata ...
+          - generic [ref=e804]:
+            - generic [ref=e807]:
+              - link "La Gioconda di Leonardo YouTube · HUB Scuola Oltre 47,2K visualizzazioni · 6 anni fa" [ref=e1599] [cursor=pointer]:
+                - /url: /goto?url=CAESZgHEIkXXQyF7KGLGzTX1ouA29u3mv6actHMsDYwFzP7D4JTfV8MKv4Ogmv6JX2YRIp6IkpvEDL5NqiiQZ10cvMVppNiWQ7xJzxmgNsSHVtJDHvJBdZI3mKW8AXbQ-5CmwXaIsg7dJQ&gsessionid=wEJnVGyJs8FsitVzHigwW7pELpqZzy5B_dbU-P-P-AHjiMMQirS9UQ
+                - heading "La Gioconda di Leonardo" [level=3] [ref=e1600]
+                - generic [ref=e816]:
+                  - generic [ref=e817]: YouTube · HUB Scuola
+                  - generic [ref=e819]: Oltre 47,2K visualizzazioni · 6 anni fa
+              - button "Informazioni su questo risultato" [ref=e1601] [cursor=pointer]
+            - generic [ref=e830]:
+              - link "La Gioconda di Leonardo di HUB Scuola su YouTube. Riproduzione su YouTube. 2:25" [ref=e1602] [cursor=pointer]:
+                - /url: /goto?url=CAESZgHEIkXXQyF7KGLGzTX1ouA29u3mv6actHMsDYwFzP7D4JTfV8MKv4Ogmv6JX2YRIp6IkpvEDL5NqiiQZ10cvMVppNiWQ7xJzxmgNsSHVtJDHvJBdZI3mKW8AXbQ-5CmwXaIsg7dJQ&gsessionid=wEJnVGyJs8FsitVzHigwW7pELpqZzy5B_dbU-P-P-AHjiMMQirS9UQ
+                - generic [ref=e832]: 2:25
+              - generic [ref=e843]: Si tratta di uno dei quadri più famosi al mondo, che ha dato luogo a mille interpretazioni sul sorriso della sua protagonista, ...
+          - generic [ref=e848]:
+            - generic [ref=e851]:
+              - link "Gioconda o Monna Lisa Museo Leonardo Da Vinci Experience | https://www.leonardodavincimuseo.com › prodotto › gi..." [ref=e1604] [cursor=pointer]:
+                - /url: /goto?url=CAESwQEBxCJF1y0DlC25gTzzQ2erMJVEw3o7ydLwLSiUf5UAiObF_BEM_7rHkaesPjSZ_Y5mW0hT0HNmAVtEzm8nZIN7Hmlk9VbH4c2Te_8Mq7U6zTFVTVTuai3FBN6zzvOCGHb_ja9AT0BafO4fSESE1uxz-MNarauOI9A_2J9plqhuEpqnTLybxtUB83XvW9N8tm5U89ccVMIyb4jK0qNbOv6ed9GtAody9u51O0-1D5YNmbb6psKZh_zqHCxzsX1O6gFt&gsessionid=wEJnVGyJs8FsitVzHigwW7pELpqZzy5B_dbU-P-P-AHjiMMQirS9UQ
+                - heading "Gioconda o Monna Lisa" [level=3] [ref=e1605]
+                - generic [ref=e860]:
+                  - generic [ref=e861]: Museo Leonardo Da Vinci Experience |
+                  - generic [ref=e863]: https://www.leonardodavincimuseo.com › prodotto › gi...
+              - button "Informazioni su questo risultato" [ref=e1606] [cursor=pointer]
+            - generic [ref=e876]:
+              - emphasis [ref=e877]: Originariamente identificato nel 1550 da Giorgio Vasari come Monna Lisa
+              - text: ", questo ritratto è certamente l'opera più famosa di Leonardo da Vinci."
+            - generic [ref=e879]:
+              - generic [ref=e880]: Da 35,00 € a 125,00 €
+              - text: ·
+              - generic [ref=e881]: Disponibile
+          - generic [ref=e887]:
+            - generic [ref=e890]:
+              - link "Monna Lisa o Gioconda Arte.it https://www.arte.it › leonardo › loc › monna-lisa-o-gioco..." [ref=e1607] [cursor=pointer]:
+                - /url: /goto?url=CAESdgHEIkXXlwpFOo4VMXJa8akJClga2ZokJlCu5Cvgk0xaWAcNLh22mR4b8K21sD-GqUYXr7UCfRYUmLMzcdof5n9MeUehntMYI9MRm6Ma3lfOIACsU3OXKyhZOulwL2plRNq1QdHPbCWqF9za0bedGxGgfUfdEdw&gsessionid=wEJnVGyJs8FsitVzHigwW7pELpqZzy5B_dbU-P-P-AHjiMMQirS9UQ
+                - heading "Monna Lisa o Gioconda" [level=3] [ref=e1608]
+                - generic [ref=e899]:
+                  - generic [ref=e900]: Arte.it
+                  - generic [ref=e902]: https://www.arte.it › leonardo › loc › monna-lisa-o-gioco...
+              - button "Informazioni su questo risultato" [ref=e1609] [cursor=pointer]
+            - generic [ref=e915]:
+              - text: Il ritratto
+              - emphasis [ref=e916]: mostra una donna seduta a mezza figura
+              - text: ", girata a sinistra, ma con il volto frontale, rivolto verso lo spettatore. Le mani sono dolcemente adagiate ..."
+          - generic [ref=e920]:
+            - generic [ref=e923]:
+              - link "La Gioconda di Leonardo Arte Svelata https://www.artesvelata.it › gioconda-leonardo" [ref=e1610] [cursor=pointer]:
+                - /url: /goto?url=CAESaAHEIkXX3ZmmR_M2B2Z_oNUQkmERhL9yBS3RRzsq7UzyzFbbofWOywhrTC064TgbzGwVFvulsh_fgO4vJRWINBq8ptiR5QpW_J2tmpswDL0J5aqcCMAF-lWzGiauyq5oRdusYdKKvI1a&gsessionid=wEJnVGyJs8FsitVzHigwW7pELpqZzy5B_dbU-P-P-AHjiMMQirS9UQ
+                - heading "La Gioconda di Leonardo" [level=3] [ref=e1611]
+                - generic [ref=e932]:
+                  - generic [ref=e933]: Arte Svelata
+                  - generic [ref=e935]: https://www.artesvelata.it › gioconda-leonardo
+              - button "Informazioni su questo risultato" [ref=e1612] [cursor=pointer]
+            - generic [ref=e948]:
+              - text: Forse iniziata da Leonardo intorno al 1503, la
+              - emphasis [ref=e949]: Gioconda
+              - text: è, all'apparenza, un ritratto femminile. Nonostante i numerosi studi, non è stato tuttavia dimostrato ...
+          - generic [ref=e953]:
+            - generic [ref=e956]:
+              - 'link "La Gioconda: storia, descrizione e significato del dipinto di ... Studenti.it https://www.studenti.it › la-gioconda-leonardo-da-vinci" [ref=e1613] [cursor=pointer]':
+                - /url: /goto?url=CAESdQHEIkXXmWE_NAt-SW57il9OglIlhwIFdjXMLDPg9a9b-oyGCefWZgs4oJwjPNSzUxOzi5PSPLZPDLNoTKQNa9AMgxe3TINI5buOZPLAu7Q9KKg14BRgTPJyEvm404jcV2j3xEByrRH1L1ms-de1omdtd12FjQ&gsessionid=wEJnVGyJs8FsitVzHigwW7pELpqZzy5B_dbU-P-P-AHjiMMQirS9UQ
+                - 'heading "La Gioconda: storia, descrizione e significato del dipinto di ..." [level=3] [ref=e1614]'
+                - generic [ref=e965]:
+                  - generic [ref=e966]: Studenti.it
+                  - generic [ref=e968]: https://www.studenti.it › la-gioconda-leonardo-da-vinci
+              - button "Informazioni su questo risultato" [ref=e1615] [cursor=pointer]
+            - generic [ref=e981]:
+              - emphasis [ref=e982]: La Gioconda ritrae a metà figura una giovane donna con lunghi capelli scuri
+              - text: . È inquadrata di tre quarti, il busto è rivolto alla sua destra, il volto verso l' ...
+        - generic [ref=e984]:
+          - generic [ref=e989]:
+            - heading "Ricerche correlate" [level=2] [ref=e1616]
+            - generic [ref=e993]:
+              - generic [ref=e994]:
+                - link "Gioconda significato" [ref=e1617] [cursor=pointer]:
+                  - /url: /search?sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&q=Gioconda+significato&sa=X&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQ1QJ6BAhBEAE
+                - link "Gioconda wikipedia" [ref=e1618] [cursor=pointer]:
+                  - /url: /search?sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&q=Gioconda+wikipedia&sa=X&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQ1QJ6BAhPEAE
+                - link "Gioconda descrizione" [ref=e1619] [cursor=pointer]:
+                  - /url: /search?sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&q=Gioconda+descrizione&sa=X&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQ1QJ6BAhNEAE
+                - link "Monnalisa o Gioconda" [ref=e1620] [cursor=pointer]:
+                  - /url: /search?sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&q=Monnalisa+o+Gioconda&sa=X&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQ1QJ6BAhIEAE
+              - generic [ref=e1051]:
+                - link "Gioconda valore" [ref=e1621] [cursor=pointer]:
+                  - /url: /search?sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&q=Gioconda+valore&sa=X&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQ1QJ6BAhHEAE
+                - link "La Gioconda originale" [ref=e1622] [cursor=pointer]:
+                  - /url: /search?sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&q=La+Gioconda+originale&sa=X&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQ1QJ6BAhFEAE
+                - link "Gioconda chi era" [ref=e1623] [cursor=pointer]:
+                  - /url: /search?sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&q=Gioconda+chi+era&sa=X&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQ1QJ6BAhDEAE
+                - link "Gioconda storia" [ref=e1624] [cursor=pointer]:
+                  - /url: /search?sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&q=Gioconda+storia&sa=X&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQ1QJ6BAhCEAE
+          - navigation [ref=e1108]:
+            - heading "Navigazione nelle pagine" [level=1] [ref=e1625]
+            - text: "1"
+            - link "Pagina 2" [ref=e1626] [cursor=pointer]:
+              - /url: /search?q=gioconda&sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&ei=uo8Za7SaIergp84P6PPigAk&start=10&sa=N&sstk=AYl2yk9w3BAiPZPS5JmIch7dhlPaQiyjKFB9HVEm4G1qP1qU3_vnzWQUHn6LmvhnS3qW53FOOFs7a0_9tCQQtFjbUYntm1X9ET6ZEQ&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQ8tMDegQIPhAE
+              - text: "2"
+            - link "Pagina 3" [ref=e1627] [cursor=pointer]:
+              - /url: /search?q=gioconda&sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&ei=uo8Za7SaIergp84P6PPigAk&start=20&sa=N&sstk=AYl2yk9w3BAiPZPS5JmIch7dhlPaQiyjKFB9HVEm4G1qP1qU3_vnzWQUHn6LmvhnS3qW53FOOFs7a0_9tCQQtFjbUYntm1X9ET6ZEQ&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQ8tMDegQIPhAG
+              - text: "3"
+            - link "Pagina 4" [ref=e1628] [cursor=pointer]:
+              - /url: /search?q=gioconda&sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&ei=uo8Za7SaIergp84P6PPigAk&start=30&sa=N&sstk=AYl2yk9w3BAiPZPS5JmIch7dhlPaQiyjKFB9HVEm4G1qP1qU3_vnzWQUHn6LmvhnS3qW53FOOFs7a0_9tCQQtFjbUYntm1X9ET6ZEQ&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQ8tMDegQIPhAI
+              - text: "4"
+            - link "Pagina 5" [ref=e1629] [cursor=pointer]:
+              - /url: /search?q=gioconda&sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&ei=uo8Za7SaIergp84P6PPigAk&start=40&sa=N&sstk=AYl2yk9w3BAiPZPS5JmIch7dhlPaQiyjKFB9HVEm4G1qP1qU3_vnzWQUHn6LmvhnS3qW53FOOFs7a0_9tCQQtFjbUYntm1X9ET6ZEQ&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQ8tMDegQIPhAK
+              - text: "5"
+            - link "Pagina 6" [ref=e1630] [cursor=pointer]:
+              - /url: /search?q=gioconda&sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&ei=uo8Za7SaIergp84P6PPigAk&start=50&sa=N&sstk=AYl2yk9w3BAiPZPS5JmIch7dhlPaQiyjKFB9HVEm4G1qP1qU3_vnzWQUHn6LmvhnS3qW53FOOFs7a0_9tCQQtFjbUYntm1X9ET6ZEQ&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQ8tMDegQIPhAM
+              - text: "6"
+            - link "Pagina 7" [ref=e1631] [cursor=pointer]:
+              - /url: /search?q=gioconda&sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&ei=uo8Za7SaIergp84P6PPigAk&start=60&sa=N&sstk=AYl2yk9w3BAiPZPS5JmIch7dhlPaQiyjKFB9HVEm4G1qP1qU3_vnzWQUHn6LmvhnS3qW53FOOFs7a0_9tCQQtFjbUYntm1X9ET6ZEQ&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQ8tMDegQIPhAO
+              - text: "7"
+            - link "Pagina 8" [ref=e1632] [cursor=pointer]:
+              - /url: /search?q=gioconda&sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&ei=uo8Za7SaIergp84P6PPigAk&start=70&sa=N&sstk=AYl2yk9w3BAiPZPS5JmIch7dhlPaQiyjKFB9HVEm4G1qP1qU3_vnzWQUHn6LmvhnS3qW53FOOFs7a0_9tCQQtFjbUYntm1X9ET6ZEQ&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQ8tMDegQIPhAQ
+              - text: "8"
+            - link "Pagina 9" [ref=e1633] [cursor=pointer]:
+              - /url: /search?q=gioconda&sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&ei=uo8Za7SaIergp84P6PPigAk&start=80&sa=N&sstk=AYl2yk9w3BAiPZPS5JmIch7dhlPaQiyjKFB9HVEm4G1qP1qU3_vnzWQUHn6LmvhnS3qW53FOOFs7a0_9tCQQtFjbUYntm1X9ET6ZEQ&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQ8tMDegQIPhAS
+              - text: "9"
+            - link "Pagina 10" [ref=e1634] [cursor=pointer]:
+              - /url: /search?q=gioconda&sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&ei=uo8Za7SaIergp84P6PPigAk&start=90&sa=N&sstk=AYl2yk9w3BAiPZPS5JmIch7dhlPaQiyjKFB9HVEm4G1qP1qU3_vnzWQUHn6LmvhnS3qW53FOOFs7a0_9tCQQtFjbUYntm1X9ET6ZEQ&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQ8tMDegQIPhAU
+              - text: "10"
+            - heading [level=2] [ref=e1635]:
+              - link "Avanti" [ref=e1636] [cursor=pointer]:
+                - /url: /search?q=gioconda&sca_esv=96e68ca0525a65c6&hl=it&gl=it&sxsrf=AKL5yDhG3DaMNZ7c0Ei5QdsRbqfJ_nk5eA:1796837306562&ei=uo8Za7SaIergp84P6PPigAk&start=10&sa=N&sstk=AYl2yk9w3BAiPZPS5JmIch7dhlPaQiyjKFB9HVEm4G1qP1qU3_vnzWQUHn6LmvhnS3qW53FOOFs7a0_9tCQQtFjbUYntm1X9ET6ZEQ&ved=2ahUKEwi034DL7MaYAxVq8MkDHei5GJAQ8NMDegQIPhAW
+        - navigation
+    - contentinfo [ref=e1137]:
+      - heading "Link piè di pagina" [level=1] [ref=e1638]
+      - generic [ref=e1639]:
+        - generic [ref=e1641]:
+          - text: Italia
+          - generic [ref=e1643]:
+            - button "Regina Pacis - San Donato, Monza MB - Dal tuo indirizzo IP" [ref=e1645] [cursor=pointer]:
+              - generic [ref=e1646]: Regina Pacis - San Donato, Monza MB
+              - generic [ref=e1648]:
+                - text: "-"
+                - generic [ref=e1649]: Dal tuo indirizzo IP
+            - text: "-"
+            - button "Aggiorna posizione" [ref=e1651] [cursor=pointer]
+        - generic [ref=e1654]:
+          - link "Guida" [ref=e1655] [cursor=pointer]:
+            - /url: https://support.google.com/websearch/?p=ws_results_help&hl=it&fg=1
+          - button "Invia feedback" [ref=e1657] [cursor=pointer]
+          - link "Privacy" [ref=e1659] [cursor=pointer]:
+            - /url: https://policies.google.com/privacy?hl=it&fg=1
+          - link "Termini" [ref=e1660] [cursor=pointer]:
+            - /url: https://policies.google.com/terms?hl=it&fg=1

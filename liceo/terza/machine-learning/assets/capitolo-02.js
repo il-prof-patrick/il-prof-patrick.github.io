@@ -287,23 +287,8 @@
     [1,45.7,17.0,195,3650,1],  [1,55.8,19.8,207,4000,1],  [1,43.5,18.1,202,3400,1],  [1,49.6,18.2,193,3775,1],  [1,50.8,19.0,210,4100,1],  [1,50.2,18.7,198,3775,1]
   ];
 
-  /* Pinguini dell'isola Biscoe (tutti gli Adelia e uno ogni quattro papua): [specie 0=Adelia 2=papua, pinna, massa]; TAB = le sei righe della tabella dell'animazione dei difetti */
-  var BISCOE = [
-    [0,174,3400], [0,180,3600], [0,189,3800], [0,185,3950], [0,180,3800], [0,187,3800], [0,183,3550], [0,187,3200],
-    [0,172,3150], [0,180,3950], [0,186,3500], [0,188,4300], [0,190,3450], [0,200,4050], [0,187,2900], [0,191,3700],
-    [0,186,3550], [0,193,3800], [0,181,2850], [0,194,3750], [0,185,3150], [0,195,4400], [0,185,3600], [0,192,4050],
-    [0,184,2850], [0,192,3950], [0,195,3350], [0,188,4100], [0,192,3725], [0,203,4725], [0,183,3075], [0,190,4250],
-    [0,193,2925], [0,184,3550], [0,199,3750], [0,190,3900], [0,181,3175], [0,197,4775], [0,198,3825], [0,191,4600],
-    [0,193,3200], [0,197,4275], [0,191,3900], [0,196,4075], [2,211,4500], [2,215,5400], [2,209,4400], [2,214,4650],
-    [2,210,4150], [2,218,5700], [2,215,5000], [2,210,4600], [2,207,5050], [2,213,4950], [2,208,3950], [2,222,5550],
-    [2,213,5100], [2,210,4400], [2,208,4300], [2,208,4200], [2,219,4700], [2,220,4700], [2,221,5100], [2,209,4600],
-    [2,212,4625], [2,212,4750], [2,212,4875], [2,212,4750], [2,216,4925], [2,219,4850], [2,216,4725], [2,208,4575],
-    [2,213,4650], [2,217,4875], [2,222,5750]
-  ];
-  var TAB = [1, 2, 26, 52, 73, 74];
-
-/* Capitolo 2 · I dati — quattro animazioni a passi (cifra a 8 × 8, il becco dei pinguini, sei difetti dei dati, scaling),
-   quattro schemi (anatomia di un dataset, quartetto di Anscombe, box plot, one-hot) e due widget (media e mediana, correlazione).
+/* Capitolo 2 · I dati — quattro animazioni a passi (cifra a 8 × 8, il becco dei pinguini, la persona alta 17 metri, scaling),
+   dieci schemi (anatomia di un dataset, sei problemi dei dati, quartetto di Anscombe, box plot, one-hot) e due widget (media e mediana, correlazione).
    I 342 pinguini con le misure sono in js_cap02_dati.js (PING). */
 
   var BLU = '#5b7fd6';                       // terzo colore (la palette del sito ne ha due: verde acqua e ambra)
@@ -463,111 +448,252 @@
     A.txt(606, 308, 'paradosso di Simpson', 't-eti', { p: 4, r: 500 });
   });
 
-  /* ===================== 2.6 · sei difetti, sei danni ===================== */
-  /* Piano del diagramma: pinna 160–240 mm in orizzontale, massa 1800–7000 g in verticale (i punti sono i pinguini di Biscoe, BISCOE). */
-  function dx(f) { return 410 + (f - 160) * 3.72; }
-  var K0 = 250 / 5200, K3 = (300 - 50) / (37500 - 1800);     // pixel per grammo: normale e con l'outlier da 37 500 g
-  function dy(m, k) { return 300 - (m - 1800) * (k || K0); }
-  var JIT = (function () { var r = K.rnd(41), a = []; BISCOE.forEach(function () { a.push([(r() - .5) * 2 * 12, (r() - .5) * 2 * 12]); }); return a; })();
-  var GRIGI = [[165, 5200], [172, 6900], [190, 6900], [236, 6900], [238, 3900], [228, 2200], [210, 2200], [178, 2200], [164, 3400], [236, 5400]];   // pinguini di un'altra isola (schematici)
-  function statoDifetti(i) {
-    var st = { pt: [], dup: [], gr: [], fa: 200.5, fb: 205.6, fence: i === 6 ? 1 : 0 };
-    BISCOE.forEach(function (q, j) {
-      var x = dx(q[1]), y = dy(q[2]), r = 4.5, o = 1;
-      if (i === 1 && (j === TAB[1] || j === TAB[4])) o = 0;                       // valori mancanti
-      if (i === 2) { x += JIT[j][0]; y += JIT[j][1]; }                              // rumore
-      if (i === 3) y = dy(j === TAB[5] ? 37500 : q[2], K3);                          // outlier
-      if (i === 4 && j === TAB[3]) r = 8;                                           // duplicati
-      if (i === 5 && q[0] === 0 && TAB.slice(0, 3).indexOf(j) < 0) o = 0;           // dati sbilanciati: restano 3 Adelia
-      st.pt.push({ x: x, y: y, r: r, o: o });
+  /* ===================== 2.5 · i sette problemi dei dati: un disegno per ciascuno ===================== */
+  var ROSSO = 'var(--errore-ink)';
+  /* Tabellina: x, y in alto a sinistra; larg = larghezze; intest; righe di testi ('' = cella vuota); h = altezza riga.
+     o.cella(r, c, x, y) può disegnare qualcosa al posto del testo (restituisce true). */
+  function tabellina(A, x, y, larg, intest, righe, h, o) {
+    o = o || {};
+    var X = [x], tot = 0;
+    larg.forEach(function (w) { X.push(X[X.length - 1] + w); tot += w; });
+    A.box(x, y, tot, h * (righe.length + 1), 'nodo').style.fill = 'var(--surface-000)';
+    if (o.fondo) o.fondo(X, tot);
+    A.box(x, y, tot, h, 'fondo');
+    intest.forEach(function (t, c) { A.txt(X[c] + larg[c] / 2, y + h / 2 + 5, t, 't-mono').style.fontSize = '13px'; });
+    for (var r = 1; r <= righe.length; r++) A.path('M' + x + ' ' + (y + r * h) + ' H' + (x + tot), 'lin').style.strokeWidth = r === 1 ? 2 : 1;
+    righe.forEach(function (rg, r) {
+      rg.forEach(function (v, c) {
+        var cx = X[c] + larg[c] / 2, cy = y + (r + 1) * h + h / 2 + 5;
+        if (o.cella && o.cella(r, c, X[c], y + (r + 1) * h)) return;
+        if (v !== '') A.txt(cx, cy, v, 't-n');
+      });
     });
-    for (var d = 0; d < 3; d++) st.dup.push({ x: dx(BISCOE[TAB[3]][1]) + d * .01, y: dy(BISCOE[TAB[3]][2]), r: 8, o: i === 4 ? 1 : 0 });
-    GRIGI.forEach(function (g) { st.gr.push({ x: dx(g[0]), y: dy(g[1]), o: i === 6 ? 1 : 0 }); });
-    if (i === 4) { st.fa = 198; st.fb = 210.5; }
-    if (i === 5) { st.fa = 176; st.fb = 176; }
-    return st;
+    return { X: X, tot: tot, riga: function (r) { return y + (r + 1) * h; } };
   }
-  costruisci('f-difetti', function (svg, A) {
-    // ---- tabella a sinistra
-    function interv(escl) { var a = [], p = null; for (var s = 0; s <= 6; s++) { var ok = escl.indexOf(s) < 0; if (ok && p === null) p = s; if (!ok && p !== null) { a.push([p, s - 1]); p = null; } } if (p !== null) a.push([p, 6]); return a; }
-    function su(escl, fn) { interv(escl).forEach(function (iv) { fn({ p: iv[0], f: iv[1] }); }); }
-    function ty(r) { return 90 + r * 30; }
-    su([4], function (o) { A.box(8, 40, 308, 226, 'nodo', o).style.fill = 'var(--surface-000)'; });
-    A.box(8, 40, 308, 316, 'nodo', { p: 4, f: 4 }).style.fill = 'var(--surface-000)';
-    A.txt(36, 62, 'specie', 't-eti', {}, 'start'); A.txt(196, 62, 'pinna (mm)', 't-eti', {}, 'end'); A.txt(300, 62, 'massa (g)', 't-eti', {}, 'end');
-    A.path('M8 72 H316', 'lin').style.strokeWidth = 1.5;
-    function riga_(r, q, o, evid) {
-      if (evid) A.box(12, ty(r) - 20, 300, 27, 'nodo', o).setAttribute('style', 'fill:var(--accent-100);stroke:none');
-      S(svg, 'circle', Object.assign({ cx: 26, cy: ty(r) - 6, r: 5, fill: COL[q[0]] }, K.pa(o)));
-      A.txt(38, ty(r), SPECIE[q[0]], 't-n', o, 'start');
-    }
-    var Q = TAB.map(function (j) { return BISCOE[j]; });
-    Q.forEach(function (q, r) {
-      riga_(r, q, {});
-      var escP = r === 4 ? [1] : [], escM = r === 1 ? [1] : (r === 5 ? [3] : []);
-      su(escP, function (o) { A.txt(196, ty(r), q[1], 't-n', o, 'end'); });
-      su(escM, function (o) { A.txt(300, ty(r), q[2], 't-n', o, 'end'); });
-      if (r === 4) A.box(146, ty(r) - 17, 52, 22, 'nodo', { p: 1, f: 1 }).setAttribute('style', 'fill:none;stroke:var(--ink-muted);stroke-dasharray:4 3');
-      if (r === 1) A.box(246, ty(r) - 17, 56, 22, 'nodo', { p: 1, f: 1 }).setAttribute('style', 'fill:none;stroke:var(--ink-muted);stroke-dasharray:4 3');
-      if (r === 5) A.txt(300, ty(r), '37 500', 't-e', { p: 3, f: 3 }, 'end').style.fontWeight = '700';
+  function sfondo(el, colore) { el.setAttribute('style', 'fill:' + colore + ';stroke:none'); return el; }
+
+  /* 1 · valori mancanti */
+  costruisci('s-mancanti', function (svg, A) {
+    var R = [['Anna', '23', 'Torino', '120'], ['Bruno', '', 'Roma', '85'], ['Carla', '31', 'Milano', '240'], ['Dario', '', 'Napoli', '60'],
+             ['Elena', '27', 'Bari', '150'], ['Franco', '', 'Roma', '95'], ['Giulia', '35', 'Milano', '310'], ['Ivo', '29', 'Torino', '75']];
+    var VERA = { 1: 68, 3: 74, 5: 66 };
+    tabellina(A, 20, 24, [92, 66, 92, 92], ['cliente', 'età', 'città', 'spesa (€)'], R, 30, {
+      cella: function (r, c, x, y) {
+        if (c !== 1 || !VERA[r]) return false;
+        A.box(x + 8, y + 5, 50, 20, 'nodo').setAttribute('style', 'fill:none;stroke:var(--ink-muted);stroke-width:1.6;stroke-dasharray:4 3');
+        var t = A.txt(x + 33, y + 20, VERA[r], 't-m'); t.style.fontStyle = 'italic'; t.style.opacity = '.55';
+        return true;
+      }
     });
-    [6, 7, 8].forEach(function (r, d) {                                              // la riga copiata tre volte
-      var o = { p: 4, f: 4, r: 300 + d * 350 };
-      riga_(r, Q[3], o, true); A.txt(196, ty(r), Q[3][1], 't-n', o, 'end'); A.txt(300, ty(r), Q[3][2], 't-n', o, 'end');
+    var n = A.txt(20, 312, 'in grigio: l’età vera, che nessuno ha scritto', 't-m', {}, 'start'); n.style.fontStyle = 'italic';
+    // celle vuote per colonna
+    A.txt(410, 40, 'CELLE VUOTE PER COLONNA', 't-eti', {}, 'start');
+    [['cliente', 0], ['età', 3], ['città', 0], ['spesa', 0]].forEach(function (e, k) {
+      var y = 66 + k * 26;
+      A.txt(470, y + 5, e[0], 't-mono', {}, 'end').style.fontSize = '13px';
+      if (e[1]) { sfondo(A.box(482, y - 8, e[1] * 26, 16), AMBRA); A.txt(490 + e[1] * 26, y + 5, '3 su 8', 't-a', {}, 'start'); }
+      else A.txt(486, y + 5, '0', 't-m', {}, 'start');
     });
-    // ---- diagramma a destra
-    var X = [410, 710], Y = [300, 50];
-    A.path('M' + X[0] + ' ' + Y[0] + ' V' + Y[1] + ' M' + X[0] + ' ' + Y[0] + ' H' + X[1], 'lin').style.stroke = 'var(--ink-muted)';
-    [160, 180, 200, 220, 240].forEach(function (v) { A.path('M' + dx(v) + ' ' + Y[0] + ' v5', 'lin').style.strokeWidth = 1.5; A.txt(dx(v), Y[0] + 20, v, 't-m'); });
-    A.txt(560, 340, 'pinna (mm)', 't');
-    var nm = A.txt(0, 0, 'massa (g)', 't'); nm.setAttribute('transform', 'translate(340,175) rotate(-90)');
-    su([3], function (o) { [2000, 3000, 4000, 5000, 6000, 7000].forEach(function (v) { A.path('M410 ' + dy(v) + ' h-5', 'lin', o).style.strokeWidth = 1.5; A.txt(400, dy(v) + 4, v, 't-m', o, 'end'); }); });
-    [10000, 20000, 30000].forEach(function (v) { A.path('M410 ' + dy(v, K3) + ' h-5', 'lin', { p: 3, f: 3 }).style.strokeWidth = 1.5; A.txt(400, dy(v, K3) + 4, v / 1000 + ' 000', 't-m', { p: 3, f: 3 }, 'end'); });
-    // recinto (passo 6), retta, punti
-    var fe = S(svg, 'rect', { 'class': 'fence', x: dx(166), y: dy(6600), width: dx(236) - dx(166), height: dy(2600) - dy(6600), rx: 14, fill: 'none', stroke: 'var(--ink-muted)', 'stroke-width': 2.5, 'stroke-dasharray': '9 6', opacity: 0 });
-    var re = A.path('M' + dx(200.5) + ' ' + Y[0] + ' L' + dx(205.6) + ' ' + Y[1], 'lin'); re.setAttribute('class', 'lin retta-m'); re.style.stroke = 'var(--ink)'; re.style.strokeWidth = 3; re.style.strokeDasharray = '9 6';
-    BISCOE.forEach(function (q, j) {
-      S(svg, 'circle', { 'class': 'pt', cx: dx(q[1]).toFixed(1), cy: dy(q[2]).toFixed(1), r: 4.5, fill: COL[q[0]], stroke: TAB.indexOf(j) >= 0 ? 'var(--ink)' : 'var(--surface-000)', 'stroke-width': TAB.indexOf(j) >= 0 ? 2 : .8 });
-    });
-    for (var d = 0; d < 3; d++) S(svg, 'circle', { 'class': 'dup', cx: 0, cy: 0, r: 8, fill: COL[2], stroke: 'var(--ink)', 'stroke-width': 2, 'fill-opacity': 0, 'stroke-opacity': 0 });
-    GRIGI.forEach(function () { S(svg, 'circle', { 'class': 'gr', cx: 0, cy: 0, r: 4.5, fill: 'var(--ink-soft)', 'fill-opacity': 0 }); });
-    // legenda e scritte dei passi
-    S(svg, 'circle', { cx: 422, cy: 26, r: 5, fill: COL[0] }); A.txt(432, 31, 'Adelia', 't-n', {}, 'start');
-    S(svg, 'circle', { cx: 492, cy: 26, r: 5, fill: COL[2] }); A.txt(502, 31, 'papua', 't-n', {}, 'start');
-    var lg = A.path('M558 26 h18', 'lin'); lg.style.stroke = 'var(--ink)'; lg.style.strokeWidth = 3; lg.style.strokeDasharray = '6 4'; A.txt(582, 31, 'retta del modello', 't-n', {}, 'start');
-    S(svg, 'circle', Object.assign({ cx: 590, cy: 336, r: 5, fill: 'var(--ink-soft)' }, K.pa({ p: 6 }))); A.txt(600, 341, 'un’altra isola', 't-n', { p: 6 }, 'start');
-    A.txt(dx(169), dy(6350), 'solo isola Biscoe', 't-eti', { p: 6 }, 'start');
-    A.txt(dx(190), dy(37500, K3) + 5, '37 500 g', 't-e', { p: 3, f: 3 }, 'end');
-    A.txt(dx(180), dy(2750), 'solo 3 Adelia', 't-a', { p: 5, f: 5 }, 'start');
+    // età media
+    A.txt(410, 188, 'ETÀ MEDIA', 't-eti', {}, 'start');
+    A.txt(410, 214, 'delle righe complete', 't-n', {}, 'start');
+    sfondo(A.box(410, 222, 29 * 5.4, 20), AMBRA); A.txt(418 + 29 * 5.4, 237, '29 anni', 't-a', {}, 'start');
+    A.txt(410, 270, 'di tutti i clienti', 't-n', {}, 'start');
+    sfondo(A.box(410, 278, 44 * 5.4, 20), VERDE); A.txt(418 + 44 * 5.4, 293, '44 anni', 't-b', {}, 'start');
   });
-  ANIM_HOOK['f-difetti'] = function (el, svg) {
-    var ora = 0;
-    function disegna(a, b, q, i) {
-      var P = svg.querySelectorAll('circle.pt'), D = svg.querySelectorAll('circle.dup'), G = svg.querySelectorAll('circle.gr');
-      [].forEach.call(P, function (c, j) {
-        var pa_ = a.pt[j], pb = b.pt[j], x = lerp(pa_.x, pb.x, q), y = lerp(pa_.y, pb.y, q);
-        if (i === 2 && q < 1) { x += Math.sin(q * 60 + j * 1.9) * 3 * (1 - q); y += Math.cos(q * 55 + j * 1.3) * 3 * (1 - q); }   // i punti tremano
-        c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); c.setAttribute('r', lerp(pa_.r, pb.r, q).toFixed(1));
-        var o = lerp(pa_.o, pb.o, q); c.setAttribute('fill-opacity', o.toFixed(2)); c.setAttribute('stroke-opacity', o.toFixed(2));
-      });
-      [].forEach.call(D, function (c, j) {
-        c.setAttribute('cx', b.dup[j].x.toFixed(1)); c.setAttribute('cy', b.dup[j].y.toFixed(1));
-        var o = lerp(a.dup[j].o, b.dup[j].o, q); c.setAttribute('fill-opacity', o.toFixed(2)); c.setAttribute('stroke-opacity', o.toFixed(2));
-      });
-      [].forEach.call(G, function (c, j) { c.setAttribute('cx', b.gr[j].x.toFixed(1)); c.setAttribute('cy', b.gr[j].y.toFixed(1)); c.setAttribute('fill-opacity', lerp(a.gr[j].o, b.gr[j].o, q).toFixed(2)); });
-      var fa = lerp(a.fa, b.fa, q), fb = lerp(a.fb, b.fb, q);
-      svg.querySelector('path.retta-m').setAttribute('d', 'M' + dx(fa).toFixed(1) + ' 300 L' + dx(fb).toFixed(1) + ' 50');
-      svg.querySelector('rect.fence').setAttribute('opacity', lerp(a.fence, b.fence, q).toFixed(2));
+
+  /* 2 · rumore: gatti e cani, prima e dopo */
+  costruisci('s-rumore', function (svg, A) {
+    var r = K.rnd(7), rn = K.rnd(23), P = [], k;
+    for (k = 0; k < 44; k++) {
+      var cane = k % 2, a = r() * 6.283, d = Math.sqrt(r()) * .17;
+      P.push({ c: cane, u: (cane ? .68 : .3) + Math.cos(a) * d, v: (cane ? .65 : .35) + Math.sin(a) * d, du: (rn() - .5) * .3, dv: (rn() - .5) * .3 });
     }
+    // due etichette sbagliate: il gatto e il cane più vicini al proprio centro
+    function vicino(c) { var m = null; P.forEach(function (p) { if (p.c === c && (!m || Math.hypot(p.u - (c ? .68 : .3), p.v - (c ? .65 : .35)) < Math.hypot(m.u - (c ? .68 : .3), m.v - (c ? .65 : .35)))) m = p; }); return m; }
+    var sb = [vicino(0), vicino(1)];
+    // confine: retta perpendicolare al segmento tra i centri, dentro il quadrato [0,1]
+    var mu = .49, mv = .5, du = -.30, dv = .38;
+    function taglia() { var t0 = -9, t1 = 9; [[mu, du], [mv, dv]].forEach(function (q) { var a = (0 - q[0]) / q[1], b = (1 - q[0]) / q[1]; t0 = Math.max(t0, Math.min(a, b)); t1 = Math.min(t1, Math.max(a, b)); }); return [t0, t1]; }
+    var T = taglia();
+    [[30, 'misure ed etichette giuste', false], [390, 'con il rumore', true]].forEach(function (pn) {
+      var x0 = pn[0];
+      function X(u) { return x0 + 20 + Math.min(.97, Math.max(.03, u)) * 280; }
+      function Y(v) { return 270 - Math.min(.97, Math.max(.03, v)) * 220; }
+      A.txt(x0 + 160, 28, pn[1], 't').style.fontWeight = '700';
+      if (pn[2]) {   // fascia dove le nuvole si mescolano
+        var w = .1, q = [[T[0], -w], [T[1], -w], [T[1], w], [T[0], w]].map(function (s) { var n = Math.hypot(du, dv); return X(mu + s[0] * du + s[1] * dv / n * 1.3) + ' ' + Y(mv + s[0] * dv - s[1] * du / n * 1.3); });
+        S(svg, 'path', { d: 'M' + q.join(' L') + ' Z', fill: 'var(--ink-soft)', 'fill-opacity': .14 });
+      } else {
+        var l = A.path('M' + X(mu + T[0] * du) + ' ' + Y(mv + T[0] * dv) + ' L' + X(mu + T[1] * du) + ' ' + Y(mv + T[1] * dv), 'lin'); l.style.stroke = 'var(--ink)'; l.style.strokeWidth = 2.5; l.style.strokeDasharray = '8 5';
+      }
+      A.path('M' + (x0 + 20) + ' 50 V270 H' + (x0 + 300), 'lin').style.stroke = 'var(--ink-muted)';
+      A.txt(x0 + 160, 292, 'peso', 't-m');
+      var ay = A.txt(0, 0, 'altezza', 't-m'); ay.setAttribute('transform', 'translate(' + (x0 + 8) + ',160) rotate(-90)');
+      P.forEach(function (p) {
+        var sbagliata = pn[2] && sb.indexOf(p) >= 0, c = sbagliata ? 1 - p.c : p.c, u = p.u + (pn[2] ? p.du : 0), v = p.v + (pn[2] ? p.dv : 0);
+        S(svg, 'circle', { cx: X(u).toFixed(1), cy: Y(v).toFixed(1), r: 5, fill: c ? BLU : AMBRA, stroke: 'var(--surface-000)', 'stroke-width': .8 });
+        if (sbagliata) S(svg, 'circle', { cx: X(u).toFixed(1), cy: Y(v).toFixed(1), r: 11, fill: 'none', stroke: ROSSO, 'stroke-width': 2.2 });
+      });
+      if (pn[2]) { A.txt(x0 + 300, 46, 'il confine non è più chiaro', 't-m', {}, 'end'); A.txt(x0 + 300, 64, '2 etichette sbagliate', 't-e', {}, 'end'); }
+    });
+    S(svg, 'circle', { cx: 290, cy: 310, r: 5, fill: AMBRA }); A.txt(300, 315, 'gatto', 't-n', {}, 'start');
+    S(svg, 'circle', { cx: 370, cy: 310, r: 5, fill: BLU }); A.txt(380, 315, 'cane', 't-n', {}, 'start');
+  });
+
+  /* 3 · outlier: una persona alta 17 metri (animazione) */
+  var ALT = [[1.55, 52], [1.60, 56], [1.63, 60], [1.66, 58], [1.70, 65], [1.72, 70], [1.75, 68], [1.78, 75], [1.80, 79], [1.83, 82], [1.86, 86], [1.90, 92]];
+  var OUT = 4;                                                        // la persona di 1,70 m scritta 17
+  var VERI = [[2.05, 99], [1.62, 95]];                             // due outlier sensati: un cestista e una persona robusta
+  var RA = retta(ALT), RB = retta(ALT.map(function (p, j) { return j === OUT ? [17, p[1]] : p; })), RC = retta(ALT.concat(VERI));
+  function ox(h, s) { return 100 + (h - s[0]) / (s[1] - s[0]) * 570; }
+  function oy(w) { return 290 - (w - 45) * 240 / 55; }
+  function statoOut(i) {
+    var R = i < 2 ? [RA, [1.52, 1.93]] : (i === 2 ? [RB, [1, 17.5]] : [RC, [1.52, 2.08]]);
+    return { s: i === 0 ? [1.5, 1.95] : (i < 3 ? [0, 18] : [1.5, 2.1]), h: (i === 1 || i === 2) ? 17 : 1.70, v: i === 3 ? 1 : 0,
+             L: R[1].map(function (x) { return [x, R[0][0] * x + R[0][1]]; }) };
+  }
+  costruisci('f-outlier', function (svg, A) {
+    A.path('M100 40 V290 H690', 'lin').style.stroke = 'var(--ink-muted)';
+    [50, 60, 70, 80, 90, 100].forEach(function (v) { A.path('M100 ' + oy(v) + ' h-5', 'lin').style.strokeWidth = 1.5; A.txt(90, oy(v) + 4, v, 't-m', {}, 'end'); });
+    A.txt(395, 332, 'altezza (m)', 't');
+    var n = A.txt(0, 0, 'peso (kg)', 't'); n.setAttribute('transform', 'translate(44,165) rotate(-90)');
+    [1.5, 1.6, 1.7, 1.8, 1.9, 2.0].forEach(function (v) { var g = S(svg, 'g', { 'class': 'tk-a', 'data-v': v }); A.path('M0 290 v5', 'lin', {}, null, g).style.strokeWidth = 1.5; A.txt(0, 310, String(v).replace('.', ','), 't-m', {}, 'middle', g); });
+    [0, 3, 6, 9, 12, 15, 18].forEach(function (v) { var g = S(svg, 'g', { 'class': 'tk-b', 'data-v': v, opacity: 0 }); A.path('M0 290 v5', 'lin', {}, null, g).style.strokeWidth = 1.5; A.txt(0, 310, v, 't-m', {}, 'middle', g); });
+    var re = A.path('M0 0 L0 0', 'lin'); re.setAttribute('class', 'lin retta-o'); re.style.stroke = 'var(--ink)'; re.style.strokeWidth = 3; re.style.strokeDasharray = '9 6';
+    ALT.forEach(function (p, j) { S(svg, 'circle', { 'class': 'pt', r: 6, fill: VERDE, stroke: 'var(--surface-000)', 'stroke-width': 1 }); });
+    VERI.forEach(function () { S(svg, 'circle', { 'class': 'pt2', r: 7, fill: AMBRA, stroke: 'var(--surface-000)', 'stroke-width': 1, opacity: 0 }); });
+    var lg = A.path('M110 20 h22', 'lin'); lg.style.stroke = 'var(--ink)'; lg.style.strokeWidth = 3; lg.style.strokeDasharray = '6 4'; A.txt(140, 25, 'retta del modello', 't-n', {}, 'start');
+    A.txt(690, 25, 'altezza media 1,73 m', 't-b', { f: 0 }, 'end').style.fontWeight = '700';
+    A.txt(690, 25, 'altezza media 3,01 m', 't-e', { p: 1, f: 2 }, 'end').style.fontWeight = '700';
+    A.txt(ox(17, [0, 18]), oy(65) - 18, '17 m?', 't-e', { p: 1, f: 2, r: 900 }).style.fontWeight = '700';
+    A.txt(690, 25, 'altezza media 1,75 m', 't-b', { p: 3 }, 'end').style.fontWeight = '700';
+    A.txt(ox(2.05, [1.5, 2.1]) - 14, oy(99) - 8, 'cestista, 2,05 m', 't-a', { p: 3, r: 900 }, 'end');
+    A.txt(ox(1.62, [1.5, 2.1]) + 14, oy(95) + 5, 'pesa 95 kg', 't-a', { p: 3, r: 900 }, 'start');
+  });
+  ANIM_HOOK['f-outlier'] = function (el, svg) {
+    var ora = 0;
+    function disegna(a, b, q) {
+      var s = [lerp(a.s[0], b.s[0], q), lerp(a.s[1], b.s[1], q)], h = lerp(a.h, b.h, q);
+      [].forEach.call(svg.querySelectorAll('circle.pt'), function (c, j) {
+        var x = j === OUT ? h : ALT[j][0];
+        c.setAttribute('cx', ox(x, s).toFixed(1)); c.setAttribute('cy', oy(ALT[j][1]).toFixed(1));
+        if (j === OUT) c.setAttribute('fill', h > 1.71 ? ROSSO : VERDE);
+      });
+      [].forEach.call(svg.querySelectorAll('circle.pt2'), function (c, j) { c.setAttribute('cx', ox(VERI[j][0], s).toFixed(1)); c.setAttribute('cy', oy(VERI[j][1]).toFixed(1)); c.setAttribute('opacity', lerp(a.v, b.v, q).toFixed(2)); });
+      var ta = Math.min(1, s[0] / 1.5);                     // le tacche vecchie spariscono, le nuove compaiono
+      [].forEach.call(svg.querySelectorAll('g.tk-a, g.tk-b'), function (g) {
+        var x = ox(+g.getAttribute('data-v'), s), b_ = g.getAttribute('class') === 'tk-b';
+        g.setAttribute('transform', 'translate(' + x.toFixed(1) + ',0)');
+        g.setAttribute('opacity', (x < 96 || x > 694) ? 0 : (b_ ? 1 - ta : ta).toFixed(2));
+      });
+      var L = [0, 1].map(function (k) { return [lerp(a.L[k][0], b.L[k][0], q), lerp(a.L[k][1], b.L[k][1], q)]; });
+      svg.querySelector('path.retta-o').setAttribute('d', 'M' + ox(L[0][0], s).toFixed(1) + ' ' + oy(L[0][1]).toFixed(1) + ' L' + ox(L[1][0], s).toFixed(1) + ' ' + oy(L[1][1]).toFixed(1));
+    }
+    disegna(statoOut(0), statoOut(0), 1);
     return {
       passo: function (i, anim, lista) {
         var da = ora; ora = i;
-        var a = statoDifetti(da), b = statoDifetti(i);
-        if (!anim || da === i) { disegna(b, b, 1, i); return; }
-        lista.push(W.tween(el, i === 2 ? 1500 : 1400, function (q) { disegna(a, b, dolce(q), i); }, function () { disegna(b, b, 1, i); }));
+        var a = statoOut(da), b = statoOut(i);
+        if (!anim || da === i) { disegna(b, b, 1); return; }
+        lista.push(W.tween(el, 1500, function (q) { disegna(a, b, dolce(q)); }, function () { disegna(b, b, 1); }));
       }
     };
   };
+
+  /* 4 · duplicati */
+  costruisci('s-duplicati', function (svg, A) {
+    frecce(svg, 'du');
+    var R = [['1041', 'Rossi', '25,00'], ['1042', 'Bianchi', '12,50'], ['1043', 'Verdi', '40,00'], ['1043', 'Verdi', '40,00'], ['1044', 'Neri', '8,90'], ['1045', 'Gallo', '19,00']];
+    var T = tabellina(A, 20, 30, [96, 100, 110], ['ordine', 'cliente', 'importo (€)'], R, 34, {
+      fondo: function (X, tot) { [2, 3].forEach(function (r) { sfondo(A.box(22, 30 + (r + 1) * 34 + 2, tot - 4, 30), 'var(--accent-100)'); }); }
+    });
+    A.txt(173, 290, 'lo stesso ordine: «Paga» premuto due volte', 't-a');
+    // i due insiemi
+    function insieme(y, h, tit, righe_) {
+      A.box(420, y, 280, h, 'nodo').style.fill = 'var(--surface-000)';
+      A.txt(436, y + 24, tit, 't-eti', {}, 'start');
+      righe_.forEach(function (rg, k) {
+        var yy = y + 52 + k * 30;
+        if (rg[1] === 'Verdi') sfondo(A.box(428, yy - 19, 264, 27), 'var(--accent-100)');
+        A.txt(440, yy, rg[0], 't-mono', {}, 'start').style.fontSize = '13px'; A.txt(500, yy, rg[1], 't-n', {}, 'start'); A.txt(600, yy, rg[2], 't-n', {}, 'end');
+      });
+    }
+    insieme(24, 132, 'DATI DI ADDESTRAMENTO', [R[0], R[2], R[4]]);
+    insieme(172, 136, 'DATI DI PROVA', [R[1], R[3]]);
+    [[T.riga(2) + 17, 90], [T.riga(3) + 17, 228]].forEach(function (f) {
+      var p = A.path('M334 ' + f[0] + ' C380 ' + f[0] + ' 370 ' + f[1] + ' 414 ' + f[1], 'lin'); p.setAttribute('marker-end', 'url(#du-n)'); p.style.strokeWidth = 2.5;
+    });
+    var ck = A.path('M640 248 l6 6 l12 -13', 'lin ok'); ck.style.strokeWidth = 3.5; ck.setAttribute('stroke-linecap', 'round');
+    A.txt(692, 290, 'giusto, ma l’aveva già visto', 't-b', {}, 'end');
+  });
+
+  /* 5 · incoerenze: formati diversi (a sinistra) e valori che si contraddicono (a destra) */
+  costruisci('s-incoerenze', function (svg, A) {
+    function riquadro(x, w) { var r = A.box(x, 10, w, 320, 'nodo'); r.setAttribute('rx', 14); r.style.fill = 'var(--surface-000)'; }
+    riquadro(10, 462);
+    A.txt(28, 38, '1 · FORMATI DIVERSI', 't-eti', {}, 'start');
+    A.txt(28, 64, 'valori distinti della colonna città', 't-m', {}, 'start');
+    var C = [['Milano', 52, 1], ['milano', 9, 1], ['MI', 6, 1], ['Roma', 47, 0], ['Torino', 30, 0]];
+    C.forEach(function (c, k) {
+      var y = 92 + k * 32;
+      A.txt(96, y + 6, c[0], 't-mono', {}, 'end');
+      sfondo(A.box(108, y - 10, c[1] * 4, 20), c[2] ? AMBRA : 'var(--border-strong)');
+      A.txt(116 + c[1] * 4, y + 6, c[1], c[2] ? 't-a' : 't-n', {}, 'start');
+    });
+    var br = A.path('M352 80 q10 0 10 10 V114 q0 10 10 10 q-10 0 -10 10 V158 q0 10 -10 10', 'lin att'); br.style.strokeWidth = 2.5;
+    A.txt(382, 106, 'la stessa', 't-a', {}, 'start'); A.txt(382, 124, 'città:', 't-a', {}, 'start'); A.txt(382, 142, '67 clienti', 't-a', {}, 'start');
+    A.path('M28 246 H454', 'lin').style.strokeDasharray = '4 4';
+    A.txt(28, 274, 'colonna del peso (g)', 't-m', {}, 'start');
+    ['3250', '2900', '3,1', '3400'].forEach(function (v, k) {
+      var t_ = A.txt(60 + k * 62, 304, v, k === 2 ? 't-e' : 't-mono');
+      if (k === 2) { t_.style.fontWeight = '700'; t_.style.fontSize = '16px'; }
+    });
+    A.txt(300, 304, 'chili, non grammi', 't-e', {}, 'start');
+    riquadro(488, 222);
+    A.txt(506, 38, '2 · VALORI CHE', 't-eti', {}, 'start'); A.txt(506, 56, 'SI CONTRADDICONO', 't-eti', {}, 'start');
+    A.txt(506, 104, 'nascita', 't-m', {}, 'start'); A.txt(506, 130, '12/05/2009', 't-mono', {}, 'start').style.fill = ROSSO;
+    A.txt(506, 172, 'iscrizione', 't-m', {}, 'start'); A.txt(506, 198, '03/09/2004', 't-mono', {}, 'start').style.fill = ROSSO;
+    A.txt(506, 240, 'iscritto prima', 't-e', {}, 'start').style.fontSize = '15px'; A.txt(506, 260, 'di nascere', 't-e', {}, 'start').style.fontSize = '15px';
+    A.txt(506, 298, 'ogni data da sola è normale', 't-m', {}, 'start');
+  });
+
+  /* 6 · dati sbilanciati */
+  costruisci('s-sbilanciati', function (svg, A) {
+    A.txt(30, 22, 'PAGAMENTI PER CATEGORIA', 't-eti', {}, 'start');
+    A.path('M40 250 H300', 'lin').style.stroke = 'var(--ink-muted)';
+    sfondo(A.box(70, 60, 80, 190), VERDE); A.txt(110, 50, '999 700', 't-b').style.fontWeight = '700'; A.txt(110, 272, 'regolare', 't-n');
+    sfondo(A.box(190, 249.5, 80, 0.6), ROSSO); A.txt(230, 272, 'frode', 't-e');
+    A.txt(230, 196, '300', 't-e').style.fontWeight = '700';
+    var f = A.path('M230 204 V240', 'lin'); f.style.stroke = ROSSO; f.style.strokeWidth = 2;
+    S(svg, 'path', { d: 'M224 236 L230 246 L236 236', fill: 'none', stroke: ROSSO, 'stroke-width': 2 });
+    A.txt(230, 160, 'la barra', 't-m'); A.txt(230, 177, 'non si vede', 't-m');
+    // il modello: tutto «regolare»
+    A.txt(360, 22, 'ogni punto è un pagamento', 't-m', {}, 'start');
+    sfondo(A.box(360, 32, 340, 230), 'var(--brand-100)').setAttribute('rx', 10);
+    A.txt(530, 56, 'il modello dice «regolare» ovunque', 't-b').style.fontWeight = '700';
+    var r = K.rnd(19), k;
+    for (k = 0; k < 110; k++) S(svg, 'circle', { cx: (376 + r() * 308).toFixed(1), cy: (72 + r() * 178).toFixed(1), r: 3.5, fill: VERDE, 'fill-opacity': .75 });
+    [[452, 120], [610, 196], [548, 150]].forEach(function (p) {
+      S(svg, 'circle', { cx: p[0], cy: p[1], r: 5.5, fill: ROSSO });
+      S(svg, 'circle', { cx: p[0], cy: p[1], r: 12, fill: 'none', stroke: ROSSO, 'stroke-width': 2, 'stroke-dasharray': '4 3' });
+    });
+    A.txt(530, 286, 'le 3 frodi sono sbagliate: sul totale degli errori contano poco', 't-e');
+  });
+
+  /* 7 · bias di campionamento */
+  costruisci('s-bias', function (svg, A) {
+    [['PELLE', 30], ['CASI VERI', 170], ['FOTO RACCOLTE', 380], ['IL MODELLO', 590]].forEach(function (c) { A.txt(c[1], 30, c[0], 't-eti', {}, 'start'); });
+    [['chiara', '#f1d3b8', 150, 170, 'riconosce', 'ok'], ['media', '#c68e5f', 140, 30, 'sbaglia spesso', 'no'], ['scura', '#7a4b2e', 132, 7, 'sbaglia spesso', 'no']].forEach(function (p, k) {
+      var y = 80 + k * 70;
+      S(svg, 'circle', { cx: 46, cy: y, r: 16, fill: p[1], stroke: 'var(--ink-muted)', 'stroke-width': 1 });
+      A.txt(72, y + 5, p[0], 't-n', {}, 'start');
+      sfondo(A.box(170, y - 11, p[2], 22), BLU).setAttribute('rx', 3);
+      sfondo(A.box(380, y - 11, p[3], 22), AMBRA).setAttribute('rx', 3);
+      pillola(A, 652, y, p[4], p[5], {}, 124);
+    });
+    A.path('M355 50 V250 M570 50 V250', 'lin').style.strokeDasharray = '4 4';
+  });
 
   /* ===================== 2.7 · chi è il vicino più simile? ===================== */
   var PA = { x: 150, y: 266 };                                  // il punto A resta fermo
@@ -856,6 +982,190 @@
       b.dica(pinguini ? 'Pinguini veri: più la pinna è lunga, più il pinguino pesa. r = ' + numI(rv, 2) + ' (' + dice + ').' : 'r = ' + numI(rv, 2) + (rv > .005 ? ': quando una colonna cresce, cresce anche l’altra; ' : rv < -.005 ? ': quando una cresce, l’altra diminuisce; ' : ': ') + dice + '.', pinguini ? 'ok' : '');
     }
     disegna();
+  });
+
+  /* ===================== 2.6 · trova i problemi (widget) ===================== */
+  /* 200 case inventate (città, superficie m², locali, età dell'edificio, prezzo in migliaia di €) con sei problemi nascosti:
+     una riga ripetuta, 80 età mancanti (soprattutto nelle case vecchie), 1200 m² invece di 120, la città scritta in tre modi,
+     un'età di 1965 anni, solo 4 case di Napoli. Si scopre ciascuno cliccando dove si vede, in una delle cinque schede. */
+  var TP_PROB = [
+    ['dup', 'Righe ripetute', 'le righe 3 e 4 sono identiche: la stessa casa inserita due volte.'],
+    ['man', 'Valori mancanti', '80 età su 200 sono vuote (il 40%), e mancano soprattutto nelle case vecchie.'],
+    ['out', 'Outlier', 'una casa di 1200 m² con un prezzo da 120 m²: quasi certamente uno zero in più.'],
+    ['cit', 'Incoerenza nei nomi', 'la stessa città scritta in tre modi, Milano, milano e MI: per il computer sono tre città.'],
+    ['eta', 'Incoerenza: valore impossibile', 'un edificio di 1965 anni: è l’anno di costruzione scritto al posto dell’età.'],
+    ['nap', 'Bias di campionamento', 'solo 4 case di Napoli su 200: se il modello servirà anche lì, ne ha viste troppo poche.']
+  ];
+  var CASE = (function () {
+    var r = K.rnd(97), i, a = [];
+    function g() { return Math.sqrt(-2 * Math.log(r() || 1e-6)) * Math.cos(2 * Math.PI * r()); }
+    var cit = [], k;
+    for (k = 0; k < 105; k++) cit.push('Milano'); for (k = 0; k < 83; k++) cit.push('Roma');
+    cit = cit.concat(['Napoli', 'Napoli', 'Napoli', 'Napoli', 'milano', 'milano', 'milano', 'milano', 'milano', 'MI', 'MI', 'MI']);
+    for (i = cit.length - 1; i > 0; i--) { k = Math.floor(r() * (i + 1)); var t = cit[i]; cit[i] = cit[k]; cit[k] = t; }
+    var PPM = { Milano: 5.2, milano: 5.2, MI: 5.2, Roma: 3.9, Napoli: 2.9 };
+    for (i = 0; i < 200; i++) {
+      var sup = Math.round(Math.max(38, Math.min(210, 92 + 32 * g()))), eta = Math.round(Math.max(2, Math.min(105, 42 + 24 * g())));
+      var loc = Math.max(1, Math.min(7, Math.round(sup / 27 + .5 * g())));
+      var pr = Math.round(sup * PPM[cit[i]] * (1.12 - eta * .004) * (1 + .1 * g()));
+      a.push({ c: cit[i], s: sup, l: loc, e: eta, p: pr, ord: eta + 18 * g() });
+    }
+    var vecchie = a.map(function (x, j) { return j; }).filter(function (j) { return [0, 2, 3, 5, 57, 121].indexOf(j) < 0; }).sort(function (x, y) { return a[y].ord - a[x].ord; });
+    vecchie.slice(0, 79).forEach(function (j) { a[j].e = null; });
+    a[5].e = null;                                                               // nelle prime righe c'è una cella vuota
+    a[3] = Object.assign({}, a[2]);                                              // la riga ripetuta (righe 3 e 4)
+    a[57].s = 1200; a[57].p = Math.round(120 * PPM[a[57].c] * (1.12 - (a[57].e || 40) * .004)); a[57].l = 4;
+    a[121].e = 1965;
+    return a;
+  })();
+  W.registra('trovaproblemi', function (el) {
+    var b = W.base(el, 'Prova tu · trova i problemi', '0 su 6');
+    var trovati = {}, scheda = 'tab', col = 's';
+    var tabs = W.scelta([['tab', 'Struttura'], ['ria', 'Riassunto'], ['col', 'Una variabile'], ['due', 'Due variabili'], ['coe', 'Coerenza']], scheda, function (k) { scheda = k; vista(); });
+    b.ctrl.appendChild(tabs);
+    b.ctrl.appendChild(W.bottone('Ricomincia', function () { trovati = {}; segna(); vista(); b.dica('Ricominciamo: sei problemi da trovare.'); }));
+    var corpo = W.h('div', { 'class': 'tp-corpo' }), area = W.h('div', { 'class': 'tp-vista' }), lista = W.h('ol', { 'class': 'tp-lista', 'aria-label': 'Problemi trovati' });
+    corpo.appendChild(area); corpo.appendChild(lista); el.appendChild(corpo); b.chiudi();
+    function segna() {
+      lista.textContent = '';
+      TP_PROB.forEach(function (q) {
+        var ok = trovati[q[0]];
+        lista.appendChild(W.h('li', { 'class': ok ? 'si' : '' }, [W.h('b', { testo: ok ? q[1] : '?' }), ok ? W.h('span', { testo: q[2][0].toUpperCase() + q[2].slice(1) }) : W.h('span', { testo: 'Problema ancora da trovare' })]));
+      });
+      var n = Object.keys(trovati).length;
+      el.querySelector('.wid-badge').textContent = n + ' su 6';
+    }
+    function clic(d, normale) {
+      return function () {
+        if (!d) { b.dica(normale || 'Qui non c’è niente di strano.', ''); return; }
+        var q = TP_PROB.filter(function (x) { return x[0] === d; })[0];
+        if (trovati[d]) { b.dica('Già trovato: ' + q[1].toLowerCase() + '.', ''); return; }
+        trovati[d] = true; segna(); vista();
+        var n = Object.keys(trovati).length;
+        b.dica(n === 6 ? 'Tutti e sei trovati! Nel 2.7 vediamo come si sistemano.' : 'Trovato: ' + q[1].toLowerCase() + '. ' + q[2][0].toUpperCase() + q[2].slice(1), 'ok');
+      };
+    }
+    function x_(node, d, normale) { node.classList.add('tp-x'); node.setAttribute('tabindex', '0'); node.setAttribute('role', 'button'); var f = clic(d, normale); node.onclick = function (e) { if (e) e.stopPropagation(); f(); }; node.onkeydown = function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); node.onclick(); } }; if (d && trovati[d]) node.classList.add('tp-ok'); return node; }
+    function num(v) { return v == null ? '' : String(v).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); }
+    function tabella(intest, righe) {
+      var t = W.h('table', { 'class': 'tp-tab' }), tr = W.h('tr');
+      intest.forEach(function (h) { tr.appendChild(W.h('th', { testo: h })); }); t.appendChild(tr);
+      righe.forEach(function (r) { t.appendChild(r); }); return t;
+    }
+    function svgVista(vb, aria) { var s = W.s('svg', { viewBox: vb, role: 'img', 'aria-label': aria }); area.appendChild(s); return s; }
+    function vista() {
+      area.textContent = '';
+      if (scheda === 'tab') {
+        var R = CASE.slice(0, 8).map(function (c, i) {
+          var tr = W.h('tr'); tr.appendChild(W.h('td', { testo: i + 1 }));
+          [c.c, c.s, c.l, c.e == null ? '' : c.e, num(c.p)].forEach(function (v, j) {
+            var td = W.h('td', { testo: v === '' ? '—' : String(v) });
+            if (j === 3 && v === '') x_(td, 'man');
+            if (j === 0 && (v === 'milano' || v === 'MI')) x_(td, 'cit');
+            tr.appendChild(td);
+          });
+          return x_(tr, i === 2 || i === 3 ? 'dup' : '', 'Riga ' + (i + 1) + ': niente di strano.');
+        });
+        area.appendChild(tabella(['', 'città', 'superficie (m²)', 'locali', 'età (anni)', 'prezzo (migliaia di €)'], R)).classList.add('prime');
+        area.appendChild(W.h('p', { 'class': 'tp-nota', testo: 'Le prime 8 righe di 200. Clicca su una riga o su una cella che ti sembra strana.' }));
+      } else if (scheda === 'ria') {
+        function col_(nome, f, fmt) {
+          var v = CASE.map(f).filter(function (x) { return x != null; }), s = 0; v.forEach(function (x) { s += x; });
+          return [nome, v.length, 200 - v.length, Math.min.apply(null, v), Math.max.apply(null, v), Math.round(s / v.length)];
+        }
+        var righe = [col_('superficie (m²)', function (c) { return c.s; }), col_('locali', function (c) { return c.l; }), col_('età (anni)', function (c) { return c.e; }), col_('prezzo (migliaia di €)', function (c) { return c.p; })];
+        var R2 = righe.map(function (r) {
+          var tr = W.h('tr'); tr.appendChild(W.h('th', { testo: r[0] }));
+          r.slice(1).forEach(function (v, j) {
+            var td = W.h('td', { testo: num(v) }), d = '';
+            if (r[0].indexOf('età') === 0 && j === 1) d = 'man';
+            if (r[0].indexOf('età') === 0 && j === 3) d = 'eta';
+            if (r[0].indexOf('superficie') === 0 && j === 3) d = 'out';
+            tr.appendChild(x_(td, d, 'Questo numero è plausibile.'));
+          });
+          return tr;
+        });
+        var tc = W.h('tr'); tc.appendChild(W.h('th', { testo: 'città' }));
+        var cv = {}; CASE.forEach(function (c) { cv[c.c] = 1; });
+        tc.appendChild(W.h('td', { testo: '200' })); tc.appendChild(x_(W.h('td', { testo: '0' }), '', 'Nessuna città manca.'));
+        tc.appendChild(x_(W.h('td', { colspan: 3, testo: Object.keys(cv).length + ' valori distinti' }), 'cit'));
+        R2.push(tc);
+        area.appendChild(tabella(['colonna', 'valori', 'mancanti', 'minimo', 'massimo', 'media'], R2));
+        area.appendChild(W.h('p', { 'class': 'tp-nota', testo: 'Un numero per ogni colonna. Clicca su quelli che non tornano.' }));
+      } else if (scheda === 'col') {
+        var sc = W.scelta([['s', 'Superficie'], ['p', 'Prezzo'], ['c', 'Città']], col, function (k) { col = k; vista(); });
+        sc.classList.add('tp-sotto'); area.appendChild(sc);
+        var s3 = svgVista('0 0 640 260', 'Distribuzione di una colonna');
+        var X0 = 60, X1 = 620, Y0 = 220, Y1 = 20;
+        S(s3, 'path', { d: 'M' + X0 + ' ' + Y1 + ' V' + Y0 + ' H' + X1, stroke: 'var(--ink-muted)', 'stroke-width': 1.5, fill: 'none' });
+        if (col === 'c') {
+          var cnt = {}, ordine = ['Milano', 'Roma', 'Napoli', 'milano', 'MI'];
+          CASE.forEach(function (c) { cnt[c.c] = (cnt[c.c] || 0) + 1; });
+          ordine.forEach(function (nome, i) {
+            var h = cnt[nome] / 110 * (Y0 - Y1), x = X0 + 30 + i * 110;
+            var g = S(s3, 'g', {});
+            S(g, 'rect', { x: x, y: Y0 - h, width: 70, height: Math.max(h, 2), fill: VERDE, rx: 3 });
+            S(g, 'rect', { x: x - 10, y: Y1, width: 90, height: Y0 - Y1, fill: 'transparent' });
+            S(g, 'text', { x: x + 35, y: Y0 - h - 6, 'text-anchor': 'middle', 'class': 't-n' }, cnt[nome]);
+            S(g, 'text', { x: x + 35, y: Y0 + 20, 'text-anchor': 'middle', 'class': 't-n' }, nome);
+            x_(g, nome === 'Napoli' ? 'nap' : (nome === 'milano' || nome === 'MI') ? 'cit' : '', 'Molte case di ' + nome + ': niente di strano.');
+          });
+          S(s3, 'text', { x: (X0 + X1) / 2, y: 256, 'text-anchor': 'middle', 'class': 't-m' }, 'numero di case per città');
+        } else {
+          var f = col === 's' ? function (c) { return c.s; } : function (c) { return c.p; };
+          var max = col === 's' ? 1250 : 1000, nb = col === 's' ? 50 : 25, w = max / nb, cont = [];
+          for (var i = 0; i < nb; i++) cont.push(0);
+          CASE.forEach(function (c) { cont[Math.min(nb - 1, Math.floor(f(c) / w))]++; });
+          var top = Math.max.apply(null, cont);
+          cont.forEach(function (n, i) {
+            if (!n) return;
+            var h = n / top * (Y0 - Y1 - 10), x = X0 + i * (X1 - X0) / nb;
+            var g = S(s3, 'g', {});
+            S(g, 'rect', { x: x + 1, y: Y0 - Math.max(h, 3), width: (X1 - X0) / nb - 2, height: Math.max(h, 3), fill: VERDE });
+            S(g, 'rect', { x: x, y: Y1, width: (X1 - X0) / nb, height: Y0 - Y1, fill: 'transparent' });
+            x_(g, col === 's' && i * w >= 1000 ? 'out' : '', 'Una fascia di valori normale.');
+          });
+          for (var t = 0; t <= max; t += 250) S(s3, 'text', { x: X0 + t / max * (X1 - X0), y: Y0 + 20, 'text-anchor': 'middle', 'class': 't-m' }, num(t));
+          S(s3, 'text', { x: (X0 + X1) / 2, y: 256, 'text-anchor': 'middle', 'class': 't-m' }, col === 's' ? 'superficie (m²)' : 'prezzo (migliaia di €)');
+        }
+        area.appendChild(W.h('p', { 'class': 'tp-nota', testo: 'Clicca su una barra che non ti convince.' }));
+      } else if (scheda === 'due') {
+        var s4 = svgVista('0 0 640 280', 'Diagramma a dispersione: superficie e prezzo delle case');
+        var A0 = 70, A1 = 620, B0 = 240, B1 = 15;
+        function sx(v) { return A0 + v / 1250 * (A1 - A0); }
+        function sy(v) { return B0 - v / 1300 * (B0 - B1); }
+        S(s4, 'path', { d: 'M' + A0 + ' ' + B1 + ' V' + B0 + ' H' + A1, stroke: 'var(--ink-muted)', 'stroke-width': 1.5, fill: 'none' });
+        [0, 250, 500, 750, 1000, 1250].forEach(function (v) { S(s4, 'text', { x: sx(v), y: B0 + 18, 'text-anchor': 'middle', 'class': 't-m' }, num(v)); });
+        [0, 500, 1000].forEach(function (v) { S(s4, 'text', { x: A0 - 8, y: sy(v) + 4, 'text-anchor': 'end', 'class': 't-m' }, num(v)); });
+        S(s4, 'text', { x: (A0 + A1) / 2, y: 274, 'text-anchor': 'middle', 'class': 't-m' }, 'superficie (m²)');
+        S(s4, 'text', { 'text-anchor': 'middle', 'class': 't-m', transform: 'translate(18,128) rotate(-90)' }, 'prezzo (migliaia di €)');
+        var fondo = S(s4, 'rect', { x: A0, y: B1, width: A1 - A0, height: B0 - B1, fill: 'transparent' });
+        x_(fondo, '', 'Questi punti seguono l’andamento: case più grandi, prezzi più alti.');
+        CASE.forEach(function (c, i) {
+          var p = S(s4, 'circle', { cx: sx(c.s).toFixed(1), cy: sy(c.p).toFixed(1), r: i === 57 ? 7 : 4.5, fill: VERDE, 'fill-opacity': .7, stroke: 'var(--surface-000)', 'stroke-width': 1 });
+          if (i === 57) x_(p, 'out');
+          else x_(p, '', 'Questa casa segue l’andamento delle altre.');
+        });
+        area.appendChild(W.h('p', { 'class': 'tp-nota', testo: 'Ogni punto è una casa. Clicca su ciò che non torna.' }));
+      } else {
+        var regole = [
+          ['La superficie è maggiore di 0', function (c) { return c.s > 0; }, ''],
+          ['L’età è tra 0 e 300 anni', function (c) { return c.e == null || (c.e >= 0 && c.e <= 300); }, 'eta'],
+          ['Il prezzo è maggiore di 0', function (c) { return c.p > 0; }, ''],
+          ['La città è Milano, Roma o Napoli', function (c) { return ['Milano', 'Roma', 'Napoli'].indexOf(c.c) >= 0; }, 'cit'],
+          ['Ogni locale ha almeno 10 m²', function (c) { return c.s >= 10 * c.l; }, '']
+        ];
+        var R5 = regole.map(function (rg) {
+          var fuori = CASE.filter(function (c) { return !rg[1](c); }).length;
+          var tr = W.h('tr', {}, [W.h('td', { testo: rg[0] }), W.h('td', { 'class': fuori ? 'tp-no' : 'tp-si', testo: fuori ? fuori + (fuori === 1 ? ' riga fuori' : ' righe fuori') : 'rispettata' })]);
+          return x_(tr, fuori ? rg[2] : '', 'Questa regola è rispettata da tutte le righe.');
+        });
+        area.appendChild(tabella(['regola', 'righe che non la rispettano'], R5));
+        area.appendChild(W.h('p', { 'class': 'tp-nota', testo: 'Le regole che i dati devono rispettare. Clicca su quelle che non tornano.' }));
+      }
+    }
+    segna(); vista();
+    b.dica('Sei problemi sono nascosti in 200 case. Esplora le cinque schede e clicca su ciò che ti sembra strano.');
   });
 
 })();

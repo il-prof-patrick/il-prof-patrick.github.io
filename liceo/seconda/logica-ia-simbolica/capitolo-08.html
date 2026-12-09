@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>8. Sistemi a regole e sistemi esperti · Logica e IA simbolica</title>
+<title>8. La logica dentro la macchina: i sistemi a regole · Logica e IA simbolica</title>
 <link rel="stylesheet" href="assets/sito.css">
 </head>
 <body data-capitolo="8">
@@ -11,263 +11,107 @@
 <nav class="menu" id="menu" aria-label="Capitoli del modulo"></nav>
 <main class="lezione" lang="it">
   <div class="meta"><span><i data-ic="layers" class="ic-16"></i> Logica e IA simbolica · Capitolo 08</span></div>
-  <h1>Sistemi a regole e sistemi esperti</h1>
+  <h1>La logica dentro la macchina: i sistemi a regole</h1>
 
   <div class="contenuto">
+  <p>Nei capitoli precedenti la logica è stata un <b>linguaggio</b> per scrivere frasi precise e un insieme di <b>regole</b> per ragionare. In questo capitolo la mettiamo dentro una macchina, e seguiamo tre passi:</p>
+  <ul>
+    <li>come si scrive ciò che la macchina sa: <b>fatti e regole</b>;</li>
+    <li>come la macchina li usa per ragionare: il <b>motore inferenziale</b>;</li>
+    <li>che cosa sa fare una macchina che ragiona così, e che cosa no.</li>
+  </ul>
+  <p>Alla fine vedremo altri modi, oltre a fatti e regole, di rappresentare la conoscenza.</p>
 
   <!-- ===================== 8.1 ===================== -->
   <section class="sez">
-  <h2 id="p1"><span class="num">8.1</span>La nascita dell’IA simbolica</h2>
-  <p>Nell’estate del 1956, al Dartmouth College (Stati Uniti), un piccolo gruppo di ricercatori si riunì per un seminario con un obiettivo ambizioso: capire come far «pensare» le macchine. Per presentarlo, John McCarthy aveva inventato un’espressione nuova: <b>intelligenza artificiale</b>. È considerato l’atto di nascita della disciplina.</p>
-  <p>Proprio nel 1956 Allen Newell, Herbert Simon e Cliff Shaw presentarono il <b><i>Logic Theorist</b></i>, un programma che <b>dimostrava teoremi di logica</b> applicando regole di inferenza: riuscì a dimostrare 38 dei primi 52 teoremi dei <i>Principia Mathematica</i> di Russell e Whitehead. L’anno dopo, con il <b><i>General Problem Solver</b></i>, provarono a scrivere un programma capace di risolvere problemi di qualunque tipo, scomponendoli in sotto-obiettivi.</p>
-  <h3 class="con-ic"><i data-ic="brain" class="ic-20"></i>Pensare è manipolare simboli</h3>
-  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Ipotesi del sistema fisico di simboli</h3>
-    <p>L’<b>ipotesi del sistema fisico di simboli</b> (Newell e Simon) afferma che un <i>sistema fisico di simboli</i>, cioè una macchina che conserva simboli e li trasforma secondo regole, <b>ha i mezzi necessari e sufficienti per un’azione intelligente</b>.</p>
-    <div class="parafrasi"><span>In altre parole</span><p>Necessari, perché senza simboli e regole non c’è intelligenza; sufficienti, perché simboli e regole bastano (sono le parole del capitolo 4). E la mente umana, secondo Newell e Simon, funziona proprio così. È l’idea su cui si fonda tutta l’IA simbolica.</p></div></div>
-  <h3 class="con-ic"><i data-ic="box" class="ic-20"></i>Mondi piccoli</h3>
-  <figure class="foto-margine"><a class="fonte" href="https://www.letr.ai/en/blog/story-20211126-3" target="_blank" rel="noopener"><img src="https://www.letr.ai/_astro/67077c7bcd7ce44bad4703e5.CoPvmsMc_11u0Lm.webp" alt="Allen Newell e Herbert Simon" referrerpolicy="no-referrer"></a><figcaption class="foto-tit">Allen Newell e Herbert Simon</figcaption></figure>
-  <p>I pionieri erano molto ottimisti: nel 1965 Herbert Simon prevedeva che entro vent’anni le macchine sarebbero state capaci di fare qualunque lavoro di un essere umano. I risultati migliori arrivarono invece in <b>mondi piccoli e ben definiti</b>. Il più famoso è <b>SHRDLU</b>, il programma scritto da Terry Winograd al MIT tra il 1968 e il 1970: un braccio virtuale muoveva cubi, piramidi e scatole in un mondo dei blocchi, come quello del capitolo 5, e <b>capiva comandi e domande in inglese</b>.</p>
-  <figure class="foto-grande"><a class="fonte" href="https://www.galaxus.at/en/page/chatgpt-2025-is-dumber-than-shrdlu-1970-39759" target="_blank" rel="noopener"><img src="https://www.galaxus.at/Files/7/7/1/3/5/5/8/2/SHRDLU%20Demo21.png" alt="SHRDLU" referrerpolicy="no-referrer"></a><figcaption>Lo schermo di SHRDLU: in alto il comando «Pick up a big red block» («prendi un blocco rosso grande») e la risposta «OK»; sotto, il mondo dei blocchi disegnato al computer.</figcaption></figure>
-  <div class="ese"><b>Esempio · Un dialogo con SHRDLU (1970)</b><ul>
-      <li>«Prendi un blocco rosso grande.» — «OK.»</li>
-      <li>«Afferra la piramide.» — «Non capisco quale piramide intendi.»</li>
-      <li>«Trova un blocco più alto di quello che tieni in mano e mettilo nella scatola.» — «Con “lo” suppongo che tu intenda il blocco più alto di quello che tengo in mano. OK.»</li>
-    </ul>
-    <p>Fuori dal suo piccolo mondo, però, SHRDLU non capiva nulla.</p></div>
-  <figure>
-    <div class="tela schema" id="s-linea"><p class="passi-titolo">La nascita dell'IA simbolica</p>
-      <svg viewBox="0 0 720 180" role="img" aria-label="Linea del tempo: 1956 Dartmouth, nasce l’espressione intelligenza artificiale; 1956 Logic Theorist, dimostra teoremi di logica; 1957 General Problem Solver, risolve problemi con sotto-obiettivi; 1970 SHRDLU, capisce comandi nel mondo dei blocchi."></svg>
-    </div>
-  </figure>
-  <p>Il cuore di tutti questi programmi è lo stesso: una conoscenza scritta con simboli, e un modo di ragionarci sopra.</p>
-
-  <!-- ===================== 8.2 ===================== -->
-  </section>
-  <section class="sez">
-  <h2 id="p2"><span class="num">8.2</span>La base di conoscenza: fatti e regole</h2>
-  <p>Nel capitolo 1 la base di conoscenza della casa smart era fatta di frasi in italiano. Con la logica dei predicati si può scrivere con precisione, per esempio per descrivere una famiglia.</p>
+  <h2 id="p1"><span class="num">8.1</span>La base di conoscenza: fatti e regole</h2>
+  <div class="box storia"><figure class="foto-lato testa dx"><a class="fonte" href="https://archive.org/details/shapeofautomatio00simo" target="_blank" rel="noopener"><img src="assets/immagini/simon-1965.jpg" alt="The Shape of Automation for Men and Management" referrerpolicy="no-referrer"></a><figcaption class="foto-tit">The Shape of Automation for Men and Management</figcaption></figure><h3><i data-ic="history" class="ic-20"></i> Nella storia · Pensare è manipolare simboli</h3>
+    <p>Nel 1956 Allen Newell, Herbert Simon e Cliff Shaw presentarono il <b><i>Logic Theorist</b></i>, un programma che <b>dimostrava teoremi di logica</b> applicando regole di inferenza. Newell e Simon ne ricavarono un’idea più generale, l’<b>ipotesi del sistema fisico di simboli</b>: una macchina che conserva simboli e li trasforma secondo regole <b>ha i mezzi necessari e sufficienti per un’azione intelligente</b>, e la mente umana funziona proprio così. È l’idea su cui si fonda tutta l’IA simbolica.</p>
+    <p>I pionieri erano molto ottimisti: nel 1965 Herbert Simon scriveva che «entro vent’anni le macchine saranno capaci di fare qualunque lavoro possa fare un uomo».</p></div>
+  <p>Se pensare è manipolare simboli, la prima cosa da fare è scrivere con i simboli ciò che la macchina sa. Nel capitolo 1 la base di conoscenza della casa smart era fatta di frasi in italiano. Con la logica dei predicati si può scrivere con precisione, per esempio per descrivere una famiglia.</p>
   <figure>
     <div class="tela schema" id="s-famiglia"><p class="passi-titolo">La famiglia in fatti e regole</p>
-      <svg viewBox="0 0 720 360" role="img" aria-label="Albero genealogico: Mario è genitore di Anna e Luigi, Luigi di Carla e Paolo. A destra i quattro fatti Genitore, la regola del nonno e, ricavati e non scritti, Nonno(mario, carla) e Nonno(mario, paolo)."></svg>
+      <svg viewBox="0 0 960 460" role="img" aria-label="Albero genealogico: Mario è genitore di Anna e Luigi, Luigi di Carla e Paolo. A destra i quattro fatti Genitore, la regola del nonno e, ricavati e non scritti, Nonno(mario, carla) e Nonno(mario, paolo)."></svg>
     </div>
   </figure>
   <h3 class="con-ic"><i data-ic="list" class="ic-20"></i>Fatti e regole</h3>
   <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Fatto e regola</h3>
     <p>Un <b>fatto</b> è un <b>predicato con i suoi argomenti, senza variabili</b>: i suoi argomenti sono tutti costanti. Una <b>regola</b> (o <b>regola di produzione</b>) è un’<b>implicazione</b> che ha come antecedente una <b>congiunzione di predicati</b>, le condizioni, e come conseguente <b>un solo predicato</b>, la conclusione; le sue variabili valgono implicitamente <b>«per ogni»</b>.</p>
     <div class="parafrasi"><span>In altre parole</span><p>Genitore(mario, luigi) è un fatto: dice qualcosa di preciso su oggetti precisi. «Se X è genitore di Y e Y è genitore di Z, allora X è nonno di Z» è una regola: per intero sarebbe ∀X ∀Y ∀Z (Genitore(X, Y) ∧ Genitore(Y, Z) → Nonno(X, Z)), ma il ∀ non si scrive. Varrà lo stesso in DLV.</p></div></div>
+  <p>Una regola si scrive spesso al contrario rispetto all’implicazione, <b>«testa se corpo»</b>: la <b>testa</b> è la conclusione, il <b>corpo</b> sono le condizioni. Nonno(X, Z) <b>se</b> Genitore(X, Y) <b>e</b> Genitore(Y, Z). È la forma che useremo in DLV.</p>
+  <figure>
+    <div class="tela schema" id="s-anatomia8"><p class="passi-titolo">Anatomia di una regola</p>
+      <svg viewBox="0 0 960 270" role="img" aria-label="La regola Nonno(X, Z) ← Genitore(X, Y) ∧ Genitore(Y, Z): a sinistra la testa, la conclusione, una sola; la freccia si legge «se»; a destra il corpo, le due condizioni in AND."></svg>
+    </div>
+  </figure>
   <h3 class="con-ic"><i data-ic="sparkles" class="ic-20"></i>Ricavare fatti che nessuno ha scritto</h3>
-  <p>Il punto chiave è che <b>una base di conoscenza ricava fatti che nessuno ha scritto</b>: nessuno ha scritto «Mario è nonno di Carla», eppure segue dai fatti e dalla regola. È la differenza con un database:</p>
-  <div class="tab"><table>
-    <thead><tr><th></th><th>Database</th><th>Base di conoscenza</th></tr></thead>
-    <tbody>
-      <tr><td>Che cosa contiene</td><td>dati (nomi, voti, date)</td><td>fatti <b>e regole</b></td></tr>
-      <tr><td>Che cosa sa fare</td><td>restituire ciò che contiene («che voto ha preso Mario?»)</td><td><b>ricavare fatti nuovi</b> («Mario rischia la bocciatura?», se c’è una regola che lo dice)</td></tr>
-      <tr><td>Se l’informazione non c’è</td><td>«nessun risultato»</td><td>prova a ricavarla dalle regole</td></tr>
-    </tbody></table></div>
-  <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
-    <p class="err-no">«Una base di conoscenza è un database con tante informazioni.»</p>
-    <p class="err-si">Un database restituisce solo ciò che contiene; una base di conoscenza contiene anche <b>regole</b> e <b>ricava fatti nuovi</b> che nessuno ha scritto.</p></div>
-  <h3 class="con-ic"><i data-ic="arrow-left" class="ic-20"></i>Le clausole di Horn</h3>
-  <p>Non tutte le regole sono comode per un computer. I motori inferenziali usano regole di una forma speciale.</p>
-  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Clausola di Horn</h3>
-    <p>Una <b>clausola</b> è una <b>disgiunzione</b> di predicati e di negazioni di predicati. Una clausola è <b>di Horn</b> se contiene <b>al più una</b> formula <b>non negata</b>.</p>
-    <div class="parafrasi"><span>In altre parole</span><p>Nel capitolo 3 la regola 1 della casa, (s ∧ b) → l, è diventata ¬s ∨ ¬b ∨ l, una clausola con una sola formula non negata: la conclusione. Ogni regola con le condizioni unite da AND e una sola conclusione, senza OR, è una clausola di Horn. Il nome viene dal logico Alfred Horn, che le studiò nel 1951.</p></div></div>
-  <p>Una regola di Horn si legge al contrario rispetto all’implicazione, <b>«testa se corpo»</b>: la <b>testa</b> è la conclusione, il <b>corpo</b> sono le condizioni. Nonno(X, Z) <b>se</b> Genitore(X, Y) <b>e</b> Genitore(Y, Z). È la forma che useremo in DLV.</p>
-  <figure>
-    <div class="tela schema" id="s-horn"><p class="passi-titolo">Anatomia di una regola</p>
-      <svg viewBox="0 0 720 270" role="img" aria-label="La regola Nonno(X, Z) ← Genitore(X, Y) ∧ Genitore(Y, Z): a sinistra la testa, una sola conclusione; a destra il corpo, le condizioni in AND. Sono di Horn «Luce ← Sera ∧ Buio» e il fatto Genitore(mario, luigi); non lo è una regola con due conclusioni in OR."></svg>
-    </div>
-  </figure>
-  <p>Anche <b>i fatti sono clausole di Horn</b>, con la testa e senza corpo («è vero e basta»), e anche <b>le domande</b> lo sono, con il corpo e senza testa («è vero che…?»). Il motivo per cui si usano è che <b>con le clausole di Horn il ragionamento è veloce e non deve mai «provare i casi»</b>: ogni regola, se le condizioni sono vere, dà una sola conclusione certa. Con un OR nella conclusione («è un cane o un gatto») il sistema dovrebbe invece seguire due strade.</p>
-  <h3 class="con-ic"><i data-ic="scissors" class="ic-20"></i>La risoluzione</h3>
-  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Risoluzione</h3>
-    <p>La <b>risoluzione</b> è una regola di inferenza che, da due clausole in cui compaiono una formula e la sua negazione, ricava la clausola formata da <b>tutte le altre</b> formule delle due.</p>
-    <div class="parafrasi"><span>In altre parole</span><p>Le due formule opposte si cancellano e resta il resto. È spesso l’unica regola di inferenza dei programmi che dimostrano teoremi in automatico: la propose J. A. Robinson nel 1965, e la usa anche il linguaggio Prolog.</p></div></div>
-  <figure>
-    <div class="tela schema" id="s-risoluzione"><p class="passi-titolo">La risoluzione</p>
-      <svg viewBox="0 0 720 270" role="img" aria-label="Da «piove o nevica» e «non nevica o fa freddo», nevica e non nevica si cancellano: resta «piove o fa freddo»."></svg>
-    </div>
-  </figure>
+  <p>Il punto chiave è che <b>una base di conoscenza ricava fatti che nessuno ha scritto</b>: nessuno ha scritto «Mario è nonno di Carla», eppure segue dai fatti e dalla regola.</p>
 
-  <!-- ===================== 8.3 ===================== -->
+  <!-- ===================== 8.2 ===================== -->
   </section>
   <section class="sez">
-  <h2 id="p3"><span class="num">8.3</span>Reti semantiche, frame, ontologie</h2>
-  <p>Oltre ai fatti e alle regole, l’IA simbolica ha inventato altri modi per <b>organizzare la conoscenza</b>, pensati per somigliare a come la organizziamo noi.</p>
-  <h3 class="con-ic"><i data-ic="network" class="ic-20"></i>Le reti semantiche</h3>
-  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Rete semantica ed ereditarietà</h3>
-    <p>Una <b>rete semantica</b> è un <b>grafo orientato</b> in cui i nodi rappresentano <b>concetti</b> e gli archi, ciascuno con un’etichetta, rappresentano <b>relazioni</b> tra concetti. L’<b>ereditarietà</b> è l’inferenza per cui un concetto <b>acquisisce le proprietà</b> dei concetti più generali a cui è collegato da archi «è un».</p>
-    <div class="parafrasi"><span>In altre parole</span><p>Le due relazioni più usate sono <b>«è un»</b> (<i>is-a</i>: il canarino è un uccello), che forma una gerarchia dal particolare al generale, e <b>«ha»</b> (<i>has-a</i>: l’uccello ha le ali), che descrive le proprietà. Grazie all’ereditarietà un concetto ha le proprietà di quelli più generali senza che nessuno debba scriverle. Funziona perché «è un» è <b>transitiva</b> (capitolo 9): il canarino è un uccello, l’uccello è un animale, quindi il canarino è un animale.</p></div></div>
-  <p class="domanda">La rete sa che “il canarino è un uccello” e che “gli uccelli hanno le ali”. Nessuno ha scritto “il canarino ha le ali”: il sistema lo sa?</p>
-  <figure>
-    <div class="tela passi-anim" id="f-rete" data-titolo="La rete che eredita" data-inizio="Una rete semantica: concetti collegati da frecce “è un” (verso il concetto più generale) e da proprietà.">
-      <svg viewBox="0 0 720 370" role="img" aria-label="Una rete semantica: Canarino è un Uccello, Squalo è un Pesce, Uccello e Pesce sono Animali, ognuno con le sue proprietà. Per sapere se il canarino ha le ali il sistema risale da Canarino a Uccello; per sapere se respira, fino ad Animale: è l’ereditarietà."></svg>
-      <ol class="passi-testo">
-        <li>Domanda: il canarino ha le ali? Il sistema guarda prima il nodo Canarino: tra le sue proprietà le ali non ci sono.</li>
-        <li>Allora risale la freccia “è un”: il canarino è un uccello, e l’uccello ha le ali. Sì: il canarino eredita le ali dall’uccello.</li>
-        <li>Nuova domanda: il canarino respira? Né Canarino né Uccello lo dicono: il sistema risale ancora, fino ad Animale.</li>
-        <li>Nessuno ha scritto “il canarino respira” né “il canarino ha le ali”: il sistema lo ricava risalendo le relazioni “è un”. È l’ereditarietà.</li>
-      </ol>
-    </div>
-  </figure>
-  <h3 class="con-ic"><i data-ic="square-pen" class="ic-20"></i>I frame</h3>
-  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Frame</h3>
-    <p>Un <b><i>frame</b></i> («cornice») è una <b>struttura</b> che rappresenta un <b>tipo di oggetto</b> con un insieme di <b>attributi</b> (<i>slot</i>), ciascuno con il suo valore; i valori possono essere <b>predefiniti</b>, cioè valere <b>salvo indicazioni contrarie</b>.</p>
-    <div class="parafrasi"><span>In altre parole</span><p>È una scheda con delle caselle da riempire, proposta da Marvin Minsky nel 1974. Il frame «uccello» ha le caselle «numero di ali: 2», «copertura: piume», «vola: sì». Un canarino le eredita tutte; per un pinguino bisogna correggere la casella «vola», come si è visto nel capitolo 7.</p></div></div>
-  <h3 class="con-ic"><i data-ic="book-marked" class="ic-20"></i>Le ontologie</h3>
-  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Ontologia</h3>
-    <p>Un’<b>ontologia</b> è una <b>descrizione formale e condivisa</b> dei concetti di un campo: le <b>classi</b> e le <b>sottoclassi</b>, le <b>relazioni</b> tra classi, le <b>istanze</b> e gli <b>assiomi</b>, cioè le regole sempre vere.</p>
-    <div class="parafrasi"><span>In altre parole</span><p>È un vocabolario preciso che molti programmi possono usare insieme. In medicina le classi sono malattia, sintomo, paziente; una sottoclasse è «l’influenza è una malattia infettiva»; una relazione è «una malattia <i>ha come sintomo</i> la tosse»; un’istanza è il paziente Mario Rossi; un assioma è «un paziente non può essere sano e malato della stessa malattia».</p></div></div>
-  <h3 class="con-ic"><i data-ic="globe" class="ic-20"></i>I grafi della conoscenza</h3>
-  <p>Le reti semantiche di oggi sono enormi e si chiamano <b>grafi della conoscenza</b>. Quando su Google cerchi una persona famosa e a destra compare un riquadro con data di nascita, opere e parenti, quelle informazioni vengono dal <b>Knowledge Graph</b> di Google (2012). <b>Wikidata</b>, la base di conoscenza libera collegata a Wikipedia, contiene più di cento milioni di voci, ognuna collegata alle altre da relazioni. È l’idea del <b>Web semantico</b>: dati sul web scritti in modo che anche le macchine possano «capirli» e ragionarci sopra.</p>
-  <figure class="foto-grande"><a class="fonte" href="https://librarycarpentry.github.io/lc-wikidata/aio.html" target="_blank" rel="noopener"><img src="https://librarycarpentry.github.io/lc-wikidata/fig/l03-Mae_Jemison_03_Official_Wikidata_entry_full.png" alt="Una voce di Wikidata" referrerpolicy="no-referrer"></a><figcaption>Ogni voce è un nodo del grafo; ogni riga è una relazione («istanza di», «data di nascita», «occupazione») che collega la voce a un valore o a un’altra voce.</figcaption></figure>
-
-  <!-- ===================== 8.4 ===================== -->
-  </section>
-  <section class="sez">
-  <h2 id="p4"><span class="num">8.4</span>Il motore inferenziale: in avanti e all’indietro</h2>
+  <h2 id="p2"><span class="num">8.2</span>Il motore inferenziale: in avanti e all’indietro</h2>
   <p>Una base di conoscenza, da sola, non ragiona: serve un programma che la usi.</p>
   <h3 class="con-ic"><i data-ic="cog" class="ic-20"></i>Il motore inferenziale</h3>
   <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Motore inferenziale</h3>
     <p>Un <b>motore inferenziale</b> è il componente di un sistema a regole che <b>applica le regole di inferenza</b> ai fatti e alle regole della base di conoscenza, <b>qualunque ne sia il contenuto</b>, per ricavare fatti nuovi o rispondere a domande.</p>
     <div class="parafrasi"><span>In altre parole</span><p>Sa applicare regole, ma non sa niente di famiglie, case o malattie. Può usare la base di conoscenza in due modi: partendo dai fatti o partendo dalla domanda.</p></div></div>
+  <p>Le regole di inferenza che applica sono quelle dei capitoli 4 e 6. Con l’<b>istanziazione universale</b> mette delle costanti al posto delle variabili di una regola; con il <b><i>modus ponens</b></i>, se tutte le condizioni sono tra i fatti, ne ricava la conclusione. È qui che la logica diventa un programma.</p>
   <h3 class="con-ic"><i data-ic="arrow-right" class="ic-20"></i>Il <i>forward chaining</i></h3>
   <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Forward chaining</h3>
     <p>Il <b><i>forward chaining</b></i> (ragionamento in avanti) è la strategia di inferenza <b>guidata dai dati</b>: si parte dai fatti, si applicano tutte le regole che possono scattare, si aggiungono le conclusioni e <b>si ripete finché un giro non aggiunge più niente</b>.</p>
-    <div class="parafrasi"><span>In altre parole</span><p>È il ragionamento a catena della casa smart del capitolo 1, ora con le variabili: una regola scatta per <b>ogni</b> combinazione di fatti che la soddisfa, sostituendo le variabili come nel capitolo 6.</p></div></div>
+    <div class="parafrasi"><span>In altre parole</span><p>È il ragionamento a catena della casa smart del capitolo 1, ora con le variabili: una regola scatta per <b>ogni</b> combinazione di fatti che la soddisfa, sostituendo le variabili come nel capitolo 6. E <b>i fatti ricavati si aggiungono agli altri</b>: al giro dopo possono far scattare altre regole.</p></div></div>
+  <p>Per vederlo all’opera prendiamo una casa smart con un sensore in ogni stanza. La sua base di conoscenza ha sette fatti e tre regole: R1 riconosce un incendio, R2 dice quali stanze sono in pericolo, R3 decide chi avvisare.</p>
   <figure>
-    <div class="tela passi-anim" id="f-nonni" data-titolo="Tutti i nonni della famiglia" data-inizio="Il motore parte dai fatti e prova la regola su tutte le coppie di fatti.">
-      <svg viewBox="0 0 720 320" role="img" aria-label="Quattro fatti Genitore e la regola del nonno. La regola scatta con mario, luigi e carla, poi con mario, luigi e paolo; con anna non scatta. Al secondo giro non si aggiunge niente e il motore si ferma."></svg>
+    <div class="tela passi-anim" id="f-catena" data-titolo="La casa che ragiona a catena" data-inizio="Sette fatti e tre regole. A ogni giro il motore prova tutte le regole su tutti i fatti.">
+      <svg viewBox="0 0 960 540" role="img" aria-label="Una casa smart con sette fatti e tre regole. Giro 1: fumo e caldo in cucina fanno scattare R1, Incendio(cucina); nel bagno solo fumo, R1 non scatta. Giro 2: Incendio(cucina) e Accanto(cucina, salotto) fanno scattare R2, Pericolo(salotto). Giro 3: Pericolo(salotto) e In(sara, salotto) fanno scattare R3, Avvisa(sara). Giro 4: niente di nuovo, il motore si ferma."></svg>
       <ol class="passi-testo">
-        <li>Due fatti si incastrano: la Y del primo è la stessa persona del secondo. La regola scatta: Mario è nonno di Carla.</li>
-        <li>La stessa regola scatta di nuovo, con altre persone: Mario è nonno anche di Paolo.</li>
-        <li>Anna non ha figli nella base di conoscenza: con lei la regola non scatta.</li>
-        <li>Un giro intero senza fatti nuovi: il motore si ferma. Ha ricavato tutti i nonni della famiglia.</li>
+        <li>Giro 1. In cucina ci sono fumo e caldo: R1 scatta con X = cucina e il motore aggiunge ai fatti Incendio(cucina).</li>
+        <li>Nel bagno c’è fumo ma non caldo (è il vapore della doccia): con il bagno R1 non scatta. R2 e R3, per ora, non trovano i fatti che servono.</li>
+        <li>Giro 2. Ora tra i fatti c’è Incendio(cucina), ricavato al giro prima: insieme ad Accanto(cucina, salotto) fa scattare R2. Il salotto è in pericolo.</li>
+        <li>Giro 3. Il nuovo fatto Pericolo(salotto) fa scattare R3: Sara è in salotto, quindi la casa la avvisa.</li>
+        <li>Giro 4: nessuna regola aggiunge fatti nuovi e il motore si ferma. Nessuno aveva scritto “avvisa Sara”: ci si è arrivati a catena, da un fatto ricavato all’altro.</li>
       </ol>
     </div>
   </figure>
-  <p>Dentro un sistema a regole, il ragionamento in avanti è un ciclo di tre fasi, detto <b>ciclo riconoscimento-azione</b>. Nel <b>riconoscimento</b> (<i>matching</i>) il motore confronta i fatti con le condizioni di tutte le regole e trova quelle che possono scattare. Nella <b>scelta</b> (<i>conflict resolution</i>), se più regole possono scattare e danno ordini in contrasto, ne sceglie una con un criterio: la <b>priorità</b> decisa da chi ha scritto le regole, la <b>regola più specifica</b> (con più condizioni) o quella che usa il <b>fatto più recente</b>. Nell’<b>esecuzione</b> la regola scelta scatta, la conclusione si aggiunge ai fatti e il ciclo ricomincia.</p>
-  <div class="forma"><span>riconoscimento<small>quali regole possono scattare?</small></span><span class="fr"><i>⟶</i>più di una?</span><span>scelta<small>priorità, la più specifica, il fatto più recente</small></span><span class="fr"><i>⟶</i>scatta</span><span class="out">esecuzione<small>la conclusione è un fatto nuovo: si ricomincia</small></span></div>
-  <p class="domanda">La casa ha due regole: “se è sera e c’è qualcuno in casa, accendi le luci” e “se è dopo le 23 e nessuno si muove da un’ora, spegni tutto”. Sono le 23:30 e Marco si è addormentato sul divano: che cosa fa la casa?</p>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«Il <i>forward chaining</i> si ferma appena trova una conclusione.»</p>
     <p class="err-si">Continua finché un giro intero non aggiunge <b>nessun</b> fatto nuovo, perché ogni conclusione può far scattare altre regole.</p></div>
   <h3 class="con-ic"><i data-ic="undo-2" class="ic-20"></i>Il <i>backward chaining</i></h3>
-  <p class="domanda">Per sapere se Mario è nonno di Carla, conviene calcolare tutti i nonni della famiglia o partire dalla domanda?</p>
-  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Backward chaining e backtracking</h3>
-    <p>Il <b><i>backward chaining</b></i> (ragionamento all’indietro) è la strategia di inferenza <b>guidata dall’obiettivo</b>: si parte da una domanda, si cerca una regola che abbia quella conclusione, e <b>le sue condizioni diventano sotto-obiettivi</b>, da cercare tra i fatti o da trattare a loro volta come domande per altre regole. Il <b><i>backtracking</b></i> è il <b>ritorno all’ultima scelta fatta</b> per provare l’alternativa successiva, quando un tentativo fallisce.</p>
-    <div class="parafrasi"><span>In altre parole</span><p>Invece di ricavare tutto ciò che si può, si controlla soltanto ciò che serve per rispondere. Se una strada non porta alla risposta, si torna indietro e se ne prova un’altra.</p></div></div>
+  <p class="domanda">Per sapere se la casa deve avvisare Sara, conviene ricavare tutti i fatti possibili o partire dalla domanda?</p>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Backward chaining</h3>
+    <p>Il <b><i>backward chaining</b></i> (ragionamento all’indietro) è la strategia di inferenza <b>guidata dall’obiettivo</b>: si parte da una domanda, si cerca una regola che abbia quella conclusione, e <b>le sue condizioni diventano sotto-obiettivi</b>, da cercare tra i fatti o da trattare a loro volta come domande per altre regole.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Invece di ricavare tutto ciò che si può, si controlla soltanto ciò che serve per rispondere.</p></div></div>
   <figure>
-    <div class="tela passi-anim" id="f-backward" data-titolo="Mario è nonno di Carla?" data-inizio="La domanda è: Nonno(mario, carla)? Si parte da qui, non dai fatti.">
-      <svg viewBox="0 0 720 340" role="img" aria-label="La domanda Nonno(mario, carla) diventa due sotto-obiettivi. Con Y = anna il secondo fallisce; si torna indietro e si prova Y = luigi: Genitore(mario, luigi) e Genitore(luigi, carla) sono fatti, quindi la risposta è sì."></svg>
+    <div class="tela passi-anim" id="f-backward" data-titolo="Bisogna avvisare Sara? E Antonio?" data-inizio="La stessa casa, ma ora il motore parte da una domanda: Avvisa(sara)? Bisogna avvisare Sara?">
+      <svg viewBox="0 0 960 540" role="img" aria-label="La domanda Avvisa(sara) diventa, con R3, i sotto-obiettivi In(sara, Y) e Pericolo(Y). In(sara, salotto) è un fatto; Pericolo(salotto) diventa una domanda per R2: Accanto(cucina, salotto) è un fatto, Incendio(cucina) diventa una domanda per R1, e Fumo(cucina) e Caldo(cucina) sono fatti. Le risposte risalgono: sì, avvisa Sara. Poi la domanda Avvisa(antonio): Antonio è in camera, il bagno è accanto alla camera, nel bagno c’è fumo ma Caldo(bagno) non è un fatto e nessuna regola lo ricava: il no risale, Antonio non va avvisato."></svg>
       <ol class="passi-testo">
-        <li>Una regola ha come conclusione Nonno(X, Z): con X = mario e Z = carla, le sue condizioni diventano due sotto-obiettivi.</li>
-        <li>Primo sotto-obiettivo: Genitore(mario, Y). Il primo fatto che corrisponde dà Y = anna.</li>
-        <li>Secondo sotto-obiettivo: Genitore(anna, carla)? Non c’è nessun fatto così: il tentativo fallisce.</li>
-        <li>Si torna indietro (<i>backtracking</i>) e si prova il fatto successivo: Genitore(mario, luigi), quindi Y = luigi.</li>
-        <li>Genitore(luigi, carla)? Sì, è un fatto. Tutti i sotto-obiettivi sono soddisfatti: Mario è nonno di Carla.</li>
+        <li>R3 ha come conclusione Avvisa(P): con P = sara, le sue due condizioni diventano sotto-obiettivi.</li>
+        <li>Il primo sotto-obiettivo è un fatto: Sara è in salotto, quindi Y = salotto. Resta da sapere: Pericolo(salotto)?</li>
+        <li>Pericolo(salotto) non è tra i fatti: diventa una nuova domanda per R2. Accanto(cucina, salotto) è un fatto, quindi X = cucina; resta Incendio(cucina)?</li>
+        <li>Incendio(cucina) diventa una domanda per R1: Fumo(cucina) e Caldo(cucina) sono tutti e due fatti.</li>
+        <li>Le risposte risalgono l’albero: sì, bisogna avvisare Sara. Il motore ha guardato solo i fatti che servivano: gli altri tre non li ha mai controllati.</li>
+        <li>Nuova domanda: Avvisa(antonio)? Si parte di nuovo da R3. Antonio è in camera, quindi resta da sapere: Pericolo(camera)?</li>
+        <li>Con R2: il bagno è accanto alla camera, quindi serve Incendio(bagno). Con R1: nel bagno c’è fumo, ma c’è anche caldo?</li>
+        <li>Caldo(bagno) non è tra i fatti e nessuna regola lo ricava: il sotto-obiettivo fallisce, e con lui tutti quelli sopra. No: Antonio non va avvisato.</li>
       </ol>
     </div>
   </figure>
-  <h3 class="con-ic"><i data-ic="split" class="ic-20"></i>Quale strategia, e perché logica e controllo sono separati</h3>
+  <p>Per Antonio il motore risponde «no» anche se nessuno ha scritto che nel bagno non fa caldo: <b>ciò che non riesce a dimostrare con i fatti e le regole, lo considera falso</b>. È il modo di ragionare di quasi tutti i sistemi a regole, e funziona finché la base di conoscenza contiene tutto ciò che serve.</p>
+  <h3 class="con-ic"><i data-ic="split" class="ic-20"></i>Quale strategia</h3>
   <div class="tab"><table>
     <thead><tr><th></th><th><i>Forward chaining</i></th><th><i>Backward chaining</i></th></tr></thead>
     <tbody>
-      <tr><td>Parte da</td><td>i fatti</td><td>una domanda</td></tr>
-      <tr><td>Arriva a</td><td>tutte le conclusioni possibili</td><td>la risposta a quella domanda</td></tr>
-      <tr><td>Conviene quando</td><td>i fatti cambiano e bisogna reagire</td><td>c’è una domanda precisa da verificare</td></tr>
-      <tr><td>Esempi</td><td>casa smart, sistemi di allarme, monitoraggio</td><td>diagnosi («è influenza?»), «Mario è nonno di Carla?»</td></tr>
+      <tr><td>Parte da</td><td>I fatti</td><td>Una domanda</td></tr>
+      <tr><td>Arriva a</td><td>Tutte le conclusioni possibili</td><td>La risposta a quella domanda</td></tr>
+      <tr><td>Conviene quando</td><td>I fatti cambiano e bisogna reagire</td><td>C’è una domanda precisa da verificare</td></tr>
+      <tr><td>Esempi</td><td>Casa smart, sistemi di allarme, monitoraggio</td><td>Diagnosi («è influenza?»), «bisogna avvisare Sara?»</td></tr>
     </tbody></table></div>
-  <p>In entrambi i casi <b>il motore inferenziale è lo stesso per qualunque base di conoscenza</b>. Per cambiare argomento basta cambiare la base di conoscenza, senza toccare il motore. Si dice che <b>la conoscenza (la logica) e il modo di usarla (il controllo) sono separati</b>. Lo scienziato Robert Kowalski, uno dei creatori del linguaggio Prolog, lo riassunse nel 1979 con lo slogan «Algoritmo = Logica + Controllo».</p>
-  <figure>
-    <div class="tela schema" id="s-motore"><p class="passi-titolo">Un motore, tante basi di conoscenza</p>
-      <svg viewBox="0 0 720 300" role="img" aria-label="Un motore inferenziale, disegnato come un ingranaggio, con inserita la base di conoscenza della casa smart; in attesa quelle della famiglia e dei guasti dello scooter. Si possono scambiare senza toccare il motore."></svg>
-    </div>
-  </figure>
 
-  <!-- ===================== 8.5 ===================== -->
+  <!-- ===================== 8.3 ===================== -->
   </section>
   <section class="sez">
-  <h2 id="p5"><span class="num">8.5</span>I sistemi esperti</h2>
-  <p>Un medico fa domande («da quanto ha la febbre?»), chiede esami, scarta alcune ipotesi e alla fine fa una diagnosi: è un <i>backward chaining</i> umano.</p>
-  <h3 class="con-ic"><i data-ic="stethoscope" class="ic-20"></i>Che cos’è un sistema esperto</h3>
-  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Sistema esperto</h3>
-    <p>Un <b>sistema esperto</b> è un <b>sistema a regole</b> che rappresenta la conoscenza di <b>specialisti</b> di un <b>campo ristretto</b> e la usa per risolvere i problemi di quel campo, <b>spiegando</b> come arriva alle sue conclusioni.</p>
-    <div class="parafrasi"><span>In altre parole</span><p>È un programma che imita il ragionamento di uno specialista umano: la diagnosi di una malattia, la ricerca di un guasto, la configurazione di un prodotto.</p></div></div>
-  <p>Un sistema esperto è fatto di cinque parti:</p>
-  <div class="tab"><table>
-    <thead><tr><th>Parte</th><th>Che cosa contiene o che cosa fa</th></tr></thead>
-    <tbody>
-      <tr><td><b>base di conoscenza</b></td><td>le regole e i fatti generali del campo, scritti con l’aiuto degli esperti</td></tr>
-      <tr><td><b>memoria di lavoro</b></td><td><b>i fatti del caso specifico</b> (i sintomi di questo paziente, i guasti di questo scooter), che cambiano ogni volta</td></tr>
-      <tr><td><b>motore inferenziale</b></td><td>applica le regole ai fatti, in avanti o all’indietro</td></tr>
-      <tr><td><b>interfaccia</b></td><td>fa le domande all’utente e mostra le risposte</td></tr>
-      <tr><td><b>modulo di spiegazione</b></td><td><b>sa dire perché fa una domanda e come è arrivato a una conclusione</b>, mostrando le regole che ha usato: è una delle grandi forze dei sistemi esperti</td></tr>
-    </tbody></table></div>
-  <figure>
-    <div class="tela schema" id="s-esperto"><p class="passi-titolo">Com'è fatto un sistema esperto</p>
-      <svg viewBox="0 0 720 370" role="img" aria-label="Le cinque parti di un sistema esperto: al centro il motore inferenziale, sopra la base di conoscenza, a destra la memoria di lavoro, a sinistra l’interfaccia con l’utente, sotto il modulo di spiegazione che risponde a «perché?» e «come?»."></svg>
-    </div>
-  </figure>
-  <figure>
-    <div class="tela" data-widget="scooter" data-titolo="Prova tu · il meccanico dello scooter"></div>
-  </figure>
-  <p class="domanda">Un sistema esperto di medicina, bravo come uno specialista, sa consigliarti anche un buon film?</p>
-  <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
-    <p class="err-no">«Un sistema esperto impara dai casi che vede.»</p>
-    <p class="err-si">Non impara niente: la sua conoscenza l’hanno scritta gli esperti, sotto forma di regole. Se una regola è sbagliata, sbaglia sempre allo stesso modo finché qualcuno non la corregge.</p></div>
-  <h3 class="con-ic"><i data-ic="user-pen" class="ic-20"></i>Dall’esperto alla regola</h3>
-  <p>Le regole di un sistema esperto non si inventano: si <b>ricavano dagli esperti</b>. Lo fa l’<b>ingegnere della conoscenza</b>, che intervista lo specialista, gli fa risolvere dei casi ad alta voce, trasforma il suo modo di ragionare in regole e poi le controlla con lui su casi nuovi. È un lavoro lungo e difficile, perché gli esperti spesso <b>non sanno spiegare</b> come prendono le decisioni: «lo so per esperienza».</p>
-  <div class="forma"><span>il medico<small>«di solito, se la febbre è alta e il batterio ha una certa forma, sospetto uno streptococco»</small></span><span class="fr"><i>⟶</i>l’ingegnere della conoscenza</span><span class="out">la regola<small>SE febbre alta E batterio rotondo in catenelle ALLORA streptococco (certezza 0,7)</small></span></div>
-  <p>Spesso l’esperto <b>non è sicuro</b>: «di solito», «probabilmente».</p>
-  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Fattore di certezza</h3>
-    <p>Un <b>fattore di certezza</b> è un <b>numero</b> associato a una regola che esprime <b>quanto l’esperto si fida</b> della sua conclusione: 1 vuol dire «sicuro», 0 «non so», i valori in mezzo «abbastanza sicuro».</p>
-    <div class="parafrasi"><span>In altre parole</span><p>È il modo di scrivere il «di solito» dell’esperto dentro la regola. In MYCIN i fattori potevano essere anche negativi, fino a −1, per dire che una conclusione è probabilmente falsa.</p></div></div>
-  <figure class="foto-margine"><a class="fonte" href="https://www.amazon.it/Computer-Based-Medical-Consultations-Artificial-intelligence-eb" target="_blank" rel="noopener"><img src="https://m.media-amazon.com/images/I/51vM2FWtduL._UF1000,1000_QL80_.jpg" alt="MYCIN" referrerpolicy="no-referrer"></a><figcaption class="foto-tit">MYCIN</figcaption></figure>
-  <p>È il metodo usato da <b>MYCIN</b>, il sistema esperto più famoso, sviluppato all’Università di Stanford nei primi anni ’70. MYCIN aiutava i medici a riconoscere i batteri responsabili di <b>infezioni del sangue</b> e a scegliere l’<b>antibiotico</b>; aveva circa <b>600 regole</b>, ciascuna con il suo fattore di certezza, e sapeva spiegare il suo ragionamento. Nelle prove si dimostrò bravo quanto gli specialisti, ma <b>non fu mai usato negli ospedali</b>, anche perché non era chiaro chi sarebbe stato responsabile di un suo errore.</p>
-  <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
-    <p class="err-no">«Fattore di certezza 0,7 vuol dire che il 70% dei pazienti ha quella malattia.»</p>
-    <p class="err-si">È <b>quanto l’esperto si fida della regola</b>, non una percentuale misurata sui pazienti.</p></div>
-
-  <!-- ===================== 8.6 ===================== -->
-  </section>
-  <section class="sez">
-  <h2 id="p6"><span class="num">8.6</span>Cercare: in profondità, in ampiezza, negli scacchi</h2>
-  <p>Quando i tentativi possibili sono tanti, come nel <i>backward chaining</i>, il motore deve decidere <b>in che ordine provarli</b>.</p>
-  <h3 class="con-ic"><i data-ic="git-fork" class="ic-20"></i>Due ordini di ricerca</h3>
-  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Ricerca in profondità e ricerca in ampiezza</h3>
-    <p>La <b>ricerca in profondità</b> e la <b>ricerca in ampiezza</b> sono due ordini di visita di un albero di tentativi. In profondità si segue <b>un ramo fino in fondo</b> e, solo se fallisce, si torna indietro e si prova il successivo; in ampiezza si visitano <b>tutti i nodi di un livello</b> prima di scendere a quello successivo.</p>
-    <div class="parafrasi"><span>In altre parole</span><p>La ricerca in profondità è veloce e usa poca memoria, ma può perdersi in una strada molto lunga; quella in ampiezza trova sempre la soluzione più vicina, ma deve ricordarsi molte strade insieme.</p></div></div>
-  <figure>
-    <div class="tela schema" id="s-chiavi"><p class="passi-titolo">Cercare le chiavi</p>
-      <svg viewBox="0 0 720 310" role="img" aria-label="Due alberi uguali: casa, tre stanze, due mobili per stanza. In profondità si visitano la cucina e tutti i suoi mobili, poi la camera e così via; in ampiezza prima tutte le stanze, poi tutti i mobili."></svg>
-    </div>
-  </figure>
-  <h3 class="con-ic"><i data-ic="gamepad-2" class="ic-20"></i>I giochi: lo spazio degli stati</h3>
-  <p>Anche i giochi da tavolo si possono affrontare con l’IA simbolica, cercando in un albero.</p>
-  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Spazio degli stati e funzione di valutazione</h3>
-    <p>Lo <b>spazio degli stati</b> di un problema è l’<b>insieme degli stati</b> raggiungibili da quello iniziale, collegati dalle <b>mosse</b> possibili. Una <b>funzione di valutazione</b> assegna a ogni stato un <b>numero</b> che stima quanto è <b>favorevole</b> per chi deve muovere.</p>
-    <div class="parafrasi"><span>In altre parole</span><p>In un gioco da tavolo ogni posizione è uno stato, e tutte le partite possibili formano un <b>albero delle mosse</b>. Per scegliere una mossa il computer esplora l’albero, in profondità, e dà un punteggio alle posizioni che trova con una formula scritta da esperti del gioco.</p></div></div>
-  <figure>
-    <div class="tela passi-anim" id="f-tris" data-titolo="L'albero del tris" data-inizio="Una partita a tris: tocca alla X. Che mossa scegliere?">
-      <svg viewBox="0 0 720 320" role="img" aria-label="Una partita a tris a metà: la X ha quattro mosse possibili, la O tre risposte per ciascuna. I punteggi delle posizioni risalgono verso la radice e il computer sceglie la mossa che vince subito. Nel tris si esplora tutto l’albero, negli scacchi no."></svg>
-      <ol class="passi-testo">
-        <li>Primo livello: tutte le mosse possibili della X.</li>
-        <li>Secondo livello: per ogni mossa, tutte le risposte dell’avversario. L’albero si allarga in fretta.</li>
-        <li>La funzione di valutazione dà un punteggio a ogni posizione; il computer sceglie la mossa che porta al punteggio migliore, anche se l’avversario risponde nel modo migliore.</li>
-        <li>Nel tris si può esplorare tutto l’albero; negli scacchi no: bisogna fermarsi a qualche mossa di distanza e fidarsi della funzione di valutazione.</li>
-      </ol>
-    </div>
-  </figure>
-  <p>Il modo in cui, nel passo 3, i punteggi risalgono ha un nome: <b>minimax</b>. Il <b>minimax</b> è la strategia di scelta della mossa in cui si suppone che chi muove scelga sempre la mossa con il punteggio <b>massimo</b> e l’avversario quella con il punteggio <b>minimo</b>: così i punteggi risalgono, livello per livello, dalle foglie fino alla radice.</p>
-  <figure class="foto-margine"><a class="fonte" href="https://blog.adafruit.com/2018/05/11/machine-learning-deep-blue-ibm-time-to-open-sour" target="_blank" rel="noopener"><img src="https://cdn-blog.adafruit.com/uploads/2018/05/deepblue.jpg" alt="Deep Blue" referrerpolicy="no-referrer"></a><figcaption class="foto-tit">Deep Blue</figcaption></figure>
-  <p>Così nel <b>1997 Deep Blue</b>, un supercomputer dell’IBM, ha battuto il campione del mondo di scacchi <b>Garry Kasparov</b>. Deep Blue <b>valutava circa 200 milioni di posizioni al secondo</b> e la sua funzione di valutazione era stata messa a punto con l’aiuto di grandi maestri di scacchi.</p>
-  <p class="domanda">Deep Blue ha battuto Kasparov: “capiva” gli scacchi come lui?</p>
-
-  <!-- ===================== 8.7 ===================== -->
-  </section>
-  <section class="sez">
-  <h2 id="p7"><span class="num">8.7</span>Pregi e limiti delle regole</h2>
+  <h2 id="p3"><span class="num">8.3</span>Pregi e limiti delle regole</h2>
   <p>Nel capitolo 1 abbiamo detto che l’IA simbolica non è l’unico modo di fare intelligenza artificiale. Ora che sappiamo come funziona, la si può confrontare con l’altro.</p>
   <h3 class="con-ic"><i data-ic="scale" class="ic-20"></i>Due modi di fare IA</h3>
   <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · IA connessionista</h3>
@@ -276,7 +120,7 @@
   <p class="domanda">Arriva un’email “H4i v1nt0 un iPh0ne!!”: la ferma prima un filtro a regole o un filtro che ha imparato da milioni di email?</p>
   <figure>
     <div class="tela passi-anim" id="f-antispam" data-titolo="Due filtri antispam" data-inizio="Due filtri antispam: uno con regole scritte da una persona, uno che ha imparato da mille email.">
-      <svg viewBox="0 0 720 350" role="img" aria-label="Un filtro a regole e un filtro che ha imparato da mille email. L’email «Hai vinto un iPhone» la fermano tutti e due; «H4i v1nt0 un iPh0ne» solo il modello. Alla domanda «perché?» il filtro a regole mostra la regola, il modello solo un numero: 0,97 spam."></svg>
+      <svg viewBox="0 0 960 460" role="img" aria-label="Un filtro a regole e un filtro che ha imparato da mille email. L’email «Hai vinto un iPhone» la fermano tutti e due; «H4i v1nt0 un iPh0ne» solo il modello. Alla domanda «perché?» il filtro a regole mostra la regola, il modello solo un numero: 0,97 spam."></svg>
       <ol class="passi-testo">
         <li>Un’email truffaldina classica: tutti e due la fermano.</li>
         <li>Con i numeri al posto delle lettere la regola non scatta; il modello, che ha visto tanti esempi simili, la riconosce lo stesso.</li>
@@ -284,66 +128,119 @@
       </ol>
     </div>
   </figure>
-  <div class="tab"><table>
-    <thead><tr><th></th><th>IA simbolica</th><th>IA connessionista</th></tr></thead>
-    <tbody>
-      <tr><td>Da dove viene la conoscenza</td><td>la scrivono le persone, come fatti e regole</td><td>la macchina la ricava da moltissimi esempi</td></tr>
-      <tr><td>Quanti dati servono</td><td>pochi: basta la conoscenza dell’esperto</td><td>moltissimi esempi</td></tr>
-      <tr><td>Sa spiegare le sue decisioni?</td><td>sì: mostra le regole usate</td><td>di solito no: è una «scatola nera»</td></tr>
-      <tr><td>Casi nuovi, imprevisti</td><td>si blocca o sbaglia</td><td>spesso se la cava</td></tr>
-      <tr><td>Può sbagliare?</td><td>solo se le regole o i fatti sono sbagliati</td><td>sì, anche in modi difficili da prevedere</td></tr>
-      <tr><td>Esempi</td><td>sistemi esperti, DLV, antifrode, configuratori</td><td>riconoscimento di immagini, traduttori, chatbot</td></tr>
-    </tbody></table></div>
   <h3 class="con-ic"><i data-ic="thumbs-up" class="ic-20"></i>I pregi delle regole</h3>
   <p>Un sistema a regole è una <b>scatola trasparente</b>: <b>si può seguire passo per passo il ragionamento che ha portato a una decisione</b> e controllare quale regola è scattata. Una rete neurale invece è spesso una <b>scatola nera</b>: dà una risposta, ma non sa dire perché.</p>
-  <figure>
-    <div class="tela schema" id="s-scatole"><p class="passi-titolo">Scatola trasparente e scatola nera</p>
-      <svg viewBox="0 0 720 300" role="img" aria-label="La domanda «concedo il prestito a Mario?» entra in due scatole. Nella scatola trasparente si vede la regola che scatta e la risposta è «no, per questa regola»; dalla scatola nera esce solo «no (91%)»."></svg>
-    </div>
-  </figure>
   <p>Gli altri pregi vengono dallo stesso fatto, che le conclusioni sono dedotte con la logica. C’è la <b>precisione</b>: se le regole e i fatti sono giusti, le conclusioni sono <b>sicuramente giuste</b>. Bastano <b>pochi dati</b>: non servono milioni di esempi, basta la conoscenza degli esperti. E c’è la <b>certificazione</b>: un sistema a regole si può controllare regola per regola, ed è per questo che si usa dove una decisione va <b>giustificata e certificata</b>, nell’aviazione, nelle ferrovie, nel diritto, nelle banche.</p>
   <p>È anche ciò che chiede la legge. La <b>legge europea sull’intelligenza artificiale</b> (<i>AI Act</i>, 2024) stabilisce che i sistemi di IA <b>ad alto rischio</b> (per esempio quelli che decidono su un prestito, un’assunzione o l’ammissione a una scuola) siano <b>trasparenti</b> e <b>sotto il controllo di una persona</b>: chi subisce una decisione deve poter capire come è stata presa.</p>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«Le reti neurali sono meglio delle regole in tutto.»</p>
     <p class="err-si">Dove una decisione va <b>spiegata, controllata e certificata</b>, si preferiscono ancora le regole. I due approcci sono bravi in cose diverse.</p></div>
   <h3 class="con-ic"><i data-ic="thumbs-down" class="ic-20"></i>I limiti delle regole</h3>
-  <p>I sistemi a regole hanno anche limiti seri:</p>
-  <div class="tab"><table>
-    <thead><tr><th>Limite</th><th>Che cosa vuol dire</th><th>Esempio</th></tr></thead>
-    <tbody>
-      <tr><td><b>rigidità</b></td><td><b>funzionano solo nei casi previsti da chi ha scritto le regole</b>; davanti a una situazione nuova si bloccano o sbagliano</td><td>il filtro antispam con «H4i v1nt0»</td></tr>
-      <tr><td><b>collo di bottiglia della conoscenza</b></td><td><b>scrivere le regole è lento e costoso</b>: bisogna ricavarle dagli esperti una per una, e gli esperti spesso non sanno spiegare come ragionano</td><td>l’ingegnere della conoscenza di MYCIN</td></tr>
-      <tr><td><b>niente apprendimento</b></td><td><b>un sistema a regole non migliora con l’esperienza</b>: se il mondo cambia, qualcuno deve riscrivere le regole</td><td>un sistema esperto che sbaglia sempre allo stesso modo</td></tr>
-      <tr><td><b>esplosione combinatoria</b></td><td>con molte regole e molti fatti, le combinazioni da provare diventano troppe</td><td>l’albero degli scacchi</td></tr>
-      <tr><td><b>buon senso</b></td><td>le cose «ovvie» che ogni persona sa sono tantissime, e nessuno riesce a scriverle tutte</td><td>l’acqua bagna, un bicchiere che cade si rompe</td></tr>
-    </tbody></table></div>
+  <p>I sistemi a regole hanno anche limiti seri, e vengono quasi tutti dallo stesso fatto: la conoscenza la deve scrivere qualcuno, regola per regola.</p>
+  <p>Il primo è la <b>rigidità</b>: un sistema a regole <b>funziona solo nei casi previsti da chi ha scritto le regole</b>, e davanti a una situazione nuova si blocca o sbaglia. È quello che è successo al filtro antispam con «H4i v1nt0 un iPh0ne!!»: nessuno aveva previsto i numeri al posto delle lettere.</p>
+  <p>Poi c’è il <b>collo di bottiglia della conoscenza</b>: <b>scrivere le regole è lento e costoso</b>. Le ricava dagli esperti, una per una, l’<b>ingegnere della conoscenza</b>, e gli esperti spesso non sanno spiegare come ragionano: un medico esperto riconosce una malattia «per esperienza», ma non sa dire quali regole ha seguito.</p>
+  <p>Un sistema a regole, inoltre, <b>non impara</b>: <b>non migliora con l’esperienza</b>. Se il mondo cambia, qualcuno deve riscrivere le regole, e una regola sbagliata sbaglia sempre allo stesso modo, finché qualcuno non la corregge.</p>
+  <p>Infine c’è il <b>buon senso</b>: le cose «ovvie» che ogni persona sa sono tantissime (l’acqua bagna, un bicchiere che cade si rompe), e nessuno riesce a scriverle tutte.</p>
+  <h3 class="con-ic"><i data-ic="footprints" class="ic-20"></i>Il paradosso di Moravec</h3>
+  <p class="domanda">Che cosa è più difficile per un computer: battere il campione del mondo di scacchi o piegare una maglietta?</p>
+  <p>C’è poi una sorpresa, che prende il nome dal ricercatore di robotica Hans Moravec (1988): il <b>paradosso di Moravec</b>. <b>Ciò che per noi è difficile, per un computer è facile, e ciò che per noi è facile, per un computer è difficilissimo.</b> Moravec scriveva che è relativamente facile far giocare un computer a dama come un adulto, ed è difficile o impossibile dargli le capacità di un bambino di un anno nel vedere e nel muoversi.</p>
+  <p>Fare calcoli lunghi, giocare a scacchi, dimostrare un teorema sono cose che a noi costano anni di studio, eppure i computer le hanno imparate presto: il <i>Logic Theorist</i> dimostrava teoremi già nel 1956. Riconoscere il volto di un amico, camminare su un sentiero di sassi, piegare una maglietta li sa fare un bambino, ma per una macchina sono ancora una sfida.</p>
+  <p>Il motivo è che le abilità «facili» le abbiamo imparate in milioni di anni di evoluzione e le usiamo senza sapere come: per questo nessuno le sa scrivere in regole. Vedere e muoversi li abbiamo affinati per <b>centinaia di milioni di anni</b>: il cervello lo fa da solo, senza che ce ne accorgiamo. Il ragionamento astratto, invece, è una conquista <b>recente</b>, di qualche decina di migliaia di anni: lo facciamo con fatica, un passo alla volta, e proprio per questo <b>sappiamo descriverlo</b>.</p>
   <figure>
-    <div class="tela schema" id="s-imbuto"><p class="passi-titolo">Il collo di bottiglia della conoscenza</p>
-      <svg viewBox="0 0 720 330" role="img" aria-label="Un imbuto: sopra la conoscenza di un medico esperto, libri, casi, esperienza, intuizioni; nel collo stretto l’ingegnere della conoscenza; sotto escono poche gocce, 3 regole al giorno."></svg>
+    <div class="tela schema" id="s-moravec"><p class="passi-titolo">Il paradosso di Moravec</p>
+      <svg viewBox="0 0 960 530" role="img" aria-label="Sei abilità con due barre ciascuna, difficile per noi e difficile per un computer: calcolare, giocare a scacchi e dimostrare un teorema sono difficili per noi e facili per un computer; riconoscere un volto, camminare su un sentiero e piegare una maglietta il contrario. Sotto: vedere e muoversi li sappiamo fare da centinaia di milioni di anni, ragionare con i simboli da qualche decina di migliaia."></svg>
     </div>
   </figure>
-  <p>C’è poi una sorpresa, che prende il nome dal ricercatore di robotica Hans Moravec (1988): il <b>paradosso di Moravec</b>. <b>Ciò che per noi è difficile, per un computer è facile, e ciò che per noi è facile, per un computer è difficilissimo.</b></p>
+  <p>Per l’IA simbolica il paradosso è un limite in più: funziona bene dove anche noi ragioniamo con regole consapevoli, e si blocca dove le regole non le conosce nessuno. Riconoscere immagini e voci è diventato possibile con l’IA connessionista, che impara dagli esempi senza bisogno di regole scritte; ma muoversi nel mondo come un bambino resta difficile anche per lei.</p>
+  <h3 class="con-ic"><i data-ic="columns-2" class="ic-20"></i>Simbolica e connessionista a confronto</h3>
+  <p>Ora che abbiamo visto pregi e limiti, si possono mettere a confronto i due modi di fare IA:</p>
   <div class="tab"><table>
-    <thead><tr><th>Per noi difficile, per il computer facile</th><th>Per noi facile, per il computer difficile</th></tr></thead>
+    <thead><tr><th></th><th>IA simbolica</th><th>IA connessionista</th></tr></thead>
     <tbody>
-      <tr><td>giocare a scacchi da campione</td><td>riconoscere la faccia di un amico</td></tr>
-      <tr><td>fare calcoli enormi</td><td>camminare su un terreno accidentato</td></tr>
-      <tr><td>dimostrare un teorema di logica</td><td>piegare una maglietta</td></tr>
-      <tr><td>ricordare milioni di dati</td><td>capire una battuta</td></tr>
+      <tr><td>Da dove viene la conoscenza</td><td>La scrivono le persone, come fatti e regole</td><td>La macchina la ricava da moltissimi esempi</td></tr>
+      <tr><td>Quanti dati servono</td><td>Pochi: basta la conoscenza dell’esperto</td><td>Moltissimi esempi</td></tr>
+      <tr><td>Sa spiegare le sue decisioni?</td><td>Sì: mostra le regole usate</td><td>Di solito no: è una «scatola nera»</td></tr>
+      <tr><td>Casi nuovi, imprevisti</td><td>Si blocca o sbaglia</td><td>Spesso se la cava</td></tr>
+      <tr><td>Vedere, muoversi, riconoscere (Moravec)</td><td>Difficilissimo: nessuno sa scriverne le regole</td><td>Riconosce immagini e voci; muoversi resta difficile</td></tr>
+      <tr><td>Può sbagliare?</td><td>Solo se le regole o i fatti sono sbagliati</td><td>Sì, anche in modi difficili da prevedere</td></tr>
+      <tr><td>Esempi</td><td>Sistemi esperti, DLV, antifrode, configuratori</td><td>Riconoscimento di immagini, traduttori, chatbot</td></tr>
     </tbody></table></div>
-  <p>Il motivo è che le abilità «facili» le abbiamo imparate in milioni di anni di evoluzione e le usiamo senza sapere come: per questo nessuno le sa scrivere in regole.</p>
-  <p class="domanda">Che cosa è più difficile per un computer: battere il campione del mondo di scacchi o piegare una maglietta?</p>
-  <div class="box storia"><h3><i data-ic="history" class="ic-20"></i> Nella storia · Gli inverni dell’IA</h3>
-    <p>Questi limiti hanno avuto conseguenze anche nella storia dell’IA. Due volte, a metà degli anni ’70 e alla fine degli anni ’80, le promesse non mantenute fecero crollare la fiducia e i finanziamenti: sono gli <b>inverni dell’IA</b>. Il secondo arrivò dopo la grande stagione dei sistemi esperti e il fallimento del progetto giapponese della <b>Quinta generazione</b> (1982–1992), che voleva costruire computer intelligenti basati su Prolog e sui sistemi a regole. Nel 1984 lo scienziato Douglas Lenat iniziò invece <b>Cyc</b>, il tentativo di scrivere a mano <b>tutto il buon senso</b> in una gigantesca base di conoscenza: dopo decenni di lavoro e milioni di regole, il traguardo è ancora lontano.</p></div>
+  <div class="box storia"><figure class="foto-lato testa dx"><a class="fonte" href="https://www.amazon.it/Computer-Based-Medical-Consultations-Artificial-intelligence-eb" target="_blank" rel="noopener"><img src="https://m.media-amazon.com/images/I/51vM2FWtduL._UF1000,1000_QL80_.jpg" alt="MYCIN" referrerpolicy="no-referrer"></a><figcaption class="foto-tit">MYCIN</figcaption></figure><h3><i data-ic="history" class="ic-20"></i> Nella storia · I sistemi esperti e gli inverni dell’IA</h3>
+    <p>Negli anni ’70 e ’80 i sistemi a regole vissero la loro grande stagione con i <b>sistemi esperti</b>: programmi che usano le regole ricavate dagli <b>specialisti</b> di un campo ristretto e sanno <b>spiegare</b> come arrivano alle loro conclusioni. Il più famoso è <b>MYCIN</b>, sviluppato all’Università di Stanford nei primi anni ’70: aiutava i medici a riconoscere i batteri responsabili delle infezioni del sangue e a scegliere l’antibiotico. Aveva circa 600 regole, ciascuna con un <b>fattore di certezza</b>, un numero che diceva quanto l’esperto si fidava della regola. Nelle prove si dimostrò bravo quanto gli specialisti, ma non fu mai usato negli ospedali, anche perché non era chiaro chi sarebbe stato responsabile di un suo errore.</p>
+    <p>I limiti delle regole hanno avuto conseguenze anche nella storia dell’IA. Due volte, a metà degli anni ’70 e alla fine degli anni ’80, le promesse non mantenute fecero crollare la fiducia e i finanziamenti: sono gli <b>inverni dell’IA</b>, e il secondo arrivò proprio dopo la stagione dei sistemi esperti. Nel 1984 lo scienziato Douglas Lenat iniziò <b>Cyc</b>, il tentativo di scrivere a mano <b>tutto il buon senso</b> in una gigantesca base di conoscenza: dopo decenni di lavoro e milioni di regole, il traguardo è ancora lontano.</p></div>
+
+  <!-- ===================== 8.4 ===================== -->
+  </section>
+  <section class="sez">
+  <h2 id="p4"><span class="num">8.4</span>Altri modi di rappresentare la conoscenza</h2>
+  <p>Fatti e regole non sono l’unico modo di scrivere ciò che una macchina sa. L’IA simbolica ha inventato anche altri modi per <b>organizzare la conoscenza</b>, pensati per somigliare a come la organizziamo noi.</p>
+  <h3 class="con-ic"><i data-ic="network" class="ic-20"></i>Le reti semantiche</h3>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Rete semantica ed ereditarietà</h3>
+    <p>Una <b>rete semantica</b> è un <b>grafo orientato</b> in cui i nodi rappresentano <b>concetti</b> e gli archi, ciascuno con un’etichetta, rappresentano <b>relazioni</b> tra concetti. L’<b>ereditarietà</b> è l’inferenza per cui un concetto <b>acquisisce le proprietà</b> dei concetti più generali a cui è collegato da archi «è un».</p>
+    <div class="parafrasi"><span>In altre parole</span><p>Le due relazioni più usate sono <b>«è un»</b> (<i>is-a</i>: il canarino è un uccello), che forma una gerarchia dal particolare al generale, e <b>«ha»</b> (<i>has-a</i>: l’uccello ha le ali), che descrive le proprietà. Grazie all’ereditarietà un concetto ha le proprietà di quelli più generali senza che nessuno debba scriverle. Funziona perché «è un» è <b>transitiva</b> (capitolo 9): il canarino è un uccello, l’uccello è un animale, quindi il canarino è un animale.</p></div></div>
+  <p class="domanda">La rete sa che “il canarino è un uccello” e che “gli uccelli hanno le ali”. Nessuno ha scritto “il canarino ha le ali”: il sistema lo sa?</p>
+  <figure>
+    <div class="tela passi-anim" id="f-rete" data-titolo="La rete che eredita" data-inizio="Una rete semantica: concetti collegati da frecce “è un” (verso il concetto più generale) e da proprietà.">
+      <svg viewBox="0 0 960 540" role="img" aria-label="Una rete semantica: Canarino è un Uccello, Squalo è un Pesce, Uccello e Pesce sono Animali, ognuno con le sue proprietà. I concetti sono disegnati: una zampa, un uccello, un pesce, un canarino giallo, uno squalo. Per sapere se il canarino ha le ali il sistema risale da Canarino a Uccello; per sapere se respira, fino ad Animale: è l’ereditarietà."></svg>
+      <ol class="passi-testo">
+        <li>Domanda: il canarino ha le ali? Il sistema guarda prima il nodo Canarino: tra le sue proprietà le ali non ci sono.</li>
+        <li>Allora risale la freccia “è un”: il canarino è un uccello, e l’uccello ha le ali. Sì: il canarino eredita le ali dall’uccello.</li>
+        <li>Nuova domanda: il canarino respira? Né Canarino né Uccello lo dicono: il sistema risale ancora, fino ad Animale.</li>
+        <li>Nessuno ha scritto “il canarino respira” né “il canarino ha le ali”: il sistema lo ricava risalendo le relazioni “è un”. È l’ereditarietà.</li>
+      </ol>
+    </div>
+  </figure>
+  <p>Una rete semantica, però, non serve solo a ereditare proprietà. <b>Ogni arco con la sua etichetta è un fatto con due argomenti</b>: l’arco «dipinge» che va da Leonardo da Vinci alla Monna Lisa dice Dipinge(leonardo, monnalisa). Per rispondere a una domanda il sistema <b>segue gli archi con l’etichetta giusta</b>, anche all’indietro e anche più di uno di fila.</p>
+  <figure>
+    <div class="tela passi-anim" id="f-rete2" data-titolo="La rete che risponde" data-inizio="Una rete semantica sull’arte: ogni arco ha un’etichetta che dice quale relazione lega i due nodi.">
+      <svg viewBox="0 0 960 560" role="img" aria-label="Una rete semantica sull’arte, con i nodi disegnati: Leonardo da Vinci dipinge la Monna Lisa, la Monna Lisa si trova al Louvre, il Louvre si trova a Parigi. Per sapere chi ha dipinto la Monna Lisa il sistema percorre all’indietro l’arco «dipinge»; per sapere in che città si trova segue due archi «si trova in» di fila. Ogni arco è un fatto con due argomenti."></svg>
+      <ol class="passi-testo">
+        <li>Domanda: chi ha dipinto la Monna Lisa? Il sistema parte dal nodo Monna Lisa, cerca l’arco “dipinge” che arriva lì e lo percorre all’indietro: Leonardo da Vinci.</li>
+        <li>Nessun arco collega la Monna Lisa a Parigi: il sistema segue due archi “si trova in” di fila, dalla Monna Lisa al Louvre e dal Louvre a Parigi.</li>
+        <li>Ogni arco è un fatto con due argomenti: una rete semantica è un altro modo di disegnare una base di conoscenza.</li>
+      </ol>
+    </div>
+  </figure>
+  <h3 class="con-ic"><i data-ic="book-marked" class="ic-20"></i>Le ontologie</h3>
+  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Ontologia</h3>
+    <p>Un’<b>ontologia</b> è una <b>descrizione formale e condivisa</b> dei concetti di un campo: le <b>classi</b> e le <b>sottoclassi</b>, le <b>relazioni</b> tra classi, le <b>istanze</b> e gli <b>assiomi</b>, cioè le regole sempre vere.</p>
+    <div class="parafrasi"><span>In altre parole</span><p>È un vocabolario preciso che molti programmi possono usare insieme. In medicina le classi sono malattia, sintomo, paziente; una sottoclasse è «l’influenza è una malattia infettiva»; una relazione è «una malattia <i>ha come sintomo</i> la tosse»; un’istanza è il paziente Mario Rossi; un assioma è «un paziente non può essere sano e malato della stessa malattia».</p></div></div>
+  <figure>
+    <div class="tela passi-anim" id="f-ontologia" data-titolo="Un'ontologia della medicina" data-inizio="Un’ontologia della medicina. Le classi sono i concetti del campo: malattia, sintomo, paziente.">
+      <svg viewBox="0 0 960 520" role="img" aria-label="Un’ontologia della medicina: le classi Paziente, Malattia, Sintomo; le sottoclassi Malattia infettiva e Influenza, Tosse e Febbre; le relazioni è malato di e ha come sintomo; l’istanza Mario Rossi, malato di influenza, quindi di una malattia infettiva; l’assioma che nessuno è sano e malato della stessa malattia, che segnala come contraddizione «Mario Rossi è sano di influenza»."></svg>
+      <ol class="passi-testo">
+        <li>Le sottoclassi: l’influenza è una malattia infettiva, che a sua volta è una malattia. Tosse e febbre sono sintomi.</li>
+        <li>Le relazioni legano le classi: l’influenza ha come sintomo la tosse e la febbre; un paziente è malato di una malattia.</li>
+        <li>Le istanze sono gli oggetti concreti: Mario Rossi è un paziente ed è malato di influenza. Risalendo le sottoclassi, il sistema ricava che ha una malattia infettiva.</li>
+        <li>Gli assiomi sono regole sempre vere: se qualcuno prova a scrivere che Mario Rossi è sano di influenza, l’ontologia segnala la contraddizione.</li>
+      </ol>
+    </div>
+  </figure>
+  <p>A prima vista un’ontologia sembra una rete semantica: anche lei ha nodi e archi con un’etichetta. La differenza sta nelle <b>regole del gioco</b>. In una rete semantica ognuno disegna i nodi e gli archi che vuole, con le etichette che vuole, e un nodo può essere un concetto generale (Uccello) o un oggetto preciso (la Monna Lisa) senza che si distinguano. Un’ontologia invece <b>fissa prima il vocabolario</b> di un campo: separa le <b>classi</b> (Paziente, Malattia) dalle <b>istanze</b> (Mario Rossi), stabilisce <b>quali relazioni possono legare quali classi</b> («è malato di» va da un paziente a una malattia, non da una malattia a un sintomo) e aggiunge gli <b>assiomi</b>, che la macchina usa per <b>controllare</b> che i dati non si contraddicano. E deve essere <b>condivisa</b>: tanti programmi diversi la usano dando alle parole lo stesso significato.</p>
+  <div class="tab"><table>
+    <thead><tr><th></th><th>Rete semantica</th><th>Ontologia</th></tr></thead>
+    <tbody>
+      <tr><td>Che cos’è</td><td>Un disegno di concetti e relazioni</td><td>Il vocabolario formale di un campo</td></tr>
+      <tr><td>Classi e istanze</td><td>Non distinte: tutto è un nodo</td><td>Distinte: Paziente è una classe, Mario Rossi un’istanza</td></tr>
+      <tr><td>Relazioni</td><td>Qualunque etichetta, tra qualunque coppia di nodi</td><td>Stabilite prima, con le classi che possono collegare</td></tr>
+      <tr><td>Controlli</td><td>Nessuno</td><td>Gli assiomi segnalano le contraddizioni</td></tr>
+      <tr><td>Chi la usa</td><td>Di solito chi l’ha disegnata</td><td>Tanti programmi, con lo stesso significato</td></tr>
+    </tbody></table></div>
+  <h3 class="con-ic"><i data-ic="globe" class="ic-20"></i>I grafi della conoscenza</h3>
+  <p>Le reti semantiche di oggi sono enormi e si chiamano <b>grafi della conoscenza</b>. Quando su Google cerchi una persona famosa e a destra compare un riquadro con data di nascita, opere e parenti, quelle informazioni vengono dal <b>Knowledge Graph</b> di Google (2012). <b>Wikidata</b>, la base di conoscenza libera collegata a Wikipedia, contiene più di cento milioni di voci, ognuna collegata alle altre da relazioni: la voce della Gioconda è collegata a «Leonardo da Vinci» dalla relazione «creatore» e a «Parigi» dalla relazione «unità amministrativa in cui è situato». È la rete della Monna Lisa, in grande. Se cerchi «Gioconda» su Google, il riquadro a destra mostra le stesse informazioni prese dal <i>Knowledge Graph</i>: è un dipinto, l’artista è Leonardo da Vinci, il luogo è il Louvre. Sono due modi di mostrare la stessa rete: Wikidata elenca gli archi uno per uno, Google li trasforma in una scheda da leggere.</p>
+  <div class="foto-coppia schermate">
+    <figure><a class="fonte" href="https://www.wikidata.org/wiki/Q12418" target="_blank" rel="noopener"><img src="assets/immagini/wikidata-gioconda.png" alt="La Gioconda su Wikidata" referrerpolicy="no-referrer"></a><figcaption>La voce della Gioconda su Wikidata (alcune righe): la voce è un nodo del grafo; ogni riga è un arco («istanza di», «creatore», «collezione») che la collega a un’altra voce.</figcaption></figure>
+    <figure><a class="fonte" href="https://www.google.com/search?q=gioconda" target="_blank" rel="noopener"><img src="assets/immagini/google-gioconda.png" alt="La Gioconda su Google" referrerpolicy="no-referrer"></a><figcaption>La stessa ricerca su Google (il riquadro a destra, senza le foto): viene dal <i>Knowledge Graph</i>; «Dipinto», «Artista» e «Luogo» sono gli archi che partono dal nodo della Gioconda.</figcaption></figure>
+  </div>
+  <p>Sono reti semantiche o ontologie? <b>Tutte e due le cose.</b> I dati (la Gioconda, Leonardo, il Louvre e gli archi che li collegano) formano una <b>gigantesca rete semantica</b>. Le etichette, però, non sono libere: vengono da un’<b>ontologia</b> che dice quali classi esistono (dipinto, persona, museo, città), quali sono sottoclassi di quali (un museo è un edificio) e quali relazioni si possono usare tra loro. Wikidata ha la sua ontologia, scritta insieme dai volontari con le relazioni «istanza di» e «sottoclasse di»; Google usa anche il vocabolario di <b>schema.org</b>, condiviso con gli altri motori di ricerca. Un grafo della conoscenza, quindi, è una <b>rete semantica che segue un’ontologia</b>.</p>
+  <p>È l’idea del <b>Web semantico</b>: dati sul web scritti in modo che anche le macchine possano «capirli» e ragionarci sopra.</p>
   <div class="box nota"><h3><i data-ic="lightbulb" class="ic-20"></i> Ricorda</h3>
     <ul>
-      <li>L’IA nasce nel 1956 a Dartmouth; per l’<b>ipotesi del sistema fisico di simboli</b> di Newell e Simon, una macchina che manipola simboli secondo regole ha i mezzi necessari e sufficienti per l’intelligenza. I primi successi (<i>Logic Theorist</i>, SHRDLU) arrivano in mondi piccoli e ben definiti.</li>
-      <li>Una <b>base di conoscenza</b> contiene <b>fatti</b> (predicati senza variabili) e <b>regole</b> (condizioni in AND → una conclusione), e a differenza di un database <b>ricava fatti che nessuno ha scritto</b>. Le regole sono <b>clausole di Horn</b>, scritte «<b>testa se corpo</b>»; la <b>risoluzione</b> è la regola con cui i computer dimostrano in automatico.</li>
-      <li>La conoscenza si può organizzare anche in <b>reti semantiche</b> (con l’<b>ereditarietà</b> lungo le relazioni «è un»), <b><i>frame</b></i> (schede con valori predefiniti) e <b>ontologie</b>; i <b>grafi della conoscenza</b> come Wikidata ne sono la versione gigante.</li>
-      <li>Il <b>motore inferenziale</b> applica le regole qualunque sia il contenuto: logica e controllo sono separati. Il <b><i>forward chaining</b></i> parte dai fatti e si ferma quando un giro non aggiunge niente (ciclo riconoscimento, scelta, esecuzione); il <b><i>backward chaining</b></i> parte dalla domanda, la divide in sotto-obiettivi e fa <b><i>backtracking</b></i> se un tentativo fallisce.</li>
-      <li>Un <b>sistema esperto</b> imita uno specialista in un campo ristretto: base di conoscenza, memoria di lavoro, motore inferenziale, interfaccia e modulo di spiegazione. Le regole le ricava l’<b>ingegnere della conoscenza</b>; i <b>fattori di certezza</b> dicono quanto l’esperto si fida di una regola, come in <b>MYCIN</b>.</li>
-      <li>I tentativi si esplorano <b>in profondità</b> o <b>in ampiezza</b>. Un gioco è uno <b>spazio degli stati</b>: il computer esplora l’albero delle mosse, valuta le posizioni con una <b>funzione di valutazione</b> e sceglie con il <b>minimax</b>. Così Deep Blue ha battuto Kasparov nel 1997.</li>
-      <li>Le regole sono <b>trasparenti</b>, <b>precise</b>, richiedono <b>pochi dati</b> e si possono <b>certificare</b>; l’<b>IA connessionista</b> impara dagli esempi e si adatta, ma è una scatola nera. Le regole però sono <b>rigide</b>, costose da scrivere (<b>collo di bottiglia</b>), <b>non imparano</b> e non catturano il <b>buon senso</b>; per il <b>paradosso di Moravec</b> ciò che per noi è facile è difficile per un computer.</li>
+      <li>Per l’<b>ipotesi del sistema fisico di simboli</b> di Newell e Simon, una macchina che manipola simboli secondo regole ha i mezzi necessari e sufficienti per l’intelligenza: è l’idea dell’IA simbolica, nata con programmi come il <i>Logic Theorist</i> (1956).</li>
+      <li>Una <b>base di conoscenza</b> contiene <b>fatti</b> (predicati senza variabili) e <b>regole</b> (condizioni in AND → una conclusione), scritte «<b>testa se corpo</b>», e <b>ricava fatti che nessuno ha scritto</b>.</li>
+      <li>Il <b>motore inferenziale</b> applica le regole di inferenza (l’<b>istanziazione universale</b> e il <b><i>modus ponens</b></i>) qualunque sia il contenuto. Il <b><i>forward chaining</b></i> parte dai fatti, aggiunge i fatti ricavati, che possono far scattare altre regole, e si ferma quando un giro non aggiunge niente; il <b><i>backward chaining</b></i> parte dalla domanda e la divide in sotto-obiettivi, che diventano a loro volta domande per altre regole. Se un sotto-obiettivo non si riesce a dimostrare, la risposta è «no».</li>
+      <li>Le regole sono <b>trasparenti</b>, <b>precise</b>, richiedono <b>pochi dati</b> e si possono <b>certificare</b>; l’<b>IA connessionista</b> impara dagli esempi e si adatta, ma è una scatola nera. Le regole però sono <b>rigide</b>, costose da scrivere (<b>collo di bottiglia</b>), <b>non imparano</b> e non catturano il <b>buon senso</b>; per il <b>paradosso di Moravec</b> ciò che per noi è facile (vedere, muoversi) è difficile per un computer, perché lo facciamo senza sapere come. La grande stagione delle regole è stata quella dei <b>sistemi esperti</b>, come <b>MYCIN</b>.</li>
+      <li>La conoscenza si può organizzare anche in <b>reti semantiche</b> (con l’<b>ereditarietà</b> lungo le relazioni «è un» e le risposte che seguono gli archi con un’etichetta) e in <b>ontologie</b>, che fissano classi, istanze, relazioni e assiomi di un campo; i <b>grafi della conoscenza</b> come Wikidata e il <i>Knowledge Graph</i> di Google sono reti semantiche giganti costruite su un’ontologia.</li>
     </ul></div>
   </section>
 
@@ -354,6 +251,7 @@
 <script src="assets/modulo.js"></script>
 <script src="assets/icone.js"></script>
 <script src="assets/sito.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="assets/scena.js"></script>
 <script src="assets/capitolo-08.js"></script>
 <script src="assets/capitolo-08-aula.js"></script>
