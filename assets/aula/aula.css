@@ -588,6 +588,16 @@ body.presenta #palco{
 /* 13/11 sera (correzioni di Patrick sul cap. 3 di Logica) */
 /* il supporto copre tutto lo schermo, anche le bande fuori dal 16:9 */
 #palco.st-tema.sup-quadretti:not(.campo){background-image:linear-gradient(var(--pl-quadretto) 1px,transparent 1px),linear-gradient(90deg,var(--pl-quadretto) 1px,transparent 1px);background-size:32px 32px;background-position:center}
+/* il codice sul foglio a quadretti (Logica cap. 9, 13/12/2026): grande e al centro della slide, note leggibili, frammenti di codice mai spezzati */
+.st-tema.sup-quadretti .pl :not(pre)>code{white-space:nowrap}
+.st-tema.sup-quadretti .pl-codice{gap:40px}
+.st-tema.sup-quadretti .pl-codice.con-note:not(.sopra){grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.st-tema.sup-quadretti .pl-codice.sopra{align-content:center}
+.st-tema.sup-quadretti .pl-cod-cella{font-size:30px}
+.st-tema.sup-quadretti .pl-codice.sopra .pl-cod-cella{max-height:300px}
+.st-tema.sup-quadretti .pl-codice .pl-cod-note{font-size:26px}
+.st-tema.sup-quadretti .pl-codice.sopra .pl-cod-note{grid-template-columns:minmax(0,1fr)}
+.st-tema.sup-quadretti .pl-codice.sopra .pl-cod-note:has(li:nth-child(4)){grid-template-columns:1fr 1fr}
 #palco.st-tema.sup-righe:not(.campo){background-image:linear-gradient(color-mix(in srgb,var(--brand-600) 12%,transparent) 1px,transparent 1px);background-size:100% 40px}
 /* equilibrio: i casi occupano lo spazio, centrati, tutti alti uguali */
 .st-tema .pl-casi{align-content:center;align-items:stretch;font-size:31px}

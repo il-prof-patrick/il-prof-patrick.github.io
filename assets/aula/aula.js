@@ -235,7 +235,7 @@
       codice: function (s) {
         var piano = document.createElement('div'); piano.innerHTML = s.html;
         var rr = (piano.textContent || '').split('\n'), largo = Math.max.apply(null, rr.map(function (r) { return r.length; }));
-        var note = s.note && s.note.length, sopra = note && largo > 46 && rr.length <= 6;
+        var note = s.note && s.note.length, sopra = note && (s.sopra != null ? s.sopra : largo > 46 && rr.length <= 6);   // s.sopra: lo sceglie la slide (Logica cap. 9: codice corto sopra le note)
         if (s.ris) {
           // il risultato del codice (widget del modulo, es. «vivo» di Sviluppo Web) compare al primo clic, poi le note
           var at = Object.keys(s.ris).map(function (k) { return ' data-' + k + '="' + String(s.ris[k]).replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '"'; }).join('');

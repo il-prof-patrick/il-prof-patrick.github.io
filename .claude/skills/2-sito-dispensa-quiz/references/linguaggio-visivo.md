@@ -65,6 +65,8 @@ Funzionano (Patrick): la domanda disegnata come filo con il ritorno sbarrato; la
 - **gettoni** delle storie: al posto dell'icona una data (`['1839–1914', titolo, testo]`) → la data nel cerchio accanto al ritratto;
 - le formule brevi (`q → p`, `¬q → ¬p`) non vanno mai a capo a metà; una sola `parte` sotto la definizione prende tutta la larghezza.
 
+- **codice** sul foglio a quadretti (Logica cap. 9, 13/12/2026): il blocco è grande (30 px) e al centro della slide, le note a 26 px, i frammenti di codice nel testo non vanno mai a capo; fino a 5 righe il codice sta sopra e le note sotto (`'sopra': True`, in `slide_09.py` lo fa `cod()`), più lungo le note stanno a lato. Una riga di codice dentro un riquadro stretto (casi a tre colonne) non ci sta: meglio una tabella.
+
 In Logica (`_sorgenti/slidelib.py`): `tavola_pc(colonne, note, ok, no)` disegna la **tavola che controlla un argomento** (colonne raggruppate in premesse e conclusione, a clic le righe che non contano si spengono, la riga giusta in verde con ⇒, il controesempio in rosso con ✗, le note a destra); `svg_testo` va a capo nei disegni svg con **grassetto** e *corsivo*.
 
 Primo modulo fatto così: Logica, capitolo 3 (`slide_03.py`, 13/11/2026); poi capitolo 4 (`slide_04.py`, 15/11/2026: 54 slide, tre `tavola_pc`, disegni per basta/serve, strada bagnata, certezza e potenza). Le figure della pagina (animazioni, schemi, widget) entrano nelle slide come sono.

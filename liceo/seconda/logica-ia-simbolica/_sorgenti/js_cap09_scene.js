@@ -37,9 +37,9 @@
     frecce(svg, 'ca');
     A.box(14, 14, 380, 296, 'fondo'); A.txt(28, 36, 'PROGRAMMA', 't-eti', {}, 'start');
     ['mangia(aquila, serpente).', 'mangia(serpente, topo).', 'mangia(topo, grano).'].forEach(function (t, i) { riga9(A, 30, 66 + i * 26, t); });
-    riga9(A, 30, 166, '1  sopra(X, Y) :- mangia(X, Y).');
-    riga9(A, 30, 196, '2  sopra(X, Z) :- sopra(X, Y),');
-    riga9(A, 30, 218, '                 sopra(Y, Z).');
+    riga9(A, 30, 166, '1  dipende_da(X, Y) :- mangia(X, Y).');
+    riga9(A, 30, 196, '2  dipende_da(X, Z) :- dipende_da(X, Y),');
+    riga9(A, 210, 218, 'dipende_da(Y, Z).');   // nell'svg gli spazi iniziali si perdono: si sposta la x
     luce9(A, 24, 150, 360, 24, 'att', { p: 1, f: 1 }); luce9(A, 24, 180, 360, 46, 'att', { p: 2, f: 3 });
     var N = ['aquila', 'serpente', 'topo', 'grano'], Y = [50, 120, 190, 260];
     N.forEach(function (n, i) { A.box(450, Y[i], 120, 40, 'nodo').setAttribute('style', BIANCO9); A.txt(510, Y[i] + 26, n, 't'); });

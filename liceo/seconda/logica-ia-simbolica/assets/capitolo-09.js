@@ -404,12 +404,13 @@
     };
   }
   // persona a fumetto, piatta, di fronte (examples/animazioni-riferimento/persone-fumetto.html): piedi in 0,0
-  // tipo: 'ragazzo' | 'ragazza' | 'uomo'; o: { maglia: [colore, bordino], berretto: colore, binocolo: 'occhi' | 'mano', braccio: 'alza' }
+  // tipo: 'ragazzo' | 'ragazza' | 'uomo'; o: { maglia: [colore, bordino], capelli: colore, berretto: colore, binocolo: 'occhi' | 'mano', braccio: 'alza' }
   function personaFumetto(tipo, o) {
     o = o || {};
     var INK = '#2c3b3a', PE = '#f2b896', PE2 = '#e19d7c', F = tipo === 'ragazza', U = tipo === 'uomo';
     var MAGLIA = F ? '#e9a313' : U ? '#4f8a5b' : '#5a8fb5', MAGLIA2 = F ? '#cf8f0c' : U ? '#3f7449' : '#4a7ea0', PANT = F ? '#5b4a7a' : U ? '#4a4f57' : '#3d5a80', CAP = F ? '#7a3f22' : U ? '#6b5440' : '#3a2a22';
     if (o.maglia) { MAGLIA = o.maglia[0]; MAGLIA2 = o.maglia[1]; }
+    if (o.capelli) CAP = o.capelli;   // capelli (e barba): grigi per il nonno del cap. 8
     var sp = F ? 16 : 19, s = '';
     function braccio(a, g, m) {
       var w = F ? 10 : 12, p = 'M' + a.join(' ') + 'L' + g.join(' '), f = 'M' + g.join(' ') + 'L' + m.join(' ');
@@ -540,9 +541,9 @@
     frecce(svg, 'ca');
     A.box(14, 14, 380, 296, 'fondo'); A.txt(28, 36, 'PROGRAMMA', 't-eti', {}, 'start');
     ['mangia(aquila, serpente).', 'mangia(serpente, topo).', 'mangia(topo, grano).'].forEach(function (t, i) { riga9(A, 30, 66 + i * 26, t); });
-    riga9(A, 30, 166, '1  sopra(X, Y) :- mangia(X, Y).');
-    riga9(A, 30, 196, '2  sopra(X, Z) :- sopra(X, Y),');
-    riga9(A, 30, 218, '                 sopra(Y, Z).');
+    riga9(A, 30, 166, '1  dipende_da(X, Y) :- mangia(X, Y).');
+    riga9(A, 30, 196, '2  dipende_da(X, Z) :- dipende_da(X, Y),');
+    riga9(A, 210, 218, 'dipende_da(Y, Z).');   // nell'svg gli spazi iniziali si perdono: si sposta la x
     luce9(A, 24, 150, 360, 24, 'att', { p: 1, f: 1 }); luce9(A, 24, 180, 360, 46, 'att', { p: 2, f: 3 });
     var N = ['aquila', 'serpente', 'topo', 'grano'], Y = [50, 120, 190, 260];
     N.forEach(function (n, i) { A.box(450, Y[i], 120, 40, 'nodo').setAttribute('style', BIANCO9); A.txt(510, Y[i] + 26, n, 't'); });

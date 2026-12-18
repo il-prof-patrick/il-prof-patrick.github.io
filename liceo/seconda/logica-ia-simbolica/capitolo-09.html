@@ -17,27 +17,13 @@
 
   <!-- ===================== 9.1 ===================== -->
   <section class="sez">
-  <h2 id="p1"><span class="num">9.1</span>Programmare descrivendo: DLV</h2>
-  <p class="domanda">In Flowgorithm dici al computer che cosa fare, passo per passo. In DLV non scrivi nessun passo: come fa a trovare la risposta?</p>
-  <h3 class="con-ic"><i data-ic="code" class="ic-20"></i>Imperativo e dichiarativo</h3>
-  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Programmazione imperativa e dichiarativa</h3>
-    <p>La <b>programmazione imperativa</b> e la <b>programmazione dichiarativa</b> sono due <b>paradigmi</b> di programmazione. Nella prima il programma è una <b>sequenza di istruzioni</b> che dicono <b>come</b> calcolare il risultato; nella seconda il programma descrive <b>che cosa è vero</b>, con fatti e regole, e il risultato lo ricava da solo l’<b>interprete</b> del linguaggio.</p>
-    <div class="parafrasi"><span>In altre parole</span><p>In Flowgorithm si scrivono istruzioni in ordine, cicli, condizioni. In DLV si scrivono fatti e regole, in qualunque ordine: <b>il programma descrive il mondo, e il computer ricava da solo tutto ciò che ne segue</b>.</p></div></div>
-  <div class="tab"><table>
-    <thead><tr><th></th><th>Flowgorithm (imperativo)</th><th>DLV (dichiarativo)</th></tr></thead>
-    <tbody>
-      <tr><td>Che cosa si scrive</td><td>i passi da eseguire</td><td>fatti e regole</td></tr>
-      <tr><td>L’ordine conta?</td><td>sì</td><td>no</td></tr>
-      <tr><td>Problema: «quali animali sono mammiferi?»</td><td>un ciclo su tutti gli animali, con un «Se ha il pelo…» e una variabile da stampare</td><td><code>mammifero(X) :- ha_pelo(X).</code></td></tr>
-      <tr><td>Chi trova la risposta</td><td>il programma, seguendo i passi</td><td>il motore di DLV</td></tr>
-    </tbody></table></div>
+  <h2 id="p1"><span class="num">9.1</span>Che cos’è DLV</h2>
+  <p><span class="termine">DLV</span> è un linguaggio in cui un programma è fatto soltanto di <b>fatti e regole</b>, scritti in qualunque ordine. Dentro DLV c’è un <b>motore inferenziale</b> (capitolo 8) che applica le regole ai fatti finché non ricava più niente di nuovo: il programma descrive il mondo, e il computer ricava da solo tutto ciò che ne segue.</p>
   <p>DLV appartiene a una famiglia di linguaggi logici: <b>Prolog</b> (1972), il primo; <b>Datalog</b>, usato nelle basi di dati; e l’<b><i>Answer Set Programming</b></i>, nato negli anni ’90, di cui DLV è uno dei sistemi più importanti. DLV è stato sviluppato a partire dalla fine degli anni ’90 all’<b>Università della Calabria</b>, dal gruppo di Nicola Leone, insieme al Politecnico di Vienna.</p>
   <h3 class="con-ic"><i data-ic="terminal" class="ic-20"></i>Il programma e la sua risposta</h3>
   <p>Un programma DLV è un semplice <b>file di testo</b> con estensione <code>.dl</code> (per esempio <code>zoo.dl</code>), scritto con qualunque editor, anche il Blocco note. Si esegue dal terminale con il comando <code>dlv zoo.dl</code>. Le righe che iniziano con <code>%</code> sono <b>commenti</b>: DLV le ignora, servono a chi legge.</p>
-  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Answer set</h3>
-    <p>Un <b><i>answer set</b></i> di un programma è un insieme di fatti che <b>contiene tutti i fatti</b> del programma, <b>rispetta ogni regola</b> (se il corpo è vero, c’è anche la testa) e ogni vincolo, e <b>non contiene niente che non sia necessario</b>.</p>
-    <div class="parafrasi"><span>In altre parole</span><p>È l’insieme di tutto ciò che è vero secondo il programma, cioè i fatti scritti più quelli ricavati dalle regole. DLV lo stampa tra parentesi graffe.</p></div></div>
-  <div class="forma"><span>zoo.dl<small>un file di testo con fatti e regole</small></span><span class="fr"><i>⟶</i>dlv zoo.dl</span><span class="out">{ ha_pelo(leone), …, mammifero(leone), … }<small>l’answer set: i fatti scritti e quelli ricavati</small></span></div>
+  <p>DLV si scarica gratis dal <a href="https://www.dlvsystem.it/dlvsite/dlv/">sito di DLVSystem</a>: per Windows il file si chiama <code>dlv.mingw.exe</code>. Conviene <b>rinominarlo <code>dlv.exe</code></b> e metterlo <b>nella stessa cartella</b> dei programmi <code>.dl</code>. Per aprire il terminale in quella cartella basta scrivere <code>cmd</code> nella barra dell’indirizzo di Esplora file e premere Invio.</p>
+  <p>Quando esegue un programma, DLV risponde con il suo <b><i>answer set</b></i>: l’insieme di <b>tutto ciò che è vero secondo il programma</b>, cioè i fatti scritti più quelli che le regole <b>obbligano</b> a ricavare, <b>e niente di più</b>. DLV lo stampa tra parentesi graffe.</p>
 
   <!-- ===================== 9.2 ===================== -->
   </section>
@@ -62,18 +48,24 @@
     <li><span class="termine">predicati e costanti si scrivono in minuscolo</span> (<code>ha_pelo</code>, <code>leone</code>); le parole composte si uniscono con il trattino basso (<code>depone_uova</code>);</li>
     <li><b>ogni fatto termina con un punto</b>;</li>
     <li>un predicato può avere <b>un argomento</b> (una proprietà: <code>ha_pelo(leone)</code>) o <b>più argomenti</b> (una relazione: <code>mangia(leone, gazzella)</code>), e <b>l’ordine degli argomenti conta</b> (capitolo 5): <code>mangia(leone, gazzella)</code> non è <code>mangia(gazzella, leone)</code>;</li>
-    <li>gli argomenti possono essere anche <b>numeri interi</b>, come in <code>peso(leone, 190)</code>. Nel DLV classico i numeri devono essere <b>positivi o zero</b>: un numero negativo non è accettato, perché il segno <code>-</code> serve alla negazione forte (9.5). Per una temperatura sotto zero conviene usare un’altra scala, per esempio i gradi Kelvin.</li>
+    <li>gli argomenti possono essere anche <b>numeri interi</b>, come in <code>peso(leone, 190)</code>. Nel DLV classico i numeri devono essere <b>positivi o zero</b>: un numero negativo non è accettato, perché il segno <code>-</code> serve alla negazione forte (9.5).</li>
+  </ul>
+  <p>Quando un dato può essere negativo, ci sono tre strategie:</p>
+  <ul>
+    <li><b>spostare lo zero</b>: si aggiunge a tutti i valori lo stesso numero, abbastanza grande perché nessuno resti negativo. Le temperature, per esempio, si scrivono in gradi Kelvin (0 °C = 273 K, quindi −60 °C = 213 K). È la strategia più comoda, perché i confronti (9.3) continuano a funzionare: «sotto zero» diventa «meno di 273»;</li>
+    <li><b>scrivere il segno a parte</b>: si aggiunge un argomento, come in <code>temperatura(marte, 60, sotto_zero)</code>;</li>
+    <li><b>usare un predicato dal significato opposto</b>: invece di un saldo di −20 euro, <code>debito(luca, 20)</code>; invece di un’altezza di −10 metri, <code>profondita(relitto, 10)</code>.</li>
   </ul>
   <p>Senza regole, DLV risponde con un <i>answer set</i> che contiene soltanto i fatti scritti.</p>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
-    <p class="err-no">«Scrivo <code>Mammifero(Leone).</code>»</p>
-    <p class="err-si">In DLV predicati e costanti vanno <b>in minuscolo</b>: con la maiuscola, <code>Leone</code> sarebbe una <b>variabile</b> (9.3). E ogni fatto e ogni regola finiscono con il <b>punto</b>: senza, DLV segnala un errore di sintassi.</p></div>
+    <p class="err-no">«Scrivo <code>Mammifero(Leone)</code>»</p>
+    <p class="err-si">In DLV predicati e costanti vanno <b>in minuscolo</b>: con la maiuscola, <code>Leone</code> sarebbe una <b>variabile</b> (9.3). E ogni fatto e ogni regola finiscono con il <b>punto</b>: senza, DLV segnala un errore di sintassi. Il fatto giusto è <code>mammifero(leone).</code></p></div>
 
   <!-- ===================== 9.3 ===================== -->
   </section>
   <section class="sez">
   <h2 id="p3"><span class="num">9.3</span>Le regole</h2>
-  <p>Una <b>regola</b> si scrive <b>testa <code>:-</code> corpo, punto</b>: a sinistra la conclusione, a destra le condizioni. Il simbolo <code>:-</code> si legge «<b>se</b>». È la forma «testa se corpo» delle clausole di Horn (capitolo 8).</p>
+  <p>Una <b>regola</b> si scrive <code>testa :- corpo.</code>: a sinistra la conclusione, a destra le condizioni. Il simbolo <code>:-</code> si legge «<b>se</b>». È la forma «testa se corpo» del capitolo 8.</p>
   <pre class="codice"><code><span class="k">mammifero</span>(<span class="s">X</span>) <span class="k">:-</span> <span class="k">ha_pelo</span>(<span class="s">X</span>).</code></pre>
   <p>«X è un mammifero <b>se</b> X ha il pelo.» <b>Le variabili si scrivono con la maiuscola</b> (<code>X</code>, <code>Y</code>, <code>P</code>) e <b>valgono per tutti</b> (capitolo 6): DLV applica la regola a ogni animale che ha il pelo.</p>
   <h3 class="con-ic"><i data-ic="git-merge" class="ic-20"></i>I connettivi con le regole</h3>
@@ -95,6 +87,13 @@
 <span class="k">uccello</span>(<span class="s">X</span>) <span class="k">:-</span> <span class="k">ha_piume</span>(<span class="s">X</span>).
 <span class="k">carnivoro</span>(<span class="s">X</span>) <span class="k">:-</span> <span class="k">mangia</span>(<span class="s">X</span>, <span class="s">Y</span>), <span class="k">animale</span>(<span class="s">Y</span>).
 <span class="k">erbivoro</span>(<span class="s">X</span>) <span class="k">:-</span> <span class="k">mangia</span>(<span class="s">X</span>, <span class="s">Y</span>), <span class="k">pianta</span>(<span class="s">Y</span>).</code></pre>
+  <p>Nessun fatto e nessuna regola dicono direttamente che il leone è carnivoro: DLV ci arriva in tre passaggi, e ognuno usa la conclusione di quello prima.</p>
+  <ul>
+    <li><b>Primo strato</b>: la gazzella ha il pelo, quindi è un mammifero (la regola <code>mammifero(X) :- ha_pelo(X).</code>).</li>
+    <li><b>Secondo strato</b>: la gazzella è un mammifero, quindi è un animale.</li>
+    <li><b>Terzo strato</b>: il leone mangia la gazzella, che ora risulta un animale, quindi il leone è carnivoro.</li>
+  </ul>
+  <p>Allo stesso modo la gazzella risulta erbivora, perché mangia l’erba, che è una pianta.</p>
   <p><b>I confronti</b> si scrivono nel corpo con <code>&lt;</code>, <code>&gt;</code>, <code>&lt;=</code>, <code>&gt;=</code>, <code>=</code> e <code>!=</code> («diverso da»):</p>
   <ul>
     <li><code>piccolo(X) :- peso(X, P), P &lt; 10.</code> «X è piccolo se pesa meno di 10 kg.»</li>
@@ -111,13 +110,6 @@
       </ol>
     </div>
   </figure>
-  <h3 class="con-ic"><i data-ic="shield-check" class="ic-20"></i>Le regole sicure</h3>
-  <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Regola sicura</h3>
-    <p>Una regola è <b>sicura</b> se <b>ogni sua variabile compare almeno una volta in una condizione «normale» del corpo</b>, cioè senza <code>not</code> davanti e fuori dai confronti.</p>
-    <div class="parafrasi"><span>In altre parole</span><p>È quella condizione che dice a DLV <b>tra quali oggetti cercare</b> i valori della variabile. Se manca, DLV non sa a chi applicare la regola: prenderebbe in considerazione qualunque costante del programma, anche il numero 190 o la parola «savana». Per questo <b>rifiuta la regola</b> con l’errore «Rule is not safe».</p></div></div>
-  <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
-    <p class="err-no">«<code>selvatico(X) :- not domestico(X).</code> va bene: è selvatico ciò che non è domestico.»</p>
-    <p class="err-si">È una <b>regola non sicura</b>: X compare solo dopo <code>not</code>, e DLV non sa tra quali oggetti cercarlo (dovrebbe dire che anche la savana e il numero 190 sono selvatici?). Bisogna aggiungere una condizione normale che dica di chi si parla: <code>selvatico(X) :- animale(X), not domestico(X).</code></p></div>
 
   <!-- ===================== 9.4 ===================== -->
   </section>
@@ -144,31 +136,29 @@
   <p class="domanda">Anna è amica di Bea e Bea è amica di Carla: allora Anna è amica di Carla?</p>
   <p>In DLV queste proprietà si scrivono come regole. Ognuna aggiunge alla relazione le coppie che le mancano.</p>
   <h3 class="con-ic"><i data-ic="refresh-cw" class="ic-20"></i>Riflessiva</h3>
-  <p>Due animali diversi sono nello stesso habitat se vivono nello stesso posto; la regola riflessiva aggiunge che ogni animale è nello stesso habitat di sé stesso.</p>
-  <pre class="codice"><code><span class="k">stesso_habitat</span>(<span class="s">X</span>, <span class="s">Y</span>) <span class="k">:-</span> <span class="k">vive_in</span>(<span class="s">X</span>, <span class="s">H</span>), <span class="k">vive_in</span>(<span class="s">Y</span>, <span class="s">H</span>), <span class="s">X</span> != <span class="s">Y</span>.
-<span class="k">stesso_habitat</span>(<span class="s">X</span>, <span class="s">X</span>) <span class="k">:-</span> <span class="k">vive_in</span>(<span class="s">X</span>, <span class="s">H</span>).</code></pre>
+  <p>Nello zoo, <code>convive(X, Y)</code> dice che gli animali della specie X possono stare nello stesso recinto di quelli della specie Y. Ogni specie può certamente stare con sé stessa: invece di scrivere un fatto per ogni animale, lo dice una regola riflessiva.</p>
+  <pre class="codice"><code><span class="k">convive</span>(gazzella, zebra).
+<span class="k">convive</span>(<span class="s">X</span>, <span class="s">X</span>) <span class="k">:-</span> <span class="k">animale</span>(<span class="s">X</span>).</code></pre>
+  <p>La regola ricava <code>convive(leone, leone)</code>, <code>convive(aquila, aquila)</code> e così via, per ogni animale dello zoo.</p>
   <h3 class="con-ic"><i data-ic="arrow-left-right" class="ic-20"></i>Simmetrica</h3>
   <p>Se la relazione vale in un verso, vale anche nell’altro. Con i fatti <code>confina(savana, foresta).</code> e <code>confina(foresta, montagna).</code>, la regola simmetrica ricava anche <code>confina(foresta, savana)</code> e <code>confina(montagna, foresta)</code>, che nessuno ha scritto.</p>
   <pre class="codice"><code><span class="k">confina</span>(<span class="s">X</span>, <span class="s">Y</span>) <span class="k">:-</span> <span class="k">confina</span>(<span class="s">Y</span>, <span class="s">X</span>).</code></pre>
-  <h3 class="con-ic"><i data-ic="repeat" class="ic-20"></i>Transitiva e ricorsiva</h3>
-  <p>Se la relazione vale tra X e Y e tra Y e Z, vale anche tra X e Z. «Se X sta sopra Y nella catena alimentare e Y sta sopra Z, allora X sta sopra Z.»</p>
-  <pre class="codice"><code><span class="k">sopra</span>(<span class="s">X</span>, <span class="s">Y</span>) <span class="k">:-</span> <span class="k">mangia</span>(<span class="s">X</span>, <span class="s">Y</span>).
-<span class="k">sopra</span>(<span class="s">X</span>, <span class="s">Z</span>) <span class="k">:-</span> <span class="k">sopra</span>(<span class="s">X</span>, <span class="s">Y</span>), <span class="k">sopra</span>(<span class="s">Y</span>, <span class="s">Z</span>).</code></pre>
-  <p>La regola transitiva è <b>ricorsiva</b>: una regola è <b>ricorsiva</b> quando usa nel corpo lo stesso predicato che ha nella testa. Insieme alla regola di partenza, che trasforma ogni <code>mangia</code> in un <code>sopra</code>, basta a ricavare <b>tutta la catena alimentare</b> da pochi fatti «mangia».</p>
+  <h3 class="con-ic"><i data-ic="repeat" class="ic-20"></i>Transitiva</h3>
+  <p>Se la relazione vale tra X e Y e tra Y e Z, vale anche tra X e Z. «Se X dipende da Y per nutrirsi e Y dipende da Z, allora X dipende da Z»: l’aquila mangia il serpente e il serpente mangia il topo, quindi anche l’aquila dipende dal topo. Se i topi sparissero, ne soffrirebbero anche le aquile.</p>
+  <pre class="codice"><code><span class="k">dipende_da</span>(<span class="s">X</span>, <span class="s">Y</span>) <span class="k">:-</span> <span class="k">mangia</span>(<span class="s">X</span>, <span class="s">Y</span>).
+<span class="k">dipende_da</span>(<span class="s">X</span>, <span class="s">Z</span>) <span class="k">:-</span> <span class="k">dipende_da</span>(<span class="s">X</span>, <span class="s">Y</span>), <span class="k">dipende_da</span>(<span class="s">Y</span>, <span class="s">Z</span>).</code></pre>
+  <p>La prima regola trasforma ogni <code>mangia</code> in un <code>dipende_da</code>; la seconda, quella transitiva, basta a ricavare <b>tutta la catena alimentare</b> da pochi fatti «mangia».</p>
   <figure>
-    <div class="tela passi-anim" id="f-catena" data-titolo="La catena alimentare" data-inizio="Tre fatti su chi mangia chi e due regole. La regola 2 usa sopra anche nel corpo: è ricorsiva.">
-      <svg viewBox="0 0 720 320" role="img" aria-label="Aquila, serpente, topo e grano. Al primo giro ogni «mangia» diventa un «sopra»; al secondo la regola ricorsiva ricava aquila sopra topo e serpente sopra grano; al terzo aquila sopra grano. Al quarto giro niente di nuovo: DLV si ferma."></svg>
+    <div class="tela passi-anim" id="f-catena" data-titolo="La catena alimentare" data-inizio="Tre fatti su chi mangia chi e due regole. La regola 2 è quella transitiva.">
+      <svg viewBox="0 0 720 320" role="img" aria-label="Aquila, serpente, topo e grano. Al primo giro ogni «mangia» diventa un «dipende_da»; al secondo la regola transitiva ricava che l’aquila dipende dal topo e il serpente dal grano; al terzo che l’aquila dipende dal grano. Al quarto giro niente di nuovo: DLV si ferma."></svg>
       <ol class="passi-testo">
-        <li>Giro 1, regola 1: ogni mangia diventa un sopra. Tre fatti nuovi.</li>
-        <li>Giro 2, regola 2: aquila sta sopra serpente e serpente sta sopra topo, quindi aquila sta sopra topo. Allo stesso modo serpente sta sopra grano.</li>
-        <li>Giro 3, di nuovo la regola 2: aquila sta sopra topo e topo sta sopra grano, quindi aquila sta sopra grano.</li>
-        <li>Giro 4: nessuna regola aggiunge fatti nuovi. DLV si ferma: la ricorsione non è un ciclo infinito.</li>
+        <li>Giro 1, regola 1: ogni mangia diventa un dipende_da. Tre fatti nuovi.</li>
+        <li>Giro 2, regola 2: l’aquila dipende dal serpente e il serpente dal topo, quindi l’aquila dipende dal topo. Allo stesso modo il serpente dipende dal grano.</li>
+        <li>Giro 3, di nuovo la regola 2: l’aquila dipende dal topo e il topo dal grano, quindi l’aquila dipende dal grano.</li>
+        <li>Giro 4: nessuna regola aggiunge fatti nuovi, e DLV si ferma.</li>
       </ol>
     </div>
   </figure>
-  <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
-    <p class="err-no">«Una regola che usa sé stessa va in loop, come un ciclo infinito.»</p>
-    <p class="err-si">DLV <b>si ferma quando un giro non aggiunge fatti nuovi</b> (capitolo 8): i fatti possibili sono in numero finito, quindi prima o poi non ce ne sono più da aggiungere.</p></div>
 
   <!-- ===================== 9.5 ===================== -->
   </section>
@@ -185,7 +175,7 @@
   <pre class="codice"><code>-<span class="k">vola</span>(pinguino).</code></pre>
   <p>«È falso che il pinguino voli.» A differenza di <code>not</code>, la negazione forte si può usare anche nei fatti e nelle teste delle regole.</p>
   <h3 class="con-ic"><i data-ic="circle-help" class="ic-20"></i>Non risulta o è falso?</h3>
-  <p>La differenza si vede con una domanda su cui il programma non dice niente. Nello zoo non c’è nessuna informazione sul volo del leone: <code>vola(leone)</code> non risulta, ma non risulta nemmeno <code>-vola(leone)</code>. Per <code>not</code> il leone «non vola», perché non risulta; con la negazione forte, invece, <b>non sappiamo</b>.</p>
+  <p>La differenza si vede con una domanda su cui il programma non dice niente. Nello zoo non c’è nessuna informazione sul volo del leone: <code>vola(leone)</code> non risulta, ma non risulta nemmeno <code>-vola(leone)</code>. Così <code>not vola(leone)</code> è <b>vero</b>, perché <code>vola(leone)</code> non risulta; <code>-vola(leone)</code> invece è <b>falso</b>, perché nessuno ha scritto che il leone non vola.</p>
   <div class="tab"><table>
     <thead><tr><th></th><th><code>not vola(X)</code> (negazione debole)</th><th><code>-vola(X)</code> (negazione forte)</th></tr></thead>
     <tbody>
@@ -199,7 +189,17 @@
   <p class="domanda">Il programma non dice niente sul fatto che il leone voli. Chiedendo a DLV “vola il leone?”, che cosa risponde? E chiedendo “è falso che il leone voli?”</p>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«<code>not vola(leone)</code> e <code>-vola(leone)</code> sono la stessa cosa.»</p>
-    <p class="err-si"><code>not</code> vuol dire «<b>non risulta</b>», <code>-</code> vuol dire «<b>è falso che</b>». Se il programma non dice niente sul leone, <code>not vola(leone)</code> è vero, mentre <code>-vola(leone)</code> non risulta.</p></div>
+    <p class="err-si"><code>not</code> vuol dire «<b>non risulta</b>», <code>-</code> vuol dire «<b>è falso che</b>». Se il programma non dice niente sul leone, <code>not vola(leone)</code> è vero, mentre <code>-vola(leone)</code> è falso.</p></div>
+  <h3 class="con-ic"><i data-ic="shield-check" class="ic-20"></i>Le regole sicure</h3>
+  <p>Con <code>not</code> bisogna fare attenzione. Prendiamo la regola:</p>
+  <pre class="codice"><code><span class="k">selvatico</span>(<span class="s">X</span>) <span class="k">:-</span> <span class="k">not</span> <span class="k">domestico</span>(<span class="s">X</span>).</code></pre>
+  <p>«È selvatico tutto ciò che non risulta domestico.» Sembra giusta, ma per DLV «tutto» vuol dire <b>ogni costante del programma</b>: non solo gli animali, ma anche la savana, l’erba e il numero 190, che non risultano domestici e quindi diventerebbero selvatici. Una regola così DLV <b>non la accetta</b> e si ferma con l’errore «Rule is not safe», cioè «la regola non è sicura».</p>
+  <p>Per renderla <b>sicura</b> basta aggiungere nel corpo una condizione normale, senza <code>not</code>, che dica <b>di chi si parla</b>:</p>
+  <pre class="codice"><code><span class="k">selvatico</span>(<span class="s">X</span>) <span class="k">:-</span> <span class="k">animale</span>(<span class="s">X</span>), <span class="k">not</span> <span class="k">domestico</span>(<span class="s">X</span>).</code></pre>
+  <p>Ora DLV prende solo gli animali e, tra questi, quelli che non risultano domestici. La regola da ricordare è una sola: <b>ogni variabile deve comparire almeno una volta nel corpo, in una condizione senza <code>not</code></b>. Non basta nemmeno un confronto, perché un confronto controlla un valore ma non dice dove prenderlo.</p>
+  <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
+    <p class="err-no">«<code>pesante(X) :- P &gt; 100.</code> vuol dire: è pesante chi pesa più di 100 kg.»</p>
+    <p class="err-si">Non è una regola sicura: X non compare nel corpo e P compare solo in un confronto, quindi DLV non sa né di chi si parla né quanto pesa. Serve la condizione che lo dice: <code>pesante(X) :- peso(X, P), P &gt; 100.</code></p></div>
 
   <!-- ===================== 9.6 ===================== -->
   </section>
@@ -235,6 +235,9 @@
   </ul>
   <p>Se un vincolo è violato in <b>tutti</b> i casi, DLV <b>non trova nessun <i>answer set</i> e non stampa niente</b>: la base di conoscenza è <b>incoerente</b>. Di solito vuol dire che c’è un errore, nei fatti o nel vincolo stesso.</p>
   <p class="domanda">Il programma ha il vincolo <code>:- carnivoro(X), erbivoro(X).</code> Aggiungo l’orso, che mangia sia pesce sia bacche, e DLV non stampa più niente. Perché?</p>
+  <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
+    <p class="err-no">«Ho scritto <code>vola(pinguino).</code> e <code>-vola(pinguino).</code>: DLV non stampa niente.»</p>
+    <p class="err-si">Una cosa e il suo contrario non possono essere vere insieme: un mondo in cui risultano sia <code>a</code> sia <code>-a</code> viene scartato, come quando è violato un vincolo. Se succede in tutti i mondi, DLV <b>non trova nessun <i>answer set</b></i> e non stampa niente. Succede anche quando uno dei due viene da una regola: bisogna cercare nei fatti e nelle regole da dove nasce la contraddizione.</p></div>
 
   <!-- ===================== 9.7 ===================== -->
   </section>
@@ -245,6 +248,7 @@
   <div class="box concetto"><h3><i data-ic="key" class="ic-20"></i> Concetto · Query chiusa e query aperta</h3>
     <p>Una <b>query</b> è un predicato con i suoi argomenti seguito dal <b>punto interrogativo</b>. È <b>chiusa</b> se <b>non ha variabili</b> e chiede se una cosa è vera; è <b>aperta</b> se <b>ha una variabile</b> e chiede <b>per quali oggetti</b> è vera.</p>
     <div class="parafrasi"><span>In altre parole</span><p><code>carnivoro(leone)?</code> chiede «il leone è carnivoro?»; <code>carnivoro(X)?</code> chiede «chi è carnivoro?».</p></div></div>
+  <p>La query si scrive come un fatto, con il punto interrogativo al posto del punto e <b>senza altri simboli davanti</b>. DLV considera <b>una sola query per volta</b>: se ce ne sono due nel programma, usa l’ultima. Per fare un’altra domanda si cambia la query e si esegue di nuovo; per tenere tutte le domande nello stesso file si mette <code>%</code> davanti a quelle che non servono: diventano commenti, e resta attiva una sola query.</p>
   <h3 class="con-ic"><i data-ic="scale" class="ic-20"></i><i>Brave</i> e <i>cautious</i></h3>
   <p>Quando gli <i>answer set</i> sono più di uno (9.6), una cosa può essere vera in alcuni mondi possibili e falsa in altri. Per questo, quando si fa una query, si dice a DLV <b>come ragionare</b>, con un’opzione nel comando:</p>
   <ul>
@@ -261,11 +265,6 @@
       <tr><td><code>notturno(X)?</code></td><td><code>aquila pinguino</code></td><td>(nessuno)</td></tr>
     </tbody></table></div>
   <p>La tabella mostra il punto chiave: <b>quando un fatto non dipende dalla disgiunzione</b> (il leone è carnivoro in ogni mondo possibile) <b>le due risposte coincidono</b>; <b>quando dipende da una scelta</b>, <i>brave</i> e <i>cautious</i> rispondono in modo diverso. Il pinguino è diurno in qualche mondo possibile (<i>brave</i>: sì), ma non in tutti (<i>cautious</i>: no).</p>
-  <p>Due cose da ricordare:</p>
-  <ul>
-    <li>DLV considera <b>una sola query per volta</b>: se ce ne sono due nel programma, usa l’ultima. Per fare un’altra domanda si cambia la query e si esegue di nuovo;</li>
-    <li>la query si scrive come un fatto con il punto interrogativo al posto del punto: <code>carnivoro(leone)?</code>, senza altri simboli davanti.</li>
-  </ul>
   <p class="domanda">Nello zoo il canarino canta di giorno, quindi è diurno; aquila e pinguino possono essere diurni o notturni. “Il pinguino è notturno?”: che cosa risponde DLV con <i>brave</i>? E con <i>cautious</i>?</p>
   <div class="box errore"><h3><i data-ic="circle-x" class="ic-20"></i> Errore tipico</h3>
     <p class="err-no">«Con <i>cautious</i> DLV ha risposto “false”: quindi il pinguino non è diurno.»</p>
@@ -289,6 +288,7 @@
 <span class="k">peso</span>(topo, <span class="a">1</span>). <span class="k">peso</span>(canarino, <span class="a">1</span>). <span class="k">peso</span>(pinguino, <span class="a">30</span>). <span class="k">peso</span>(delfino, <span class="a">150</span>).
 <span class="k">vive_in</span>(leone, savana). <span class="k">vive_in</span>(gazzella, savana). <span class="k">vive_in</span>(pinguino, antartide).
 <span class="k">vive_in</span>(aquila, montagna). <span class="k">vive_in</span>(serpente, montagna). <span class="k">vive_in</span>(delfino, mare).
+<span class="k">convive</span>(gazzella, zebra).
 <span class="k">confina</span>(savana, foresta). <span class="k">confina</span>(foresta, montagna).
 <span class="c">% ----- REGOLE -----</span>
 <span class="k">mammifero</span>(<span class="s">X</span>) <span class="k">:-</span> <span class="k">ha_pelo</span>(<span class="s">X</span>).
@@ -304,11 +304,10 @@
 <span class="k">pericoloso</span>(<span class="s">X</span>) <span class="k">:-</span> <span class="k">carnivoro</span>(<span class="s">X</span>), <span class="k">peso</span>(<span class="s">X</span>, <span class="s">P</span>), <span class="s">P</span> &gt; <span class="a">100</span>.
 <span class="k">piccolo</span>(<span class="s">X</span>) <span class="k">:-</span> <span class="k">peso</span>(<span class="s">X</span>, <span class="s">P</span>), <span class="s">P</span> &lt; <span class="a">10</span>.
 <span class="k">competono</span>(<span class="s">X</span>, <span class="s">Y</span>) <span class="k">:-</span> <span class="k">mangia</span>(<span class="s">X</span>, <span class="s">Z</span>), <span class="k">mangia</span>(<span class="s">Y</span>, <span class="s">Z</span>), <span class="s">X</span> != <span class="s">Y</span>.
-<span class="k">stesso_habitat</span>(<span class="s">X</span>, <span class="s">Y</span>) <span class="k">:-</span> <span class="k">vive_in</span>(<span class="s">X</span>, <span class="s">H</span>), <span class="k">vive_in</span>(<span class="s">Y</span>, <span class="s">H</span>), <span class="s">X</span> != <span class="s">Y</span>.
-<span class="k">stesso_habitat</span>(<span class="s">X</span>, <span class="s">X</span>) <span class="k">:-</span> <span class="k">vive_in</span>(<span class="s">X</span>, <span class="s">H</span>).
+<span class="k">convive</span>(<span class="s">X</span>, <span class="s">X</span>) <span class="k">:-</span> <span class="k">animale</span>(<span class="s">X</span>).
 <span class="k">confina</span>(<span class="s">X</span>, <span class="s">Y</span>) <span class="k">:-</span> <span class="k">confina</span>(<span class="s">Y</span>, <span class="s">X</span>).
-<span class="k">sopra</span>(<span class="s">X</span>, <span class="s">Y</span>) <span class="k">:-</span> <span class="k">mangia</span>(<span class="s">X</span>, <span class="s">Y</span>).
-<span class="k">sopra</span>(<span class="s">X</span>, <span class="s">Z</span>) <span class="k">:-</span> <span class="k">sopra</span>(<span class="s">X</span>, <span class="s">Y</span>), <span class="k">sopra</span>(<span class="s">Y</span>, <span class="s">Z</span>).
+<span class="k">dipende_da</span>(<span class="s">X</span>, <span class="s">Y</span>) <span class="k">:-</span> <span class="k">mangia</span>(<span class="s">X</span>, <span class="s">Y</span>).
+<span class="k">dipende_da</span>(<span class="s">X</span>, <span class="s">Z</span>) <span class="k">:-</span> <span class="k">dipende_da</span>(<span class="s">X</span>, <span class="s">Y</span>), <span class="k">dipende_da</span>(<span class="s">Y</span>, <span class="s">Z</span>).
 <span class="k">selvatico</span>(<span class="s">X</span>) <span class="k">:-</span> <span class="k">animale</span>(<span class="s">X</span>), <span class="k">not</span> <span class="k">domestico</span>(<span class="s">X</span>).
 <span class="k">vola</span>(<span class="s">X</span>) <span class="k">:-</span> <span class="k">uccello</span>(<span class="s">X</span>), <span class="k">not</span> -<span class="k">vola</span>(<span class="s">X</span>).
 <span class="k">diurno</span>(<span class="s">X</span>) <span class="k">v</span> <span class="k">notturno</span>(<span class="s">X</span>) <span class="k">:-</span> <span class="k">uccello</span>(<span class="s">X</span>).
@@ -317,15 +316,16 @@
 <span class="k">:-</span> <span class="k">peso</span>(<span class="s">X</span>, <span class="s">P</span>), <span class="s">P</span> &lt;= <span class="a">0</span>.
 <span class="k">:-</span> <span class="k">pianta</span>(<span class="s">X</span>), <span class="k">animale</span>(<span class="s">X</span>).</code></pre>
   </div>
+  <p>Un programma lungo come questo si può dividere in <b>più file</b>, per esempio uno per i fatti, uno per le regole e i vincoli e uno per le query: DLV li legge tutti insieme se si scrivono uno dopo l’altro nel comando, <code>dlv -brave fatti.dl regole.dl query.dl</code>.</p>
   <div class="box nota"><h3><i data-ic="lightbulb" class="ic-20"></i> Ricorda</h3>
     <ul>
-      <li>DLV è un linguaggio <b>dichiarativo</b>: si scrivono fatti e regole, e DLV ricava l’<b><i>answer set</b></i>, l’insieme di tutto ciò che è vero secondo il programma.</li>
-      <li>I <b>fatti</b> si scrivono in minuscolo con il punto finale; i predicati possono avere uno o più argomenti, anche numeri interi non negativi.</li>
-      <li>Una <b>regola</b> si scrive <b>testa <code>:-</code> corpo</b>: la virgola vale AND, più regole con la stessa testa valgono OR, due regole con lo stesso corpo danno un AND nella conclusione. Le variabili sono maiuscole e ogni regola deve essere <b>sicura</b>.</li>
-      <li>Le proprietà <b>riflessiva</b>, <b>simmetrica</b> e <b>transitiva</b> si scrivono come regole; la transitiva è <b>ricorsiva</b> e DLV si ferma quando non ricava più niente.</li>
-      <li><b><code>not</code></b> vuol dire «non risulta» (negazione debole), <b><code>-</code></b> vuol dire «è falso che» (negazione forte).</li>
-      <li>La <b>disgiunzione</b> <code>v</code> nella testa crea <b>più <i>answer set</b></i>, uno per ogni mondo possibile; i <b>vincoli</b> (regole senza testa) scartano quelli che non devono esistere.</li>
-      <li>Una <b>query</b> si scrive in fondo con il <code>?</code>: <b>chiusa</b> senza variabili, <b>aperta</b> con una variabile. Con <b><i>brave</b></i> è vera se lo è in almeno un <i>answer set</i>, con <b><i>cautious</b></i> se lo è in tutti.</li>
+      <li>In DLV un programma è fatto di <b>fatti e regole</b>, in qualunque ordine, e DLV ricava l’<b><i>answer set</b></i>, l’insieme di tutto ciò che è vero secondo il programma.</li>
+      <li>I <b>fatti</b> si scrivono in minuscolo con il punto finale; i predicati possono avere uno o più argomenti, anche numeri interi non negativi: un dato negativo si scrive spostando lo zero, con il segno a parte o con un predicato opposto.</li>
+      <li>Una <b>regola</b> si scrive <code>testa :- corpo.</code>: la virgola vale AND, più regole con la stessa testa valgono OR, due regole con lo stesso corpo danno un AND nella conclusione. Le variabili sono maiuscole; le regole possono usare le conclusioni di altre regole, a strati.</li>
+      <li>Le proprietà <b>riflessiva</b>, <b>simmetrica</b> e <b>transitiva</b> si scrivono come regole; con la transitiva DLV ricava giro dopo giro tutta la catena, e si ferma quando non ricava più niente.</li>
+      <li><b><code>not</code></b> vuol dire «non risulta» (negazione debole), <b><code>-</code></b> vuol dire «è falso che» (negazione forte). Ogni regola deve essere <b>sicura</b>: ogni variabile compare nel corpo in una condizione senza <code>not</code>.</li>
+      <li>La <b>disgiunzione</b> <code>v</code> nella testa crea <b>più <i>answer set</b></i>, uno per ogni mondo possibile; i <b>vincoli</b> (regole senza testa) scartano quelli che non devono esistere. Se non ne resta nessuno, o se risultano sia <code>a</code> sia <code>-a</code>, DLV non stampa niente.</li>
+      <li>Una <b>query</b> si scrive in fondo con il <code>?</code>, una per volta: <b>chiusa</b> senza variabili, <b>aperta</b> con una variabile. Con <b><i>brave</b></i> è vera se lo è in almeno un <i>answer set</i>, con <b><i>cautious</b></i> se lo è in tutti.</li>
     </ul></div>
   </section>
 
